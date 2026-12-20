@@ -1,0 +1,13 @@
+Lesson 34: Stablecoins 101
+
+Crypto Class, lesson thirty-four. Stablecoins 101. A stablecoin is a token that aims to stay worth one dollar. Most of the money in crypto trading sits in them. DeFi Llama counts about two hundred eighty-two billion dollars of stablecoins, and the two biggest, Tether and USDC, are over eighty-five percent of that. But "stable" is a goal, not a guarantee.
+
+One. Who issues it? A company holds the reserves. If you can't say who, stop.
+
+Two. What backs it? Cash and short-term government debt, other crypto, or just a promise. Read the issuer's own reserve report.
+
+Three. Can you redeem it? Some coins can be swapped for dollars directly, some only on exchanges.
+
+Four. Check the price. A coin trading at ninety-eight cents is telling you something. Stablecoins can slip below a dollar. Keep your savings plan, and your sizes, in mind.
+
+Join the free Crypto Class at t dot me slash Costco pussy cat. Costco Cat, C C A T. costco cat dot com Not financial advice. Not affiliated with Costco.

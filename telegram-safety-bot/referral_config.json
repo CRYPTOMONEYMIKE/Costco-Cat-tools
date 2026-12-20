@@ -1,0 +1,50 @@
+{
+  "_note": "Bring a Cat referral program. mode: off = commands ignored, joins not recorded | on. Edit live, no restart. Rewards are NFTs, allowlist spots, titles and shoutouts only. Never tokens or cash.",
+  "mode": "on",
+  "launched_at": 1796598496,
+  "min_referrer_ccat": 1000000,
+  "min_referred_ccat": 1000000,
+  "hold_days": 14,
+  "monthly_cap_per_referrer": 5,
+  "dust_ccat": 1000,
+  "link_delete_after_seconds": 180,
+  "budget": {
+    "_note": "Hard monthly reward budget. Anything over a cap is deferred to next month, never issued.",
+    "max_nft_per_month": 3,
+    "max_rare_nft_per_month": 1,
+    "max_allowlist_spots_per_month": 10,
+    "nft_value_usd": null,
+    "rare_nft_value_usd": null
+  },
+  "roi": {
+    "_note": "Review rule. Cost per retained holder = value of rewards issued / holders who held the minimum for the full hold period.",
+    "max_cost_per_retained_usd": 10,
+    "max_nft_equiv_per_retained": 0.34,
+    "review_day_1": 14,
+    "review_day_2": 30,
+    "min_link_joins_by_day_1": 3,
+    "min_retained_for_keep_by_day_2": 3
+  },
+  "tiers": [
+    {
+      "min_credited": 1,
+      "reward": "title",
+      "label": "Cat Recruiter title + weekly recap shoutout"
+    },
+    {
+      "min_credited": 3,
+      "reward": "allowlist",
+      "label": "NFT allowlist spot"
+    },
+    {
+      "min_credited": 5,
+      "reward": "nft",
+      "label": "CCAT NFT + @CostcoPussyCat shoutout"
+    }
+  ],
+  "top_referrer": {
+    "min_credited": 3,
+    "reward": "rare_nft",
+    "label": "Rarer CCAT NFT for the top referrer of the month"
+  }
+}

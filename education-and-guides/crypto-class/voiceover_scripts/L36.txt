@@ -1,0 +1,15 @@
+Lesson 36: A friend sends a new call link
+
+Crypto Class, lesson thirty-six. A friend sends a new call link.
+
+Here's a pattern the Security Alliance tracked this year. A friend's Telegram account is taken over. Then it messages you, "Let's hop on a call," with a link. The link goes to a fake Zoom or Teams page. In one set of attacks they tracked, there were eighty-eight fake meeting domains in a quarter. Four people were compromised, and three of those started with a Telegram account takeover. So what do you do?
+
+One. If a friend suddenly changes the link, or moves the call to a new app, treat it as a stranger until you check.
+
+Two. Check with them on a different channel. Call them, or text a number you already have.
+
+Three. Don't install anything to join a call. A real meeting opens in your browser or your normal app.
+
+Four. Keep your wallet and seed phrase away from the computer you use for calls. Nobody needs your seed phrase to join a meeting.
+
+Join the free Crypto Class at t dot me slash Costco pussy cat. Costco Cat, C C A T. costco cat dot com Not financial advice. Not affiliated with Costco.

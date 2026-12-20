@@ -1,0 +1,13 @@
+Lesson 40: Update the phone your wallet lives on
+
+Crypto Class, lesson forty. Update the phone your wallet lives on. The Security Alliance has forty-nine reports since mid-September of suspected phone exploit-kit drains. The stated losses are about two point four five million dollars, plus some ETH and bitcoin. One victim lost wallets in four different apps on one phone. Another lost three wallets with separate seeds on one phone, eleven minutes after a routine transaction. Both phones ran outdated software. So what do you do?
+
+One. Turn on automatic updates for your phone's system, and install updates when they arrive.
+
+Two. Keep your wallet apps updated too, and install them only from the official app store.
+
+Three. If a seed phrase lived on a phone that was behind on updates, make a new wallet with a new seed on a different device, and move your funds there.
+
+Four. Don't keep your only copy of a seed phrase on one phone.
+
+Join the free Crypto Class at t dot me slash Costco pussy cat. Costco Cat, C C A T. costco cat dot com Not financial advice. Not affiliated with Costco.

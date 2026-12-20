@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "The 99% Hidden Tax Token-2022 Trap",
+    "setup": "A brand-new Solana meme coin is trending in a chat. You buy $50 worth and it immediately shows $180 on the chart, so you try to swap back to SOL. Your wallet preview says you will receive 0.002 SOL instead of ~1.1 SOL, and a token scanner flags 'Token-2022 Transfer Fee + Permanent Delegate'. What is happening and what should you do?",
+    "choices": [
+      "Increase slippage to 50% so the swap goes through faster.",
+      "Do not buy more or interact with random 'fix' links; the token uses Token-2022 extensions that can take a huge transfer fee or let the deployer pull tokens back.",
+      "Send the tokens to a second wallet first so the fee resets to zero.",
+      "Connect your wallet to the token's website to click 'Claim Tax Refund'."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "Think of this token like a vending machine with a hidden 95% fee button on the back. Every time you try to move or sell it, the contract keeps almost all of your money. Sending it to another wallet or raising slippage just burns more value, and any 'tax refund' site is a trap to empty your wallet.",
+    "explanation_technical": "Solana's Token-2022 (Token Extensions) program supports TransferFeeConfig and PermanentDelegate extensions at the mint level. A malicious deployer can configure high basis-point transfer fees (or raise them if fee authority is retained) and use PermanentDelegate to transfer or burn tokens directly from any holder's associated token account without the holder's signature. Always inspect mint extensions via /scan or an on-chain explorer before swapping."
+  },
+  {
+    "id": 2,
+    "title": "The 'Official Support' DM After a Stuck Swap",
+    "setup": "You ask a question in a public Telegram group because your swap took 30 seconds to confirm. Ten seconds later, an account named 'CostcoCat_Support_Admin' with the same profile picture as the group sends you a private DM saying: 'Hi friend, your wallet needs a quick node sync. Paste your 12-word recovery phrase at wallet-sync-help[.]top to unlock your swap.' What is your move?",
+    "choices": [
+      "Reply with only the first 6 words to prove you own the wallet.",
+      "Click the link to check if it looks official before typing anything.",
+      "Block and report the DM immediately — real admins and wallet support never DM first and never ask for a seed phrase.",
+      "Ask the DM sender to prove they are an admin by sending their Telegram username."
+    ],
+    "correct_index": 2,
+    "explanation_simple": "Real admins and real support teams will NEVER message you first in private DMs, and NOBODY ever needs your 12-word seed phrase to fix a slow swap. Sharing those words is like handing a stranger the keys to your house and your bank account at the same time.",
+    "explanation_technical": "Impersonators scrape public group messages and clone admin display names and avatars (often swapping one letter or adding '_Support' to the username). On-chain transaction confirmation issues happen at the RPC/validator layer and can never be resolved by entering a BIP-39 mnemonic into a web form. Submitting a seed phrase gives the attacker full ed25519 private key derivation control over all accounts on that wallet."
+  },
+  {
+    "id": 3,
+    "title": "The 'Free SOL Reclaim' SetAuthority Prompt",
+    "setup": "You see a post promising 'Reclaim 0.45 SOL from old empty token accounts in one click!' You connect a wallet and the transaction simulation pops up showing an unknown instruction called 'SetAuthority' along with a 'Transfer' of your USDC balance to an unfamiliar address. What should you do?",
+    "choices": [
+      "Approve it because the site says the transfer is just a temporary verification deposit.",
+      "Reject the transaction, disconnect the site right away, and only close empty token accounts inside your trusted wallet app.",
+      "Approve it on mobile instead of desktop so the fee is lower.",
+      "Send your SOL to the site first so the reclaim contract has gas to run."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "When a site claims to give you free money, it should NEVER ask to send your coins away or change who controls your account. Hit Reject right away. You can close empty accounts safely right inside Phantom or Solflare without connecting to random websites.",
+    "explanation_technical": "Solana wallet drainers commonly disguise malicious transactions as rent-reclaim or airdrop tools. Calling SPL Token's SetAuthority instruction reassigns token account ownership to an attacker's pubkey, while bundled SystemProgram::Transfer or SPL TransferChecked instructions sweep SOL and high-value SPL tokens in a single atomic transaction. Always inspect transaction simulation balance changes and reject unexpected authority mutations."
+  },
+  {
+    "id": 4,
+    "title": "Twin Tickers on Launch Day",
+    "setup": "You want to look up a popular Solana token by its ticker symbol in a DEX search bar. Four different coins pop up with the exact same ticker and nearly identical logos, and one of them has a banner saying 'OFFICIAL V2 MIGRATION — BUY HERE'. How do you make sure you are looking at the real token?",
+    "choices": [
+      "Pick the one with the highest 5-minute percentage gain.",
+      "Pick the one whose name says 'OFFICIAL V2' in all caps.",
+      "Copy the full contract address (CA) directly from the project's official pinned post or verified website and match every character.",
+      "Buy a little bit of all four just in case."
+    ],
+    "correct_index": 2,
+    "explanation_simple": "Anyone on Solana can make a brand-new coin with the exact same name, ticker, and logo in under a minute. The ONLY thing nobody can copy is the full contract address (CA). Always grab the CA straight from the official pinned link and check it with /twins or /scan.",
+    "explanation_technical": "SPL token metadata (name, symbol, image URI via Metaplex) is completely non-unique and unverified at the protocol level. Only the 32-byte base58-encoded mint public key (CA) uniquely identifies a token on Solana. Attackers frequently spoof volume and wash-trade lookalike mints to rank at the top of DEX search results. Verify the exact mint address against official channels and check creation timestamp and liquidity depth."
+  },
+  {
+    "id": 5,
+    "title": "The Surprise NFT Airdrop With a Claim Link",
+    "setup": "You open your Solana wallet and notice a random NFT you never bought sitting in your collectibles tab. The picture says: 'CONGRATS! You won 2,500 USDC — Claim at bonus-reward-claim[.]xyz before midnight!' What is the safest action?",
+    "choices": [
+      "Visit the website on your phone and connect your wallet to see if the prize is real.",
+      "Ignore the NFT completely (or hide/burn it using your wallet's built-in tool) and NEVER visit the URL written on it.",
+      "Transfer the NFT to a friend so they can check if it works.",
+      "Click the link in incognito mode and sign the 'Verify Wallet Ownership' prompt."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "Strangers do not drop $2,500 prizes into random wallets for free. Just having a spam NFT sitting in your wallet cannot hurt you — the danger only starts if you visit the website written on the picture and sign a transaction. Leave it alone or hide it inside your wallet.",
+    "explanation_technical": "On Solana, anyone can mint compressed NFTs (cNFTs) at fractions of a cent and airdrop them to thousands of active wallet addresses using on-chain indexing. Passive receipt of an NFT executes no code on your wallet. The attack vector is purely social engineering: driving the victim to a phishing domain that requests a blind signature or malicious versioned transaction to drain assets."
+  },
+  {
+    "id": 6,
+    "title": "The $5 Million Market Cap With $800 Liquidity",
+    "setup": "A chart shows a tiny new token with a '$5,000,000 Market Cap' and '+900% today!' You look closer at the pool stats and see Total Liquidity is only $800, with 14 total holders. What happens if someone tries to buy $500 worth and later sell it?",
+    "choices": [
+      "Nothing unusual — a $5M market cap guarantees plenty of buyers at that price.",
+      "The price jumps wildly on the buy because the pool is tiny, and trying to sell $500 back will suffer massive slippage and lose most of the value immediately.",
+      "The DEX automatically adds extra liquidity so your trade fills at the exact chart price.",
+      "Market cap is always backed 1-to-1 by cash sitting in the pool."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "Market cap is just 'price times total coins', NOT how much real money is in the pool. If there is only $800 in the pool, it is like a tiny lemonade stand claiming to be worth $5 million because one friend paid $50 for a single cup. When you try to cash out, there is barely any real money there to pay you.",
+    "explanation_technical": "In constant-product AMMs (x * y = k), price impact scales inversely with pool reserve depth. A deployer can mint 1 billion tokens, seed an LP with $400 of SOL and a tiny fraction of supply, and execute one small buy to print an artificial $5M FDV/MCap. Any meaningful sell order exhausts the quote reserve (SOL/USDC), causing extreme price impact (50-90%+ slippage) and leaving buyers unable to exit near the displayed spot price."
+  },
+  {
+    "id": 7,
+    "title": "The Lookalike Address in Your Recent History",
+    "setup": "You sent 5 SOL to your hardware wallet yesterday (`7xK9...m4Qp`). Today you want to send 10 more SOL, so you open your recent transaction history and copy the top address that ALSO starts with `7xK9` and ends with `m4Qp` from a tiny 0.000001 SOL transfer that arrived 5 minutes after your real transfer. What trap did you almost fall into?",
+    "choices": [
+      "A harmless Solana network rebate.",
+      "Address poisoning — an attacker generated a lookalike address with matching first and last characters and sent dust so you would accidentally copy their address.",
+      "A normal wallet compression update.",
+      "A double-spend refund from your hardware wallet."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "Bad actors watch your wallet history and use computers to make a fake address that has the exact same first 4 and last 4 letters as yours, while the middle is totally different. They send you a tiny speck of SOL so their fake address sits right at the top of your history. Always check the middle characters too, or use a saved address book.",
+    "explanation_technical": "Address poisoning exploits wallets that truncate displayed public keys to prefix/suffix substrings (e.g., 4+4 chars). Attackers run GPU vanity-key generators to brute-force ed25519 keypairs matching a victim's frequent counterparties and broadcast zero-value or dust transfers to pollute transaction history. Mitigate by using wallet address books, verifying middle characters (or full 44-char pubkey), and never copying destinations from raw history lists."
+  },
+  {
+    "id": 8,
+    "title": "The 'Verify You Are Human' Copy-Paste Captcha",
+    "setup": "You click a link to a 'new crypto chart tool' and a pop-up says: 'Cloudflare Security Check: Press Win+R, then Ctrl+V, then Enter to prove you are human.' What is this pop-up actually trying to do?",
+    "choices": [
+      "Run an official browser security update.",
+      "Trick you into running a hidden malicious command from your clipboard that installs info-stealer malware to swipe your browser wallet data and passwords.",
+      "Clear your DNS cache so the chart loads faster.",
+      "Verify your IP address with Cloudflare."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "A real human check NEVER asks you to open your computer's Run box and paste a command. That website silently copied a sneaky hacker script onto your clipboard, and pressing Ctrl+V + Enter tells your own computer to download and run it. Close the tab immediately.",
+    "explanation_technical": "This technique (often called ClickFix / fake CAPTCHA clipboard hijacking) uses JavaScript's navigator.clipboard.writeText() to load an obfuscated PowerShell, mshta, or shell payload onto the victim's clipboard. Tricking the user into executing it via Win+R or Terminal bypasses browser sandboxes and Mark-of-the-Web warnings, deploying infostealers that target Chrome/Edge extension vaults (Phantom, MetaMask, Solflare) and session cookies."
+  },
+  {
+    "id": 9,
+    "title": "Green Candles Only — Active Freeze Authority",
+    "setup": "A chart shows 40 straight buys and zero sells for an hour. Before buying, you run `/scan <CA>` and see a red flag: 'Freeze Authority: ACTIVE (deployer can freeze any holder's token account)'. What does an active freeze authority mean for regular buyers?",
+    "choices": [
+      "It locks the price so it can only go up.",
+      "The deployer can freeze holders' token accounts so nobody else can sell or transfer, trapping buyers while insiders cash out.",
+      "It means the liquidity pool is safely locked for 10 years.",
+      "It is required on every Solana token to prevent high gas fees."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "Active Freeze Authority is like a store that lets you walk in and buy snacks, then locks the exit door so you cannot leave. That is why the chart looks all green — regular buyers are locked from selling while the creator controls the exit. Always check that Mint and Freeze Authority are revoked.",
+    "explanation_technical": "On Solana's SPL Token program, if a mint retains a non-null freezeAuthority pubkey, that key can invoke FreezeAccount on individual Associated Token Accounts (ATAs), blocking all outgoing transfers and DEX swaps for those holders. Combined with selective freezing (leaving deployer wallets unfrozen), this creates a classic sell-restriction honeypot. Verify mintAuthority == null and freezeAuthority == null on-chain before trading."
+  },
+  {
+    "id": 10,
+    "title": "The 'Private OTC Discount' From a Community Mod",
+    "setup": "Someone using the same display name as a well-known community mod DMs you: 'Hey! We have a private OTC allocation at 30% below market price for active members. Send 5 SOL directly to this wallet in the next 10 minutes and I'll send the tokens right back.' What are the red flags here?",
+    "choices": [
+      "Only the 10-minute timer — otherwise private DM OTC deals from mods are standard.",
+      "Unsolicited DM, impersonating a mod, guaranteed 30% discount, urgency timer, and asking for a direct wallet transfer with zero escrow — close and block.",
+      "You should send 1 SOL first as a test to see if they send tokens back.",
+      "Ask them to lower the discount to 15% so it feels more realistic."
+    ],
+    "correct_index": 1,
+    "explanation_simple": "Every single alarm bell is ringing at once: unsolicited DM, fake mod name, too-good-to-be-true 30% discount, rush countdown, and 'send SOL straight to my wallet'. Once you send SOL directly to a stranger's address, nobody can reverse it. Never do private DM OTC deals.",
+    "explanation_technical": "Solana native SOL transfers are final and irreversible within ~400ms–2s once finalized by validators; there is no chargeback or dispute layer. Social-engineering OTC traps stack urgency, authority impersonation, and off-market discount bait to bypass rational verification. Legitimate token purchases happen transparently on public DEXs (e.g., Jupiter, Raydium, EmberCurve) or audited escrow smart contracts—never via unverified direct transfers in DMs."
+  }
+]

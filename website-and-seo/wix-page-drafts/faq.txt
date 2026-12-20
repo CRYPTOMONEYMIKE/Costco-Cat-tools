@@ -1,0 +1,20 @@
+What is Costco Cat ($CCAT)?
+Costco Cat ($CCAT) is a community meme coin on the Solana blockchain. Its on-chain token name is Costco Pussy Cat and its ticker is CCAT. It launched on the EmberCurve (Ember) launchpad, where it trades on a Meteora bonding curve paired with COST.
+
+What is the official Costco Cat contract address?
+The official Costco Cat ($CCAT) contract address on Solana is EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH. Other tokens also use the CCAT ticker, so always check the full contract address before you buy.
+
+What blockchain is Costco Cat on?
+Costco Cat ($CCAT) is a Solana SPL token with a total supply of 1,000,000,000. Its mint authority and freeze authority are both disabled, which anyone can check on a Solana explorer.
+
+How do $CCAT holder rewards work?
+As the Costco Cat site describes it, holding $CCAT earns $COST token rewards automatically. Rewards are powered by a 2% tax and trading fees, and EmberCurve distributes 15% of supply to holders at bond. Ember lists the token's fee module as holders.
+
+Where can I buy Costco Cat ($CCAT)?
+You can buy Costco Cat ($CCAT) on its EmberCurve token page at https://embercurve.fun/t/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH, linked from the Trader Hub on costcocat.com. Confirm the contract address matches before you buy.
+
+Who is the developer behind Costco Cat?
+Costco Cat's lead developer is publicly doxxed: Mike Graham, a crypto developer with 12 years of experience who is in his fourth market cycle. His X, YouTube, TikTok and LinkedIn accounts are linked in the site footer.
+
+Is Costco Cat affiliated with Costco?
+No. Costco Cat ($CCAT) is a community meme coin and is not affiliated with, endorsed by, or sponsored by Costco Wholesale Corporation. Crypto is high risk. Not financial advice.

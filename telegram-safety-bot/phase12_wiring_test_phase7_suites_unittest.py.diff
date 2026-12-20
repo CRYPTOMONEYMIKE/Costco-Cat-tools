@@ -1,0 +1,10 @@
+--- backup_pre/test_phase7_suites_unittest.py	2026-12-19 23:15:15.897204925 -0700
++++ bot_source/test_phase7_suites_unittest.py	2026-12-19 23:37:37.507309266 -0700
+@@ -23,6 +23,7 @@
+ if os.path.exists(_la):
+     SUITES.append(_la)
+ # Phase 11B/11C: /presign + /drain suite is test_phase11bc_tools.py (already picked up by the test_phase*.py glob above).
++# Phase 12A/12B: /admincheck + /scamcheck + /sendcheck + /sweeper + /approvals suite is test_phase12_tools.py (picked up by the glob above).
+ 
+ 
+ class PhaseSuites(unittest.TestCase):

@@ -1,0 +1,131 @@
+{
+  "name": "Costco Cat community tools Phase 4 (#8 Safety Escape Room + Safety Certificate)",
+  "version": "phase4-1.0",
+  "date": "2026-12-19",
+  "timezone": "PT (UTC-7)",
+  "status": "built and tested locally; not published",
+  "source_path": "/workspace/costco_cat_tools/escape_room/",
+  "tests": {
+    "test_escape_room.py": "30/30 passed",
+    "browser_check.js (headless Chrome)": "81/81 passed"
+  },
+  "file_count": 23,
+  "total_bytes": 2905605,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3370,
+      "sha256": "5b78f596fc1ebfa894813eb84e86b26db09dc85c56a1b2c2d7061a36036dbc19"
+    },
+    {
+      "path": "app.js",
+      "bytes": 24669,
+      "sha256": "db92c319cd251aace3ccf1e2d57f75e9910830884106dcd3e6a2add84d034539"
+    },
+    {
+      "path": "assets/ccat_mascot.jpg",
+      "bytes": 44193,
+      "sha256": "7c72cb72df379d2100ba0e1dff650878114d7e6c06a3a5b18c17a28dc7a12a80"
+    },
+    {
+      "path": "assets/favicon.png",
+      "bytes": 8406,
+      "sha256": "91b49963db45375214c7a559d23af5c9a33d8735432b741c0fe5c59f1bbf7e86"
+    },
+    {
+      "path": "assets/mascot_data.js",
+      "bytes": 59129,
+      "sha256": "9d9238ffb8508ce1b35c0429138c156a6c812eb5fe71f77d49ab41ee87ddc04d"
+    },
+    {
+      "path": "favicon.ico",
+      "bytes": 10949,
+      "sha256": "5a222c792576a80870272d0c5a524bda367b39813ffeb61845b9b081c970c1f1"
+    },
+    {
+      "path": "generate_certificate.py",
+      "bytes": 6450,
+      "sha256": "b677262aa51473b554b7414cbc7f549c372129e6a97125aa37c5a2d3a3d979e2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 4230,
+      "sha256": "fda8152e5f8643cd3c772da80cee58c1ceffa83a02cf12ae13dd08d6ae037d14"
+    },
+    {
+      "path": "samples/browser_certificate_desktop.png",
+      "bytes": 522437,
+      "sha256": "af9a3537c82d7e89c90b68200e5212c52571dc98de5da81d7add617fff3b3a44"
+    },
+    {
+      "path": "samples/browser_certificate_file_url.png",
+      "bytes": 520789,
+      "sha256": "8d19f5ffb3121990a4f58ecd183d5e29bd8430bc10153f1b65ee2e055fe46aaa"
+    },
+    {
+      "path": "samples/browser_certificate_mobile.png",
+      "bytes": 515973,
+      "sha256": "077002cb21379cf1041a27a5adbe799eff1f132d723025cfa4a1257316611dff"
+    },
+    {
+      "path": "samples/browser_check_results.txt",
+      "bytes": 3857,
+      "sha256": "12d4dc5ece387f4a5450cf3112e81ac7ec7c559cc43c468b4560d09859376fc9"
+    },
+    {
+      "path": "samples/certificate_sample_3of6.png",
+      "bytes": 241123,
+      "sha256": "093da746ad0007a7a5dc377ca5f9cbde14e8a377f91f2b6d423c7dad2ce0f7f5"
+    },
+    {
+      "path": "samples/certificate_sample_6of6.png",
+      "bytes": 248074,
+      "sha256": "e859bb38622313cded859b0fd46a28fe02b741f1ed015f3961343d472d3caac0"
+    },
+    {
+      "path": "samples/screenshot_desktop_results.png",
+      "bytes": 230568,
+      "sha256": "7d1d49c074fc3e3453b78178951bde6d6db8ba76f9028ce22a57e7f26e5dd903"
+    },
+    {
+      "path": "samples/screenshot_mobile_results.png",
+      "bytes": 166079,
+      "sha256": "48bdbf429860d5d9f353ba7655d106767c335575053b264f2b5285ab6b58953a"
+    },
+    {
+      "path": "samples/screenshot_mobile_room1.png",
+      "bytes": 75498,
+      "sha256": "de009e4ba115df56667f100f1ba4b077996d86e7202c2941046000a1769b3887"
+    },
+    {
+      "path": "samples/screenshot_mobile_room4_feedback.png",
+      "bytes": 115605,
+      "sha256": "ce0fdbd7bbd8f13ac8adf6826728683b80e7ea42518baf04f21263ab75fdb2ca"
+    },
+    {
+      "path": "samples/screenshot_mobile_start.png",
+      "bytes": 69040,
+      "sha256": "eac096ed6946b05281008948e6551ef3e4989006922d890babe7cf88d70e8f82"
+    },
+    {
+      "path": "samples/test_escape_room_results.txt",
+      "bytes": 8501,
+      "sha256": "9aedc923f3dd4a676be615ac16fd986fa29e49e4492aaaa9f174a6ae4a37aa9a"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 5365,
+      "sha256": "e90ad9ea7d3b582577d9b52096a9b78f1e9f37f5f5df144f51220ef47b92236c"
+    },
+    {
+      "path": "test_escape_room.py",
+      "bytes": 13850,
+      "sha256": "4b4c653cb86f01d4c9e18dbc64d3baa9e69e91708b5d4edcfe7f9e890a28a124"
+    },
+    {
+      "path": "tests_browser/browser_check.js",
+      "bytes": 7450,
+      "sha256": "8f4aabf54350bfef6ac679b7ca9e430ef776f1ebc69ca6ae0eab1ac677882aa5"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+PASS mobile room 1 shown  [Room 1: The "Free Airdrop" DM]
+PASS mobile room 1 has 3 choices  [n=3]
+PASS mobile room 1 feedback shown
+PASS mobile room 1 feedback matches correctness
+PASS mobile room 1 locked after answering
+PASS mobile room 2 shown  [Room 2: Two Coins Named $CCAT]
+PASS mobile room 2 has 3 choices  [n=3]
+PASS mobile room 2 feedback shown
+PASS mobile room 2 feedback matches correctness
+PASS mobile room 2 locked after answering
+PASS mobile room 3 shown  [Room 3: "Reclaim Your Free SOL"]
+PASS mobile room 3 has 3 choices  [n=3]
+PASS mobile room 3 feedback shown
+PASS mobile room 3 feedback matches correctness
+PASS mobile room 3 locked after answering
+PASS mobile room 4 shown  [Room 4: The Hidden Token-2022 Trap]
+PASS mobile room 4 has 3 choices  [n=3]
+PASS mobile room 4 feedback shown
+PASS mobile room 4 feedback matches correctness
+PASS mobile room 4 locked after answering
+PASS mobile room 5 shown  [Room 5: "Admin Support" Needs Your Seed Phrase]
+PASS mobile room 5 has 3 choices  [n=3]
+PASS mobile room 5 feedback shown
+PASS mobile room 5 feedback matches correctness
+PASS mobile room 5 locked after answering
+PASS mobile room 6 shown  [Room 6: The Bundled Launch]
+PASS mobile room 6 has 3 choices  [n=3]
+PASS mobile room 6 feedback shown
+PASS mobile room 6 feedback matches correctness
+PASS mobile room 6 locked after answering
+PASS mobile end screen shown
+PASS mobile final score 4/6  [4 / 6]
+PASS mobile recap lists 6 rooms
+PASS mobile CTA lists 7 tools  [/check /dev /twins /link /wallet /bundle /watch]
+PASS mobile canvas certificate 1200x1500  [1200x1500]
+PASS mobile canvas certificate has drawn content  [bright samples=1723]
+PASS mobile PNG downloaded  [costco_cat_safety_certificate_MobileCat.png 515973 bytes]
+PASS mobile no horizontal overflow
+PASS mobile play again resets to room 1 and score 0
+PASS desktop room 1 shown  [Room 1: The "Free Airdrop" DM]
+PASS desktop room 1 has 3 choices  [n=3]
+PASS desktop room 1 feedback shown
+PASS desktop room 1 feedback matches correctness
+PASS desktop room 1 locked after answering
+PASS desktop room 2 shown  [Room 2: Two Coins Named $CCAT]
+PASS desktop room 2 has 3 choices  [n=3]
+PASS desktop room 2 feedback shown
+PASS desktop room 2 feedback matches correctness
+PASS desktop room 2 locked after answering
+PASS desktop room 3 shown  [Room 3: "Reclaim Your Free SOL"]
+PASS desktop room 3 has 3 choices  [n=3]
+PASS desktop room 3 feedback shown
+PASS desktop room 3 feedback matches correctness
+PASS desktop room 3 locked after answering
+PASS desktop room 4 shown  [Room 4: The Hidden Token-2022 Trap]
+PASS desktop room 4 has 3 choices  [n=3]
+PASS desktop room 4 feedback shown
+PASS desktop room 4 feedback matches correctness
+PASS desktop room 4 locked after answering
+PASS desktop room 5 shown  [Room 5: "Admin Support" Needs Your Seed Phrase]
+PASS desktop room 5 has 3 choices  [n=3]
+PASS desktop room 5 feedback shown
+PASS desktop room 5 feedback matches correctness
+PASS desktop room 5 locked after answering
+PASS desktop room 6 shown  [Room 6: The Bundled Launch]
+PASS desktop room 6 has 3 choices  [n=3]
+PASS desktop room 6 feedback shown
+PASS desktop room 6 feedback matches correctness
+PASS desktop room 6 locked after answering
+PASS desktop end screen shown
+PASS desktop final score 6/6  [6 / 6]
+PASS desktop recap lists 6 rooms
+PASS desktop CTA lists 7 tools  [/check /dev /twins /link /wallet /bundle /watch]
+PASS desktop canvas certificate 1200x1500  [1200x1500]
+PASS desktop canvas certificate has drawn content  [bright samples=1744]
+PASS desktop PNG downloaded  [costco_cat_safety_certificate_A_Very_Long_Display_Name.png 522437 bytes]
+PASS desktop no horizontal overflow
+PASS desktop play again resets to room 1 and score 0
+PASS file:// open: PNG downloaded  [520789 bytes]
+PASS no JavaScript errors
+PASS no external network requests
+BROWSER RESULT: 81/81 passed

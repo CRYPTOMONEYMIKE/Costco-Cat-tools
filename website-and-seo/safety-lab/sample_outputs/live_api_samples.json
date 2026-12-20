@@ -1,0 +1,678 @@
+[
+ {
+  "path": "/api/bundle?ca=EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+  "status": 200,
+  "response": {
+   "tool": "bundle",
+   "query": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "mint": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "symbol": "CCAT",
+   "official_ccat": true,
+   "level": "ok",
+   "icon": "✅",
+   "summary": "No wallet grabbed tokens in the first blocks. The supply went to the launch pool, which is normal.",
+   "launch_replayed": true,
+   "details": [
+    "First-blocks window: launch slot + next 2 slots · transactions in window: 2 · read: 2",
+    "Top 10 wallets (not counting pools): about 15.6% of supply",
+    "Creator wallet holds now: 0.38% of supply",
+    "Linked insider groups (RugCheck): 0 groups, 0 wallets",
+    "Holders: 61",
+    "Launchpad: Meteora",
+    "This is the official Costco Cat ($CCAT) CA."
+   ],
+   "early_buyers": [],
+   "data": {
+    "early_count": 0,
+    "early_pct": 0,
+    "early_now_pct": null,
+    "top10_pct": 15.569413328375,
+    "creator_pct": 0.3845155176198,
+    "insider_networks": 0,
+    "insider_wallets": 0,
+    "insider_now_pct": 0.0,
+    "holders": 61,
+    "elapsed": 1.74
+   },
+   "links": [
+    "https://solscan.io/token/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+    "https://rugcheck.xyz/tokens/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+    "https://bubblemaps.io/sol/token/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH"
+   ],
+   "telegram_command": "/bundle EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "report_text": "📦 Launch Bundle X-Ray: $CCAT\nCA: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH\n\n✅ No wallet grabbed tokens in the first blocks. The supply went to the launch pool, which is normal.\n\nDetails:\n• Launch found on-chain: 2026-09-21. First blocks checked: launch slot + 2 slots (2 transactions)\n• Wallets that received tokens in the first blocks (not counting the pool): 0 · same slot as launch: 0\n• Supply they took in the first blocks: 0%\n• Top 10 wallets now (not counting pools/lockers): 15.6% of supply\n• Biggest single wallet now: 2.05% (B5Kv…RAQ5)\n• Held by pools/lockers (top holders list): 83.3%\n• Creator wallet holds now: 0.38%\n• Linked insider groups (RugCheck): 0 groups, 0 wallets · insiders flagged: 0\n• Holders: 61\n• Launchpad: Meteora · created 3 months old\n• This is the official Costco Cat ($CCAT) CA.\n\nrugcheck.xyz/tokens/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH\nChecked 1:29 AM PT in 0.89s. Bundles can be hidden across fresh wallets, so a clean result is not a guarantee. NFA, DYOR.",
+   "ok": true,
+   "disclaimer": "Public on-chain data, not a guarantee or advice. NFA, DYOR. Read-only: never connect a wallet. Not affiliated with Costco Wholesale.",
+   "cached": false,
+   "checked_at_pt": "1:29 AM PT",
+   "cache_age_s": 0
+  }
+ },
+ {
+  "path": "/api/dev?ca=EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+  "status": 200,
+  "response": {
+   "tool": "dev",
+   "query": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "mint": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "symbol": "CCAT",
+   "official_ccat": true,
+   "level": "ok",
+   "icon": "✅",
+   "summary": "No earlier coins found for this creator. That's a good sign, but not a guarantee.",
+   "traps_level": "ok",
+   "traps_summary": "🧪 Token traps: ✅ No hidden token traps found.",
+   "traps": [],
+   "traps_lines": [
+    "🧪 Token traps: ✅ No hidden token traps found.",
+    "   Type: classic SPL token",
+    "   Source: GoPlus + Solana RPC"
+   ],
+   "details": [
+    "Details:",
+    "• Creator wallet: GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+    "• Earlier coins list: not provided by RugCheck for this coin",
+    "• Creator-history danger mark (RugCheck): no",
+    "• Creator wallet holds now: 0.38% of supply",
+    "• Launchpad: Meteora",
+    "• This is the official Costco Cat ($CCAT) CA."
+   ],
+   "data": {
+    "creator": "GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+    "earlier_listed": null,
+    "earlier_dead": null,
+    "creator_history_flag": false,
+    "dev_mints": null,
+    "dev_migrations": null,
+    "creator_balance_pct": 0.38,
+    "launchpad": "Meteora",
+    "total_launches_est": 0,
+    "earlier_sample": [],
+    "token_type": "classic SPL"
+   },
+   "links": [
+    "https://solscan.io/account/GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+    "https://solscan.io/token/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+    "https://rugcheck.xyz/tokens/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH"
+   ],
+   "telegram_command": "/dev EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "report_text": "🕵️ Dev Detective: $CCAT\nCA: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH\n\n✅ No earlier coins found for this creator. That's a good sign, but not a guarantee.\n\nDetails:\n• Creator wallet: GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7\n• Earlier coins list: not provided by RugCheck for this coin\n• Creator-history danger mark (RugCheck): no\n• Creator wallet holds now: 0.38% of supply\n• Launchpad: Meteora\n• This is the official Costco Cat ($CCAT) CA.\n\n🔎 Creator wallet: solscan.io/account/GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7\nrugcheck.xyz/tokens/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH\nChecked 1:29 AM PT. Public on-chain data, not a guarantee or advice. NFA, DYOR.",
+   "ok": true,
+   "disclaimer": "Public on-chain data, not a guarantee or advice. NFA, DYOR. Read-only: never connect a wallet. Not affiliated with Costco Wholesale.",
+   "cached": false,
+   "checked_at_pt": "1:29 AM PT",
+   "cache_age_s": 0
+  }
+ },
+ {
+  "path": "/api/link?url=costcocat.com",
+  "status": 200,
+  "response": {
+   "tool": "link",
+   "query": "costcocat.com",
+   "shown": "costcocat.com",
+   "host": "costcocat.com",
+   "base_domain": "costcocat.com",
+   "official": "Costco Cat",
+   "https": true,
+   "level": "ok",
+   "icon": "✅",
+   "summary": "This is the real Costco Cat website (costcocat.com), and no phishing warnings came up.",
+   "details": [
+    "Domain costcocat.com is the official Costco Cat site.",
+    "GoPlus phishing database: not listed as phishing",
+    "Rules: real teams never DM you links. Type costcocat.com yourself. Never share your seed phrase."
+   ],
+   "flags": [],
+   "warnings": [],
+   "notes": [],
+   "phishing_db": "not listed",
+   "links": [],
+   "telegram_command": "/link costcocat.com",
+   "report_text": "🔗 Link Check: costcocat.com\nWebsite: costcocat.com\n\n✅ This is the real Costco Cat website (costcocat.com), and no phishing warnings came up.\n\nWhy:\n• Domain costcocat.com is the official Costco Cat site.\n• GoPlus phishing database: not listed as phishing\n\nRules: real teams never DM you links. Type costcocat.com yourself. Never share your seed phrase.\nChecked 1:29 AM PT. A clean check is not a guarantee. NFA, DYOR.",
+   "ok": true,
+   "disclaimer": "Public on-chain data, not a guarantee or advice. NFA, DYOR. Read-only: never connect a wallet. Not affiliated with Costco Wholesale.",
+   "cached": false,
+   "checked_at_pt": "1:29 AM PT",
+   "cache_age_s": 0
+  }
+ },
+ {
+  "path": "/api/twins?q=$CCAT",
+  "status": 200,
+  "response": {
+   "tool": "twins",
+   "query": "$CCAT",
+   "label": "CCAT",
+   "ccat_query": true,
+   "checked_ca": null,
+   "official_ccat_ca": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+   "official": {
+    "mint": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+    "symbol": "CCAT",
+    "name": "Costco Cat",
+    "created": "2026-09-21",
+    "age": "3 months old",
+    "liquidity_usd": null,
+    "liquidity": "n/a",
+    "flags": [],
+    "official": true,
+    "checked": false
+   },
+   "level": "warn",
+   "icon": "👯",
+   "summary": "Only ONE coin is the real Costco Cat ($CCAT), and it's pinned at the top 📌. We found 29 other coins using the CCAT ticker or the Costco name. None of them is the real Costco Cat.",
+   "others_count": 29,
+   "others": [
+    {
+     "mint": "71qkaXcSjeNBDHzUh1X87zGW8GqgdFM4S4j5nAeuMSpZ",
+     "symbol": "CCAT",
+     "name": "Cook Cat",
+     "created": "2024-05-06",
+     "age": "2.6 years old",
+     "liquidity_usd": 37258.6709,
+     "liquidity": "$37.3K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "HfzxetTwzyUYti2B25a8UBSn2zNxLdp21YK6uLzeX1zk",
+     "symbol": "Ccat",
+     "name": "Christmas cat",
+     "created": "2025-10-01",
+     "age": "15 months old",
+     "liquidity_usd": 1404.2065,
+     "liquidity": "$1.4K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "31sbZ2QxatMJJ6Vq6o1WqJ2X4gjsC5uF5eS6w5rxHP2U",
+     "symbol": "CCAT",
+     "name": "Circulation Arbitrage Token ",
+     "created": "2026-03-17",
+     "age": "9 months old",
+     "liquidity_usd": 95.6427,
+     "liquidity": "$96",
+     "flags": [
+      "NOT official",
+      "tiny liquidity"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "GsRDb9dom6GEQgeMx3V41qU1ntJpRgGdzkXxFRvspump",
+     "symbol": "CCAT",
+     "name": "Clarity Cat",
+     "created": "2026-07-23",
+     "age": "5 months old",
+     "liquidity_usd": 2456.5127,
+     "liquidity": "$2.5K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "4tYrWbrzG6gZgBhyVkJ3MU6L7sLL1NRcai6TT3CKT8Dv",
+     "symbol": "ccat",
+     "name": "",
+     "created": "2026-09-24",
+     "age": "3 months old",
+     "liquidity_usd": 1501.8348,
+     "liquidity": "$1.5K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "FA8Lruj3X4EkfjnePide5unnwrTikHv1wCxEPNgdpump",
+     "symbol": "CCAT",
+     "name": "Claudia's Cat",
+     "created": "2026-10-15",
+     "age": "2 months old",
+     "liquidity_usd": 2194.3297706339554,
+     "liquidity": "$2.2K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "5mTU2PFdaDze73GW4n9wVWSdh3VXeJDxx8x2zpXrpump",
+     "symbol": "CCAT",
+     "name": "JUSTC WICKED TO 7MIL",
+     "created": "2026-10-15",
+     "age": "2 months old",
+     "liquidity_usd": 5526.489583380132,
+     "liquidity": "$5.5K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "GyMkzu9ASw3y6eBdMqoK8eTGuvF3uKRhDBwnkhdcpump",
+     "symbol": "CCAT",
+     "name": "Claudia's Cat",
+     "created": "2026-10-15",
+     "age": "2 months old",
+     "liquidity_usd": 6178.547106644911,
+     "liquidity": "$6.2K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "D4rzv9WAXJh9QZw1MjqfrtuSrmrkV4DckPTKBoMnpump",
+     "symbol": "CCAT",
+     "name": "Crime Cat",
+     "created": "2026-10-16",
+     "age": "2 months old",
+     "liquidity_usd": 12750.132223059793,
+     "liquidity": "$12.8K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "A8UbtPkiyptDHDAx8TXJzmvifB9VHNXANMDnQTGkSTNK",
+     "symbol": "CCAT",
+     "name": "",
+     "created": "2026-10-16",
+     "age": "2 months old",
+     "liquidity_usd": 1793.4318,
+     "liquidity": "$1.8K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "joEhwYLbXnyPEsGTNp5j6ZSUCn3h1GTou3DKYaipump",
+     "symbol": "CCAT",
+     "name": "Claudia’s cat",
+     "created": "2026-10-17",
+     "age": "2 months old",
+     "liquidity_usd": 7242.710625724012,
+     "liquidity": "$7.2K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "6aiyJ9uwGYRE3tM6rk7oeqLwpdDcdtVgU7aW2mFFpump",
+     "symbol": "cCAT",
+     "name": "Confidential Cat",
+     "created": "2026-11-22",
+     "age": "26 days old",
+     "liquidity_usd": 6630.683497273946,
+     "liquidity": "$6.6K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "63aEoSt7oGthFR5koz1572CAL9dd7NYGp7sWeQyjpump",
+     "symbol": "cCAT",
+     "name": "Confidential Cat",
+     "created": "2026-11-23",
+     "age": "26 days old",
+     "liquidity_usd": 1326.02,
+     "liquidity": "$1.3K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "BdqmjMEF5LA5B111uosnFjBFT2TVjYpRKd9gdF8opump",
+     "symbol": "CCAT",
+     "name": "Crazy Curious Ass Tickler",
+     "created": "2026-11-24",
+     "age": "25 days old",
+     "liquidity_usd": 25310.747834787093,
+     "liquidity": "$25.3K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "3EiRoqJMxKYjGRWr1BBPjtVGZxxxqZCUQKtM9TY4Shh4",
+     "symbol": "CCAT",
+     "name": "CloudCat",
+     "created": "2026-12-07",
+     "age": "11 days old",
+     "liquidity_usd": 2099.8268,
+     "liquidity": "$2.1K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "CbiWZxZuarHituiicXCzSsgA2U9tnX4U19jnqTKJpump",
+     "symbol": "$CCAT",
+     "name": "construction cat",
+     "created": "2026-12-12",
+     "age": "6 days old",
+     "liquidity_usd": 1861.2125202446693,
+     "liquidity": "$1.9K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "3J1YxoEPybcJTRasRNWTN9FNoCXB8mYdxRnJQ8hmpump",
+     "symbol": "CCAT",
+     "name": "Lucky Cat",
+     "created": "2026-12-13",
+     "age": "6 days old",
+     "liquidity_usd": 1737.183664186184,
+     "liquidity": "$1.7K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "HUh4onF1xUoPHJ3TCQa37cqBJUTv3uCqc3yGvHrP8A1a",
+     "symbol": "CCAT",
+     "name": "Curve Cat",
+     "created": "2026-12-15",
+     "age": "4 days old",
+     "liquidity_usd": 7843.822418311605,
+     "liquidity": "$7.8K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "CRJMpLvzVYrQsfE8ST2JHZzwDzKmSrjeQBUHmmkRpump",
+     "symbol": "CCAT",
+     "name": "CASH CAT",
+     "created": "2026-12-15",
+     "age": "3 days old",
+     "liquidity_usd": 1746.4866942466997,
+     "liquidity": "$1.7K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "Ej8nZaWWbE5wc7eEaZ9EoxcPEKKiaKSzYC8oZGZEt6bb",
+     "symbol": "CCAT",
+     "name": "",
+     "created": "2026-12-16",
+     "age": "3 days old",
+     "liquidity_usd": 1242.0555,
+     "liquidity": "$1.2K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "AdvRPbUrdo4TDyXXBTa3hJTraXjTPKfeKRyjnyUgpump",
+     "symbol": "CCAT",
+     "name": "CHILLCAT",
+     "created": "2026-12-16",
+     "age": "3 days old",
+     "liquidity_usd": 1603.8757519765793,
+     "liquidity": "$1.6K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "F1Yu8EHtJvTunhjXDLKt635syhtc1CP6EGx4stvrpump",
+     "symbol": "CCAT",
+     "name": "CrimeCat",
+     "created": "2026-12-18",
+     "age": "30 hours old",
+     "liquidity_usd": 1782.7455118466069,
+     "liquidity": "$1.8K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "J6urDYa4BF39XnUpxYevmyKJdy8GutmUedxQcFQipump",
+     "symbol": "CCAT",
+     "name": "Chainsaw Cat",
+     "created": "2026-12-18",
+     "age": "30 hours old",
+     "liquidity_usd": 1657.107708044288,
+     "liquidity": "$1.7K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "92hFeTvCYzhHqwmbJGHY9H29hMCYbEEFWtFs6C4vpump",
+     "symbol": "CCAT",
+     "name": "Ceiling Cat",
+     "created": "2026-12-18",
+     "age": "29 hours old",
+     "liquidity_usd": 1659.5334616206583,
+     "liquidity": "$1.7K",
+     "flags": [
+      "NOT official"
+     ],
+     "official": false,
+     "checked": false
+    },
+    {
+     "mint": "FBy9i2Hp1rGsn1Bx2uTVkgZwNkAyFyxok5cMkAFt2W7",
+     "symbol": "CCAT",
+     "name": "Cool Cat",
+     "created": "2026-12-18",
+     "age": "21 hours old",
+     "liquidity_usd": 1658.0425874885743,
+     "liquidity": "$1.7K",
+     "flags": [
+      "NOT official",
+      "under 1 day old"
+     ],
+     "official": false,
+     "checked": false
+    }
+   ],
+   "more": 4,
+   "sources": [
+    "DexScreener",
+    "GeckoTerminal",
+    "Jupiter"
+   ],
+   "details": [
+    "👯 Copycat Checker: $CCAT",
+    "",
+    "✅ The ONLY official Costco Cat ($CCAT) is the one pinned at the top 📌",
+    "👯 We found 29 other coins using the CCAT ticker or Costco name. None of them is Costco Cat.",
+    "",
+    "📌 OFFICIAL Costco Cat ($CCAT) ✅",
+    "CA: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+    "   Created 2026-09-21 (3 months old)",
+    "",
+    "Other coins with this ticker/name, oldest first:",
+    "1. Cook Cat ($CCAT) · 2.6 years old · Liq $37.3K",
+    "   71qkaXcSjeNBDHzUh1X87zGW8GqgdFM4S4j5nAeuMSpZ · ⚠️ NOT official",
+    "2. Christmas cat ($Ccat) · 15 months old · Liq $1.4K",
+    "   HfzxetTwzyUYti2B25a8UBSn2zNxLdp21YK6uLzeX1zk · ⚠️ NOT official",
+    "3. Circulation Arbitrage  ($CCAT) · 9 months old · Liq $96",
+    "   31sbZ2QxatMJJ6Vq6o1WqJ2X4gjsC5uF5eS6w5rxHP2U · ⚠️ NOT official, tiny liquidity",
+    "4. Clarity Cat ($CCAT) · 5 months old · Liq $2.5K",
+    "   GsRDb9dom6GEQgeMx3V41qU1ntJpRgGdzkXxFRvspump · ⚠️ NOT official",
+    "5. (name hidden) ($ccat) · 3 months old · Liq $1.5K",
+    "   4tYrWbrzG6gZgBhyVkJ3MU6L7sLL1NRcai6TT3CKT8Dv · ⚠️ NOT official",
+    "6. Claudia's Cat ($CCAT) · 2 months old · Liq $2.2K",
+    "   FA8Lruj3X4EkfjnePide5unnwrTikHv1wCxEPNgdpump · ⚠️ NOT official",
+    "7. JUSTC WICKED TO 7MIL ($CCAT) · 2 months old · Liq $5.5K",
+    "   5mTU2PFdaDze73GW4n9wVWSdh3VXeJDxx8x2zpXrpump · ⚠️ NOT official",
+    "8. Claudia's Cat ($CCAT) · 2 months old · Liq $6.2K",
+    "   GyMkzu9ASw3y6eBdMqoK8eTGuvF3uKRhDBwnkhdcpump · ⚠️ NOT official",
+    "9. Crime Cat ($CCAT) · 2 months old · Liq $12.8K",
+    "   D4rzv9WAXJh9QZw1MjqfrtuSrmrkV4DckPTKBoMnpump · ⚠️ NOT official",
+    "10. (name hidden) ($CCAT) · 2 months old · Liq $1.8K",
+    "   A8UbtPkiyptDHDAx8TXJzmvifB9VHNXANMDnQTGkSTNK · ⚠️ NOT official",
+    "…and 19 more.",
+    "",
+    "Searched: Jupiter, DexScreener, GeckoTerminal. Search results can miss coins, so the official Costco Cat CA is always pinned by us, not by search ranking.",
+    "Tip: copy the CA from /ca, never from a DM or a random post.",
+    "Checked 1:29 AM PT. NFA, DYOR."
+   ],
+   "links": [
+    "https://solscan.io/token/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH"
+   ],
+   "telegram_command": "/twins $CCAT",
+   "report_text": "👯 Copycat Checker: $CCAT\n\n✅ The ONLY official Costco Cat ($CCAT) is the one pinned at the top 📌\n👯 We found 29 other coins using the CCAT ticker or Costco name. None of them is Costco Cat.\n\n📌 OFFICIAL Costco Cat ($CCAT) ✅\nCA: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH\n   Created 2026-09-21 (3 months old)\n\nOther coins with this ticker/name, oldest first:\n1. Cook Cat ($CCAT) · 2.6 years old · Liq $37.3K\n   71qkaXcSjeNBDHzUh1X87zGW8GqgdFM4S4j5nAeuMSpZ · ⚠️ NOT official\n2. Christmas cat ($Ccat) · 15 months old · Liq $1.4K\n   HfzxetTwzyUYti2B25a8UBSn2zNxLdp21YK6uLzeX1zk · ⚠️ NOT official\n3. Circulation Arbitrage  ($CCAT) · 9 months old · Liq $96\n   31sbZ2QxatMJJ6Vq6o1WqJ2X4gjsC5uF5eS6w5rxHP2U · ⚠️ NOT official, tiny liquidity\n4. Clarity Cat ($CCAT) · 5 months old · Liq $2.5K\n   GsRDb9dom6GEQgeMx3V41qU1ntJpRgGdzkXxFRvspump · ⚠️ NOT official\n5. (name hidden) ($ccat) · 3 months old · Liq $1.5K\n   4tYrWbrzG6gZgBhyVkJ3MU6L7sLL1NRcai6TT3CKT8Dv · ⚠️ NOT official\n6. Claudia's Cat ($CCAT) · 2 months old · Liq $2.2K\n   FA8Lruj3X4EkfjnePide5unnwrTikHv1wCxEPNgdpump · ⚠️ NOT official\n7. JUSTC WICKED TO 7MIL ($CCAT) · 2 months old · Liq $5.5K\n   5mTU2PFdaDze73GW4n9wVWSdh3VXeJDxx8x2zpXrpump · ⚠️ NOT official\n8. Claudia's Cat ($CCAT) · 2 months old · Liq $6.2K\n   GyMkzu9ASw3y6eBdMqoK8eTGuvF3uKRhDBwnkhdcpump · ⚠️ NOT official\n9. Crime Cat ($CCAT) · 2 months old · Liq $12.8K\n   D4rzv9WAXJh9QZw1MjqfrtuSrmrkV4DckPTKBoMnpump · ⚠️ NOT official\n10. (name hidden) ($CCAT) · 2 months old · Liq $1.8K\n   A8UbtPkiyptDHDAx8TXJzmvifB9VHNXANMDnQTGkSTNK · ⚠️ NOT official\n…and 19 more.\n\nSearched: Jupiter, DexScreener, GeckoTerminal. Search results can miss coins, so the official Costco Cat CA is always pinned by us, not by search ranking.\nTip: copy the CA from /ca, never from a DM or a random post.\nChecked 1:29 AM PT. NFA, DYOR.",
+   "ok": true,
+   "disclaimer": "Public on-chain data, not a guarantee or advice. NFA, DYOR. Read-only: never connect a wallet. Not affiliated with Costco Wholesale.",
+   "cached": false,
+   "checked_at_pt": "1:29 AM PT",
+   "cache_age_s": 0
+  }
+ },
+ {
+  "path": "/api/wallet?addr=GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+  "status": 200,
+  "response": {
+   "tool": "wallet",
+   "query": "GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+   "level": "caution",
+   "icon": "🟡",
+   "summary": "This wallet holds 0.190492 SOL. It has 138 empty token accounts holding about 0.281657 SOL of locked rent. That SOL comes back to you if the empty accounts are closed safely. No active token approvals (delegates) found. Good. 33 tokens look like spam or junk, and 0 are tiny dust leftovers. Don't open links or scan codes inside spam tokens.",
+   "safety_warning": "⚠️ Safety first: NEVER connect your main wallet to a random \"free SOL reclaim\" or \"clean your wallet\" site. Fake reclaim sites are wallet drainers: one approval and your SOL and tokens are gone. Only close empty accounts inside your own wallet app (Phantom or Solflare have a built-in close/clean-up option) or with an open-source tool you already trust. Never type your seed phrase anywhere.",
+   "details": [
+    "• SOL balance: 0.190492 SOL",
+    "• Token accounts: classic SPL 177 · Token-2022 7 · holding tokens: 46",
+    "• Empty token accounts: 138 · locked rent in them: 0.281657 SOL (sum of the actual lamports on those accounts)",
+    "• Active token approvals (delegates): 0",
+    "• Likely spam/junk tokens: 33 (SHULK, 3gxv...Vqjj, wifmas, ULTRUMP, Qude, …)",
+    "   - 2: name looks like an ad or link",
+    "   - 26: no real trading market",
+    "   - 5: unknown token (not listed on Jupiter)",
+    "• Tiny dust leftovers (under 1 token, unverified): 0",
+    "",
+    "solscan.io/account/GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+    "Read-only check: only the public address was used, nothing was connected or signed.",
+    "Checked 1:29 AM PT. Public on-chain data, not a guarantee. NFA, DYOR."
+   ],
+   "data": {
+    "sol": "0.190492",
+    "lamports": 190492321,
+    "spl_accounts": 177,
+    "token2022_accounts": 7,
+    "empty_accounts": 138,
+    "empty_rent_sol": "0.281657",
+    "empty_other_closer": 0,
+    "delegates": [],
+    "spam_count": 33,
+    "spam": [
+     {
+      "mint": "DwNmcpEQmwvYo2fuwr2koTALWcigPgT4R8bMoDHAzdsf",
+      "label": "SHULK",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "3gxvWR7WPePnkswbnaMSWwZdVJPPVJcG2VmfBs3UVqjj",
+      "label": "3gxv...Vqjj",
+      "why": "unknown token (not listed on Jupiter)"
+     },
+     {
+      "mint": "28CMkrgmnhgdi1Zx5PXwFEHF8Z1NS8KDDEJYkvW4QcSm",
+      "label": "wifmas",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "9rMQRF3iJa85Dos98eB3NTuyfQrrSAaGQuRP23T1pump",
+      "label": "ULTRUMP",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "Hx5CDgD6Vrks6i5FDjg48aFr4bsC3LD3DGaqU8t1Ks2h",
+      "label": "Qude",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "B8QSm46fSnQgsRjyJbxhbPQMUtF5rSJ3tNHShC9DApRw",
+      "label": "B8QS...ApRw",
+      "why": "unknown token (not listed on Jupiter)"
+     },
+     {
+      "mint": "J5xcHyfVX4QCfrod61iPNnocx6kwfaqw87NTzkNJdyxF",
+      "label": "RAP",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "3dqWvKT6pYshJXguqHvEhKzfFGn4zZxuzujjavHHAYzP",
+      "label": "KOLIN",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "B4jwnd1PxSmcSrDytimxYuRzQDfpxf28oAFXmBZFiNgB",
+      "label": "MEWMEGA",
+      "why": "no real trading market"
+     },
+     {
+      "mint": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH",
+      "label": "CCAT",
+      "why": "no real trading market"
+     }
+    ],
+    "dust_count": 0,
+    "held": 46,
+    "partial": false
+   },
+   "links": [
+    "https://solscan.io/account/GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7"
+   ],
+   "telegram_command": "/wallet GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7",
+   "report_text": "👛 Wallet Health Check\nWallet: GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7\n\n🟡 This wallet holds 0.190492 SOL. It has 138 empty token accounts holding about 0.281657 SOL of locked rent. That SOL comes back to you if the empty accounts are closed safely. No active token approvals (delegates) found. Good. 33 tokens look like spam or junk, and 0 are tiny dust leftovers. Don't open links or scan codes inside spam tokens.\n\n⚠️ Safety first: NEVER connect your main wallet to a random \"free SOL reclaim\" or \"clean your wallet\" site. Fake reclaim sites are wallet drainers: one approval and your SOL and tokens are gone. Only close empty accounts inside your own wallet app (Phantom or Solflare have a built-in close/clean-up option) or with an open-source tool you already trust. Never type your seed phrase anywhere.\n\nDetails:\n• SOL balance: 0.190492 SOL\n• Token accounts: classic SPL 177 · Token-2022 7 · holding tokens: 46\n• Empty token accounts: 138 · locked rent in them: 0.281657 SOL (sum of the actual lamports on those accounts)\n• Active token approvals (delegates): 0\n• Likely spam/junk tokens: 33 (SHULK, 3gxv...Vqjj, wifmas, ULTRUMP, Qude, …)\n   - 2: name looks like an ad or link\n   - 26: no real trading market\n   - 5: unknown token (not listed on Jupiter)\n• Tiny dust leftovers (under 1 token, unverified): 0\n\nsolscan.io/account/GPSn5yrQYnXfpWBi4jNLPkihzE92SuJtick6uL2o12a7\nRead-only check: only the public address was used, nothing was connected or signed.\nChecked 1:29 AM PT. Public on-chain data, not a guarantee. NFA, DYOR.",
+   "ok": true,
+   "disclaimer": "Public on-chain data, not a guarantee or advice. NFA, DYOR. Read-only: never connect a wallet. Not affiliated with Costco Wholesale.",
+   "cached": false,
+   "checked_at_pt": "1:29 AM PT",
+   "cache_age_s": 0
+  }
+ }
+]

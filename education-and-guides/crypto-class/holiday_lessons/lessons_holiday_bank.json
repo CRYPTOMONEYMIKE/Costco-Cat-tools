@@ -1,0 +1,846 @@
+{
+ "meta": {
+  "note": "Holiday bank drafts, Lessons 44-54. NOT merged into telegram/class/lessons.json. DRAFT · for Mike's 👍 · not posted, not scheduled",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 44,
+   "title": "🎁 Gift card payment scams",
+   "keywords": [
+    "gift card",
+    "gift cards",
+    "pay with gift card",
+    "codes",
+    "fine",
+    "fee",
+    "prize"
+   ],
+   "body": "Someone asks you to pay with gift cards? Stop. Real companies, banks and government offices don't ask for gift card codes.\n\nHoliday shopping means more gift cards around, and scammers know it.\n\nCommon scripts:\n• \"Pay the fee (or fine, or tax) with gift cards.\"\n• \"You won a prize. Buy a gift card to cover the shipping.\"\n• \"Swap your gift card for crypto,\" from a stranger online.\n• \"Read me the numbers on the back,\" or \"send a photo of the card.\"\n\nWhy they like gift cards: once the codes are shared, the money can be spent or resold quickly, and it's hard to get back.\n\nRules:\n• Never share gift card codes or photos with anyone who asks for them.\n• Urgency, threats and \"keep this secret\" are warning signs.\n• If you already shared codes, contact the card issuer right away and keep the card and receipt.\n\nThe same rule applies to crypto: anyone who pressures you to send it fast, to fix a problem, is not who they claim to be.",
+   "try": "Ask one family member today: \"If someone ever asks you to pay with gift cards, what will you do?\" Agree on the answer: stop and call someone you trust first.",
+   "quiz": [
+    {
+     "q": "A caller says you owe a fine and must pay with gift cards. What is it?",
+     "options": [
+      "A normal payment option",
+      "A scam",
+      "A bank error",
+      "A holiday promotion"
+     ],
+     "answer": 1,
+     "explain": "Real offices and companies don't ask for payment in gift cards."
+    },
+    {
+     "q": "Why do scammers like gift card codes?",
+     "options": [
+      "Codes are easy to reverse",
+      "Codes can be spent or resold quickly and are hard to trace back",
+      "Gift cards earn interest",
+      "Codes expire in a year"
+     ],
+     "answer": 1,
+     "explain": "Once codes are shared, the value can be gone fast, with little way to get it back."
+    },
+    {
+     "q": "\"You won a prize, buy a gift card to pay shipping.\" You…",
+     "options": [
+      "Buy the card",
+      "Send half",
+      "Stop: real prizes don't ask you to pay to receive them",
+      "Ask them for a discount"
+     ],
+     "answer": 2,
+     "explain": "Paying to receive a prize is a classic scam pattern."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "gift card",
+      "pay with gift card",
+      "gift cards"
+     ],
+     "a": "If anyone asks you to pay with gift cards or to share the codes, stop. It's a scam pattern. Don't send anything, and check with someone you trust."
+    },
+    {
+     "keys": [
+      "sent gift card",
+      "gave codes",
+      "already sent codes"
+     ],
+     "a": "Contact the gift card issuer as soon as possible, keep the card and the receipt, and report it to your local fraud reporting service. Then warn family members."
+    },
+    {
+     "keys": [
+      "gift card for crypto",
+      "swap gift card"
+     ],
+     "a": "Offers from strangers to trade gift cards for crypto are risky: the crypto may never arrive, or the card may be stolen. Use established services and never a stranger in a DM."
+    }
+   ],
+   "suggested_day": "Fri Dec 18",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 45,
+   "title": "📱 Fake wallet apps: check before you install",
+   "keywords": [
+    "fake app",
+    "app store",
+    "download wallet",
+    "new phone",
+    "install",
+    "play store",
+    "wallet app"
+   ],
+   "body": "New phones and new gadgets show up under a lot of trees. Setting up a wallet on a new device is exactly when a fake app can slip in.\n\nHow fakes get you:\n• Copycat apps in app stores that use a real wallet's name and icon.\n• Look-alike download pages from ads or search results.\n• A \"wallet\" link sent by a stranger or in a comment.\n\nThe big warning sign: an app asks you to TYPE IN your seed phrase when you're setting up a brand-new wallet. A new wallet creates its own seed phrase. It doesn't need an old one.\n\nHow to stay safe:\n• Start from the wallet maker's official website, and follow its link to the app store.\n• Check the developer name on the store listing, not just the icon.\n• Never install a wallet from a DM, an ad or a random search result.\n• If an app asks for your seed phrase for no clear reason, delete it.\n\nIf you typed your seed phrase into a fake app, treat it as stolen: make a new wallet on a clean device and move your funds there.",
+   "try": "Find the official website of the wallet you use, and follow its own link to the app store. Check the developer name on the listing.",
+   "quiz": [
+    {
+     "q": "A new wallet app asks you to type in a seed phrase while creating a brand-new wallet. What should you think?",
+     "options": [
+      "Normal setup",
+      "Warning sign: a new wallet creates its own seed phrase",
+      "It means the app is secure",
+      "It speeds up setup"
+     ],
+     "answer": 1,
+     "explain": "Creating a new wallet generates a new seed phrase. Being asked to enter one is a red flag."
+    },
+    {
+     "q": "Safest way to find a real wallet app?",
+     "options": [
+      "The first search result",
+      "A link in a DM",
+      "The maker's official website, then its app store link",
+      "An ad"
+     ],
+     "answer": 2,
+     "explain": "Start from the official site so you don't land on a copycat listing."
+    },
+    {
+     "q": "What should you check on an app store listing?",
+     "options": [
+      "The icon only",
+      "The developer name and that it matches the official maker",
+      "The number of screenshots",
+      "The star colour"
+     ],
+     "answer": 1,
+     "explain": "Icons and names are easy to copy. The developer name helps you spot a fake."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fake wallet app",
+      "fake app",
+      "app store"
+     ],
+     "a": "Only install wallet apps from the maker's official website link. Check the developer name, and never enter your seed phrase into an app you didn't verify."
+    },
+    {
+     "keys": [
+      "new phone",
+      "new device"
+     ],
+     "a": "On a new device, install the real wallet app from the official source, then restore it with your own seed phrase only inside that verified app. Never enter it on a website."
+    },
+    {
+     "keys": [
+      "entered seed fake app",
+      "typed seed in app"
+     ],
+     "a": "Treat the seed phrase as stolen. On a clean device, create a brand-new wallet with a new seed phrase and move your funds there."
+    }
+   ],
+   "suggested_day": "Mon Dec 21",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 46,
+   "title": "🎄 Gifting crypto or an NFT safely",
+   "keywords": [
+    "gift crypto",
+    "gift nft",
+    "send gift",
+    "present",
+    "hardware wallet gift",
+    "holiday gift"
+   ],
+   "body": "Giving crypto or an NFT as a gift is a nice idea. A mistake while sending it is permanent, so slow down.\n\nIf you're sending crypto or an NFT:\n• Get the receiver's public address directly from them, not from a message someone forwarded.\n• Check the whole address, start and end, not just the first and last few characters.\n• Make sure it's the right network.\n• Send a small test amount first, confirm it arrived, then send the rest.\n\nIf you're giving a hardware wallet:\n• Buy it new from the maker's official store. Used or resold devices can be tampered with.\n• Let the person set it up and create their own seed phrase. Never set it up for them and hand over a seed phrase you saw.\n• Never include a pre-written seed phrase in the box.\n\nIf you received a surprise token or NFT you didn't expect: don't visit any website it points to. Unrequested tokens are a common way to lure people to scam sites.",
+   "try": "Before any gift transfer, save the receiver's address from a direct message with them, and compare every character before you send a small test.",
+   "quiz": [
+    {
+     "q": "Before sending crypto as a gift, the safest first step is…",
+     "options": [
+      "Send it all at once",
+      "Send a small test amount and confirm it arrived",
+      "Paste the address from a forwarded message",
+      "Ask a stranger to check it"
+     ],
+     "answer": 1,
+     "explain": "A small test confirms the address and network before the full amount goes out."
+    },
+    {
+     "q": "You give someone a hardware wallet. Who should create its seed phrase?",
+     "options": [
+      "You",
+      "The store",
+      "The person receiving it, during their own setup",
+      "A support agent"
+     ],
+     "answer": 2,
+     "explain": "The owner should be the only one who ever sees their seed phrase."
+    },
+    {
+     "q": "A surprise NFT in your wallet points to a website. You…",
+     "options": [
+      "Visit it to see what it is",
+      "Connect your wallet there",
+      "Don't visit it; it may be bait for a scam site",
+      "Sign to claim it"
+     ],
+     "answer": 2,
+     "explain": "Unrequested tokens and NFTs often point to scam sites. Leave them alone."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "gift crypto",
+      "send crypto gift",
+      "gift nft"
+     ],
+     "a": "Get the address directly from the person, check every character and the network, send a small test first, then send the rest."
+    },
+    {
+     "keys": [
+      "hardware wallet gift",
+      "gift hardware"
+     ],
+     "a": "Buy new from the maker's official store, and let the receiver set it up and create their own seed phrase. Never pass along a seed phrase you or anyone else has seen."
+    },
+    {
+     "keys": [
+      "wrong address",
+      "sent to wrong address"
+     ],
+     "a": "Blockchain transfers can't be reversed. If it went to a wrong address you don't control, it usually can't be recovered. That's why the test send matters."
+    }
+   ],
+   "suggested_day": "Tue Dec 22",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 47,
+   "title": "🧬 Address poisoning: the look-alike address in your history",
+   "keywords": [
+    "address poisoning",
+    "poisoning",
+    "look alike",
+    "lookalike address",
+    "history",
+    "copy address",
+    "transaction history"
+   ],
+   "body": "Address poisoning is when a scammer sends tiny or zero-value transfers so a look-alike address shows up in your transaction history.\n\nThe look-alike is made to match the start and end of an address you really use. Later, when you copy an address from your history, you might copy the fake one by mistake.\n\nWhy it works: most people only check the first and last few characters.\n\nHow to protect yourself:\n• Don't copy addresses from your transaction history.\n• Keep trusted addresses in your wallet's address book, or copy them from the person or official source directly.\n• Check the whole address before you send, every time.\n• Send a small test amount first when sending to an address.\n• Ignore tiny or zero-value transfers you didn't expect, and don't reply to them.\n\nHoliday tip: if you're sending gifts to several people, save each person's address once, from them directly, and reuse the saved one.",
+   "try": "Open your wallet's transaction history and look for tiny or zero-value transfers from addresses you don't recognise. Don't copy any address from there.",
+   "quiz": [
+    {
+     "q": "What is address poisoning?",
+     "options": [
+      "A virus in your phone",
+      "Look-alike addresses planted in your history so you copy the wrong one",
+      "A fee on transfers",
+      "A type of staking"
+     ],
+     "answer": 1,
+     "explain": "Scammers plant look-alike addresses in your history, hoping you copy one later."
+    },
+    {
+     "q": "Why is checking only the first and last characters risky?",
+     "options": [
+      "It isn't",
+      "Look-alike addresses are made to match the start and end",
+      "The middle never changes",
+      "Wallets hide the ends"
+     ],
+     "answer": 1,
+     "explain": "Poisoned addresses copy the start and end, so a quick glance can miss the difference."
+    },
+    {
+     "q": "Safest place to copy a trusted address from?",
+     "options": [
+      "Your transaction history",
+      "A saved address book entry you added yourself, or straight from the person",
+      "A random reply",
+      "A screenshot from a stranger"
+     ],
+     "answer": 1,
+     "explain": "Saved or directly shared addresses avoid look-alikes planted in history."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "address poisoning",
+      "poisoning",
+      "look alike address"
+     ],
+     "a": "Don't copy addresses from your history. Save trusted addresses in your address book, check the whole address, and send a small test first."
+    },
+    {
+     "keys": [
+      "tiny transfer",
+      "zero transfer",
+      "small transfer unknown"
+     ],
+     "a": "An unexpected tiny or zero-value transfer can be address poisoning or spam. Ignore it, and never copy the sender's address."
+    },
+    {
+     "keys": [
+      "sent to poisoned address",
+      "sent wrong lookalike"
+     ],
+     "a": "Confirmed blockchain transfers can't be reversed. Stop sending, check your saved addresses, and report it in the group so others are warned."
+    }
+   ],
+   "suggested_day": "Wed Dec 23",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 48,
+   "title": "📋 Clipboard hijackers: when a copied address changes",
+   "keywords": [
+    "clipboard",
+    "paste",
+    "copied address",
+    "malware",
+    "hijack",
+    "copy paste"
+   ],
+   "body": "You copy an address, paste it, and it's a different address. That's the clipboard hijack trick: malicious software watches what you copy and swaps a crypto address for the scammer's.\n\nIt can come from infected apps, downloads or browser extensions.\n\nHow to protect yourself:\n• After pasting an address, check the whole thing against the original, character by character.\n• Send a small test amount first.\n• Download apps and extensions only from official sources, and remove ones you don't use.\n• Keep your phone and computer updated. (That's Lesson 40.)\n• Use your wallet's address book for addresses you send to often.\n\nHoliday angle: lots of new apps and \"free\" tools get downloaded around the holidays. Every extra download is one more chance for something unwanted to get in.",
+   "try": "Next time you paste an address, pause and compare the pasted address with the original, start to finish, before you press send.",
+   "quiz": [
+    {
+     "q": "What can clipboard-hijacking malware do?",
+     "options": [
+      "Speed up your wallet",
+      "Swap a copied crypto address for the scammer's",
+      "Lower fees",
+      "Back up your seed"
+     ],
+     "answer": 1,
+     "explain": "It watches the clipboard and replaces a copied address with one the scammer controls."
+    },
+    {
+     "q": "After pasting an address, you should…",
+     "options": [
+      "Send right away",
+      "Check the whole pasted address against the original",
+      "Check only the last 2 characters",
+      "Trust the paste"
+     ],
+     "answer": 1,
+     "explain": "If malware swapped it, only a full comparison will catch it."
+    },
+    {
+     "q": "Which habit lowers the risk of clipboard malware?",
+     "options": [
+      "Installing lots of free tools",
+      "Downloading apps and extensions only from official sources",
+      "Turning off updates",
+      "Copying from DMs"
+     ],
+     "answer": 1,
+     "explain": "Untrusted downloads and extensions are a common way for malware to get in."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "clipboard",
+      "pasted address different",
+      "address changed"
+     ],
+     "a": "If a pasted address doesn't match what you copied, don't send. Check your device for unwanted apps or extensions, and compare the full address before every send."
+    },
+    {
+     "keys": [
+      "clipboard malware",
+      "clipboard hijack"
+     ],
+     "a": "Clipboard hijackers swap copied crypto addresses. Paste, compare the whole address, send a small test first, and keep your device and apps clean and updated."
+    },
+    {
+     "keys": [
+      "sent to swapped address"
+     ],
+     "a": "Confirmed transfers can't be reversed. Stop, check your device for malware, and warn others in the group."
+    }
+   ],
+   "suggested_day": "Thu Dec 24",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 49,
+   "title": "👨‍👩‍👧 Holiday family safety chat: helping relatives spot scams",
+   "keywords": [
+    "family",
+    "relatives",
+    "grandma",
+    "parents",
+    "holiday dinner",
+    "help family",
+    "seniors"
+   ],
+   "body": "The holidays put families in the same room. It's a good moment for a short, friendly safety chat, especially with relatives who are newer to crypto or who get lots of calls and texts.\n\nFour things worth sharing:\n• No real company, bank, police officer or support team asks for gift cards, crypto, or your seed phrase.\n• Urgency is the trick. \"Do it now\" and \"don't tell anyone\" are warning signs.\n• A familiar voice isn't proof. Voices can be cloned, so hang up and call the person back on the number you already have.\n• If something feels off, pause and ask a family member first.\n\nAgree on a family code word. If a \"relative\" calls or messages asking for money, ask for the code word.\n\nKeep it kind. Nobody should feel embarrassed for asking. Scammers count on people feeling too shy to check.",
+   "try": "Pick a family code word today, and share it only in person or on a call you started.",
+   "quiz": [
+    {
+     "q": "A relative gets a call: \"Your grandson is in trouble, send crypto now and don't tell anyone.\" Best first step?",
+     "options": [
+      "Send it quickly",
+      "Hang up and call the grandson on his usual number",
+      "Ask the caller for details",
+      "Buy gift cards"
+     ],
+     "answer": 1,
+     "explain": "Calling back on a known number, or using a family code word, checks whether it's real."
+    },
+    {
+     "q": "Which phrase is a classic warning sign?",
+     "options": [
+      "Take your time",
+      "Do it now and don't tell anyone",
+      "Check with your family first",
+      "Read the official website"
+     ],
+     "answer": 1,
+     "explain": "Urgency and secrecy stop people from checking with someone they trust."
+    },
+    {
+     "q": "What's a family code word for?",
+     "options": [
+      "Logging into a wallet",
+      "Confirming a relative is really the one asking for money",
+      "Getting discounts",
+      "Storing a seed phrase"
+     ],
+     "answer": 1,
+     "explain": "A code word agreed in advance helps spot an impostor asking for money."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "family",
+      "relative scammed",
+      "grandma",
+      "parents"
+     ],
+     "a": "Share the basics kindly: no one legit asks for gift cards, crypto or seed phrases, urgency is a warning sign, and always check with family first. A family code word helps."
+    },
+    {
+     "keys": [
+      "voice clone",
+      "sounds like family"
+     ],
+     "a": "Voices can be cloned. Hang up and call the person back on the number you already have, or ask for your family code word."
+    },
+    {
+     "keys": [
+      "family member sent money"
+     ],
+     "a": "Contact the payment provider or gift card issuer right away, report it to local fraud authorities, and help them secure any accounts or wallets involved."
+    }
+   ],
+   "suggested_day": "Fri Dec 25",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 50,
+   "title": "↩️ Recovery scams: help after a loss that isn't help",
+   "keywords": [
+    "recovery",
+    "recover funds",
+    "recovery service",
+    "hacked",
+    "lost crypto",
+    "get money back",
+    "fund recovery"
+   ],
+   "body": "After someone loses crypto to a scam, a second scam often shows up: someone offering to \"recover\" the lost funds.\n\nHow it works:\n• The person finds you in replies, DMs or comments, sometimes after you posted about the loss.\n• They claim to be a recovery expert, a hacker, or a lawyer.\n• They ask for an upfront fee, your seed phrase, or access to your wallet or device.\n• Then they disappear, or drain what's left.\n\nWarning signs:\n• They contact you first.\n• They promise they can get the funds back.\n• They want payment before doing anything.\n• They ask for your seed phrase or private key.\n\nWhat to do instead:\n• Report the loss to your local fraud reporting service and, if it applies, the platform where it happened.\n• Talk to people you trust in the open group, not in DMs.\n• Secure what's left: if your seed phrase or wallet was exposed, move funds to a brand-new wallet.\n\nNobody can reverse a confirmed blockchain transaction. Anyone promising to is not being honest with you.",
+   "try": "Remember one line: anyone who contacts you first offering to recover lost crypto is a warning sign. Share that line with someone who might need it.",
+   "quiz": [
+    {
+     "q": "Someone DMs you after a loss: \"I can recover your crypto, pay a small fee first.\" What is it?",
+     "options": [
+      "A helpful expert",
+      "A recovery scam",
+      "Official support",
+      "A refund"
+     ],
+     "answer": 1,
+     "explain": "Upfront fees and first contact are classic recovery scam signs."
+    },
+    {
+     "q": "Can a confirmed blockchain transaction be reversed by a recovery service?",
+     "options": [
+      "Yes, always",
+      "No, confirmed transactions can't be reversed",
+      "Only on weekends",
+      "If you share your seed"
+     ],
+     "answer": 1,
+     "explain": "Confirmed blockchain transactions are final. Nobody can simply undo them."
+    },
+    {
+     "q": "After a loss, where should you ask for help?",
+     "options": [
+      "In DMs with strangers",
+      "In the open group with people you trust, and through official reporting channels",
+      "On a link they send",
+      "From anyone offering recovery"
+     ],
+     "answer": 1,
+     "explain": "Open, trusted channels and official reporting are safer than strangers in DMs."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "recover",
+      "recovery",
+      "get funds back"
+     ],
+     "a": "Be very careful with anyone offering to recover lost crypto, especially if they contact you first or ask for a fee or your seed phrase. That's a common second scam."
+    },
+    {
+     "keys": [
+      "lost crypto",
+      "got scammed",
+      "drained"
+     ],
+     "a": "Secure what's left: if your seed phrase or wallet was exposed, move funds to a brand-new wallet. Report it to local fraud authorities, and ask in the open group rather than trusting DMs."
+    },
+    {
+     "keys": [
+      "recovery fee",
+      "pay to recover"
+     ],
+     "a": "Don't pay upfront fees to anyone promising to recover crypto. That's a common scam pattern."
+    }
+   ],
+   "suggested_day": "Mon Dec 28",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 51,
+   "title": "🏧 Crypto ATM scams: the machine, the QR code and the rush",
+   "keywords": [
+    "atm",
+    "crypto atm",
+    "bitcoin atm",
+    "qr code atm",
+    "cash machine",
+    "deposit cash"
+   ],
+   "body": "A crypto ATM lets you put in cash and send crypto to a wallet address. Scammers use that to get money that can't easily be traced back or reversed.\n\nCommon scripts:\n• A caller pretends to be from a bank, the police, a tax office or tech support.\n• They say your account is at risk, or you owe money.\n• They tell you to withdraw cash and deposit it into a crypto ATM.\n• They send a QR code or address for \"their safe wallet.\"\n• They keep you on the phone the whole time so you don't stop to think.\n\nThe truth: real banks, police and government offices don't tell you to put cash into a crypto ATM to protect your money.\n\nWhat to do:\n• Hang up. Call the organisation back using a number from its official website or your card.\n• Never follow instructions from a caller to use a crypto ATM.\n• Tell family members, especially older relatives, about this script.\n• If it already happened, keep the receipt, contact the ATM operator, and report it to local authorities.",
+   "try": "Tell one relative: \"If anyone ever tells you to put cash in a crypto ATM, hang up and call me.\"",
+   "quiz": [
+    {
+     "q": "A caller says they're from your bank and tells you to deposit cash into a crypto ATM to \"protect\" it. What is it?",
+     "options": [
+      "Normal bank procedure",
+      "A scam",
+      "A security upgrade",
+      "A refund"
+     ],
+     "answer": 1,
+     "explain": "Real banks don't tell customers to move money into crypto ATMs."
+    },
+    {
+     "q": "Why do scammers keep victims on the phone?",
+     "options": [
+      "To be friendly",
+      "So the person doesn't stop to think or check with someone",
+      "To lower fees",
+      "To verify identity"
+     ],
+     "answer": 1,
+     "explain": "Keeping someone on the line stops them from pausing and checking."
+    },
+    {
+     "q": "Best response to a caller pushing a crypto ATM?",
+     "options": [
+      "Follow the steps",
+      "Stay on the line and go to the ATM",
+      "Hang up and call the organisation on its official number",
+      "Send a QR code"
+     ],
+     "answer": 2,
+     "explain": "Hanging up and calling back on an official number breaks the pressure."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto atm",
+      "bitcoin atm",
+      "atm"
+     ],
+     "a": "If anyone tells you to put cash into a crypto ATM to protect your money or pay a fine, hang up. Real banks, police and government offices don't ask for that."
+    },
+    {
+     "keys": [
+      "atm qr",
+      "qr code atm"
+     ],
+     "a": "A QR code or address sent by a caller for a crypto ATM points to a wallet they control. Don't use it."
+    },
+    {
+     "keys": [
+      "deposited atm scam"
+     ],
+     "a": "Keep the receipt, contact the ATM operator, and report it to local authorities as soon as possible."
+    }
+   ],
+   "suggested_day": "Tue Dec 29",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 52,
+   "title": "📶 SIM swaps: protect the phone number behind your accounts",
+   "keywords": [
+    "sim swap",
+    "sim",
+    "phone number",
+    "sms code",
+    "2fa",
+    "two factor",
+    "verification code",
+    "port"
+   ],
+   "body": "A SIM swap is when someone gets your phone number moved to a SIM card or device they control. Then they receive your calls and text messages, including login codes.\n\nWhy it matters for crypto: if an exchange or email account uses text messages for login codes or password resets, whoever controls your number may be able to get in.\n\nWarning signs:\n• Your phone suddenly loses service for no clear reason.\n• You get messages about a SIM change or number transfer you didn't ask for.\n\nHow to protect yourself:\n• Ask your mobile carrier about a port-out or SIM-change lock, and set a carrier account PIN.\n• Where possible, use an authenticator app or a security key instead of text-message codes.\n• Protect your email account well, because password resets often go there.\n• Never share a verification code with anyone, even someone claiming to be support.\n• If your phone suddenly loses service, contact your carrier right away.",
+   "try": "Check one important account today: does it use text messages for login codes? If it offers an authenticator app or security key, consider switching.",
+   "quiz": [
+    {
+     "q": "What is a SIM swap?",
+     "options": [
+      "Changing phone cases",
+      "Moving your phone number to a SIM or device someone else controls",
+      "A wallet update",
+      "A type of token"
+     ],
+     "answer": 1,
+     "explain": "In a SIM swap, an attacker takes control of your phone number."
+    },
+    {
+     "q": "Your phone suddenly loses service for no reason. What should you do?",
+     "options": [
+      "Wait a few days",
+      "Contact your mobile carrier right away",
+      "Post about it",
+      "Ignore it"
+     ],
+     "answer": 1,
+     "explain": "A sudden loss of service can be a sign your number was moved."
+    },
+    {
+     "q": "Someone claiming to be support asks for the verification code just texted to you. You…",
+     "options": [
+      "Share it",
+      "Never share it",
+      "Share half",
+      "Post it"
+     ],
+     "answer": 1,
+     "explain": "Verification codes are for you only. Sharing one can give someone access to your account."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sim swap",
+      "lost service",
+      "no signal"
+     ],
+     "a": "If your phone suddenly loses service, contact your carrier right away. Then check your email and exchange accounts for changes you didn't make."
+    },
+    {
+     "keys": [
+      "verification code",
+      "sms code",
+      "2fa code"
+     ],
+     "a": "Never share a verification code. Real support won't ask for it."
+    },
+    {
+     "keys": [
+      "protect sim",
+      "port out"
+     ],
+     "a": "Ask your carrier about a SIM-change or port-out lock and a carrier PIN, and use an authenticator app or security key instead of text codes where you can."
+    }
+   ],
+   "suggested_day": "Wed Dec 30",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 53,
+   "title": "🔍 Search ads and look-alike sites",
+   "keywords": [
+    "search ad",
+    "sponsored",
+    "google ad",
+    "look alike site",
+    "lookalike",
+    "fake website",
+    "url",
+    "domain"
+   ],
+   "body": "When people search for a wallet, an exchange or a token, the top result can be a paid ad. Some ads lead to look-alike sites built to steal.\n\nHow the trick works:\n• The ad uses a trusted name.\n• The site looks almost exactly like the real one.\n• The web address is slightly different: an extra letter, a swapped character, or a different ending.\n• It asks you to connect your wallet, \"verify\" it, or enter your seed phrase.\n\nHow to stay safe:\n• Type official addresses yourself, or use bookmarks you made.\n• Look closely at the full web address before connecting anything.\n• Be extra careful with \"Sponsored\" results.\n• Never enter your seed phrase on a website.\n• When in doubt, browse official pages without connecting your wallet.\n\nNew Year habit: bookmark the official sites you use, so you never have to search for them.",
+   "try": "Bookmark the official sites you use most, like costcocat.com, and use those bookmarks instead of searching.",
+   "quiz": [
+    {
+     "q": "The top search result for a wallet is marked \"Sponsored.\" What should you do?",
+     "options": [
+      "Click it, it's first",
+      "Be careful: ads can lead to look-alike sites",
+      "Trust it because it's an ad",
+      "Enter your seed phrase"
+     ],
+     "answer": 1,
+     "explain": "Sponsored results can be bought by anyone, including scammers."
+    },
+    {
+     "q": "Which is a sign of a look-alike site?",
+     "options": [
+      "It uses the real logo",
+      "The web address has a small change, like an extra letter",
+      "It loads fast",
+      "It has a search bar"
+     ],
+     "answer": 1,
+     "explain": "Look-alike sites copy the design, so the web address is what gives them away."
+    },
+    {
+     "q": "Best habit to avoid fake sites from search?",
+     "options": [
+      "Search every time",
+      "Use bookmarks you made for official sites",
+      "Click the first result",
+      "Ask in a DM"
+     ],
+     "answer": 1,
+     "explain": "Bookmarks you made yourself take search results out of the picture."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "search ad",
+      "sponsored",
+      "google ad"
+     ],
+     "a": "Sponsored results can lead to look-alike sites. Type official addresses yourself or use your own bookmarks, and check the full web address."
+    },
+    {
+     "keys": [
+      "look alike site",
+      "fake website",
+      "fake url"
+     ],
+     "a": "Check the full web address for small changes. If a site asks for your seed phrase, leave it."
+    },
+    {
+     "keys": [
+      "connected fake site"
+     ],
+     "a": "Disconnect, and if you signed anything or entered your seed phrase, move your funds to a brand-new wallet from a clean device."
+    }
+   ],
+   "suggested_day": "Thu Dec 31",
+   "status": "draft_for_mike_review"
+  },
+  {
+   "n": 54,
+   "title": "🧹 New Year wallet check-up: approvals, bookmarks and backups",
+   "keywords": [
+    "check up",
+    "checkup",
+    "new year",
+    "approvals",
+    "revoke",
+    "bookmarks",
+    "backup",
+    "year end",
+    "clean up"
+   ],
+   "body": "New year, clean wallet. A short check-up helps you start the year with fewer loose ends.\n\n1. Approvals: review the sites and apps you've connected or approved. Revoke approvals you no longer use. Disconnecting a site doesn't always remove an approval.\n2. Bookmarks: check that your saved links go to the real official sites, and delete any bookmark you didn't create yourself.\n3. Backup: make sure your seed phrase is written down offline, somewhere safe and private. Not a screenshot, not notes, not email.\n4. Devices: update your phone, computer, wallet app and browser.\n5. Accounts: check your email and exchange security settings, and use an authenticator app or security key where you can.\n6. Wallets: remember each wallet's job. Hot for daily use, cold for long-term holding, burner for new sites.\n\nTake 15 minutes. Small habits are what keep wallets safe.",
+   "try": "Set a 15-minute timer and go through the six check-up steps. Tick each one off.",
+   "quiz": [
+    {
+     "q": "Does disconnecting a site always remove the approvals you gave it?",
+     "options": [
+      "Yes, always",
+      "No, approvals can stay active until you revoke them",
+      "Only on mobile",
+      "Only for NFTs"
+     ],
+     "answer": 1,
+     "explain": "Approvals can remain after disconnecting. Revoke the ones you don't use."
+    },
+    {
+     "q": "Where should your seed phrase backup be?",
+     "options": [
+      "A screenshot",
+      "Written down offline, kept safe and private",
+      "In email drafts",
+      "In cloud notes"
+     ],
+     "answer": 1,
+     "explain": "Offline backups are harder to steal than digital copies."
+    },
+    {
+     "q": "Which bookmark should you delete?",
+     "options": [
+      "One you made from the official site",
+      "One a stranger or pop-up told you to save",
+      "Your costcocat.com bookmark",
+      "Your wallet's official page"
+     ],
+     "answer": 1,
+     "explain": "Bookmarks you didn't create yourself can be risky."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "check up",
+      "checkup",
+      "new year"
+     ],
+     "a": "Review approvals and revoke unused ones, check bookmarks, confirm your offline seed backup, update devices, and review account security."
+    },
+    {
+     "keys": [
+      "revoke",
+      "approvals"
+     ],
+     "a": "Use a trusted revoke tool, reached from an official source, to review and remove approvals you no longer use. Beware of fake revoke sites."
+    },
+    {
+     "keys": [
+      "backup check"
+     ],
+     "a": "Your seed phrase should be written on paper or metal and stored somewhere safe and private, never as a screenshot or digital note."
+    }
+   ],
+   "suggested_day": "Fri Jan 1",
+   "status": "draft_for_mike_review"
+  }
+ ]
+}

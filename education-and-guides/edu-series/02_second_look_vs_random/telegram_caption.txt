@@ -1,0 +1,6 @@
+Why you have not seen "Worth a Second Look" picks here: they are failing the test.
+- First 10 picks with a 24h reading: median about -79%, mean about -70%
+- Old random comparison (n=59): median about -14.5%
+- 3 of 4 Nov 9 picks fell more than 85% in a day
+- About 30,000 new Solana mints launch per day, so we now compare against a bigger random sample (2% of launches, 400 to 800 coins)
+It stays test-only until it beats random coins after costs. Profit first, honesty always. NFA. Costco Cat ($CCAT) is not affiliated with Costco Wholesale.

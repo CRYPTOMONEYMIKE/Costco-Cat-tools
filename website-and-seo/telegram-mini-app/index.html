@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; frame-src https:; img-src 'self' data: https:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Costco Cat ($CCAT) · Safety Lab &amp; Escape Room</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #0b1220);
+      --panel: var(--tg-theme-secondary-bg-color, #111c33);
+      --text: var(--tg-theme-text-color, #f8fafc);
+      --muted: var(--tg-theme-hint-color, #94a3b8);
+      --accent: #f59e0b;
+      --teal: #14b8a6;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 100%;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-compact {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      background: rgba(20, 184, 166, 0.12);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+    }
+    .stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    iframe#app-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: none;
+      background: #0b1220;
+    }
+    .fallback-card {
+      margin: auto;
+      max-width: 440px;
+      width: calc(100% - 28px);
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .fallback-card h1 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .fallback-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1220;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+    }
+    .footer {
+      padding: 8px 14px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">🐱 COSTCO CAT ($CCAT)</div>
+      <div class="topbar-actions">
+        <span class="badge">READ-ONLY</span>
+        <a id="open-external" class="btn-compact" href="https://costcocat.com" target="_blank" rel="noopener noreferrer">Open in Browser</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Safety Tools">
+      <button id="tab-lab" class="tab active" type="button" data-mode="safety_lab">🛡️ Safety Lab</button>
+      <button id="tab-escape" class="tab" type="button" data-mode="escape_room">🚪 Escape Room</button>
+    </nav>
+
+    <main class="stage">
+      <!-- Host this wrapper on a DIFFERENT origin than SAFETY_LAB_URL. If they must share an origin, drop allow-same-origin. -->
+      <iframe id="app-frame" title="Costco Cat Safety Lab" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+
+      <section id="fallback-box" class="fallback-card" aria-live="polite">
+        <h1 id="fb-title">Costco Cat Safety Lab</h1>
+        <p id="fb-desc">
+          Read-only Solana safety scanner &amp; interactive Escape Room. No wallet connection or seed phrase is ever requested.
+        </p>
+        <div class="btn-row">
+          <button id="retry-btn" class="btn btn-secondary" type="button">Reload Mini App</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Read-only education &amp; safety checks · costcocat.com · Not financial advice · Not affiliated with Costco Wholesale
+    </footer>
+  </div>
+
+  <script>
+    // Replace __SAFETY_LAB_URL__ once Mike hits Publish on bc-171a423c-d12b-5fb4-b328-f30d99cd2e20
+    window.COSTCO_CAT_CONFIG = window.COSTCO_CAT_CONFIG || {
+      SAFETY_LAB_URL: "__SAFETY_LAB_URL__",
+      FALLBACK_URL: "https://costcocat.com",
+      ROUTES: {
+        safety_lab: "/",
+        escape_room: "/#escape-room"
+      }
+    };
+
+    (function () {
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (tg.themeParams && tg.themeParams.bg_color) {
+            document.documentElement.style.setProperty("--bg", tg.themeParams.bg_color);
+          }
+          if (tg.themeParams && tg.themeParams.secondary_bg_color) {
+            document.documentElement.style.setProperty("--panel", tg.themeParams.secondary_bg_color);
+          }
+          if (tg.themeParams && tg.themeParams.text_color) {
+            document.documentElement.style.setProperty("--text", tg.themeParams.text_color);
+          }
+          if (tg.themeParams && tg.themeParams.hint_color) {
+            document.documentElement.style.setProperty("--muted", tg.themeParams.hint_color);
+          }
+          if (typeof tg.setHeaderColor === "function") {
+            tg.setHeaderColor("#0b1220");
+          }
+        } catch (_e) {
+          // Graceful fallback outside Telegram client
+        }
+      }
+
+      const frame = document.getElementById("app-frame");
+      const fallbackBox = document.getElementById("fallback-box");
+      const fbTitle = document.getElementById("fb-title");
+      const fbDesc = document.getElementById("fb-desc");
+      const openExternal = document.getElementById("open-external");
+      const retryBtn = document.getElementById("retry-btn");
+      const tabLab = document.getElementById("tab-lab");
+      const tabEscape = document.getElementById("tab-escape");
+
+      let currentMode = "safety_lab";
+
+      function isConfiguredHttpsUrl(urlStr) {
+        if (!urlStr || urlStr.indexOf("__SAFETY_LAB_URL__") !== -1) return false;
+        try {
+          const u = new URL(urlStr);
+          return u.protocol === "https:";
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      function buildTargetUrl(mode) {
+        const cfg = window.COSTCO_CAT_CONFIG;
+        const base = (cfg.SAFETY_LAB_URL || "").replace(/\/+$/, "");
+        const route = (cfg.ROUTES && cfg.ROUTES[mode]) || "/";
+        return base + route;
+      }
+
+      function loadMode(mode) {
+        currentMode = mode;
+        tabLab.classList.toggle("active", mode === "safety_lab");
+        tabEscape.classList.toggle("active", mode === "escape_room");
+
+        const cfg = window.COSTCO_CAT_CONFIG;
+        if (isConfiguredHttpsUrl(cfg.SAFETY_LAB_URL)) {
+          const target = buildTargetUrl(mode);
+          frame.src = target;
+          frame.style.display = "block";
+          fallbackBox.style.display = "none";
+          openExternal.href = target;
+        } else {
+          frame.style.display = "none";
+          fallbackBox.style.display = "block";
+          fbTitle.textContent = mode === "escape_room"
+            ? "Costco Cat Safety Escape Room"
+            : "Costco Cat Safety Lab";
+          fbDesc.textContent =
+            "The hosted Safety Lab is ready to link! Once published, drop the live HTTPS URL into SAFETY_LAB_URL in index.html / manifest.json to launch directly inside Telegram.";
+          openExternal.href = cfg.FALLBACK_URL || "https://costcocat.com";
+        }
+      }
+
+      openExternal.addEventListener("click", function (ev) {
+        if (tg && typeof tg.openLink === "function") {
+          ev.preventDefault();
+          tg.openLink(openExternal.href);
+        }
+      });
+
+      tabLab.addEventListener("click", function () { loadMode("safety_lab"); });
+      tabEscape.addEventListener("click", function () { loadMode("escape_room"); });
+      retryBtn.addEventListener("click", function () { loadMode(currentMode); });
+
+      // Check initial hash or start param for Escape Room deep link
+      const startParam = tg && tg.initDataUnsafe ? (tg.initDataUnsafe.start_param || "") : "";
+      if (window.location.hash.indexOf("escape") !== -1 || startParam === "escape") {
+        loadMode("escape_room");
+      } else {
+        loadMode("safety_lab");
+      }
+    })();
+  </script>
+</body>
+</html>

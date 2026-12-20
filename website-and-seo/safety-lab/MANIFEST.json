@@ -1,0 +1,83 @@
+{
+  "name": "Costco Cat community tools Phase 4 (#6 Costco Cat Safety Lab)",
+  "version": "phase4-1.0",
+  "date": "2026-12-19",
+  "timezone": "PT (UTC-7)",
+  "live_path": "/workspace/costco_cat_tools/safety_lab",
+  "published": false,
+  "engine_dependency": "/workspace/telegram/safety_tools.py (imported read-only, not modified)",
+  "file_count": 14,
+  "total_bytes": 1289399,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5200,
+      "sha256": "3870cf648892f8c3ff93af1a5e1090ff2a21cada0388c5f3e81eb464cc095a22"
+    },
+    {
+      "path": "server.py",
+      "bytes": 32503,
+      "sha256": "a97fad327b91760fc0cf65c6a836f2013d95fb5301a304e81dd4753eaf835789"
+    },
+    {
+      "path": "test_safety_lab.py",
+      "bytes": 18542,
+      "sha256": "e8651548ce29c930be3272ae468c1b249f081103086bde25706f3658bf1d24dc"
+    },
+    {
+      "path": "data/engine_cache.json",
+      "bytes": 129096,
+      "sha256": "13217dc6477fe0722f287b83a4122328e8933ead6658ded1d0640794275b16b8"
+    },
+    {
+      "path": "sample_outputs/live_api_samples.json",
+      "bytes": 26714,
+      "sha256": "5a770f9ea0ef766a0f37299b7a528748afd3c9539b8966f6180479e31ee4b6e4"
+    },
+    {
+      "path": "sample_outputs/test_results.txt",
+      "bytes": 6950,
+      "sha256": "63aa70d421ddda4c4e183bcd0b52537f77a7b75350bfedf4c1c1a17dc900d365"
+    },
+    {
+      "path": "sample_outputs/ui_bundle_mobile.png",
+      "bytes": 195112,
+      "sha256": "04ec51405ac651832cf332068433d064c3b316e486589fee73e44d0567310ea6"
+    },
+    {
+      "path": "sample_outputs/ui_dev_desktop.png",
+      "bytes": 258587,
+      "sha256": "a4e9e5e05df44c12c058166e3a71c5f76942accf2e9dbbb1a106f16158453d49"
+    },
+    {
+      "path": "sample_outputs/ui_link_mobile.png",
+      "bytes": 187216,
+      "sha256": "2e0f87f2d5911836cf12bef1a99251283f788acbc2c235ebb7ebd3dab8f3df84"
+    },
+    {
+      "path": "sample_outputs/ui_twins_mobile.png",
+      "bytes": 193687,
+      "sha256": "ef468a6c41c732ab51980d35bc9647942a3e6108df58bee0d3e24e2e3ca60e39"
+    },
+    {
+      "path": "sample_outputs/ui_wallet_mobile.png",
+      "bytes": 215521,
+      "sha256": "6b1d209e6557a1ca2e83f774e0d0d0f23709f0856ea52ed667f1f49d7956d680"
+    },
+    {
+      "path": "static/app.js",
+      "bytes": 11974,
+      "sha256": "9b38a92637f6f021a69ab6e512d1111fe4240349688be1aa8920f8fb715f5e7d"
+    },
+    {
+      "path": "static/index.html",
+      "bytes": 4266,
+      "sha256": "e6fb9cc1ff7cd3a8c4b709e11e60fd2ddf4808c66efcaab98a42ae4b053ccd40"
+    },
+    {
+      "path": "static/styles.css",
+      "bytes": 4031,
+      "sha256": "d80eb71d52f535f8ad19cf01e76fbaf11c0ab8531705cfc7241d3a03bf2e5b5a"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+--- a/bot.py
++++ b/bot.py	2026-12-01 17:40:28.105860789 -0700
+@@ -18,6 +18,10 @@
+ import class_mode
+ import caller_lookup
+ try:
++    from predict_bot import hook as predict_hook   # points-only prediction game; inert while predict_bot/config.json mode is "off"
++except Exception:
++    predict_hook = None
++try:
+     import coin_facts            # /mycoin fact sheet (disabled by config until approved); a failure here must never stop the bot
+ except Exception:
+     coin_facts = None
+@@ -795,6 +799,12 @@
+         return coin_facts.on_command(sys.modules[__name__], msg, rest)
+     if cmd == "caller":                          # member caller lookup (caller_lookup.py): off/admins/public via config; Caller Receipts topic only
+         return caller_lookup.on_command(sys.modules[__name__], msg, rest)
++    if predict_hook is not None and predict_hook.handles(cmd):   # /predict /markets /mypoints ... (False while mode is off = behave as unknown command)
++        try:
++            return predict_hook.on_command(sys.modules[__name__], msg, cmd, rest)
++        except Exception as e:
++            log("predict_hook_error", error=redact(f"{type(e).__name__}: {e}"))
++            return True
+     if class_mode.handles(cmd):
+         class_mode.handle(cmd, rest, msg, privileged=is_privileged(msg))   # /lessons, /lesson <n> (rate-limited inside)
+         return True

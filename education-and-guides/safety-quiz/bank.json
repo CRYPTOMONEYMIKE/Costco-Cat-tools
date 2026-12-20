@@ -1,0 +1,487 @@
+[
+ {
+  "id": 1,
+  "topic": "SCAM DM",
+  "q": "Someone DMs you first: \"Hi, I'm a Costco Cat admin. Verify your wallet to claim your reward.\" What do you do?",
+  "options": [
+   "Reply with my wallet address",
+   "Click the link they sent",
+   "Ignore, block and report it",
+   "Ask them for proof"
+  ],
+  "answer": 2,
+  "explain": "Admins never DM first. A DM asking you to \"verify\" or connect a wallet is a scam. Ignore, block and report it."
+ },
+ {
+  "id": 2,
+  "topic": "SEED PHRASE",
+  "q": "A \"support agent\" says they need your 12-word seed phrase to fix your wallet. What should you do?",
+  "options": [
+   "Send it, they're support",
+   "Send half of it",
+   "Post it in the group to check",
+   "Never share it, block them"
+  ],
+  "answer": 3,
+  "explain": "Anyone with your seed phrase owns your wallet. No real support team, admin or app will ever ask for it."
+ },
+ {
+  "id": 3,
+  "topic": "LIQUIDITY",
+  "q": "A token has a huge market cap but only a tiny liquidity pool. What does that usually mean?",
+  "options": [
+   "Very safe",
+   "Fragile: small sells can swing the price a lot",
+   "Guaranteed to go up",
+   "The token is on a CEX"
+  ],
+  "answer": 1,
+  "explain": "A big market cap on a tiny pool is fragile. Thin liquidity means exits are hard and prices can swing hard."
+ },
+ {
+  "id": 4,
+  "topic": "FAKE VOLUME",
+  "q": "A chart shows huge volume but the price barely moves. What is a possible explanation?",
+  "options": [
+   "Strong real demand",
+   "Locked liquidity",
+   "Wash trading (fake volume)",
+   "Low network fees"
+  ],
+  "answer": 2,
+  "explain": "Wash trading means the same wallets trade with themselves to look busy. Real buying pressure usually moves the price."
+ },
+ {
+  "id": 5,
+  "topic": "RUG PULLS",
+  "q": "Which setup is a classic rug-pull warning sign?",
+  "options": [
+   "Burned liquidity",
+   "Revoked mint authority",
+   "Thousands of small holders",
+   "Unlocked liquidity held by the dev"
+  ],
+  "answer": 3,
+  "explain": "If the dev holds unlocked liquidity, they can pull it out and leave holders stuck. Check LP status before you do anything."
+ },
+ {
+  "id": 6,
+  "topic": "BUNDLES",
+  "q": "Many fresh wallets all bought in the very first block, funded from one source. What is this called?",
+  "options": [
+   "A bundled launch",
+   "An airdrop",
+   "Staking",
+   "A hard fork"
+  ],
+  "answer": 0,
+  "explain": "A bundled launch hides one team behind many wallets, which can all sell at once. Check top holders and where they were funded."
+ },
+ {
+  "id": 7,
+  "topic": "TOOLKIT",
+  "q": "Which free tool is a Solana block explorer where you can look up wallets and transactions?",
+  "options": [
+   "Solscan",
+   "A group chat",
+   "Your email",
+   "A price alert"
+  ],
+  "answer": 0,
+  "explain": "Solscan shows wallets, tokens, holders and transactions. Tools give data, not verdicts, so read them together."
+ },
+ {
+  "id": 8,
+  "topic": "HOLDER CONCENTRATION",
+  "q": "The top 10 wallets hold most of a token's supply. What is the risk?",
+  "options": [
+   "None",
+   "It lowers fees",
+   "It locks the liquidity",
+   "A few wallets can crash the price by selling"
+  ],
+  "answer": 3,
+  "explain": "When a few wallets hold most of the supply, one decision to sell can crush the chart. Check holder concentration."
+ },
+ {
+  "id": 9,
+  "topic": "PAID SHILLS",
+  "q": "An influencer posts a coin with \"100x guaranteed, not financial advice\" and a referral link. What should you assume?",
+  "options": [
+   "It's a safe tip",
+   "It may be a paid promotion; do your own research",
+   "The coin is audited",
+   "They bought nothing"
+  ],
+  "answer": 1,
+  "explain": "Posts can be paid and promised returns are a red flag. Nobody can guarantee gains. Check the facts yourself first."
+ },
+ {
+  "id": 10,
+  "topic": "FOMO",
+  "q": "A coin is up a lot today and everyone is posting about it. What is the safest move?",
+  "options": [
+   "Buy right away",
+   "Borrow money to buy more",
+   "Ask a stranger for a tip",
+   "Pause, check the facts, never rush"
+  ],
+  "answer": 3,
+  "explain": "FOMO makes people rush. Pause, check the facts, and only use money you can afford to lose. Nothing here is financial advice."
+ },
+ {
+  "id": 22,
+  "topic": "GIFT CARDS",
+  "q": "A caller says you owe a fine and must pay it with gift cards. What should you do?",
+  "options": [
+   "Buy the cards and read out the codes",
+   "Pay half now",
+   "Hang up: real offices don't ask for gift cards",
+   "Ask for a discount"
+  ],
+  "answer": 2,
+  "explain": "No real company, bank or government office asks for payment in gift cards. Hang up and check with someone you trust.",
+  "holiday_label": "H1",
+  "suggested": "Thu Dec 24 10:00 AM PT"
+ },
+ {
+  "id": 23,
+  "topic": "FAMILY CODE WORD",
+  "q": "A 'relative' calls asking for crypto urgently. What helps you check it's really them?",
+  "options": [
+   "Their voice sounds right",
+   "Ask for the family code word you agreed in advance",
+   "Send a small amount first",
+   "Trust the caller ID"
+  ],
+  "answer": 1,
+  "explain": "Voices and caller ID can be faked. A code word agreed in person, or calling back on their usual number, helps confirm it's really them.",
+  "holiday_label": "H2",
+  "suggested": "Fri Dec 25 10:00 AM PT"
+ },
+ {
+  "id": 11,
+  "topic": "CONTRACT ADDRESS",
+  "q": "Several tokens use the CCAT ticker. How do you find the real one?",
+  "options": [
+   "Pick the one with the best chart",
+   "Check the contract address from official sources only",
+   "Ask in a DM",
+   "Trust the first search result"
+  ],
+  "answer": 1,
+  "explain": "Tickers can be copied by anyone. The contract address is unique. Copy it only from official sources like the pinned post or the website."
+ },
+ {
+  "id": 12,
+  "topic": "WALLET DRAINERS",
+  "q": "A site asks you to connect your wallet and \"approve\" something to claim a free airdrop. What do you do?",
+  "options": [
+   "Approve quickly",
+   "Close it: it could be a wallet drainer",
+   "Send a small test first",
+   "Share the link with friends"
+  ],
+  "answer": 1,
+  "explain": "Fake sites can drain wallets through approvals. Do not connect or sign anything for a surprise \"free\" claim."
+ },
+ {
+  "id": 13,
+  "topic": "MINT AUTHORITY",
+  "q": "A token still has an active mint authority. What can the owner do?",
+  "options": [
+   "Nothing",
+   "Lock your wallet",
+   "Refund fees",
+   "Print more tokens and dilute holders"
+  ],
+  "answer": 3,
+  "explain": "An active mint authority lets the owner create new tokens and sell them. Check whether it has been revoked."
+ },
+ {
+  "id": 14,
+  "topic": "HONEYPOT",
+  "q": "A honeypot token is one where you can...",
+  "options": [
+   "Buy but cannot sell",
+   "Sell but cannot buy",
+   "Earn free rewards",
+   "Only trade on weekends"
+  ],
+  "answer": 0,
+  "explain": "In a honeypot, buys go through but sells are blocked. A free red-flag scan with /check can help catch warning signs."
+ },
+ {
+  "id": 15,
+  "topic": "SCAN RESULTS",
+  "q": "A scan shows no red flags on a new token. What does that mean?",
+  "options": [
+   "It's guaranteed safe",
+   "Fewer warning signs, not a guarantee",
+   "The price will rise",
+   "It's on a big exchange"
+  ],
+  "answer": 1,
+  "explain": "Scans reduce risk, they don't remove it. A clean scan is data, not a verdict. You still decide."
+ },
+ {
+  "id": 16,
+  "topic": "FAKE SUPPORT",
+  "q": "You post a wallet problem in a group and \"helpers\" DM you offering to fix it. What's the safest response?",
+  "options": [
+   "Accept the help",
+   "Share a screenshot of your wallet",
+   "Send a small payment",
+   "Ignore the DMs; use only official support pages"
+  ],
+  "answer": 3,
+  "explain": "Scammers watch public posts and DM first. Real support never asks for your seed phrase or for you to connect to a link they send."
+ },
+ {
+  "id": 17,
+  "topic": "SLIPPAGE",
+  "q": "What does high slippage on a swap mean?",
+  "options": [
+   "You get a better price",
+   "You may get a worse price than expected",
+   "Fees are free",
+   "The trade is private"
+  ],
+  "answer": 1,
+  "explain": "Slippage is the gap between the price you expect and the price you get. Thin pools and big orders make it worse."
+ },
+ {
+  "id": 18,
+  "topic": "PAPER TRADING",
+  "q": "What is the point of paper trading with play money?",
+  "options": [
+   "To earn real prizes",
+   "To practise and learn with no real risk",
+   "To fund a wallet",
+   "To avoid learning"
+  ],
+  "answer": 1,
+  "explain": "Paper trading lets you practise spotting red flags with play money. No real money is involved and nothing is promised."
+ },
+ {
+  "id": 19,
+  "topic": "COPYCAT COINS",
+  "q": "A new coin copies a famous brand's name and logo and says it's \"official\". What should you check first?",
+  "options": [
+   "The logo size",
+   "The official website's contract address",
+   "How many emojis it has",
+   "The most recent post"
+  ],
+  "answer": 1,
+  "explain": "Copycats ride famous names. Confirm the contract address on the project's own website, not from a random post or DM."
+ },
+ {
+  "id": 20,
+  "topic": "HOT & COLD WALLETS",
+  "q": "What is a smart way to use hot and cold wallets?",
+  "options": [
+   "Keep everything in one hot wallet",
+   "Share your hot wallet seed",
+   "Use one wallet for every site",
+   "Keep long-term funds in cold storage and small amounts in a hot wallet"
+  ],
+  "answer": 3,
+  "explain": "Give each wallet a job. Keep most funds offline in cold storage and only small amounts in a hot wallet you use online."
+ },
+ {
+  "id": 21,
+  "topic": "HARDWARE WALLET GIFTS",
+  "q": "Someone gives you a hardware wallet as a gift, and a seed phrase is already written on a card inside the box. What do you do?",
+  "options": [
+   "Use that seed phrase",
+   "Don't use it: set up the device yourself with a new seed phrase it creates",
+   "Share the card with support",
+   "Keep the card in your phone photos"
+  ],
+  "answer": 1,
+  "explain": "A seed phrase someone else could have seen isn't safe. A genuine device creates a new seed phrase during your own setup. Buy hardware wallets new from the maker's official store.",
+  "holiday_label": "H1a",
+  "suggested": "Fri Dec 18 (spare, not needed: #7 already scheduled)"
+ },
+ {
+  "id": 24,
+  "topic": "SURPRISE NFTS",
+  "q": "An NFT you never asked for shows up in your wallet with a website link. What do you do?",
+  "options": [
+   "Open the link to see",
+   "Connect your wallet there",
+   "Don't visit the link; unrequested NFTs can be bait",
+   "Sign to claim a reward"
+  ],
+  "answer": 2,
+  "explain": "Unrequested tokens and NFTs often point to scam sites. Leave them alone and don't visit their links.",
+  "holiday_label": "H1b",
+  "suggested": "Spare for week of Dec 21"
+ },
+ {
+  "id": 25,
+  "topic": "HOLIDAY URGENCY",
+  "q": "A holiday 'offer' says: 'Claim in the next 10 minutes or lose it, and don't tell anyone.' What's the warning sign?",
+  "options": [
+   "The colours",
+   "Urgency and secrecy",
+   "The holiday theme",
+   "The word claim"
+  ],
+  "answer": 1,
+  "explain": "Rushing you and telling you to keep it secret stops you from checking. Slow down and verify through official channels.",
+  "holiday_label": "H1c",
+  "suggested": "Spare for week of Dec 21"
+ },
+ {
+  "id": 26,
+  "topic": "FAKE WALLET APPS",
+  "q": "A wallet app asks you to type in a seed phrase while creating a brand-new wallet. What is that?",
+  "options": [
+   "Normal setup",
+   "A warning sign: a new wallet creates its own seed phrase",
+   "Proof it's secure",
+   "A faster setup"
+  ],
+  "answer": 1,
+  "explain": "A new wallet makes its own seed phrase. An app asking you to enter one during setup is a red flag for a fake app.",
+  "holiday_label": "H3",
+  "suggested": "Mon Dec 28 10:00 AM PT (backup)"
+ },
+ {
+  "id": 27,
+  "topic": "GIFTING CRYPTO",
+  "q": "You're sending crypto as a gift. What is the safest first step?",
+  "options": [
+   "Send it all at once",
+   "Send a small test amount and confirm it arrived",
+   "Copy the address from your history",
+   "Ask a stranger in a DM"
+  ],
+  "answer": 1,
+  "explain": "A small test confirms the address and network before the full gift goes out. Transfers can't be reversed.",
+  "holiday_label": "H4",
+  "suggested": "Tue Dec 29 10:00 AM PT (backup)"
+ },
+ {
+  "id": 28,
+  "topic": "ADDRESS POISONING",
+  "q": "Why is checking only the first and last characters of an address risky?",
+  "options": [
+   "It isn't risky",
+   "Look-alike addresses are made to match the start and end",
+   "The middle never matters",
+   "Wallets hide the middle"
+  ],
+  "answer": 1,
+  "explain": "Address poisoning plants look-alike addresses in your history that match the start and end. Check the whole address.",
+  "holiday_label": "H5",
+  "suggested": "Wed Dec 30 10:00 AM PT (backup)"
+ },
+ {
+  "id": 29,
+  "topic": "CLIPBOARD",
+  "q": "You paste a wallet address and it looks different from what you copied. What do you do?",
+  "options": [
+   "Send anyway",
+   "Don't send: compare the whole address and check your device",
+   "Send a bigger amount",
+   "Refresh and send"
+  ],
+  "answer": 1,
+  "explain": "Clipboard malware can swap a copied address. If the pasted address doesn't match, don't send.",
+  "holiday_label": "H6",
+  "suggested": "Thu Dec 31 10:00 AM PT (backup)"
+ },
+ {
+  "id": 30,
+  "topic": "RECOVERY SCAMS",
+  "q": "After a loss, a stranger DMs: 'I can recover your crypto, pay a fee first.' What is it?",
+  "options": [
+   "A helpful expert",
+   "A recovery scam",
+   "Official support",
+   "A refund"
+  ],
+  "answer": 1,
+  "explain": "Contacting you first and asking for an upfront fee are classic recovery scam signs. Confirmed transactions can't be reversed.",
+  "holiday_label": "H7",
+  "suggested": "Fri Jan 1 10:00 AM PT (backup)"
+ },
+ {
+  "id": 31,
+  "topic": "CRYPTO ATMs",
+  "q": "A caller claiming to be your bank says to put cash in a crypto ATM to 'protect' it. You…",
+  "options": [
+   "Follow the steps",
+   "Stay on the line and go",
+   "Hang up and call the bank on its official number",
+   "Send them a QR code"
+  ],
+  "answer": 2,
+  "explain": "Real banks don't tell customers to put cash into crypto ATMs. Hang up and call back on an official number.",
+  "holiday_label": "H8",
+  "suggested": "Mon Jan 4 (extra, after the bank)"
+ },
+ {
+  "id": 32,
+  "topic": "SIM SWAP",
+  "q": "Your phone suddenly loses service for no clear reason. What should you do?",
+  "options": [
+   "Wait a few days",
+   "Contact your mobile carrier right away",
+   "Post about it",
+   "Turn it off and ignore it"
+  ],
+  "answer": 1,
+  "explain": "A sudden loss of service can be a sign of a SIM swap. Contact your carrier, then check your accounts.",
+  "holiday_label": "H9",
+  "suggested": "Tue Jan 5 (extra)"
+ },
+ {
+  "id": 33,
+  "topic": "SEARCH ADS",
+  "q": "The top search result for a wallet is marked 'Sponsored'. What should you do?",
+  "options": [
+   "Click it, it's first",
+   "Be careful: ads can lead to look-alike sites",
+   "Trust it because it's an ad",
+   "Enter your seed phrase to check"
+  ],
+  "answer": 1,
+  "explain": "Sponsored results can be bought by anyone. Use bookmarks you made for official sites.",
+  "holiday_label": "H10",
+  "suggested": "Wed Jan 6 (extra)"
+ },
+ {
+  "id": 34,
+  "topic": "VERIFICATION CODES",
+  "q": "'Support' asks for the verification code just texted to you. What do you do?",
+  "options": [
+   "Share it",
+   "Never share it",
+   "Share half",
+   "Post it in the group"
+  ],
+  "answer": 1,
+  "explain": "Verification codes are for you only. Sharing one can give someone access to your account.",
+  "holiday_label": "H11",
+  "suggested": "Thu Jan 7 (extra)"
+ },
+ {
+  "id": 35,
+  "topic": "NEW YEAR CHECK-UP",
+  "q": "Does disconnecting a site always remove the approvals you gave it?",
+  "options": [
+   "Yes, always",
+   "No, approvals can stay active until you revoke them",
+   "Only on mobile",
+   "Only for NFTs"
+  ],
+  "answer": 1,
+  "explain": "Approvals can remain after you disconnect. Review them and revoke the ones you no longer use.",
+  "holiday_label": "H12",
+  "suggested": "Fri Jan 8 (extra)"
+ }
+]

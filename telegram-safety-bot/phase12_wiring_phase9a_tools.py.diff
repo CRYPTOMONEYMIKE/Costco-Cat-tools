@@ -1,0 +1,48 @@
+--- backup_pre/phase9a_tools.py	2026-12-19 23:12:23.969484807 -0700
++++ bot_source/phase9a_tools.py	2026-12-19 23:29:35.659961208 -0700
+@@ -250,6 +250,35 @@
+     return False
+ 
+ 
++_P12_LOG_CMD_RE = re.compile(r"^\s*/(admincheck|scamcheck|sendcheck|sweeper|approvals)(?:@\w+)?(?=\s|$)", re.I)
++_P12_LOG_KEEP = {"admincheck": 200, "scamcheck": 200, "sendcheck": 160, "sweeper": 160, "approvals": 160}
++
++
++def _phase12_log_redact(s):
++    """Phase 12A/12B log redaction for /admincheck, /scamcheck, /sendcheck, /sweeper, /approvals.
++
++    Any pasted seed phrase / private key / keypair is logged ONLY as '/<cmd> [redacted potential secret]'.
++    Long pasted text is truncated cleanly. Returns None if not a Phase 12 command line."""
++    m = _P12_LOG_CMD_RE.match(s)
++    if not m:
++        return None
++    cmd = m.group(1).lower()
++    body = s[m.end():].strip()
++    secret = False
++    if body:
++        try:
++            import safety_tools
++            secret = bool(safety_tools.phase12_secret_pasted(cmd, body))
++        except Exception:
++            secret = looks_like_secret(s, context="log") or bool(_JSON_ARRAY_RE.search(body)) or bool(_HEX_KEY_RE.search(body))
++    if secret:
++        return "/" + cmd + " " + REDACTED_SECRET
++    keep = _P12_LOG_KEEP[cmd]
++    if len(body) > keep:
++        return "/" + cmd + " " + body[:keep] + "… [truncated, %d chars total]" % len(body)
++    return s
++
++
+ _P11BC_LOG_CMD_RE = re.compile(r"^\s*/(presign|drain)(?:@\w+)?(?=\s|$)", re.I)
+ _P11BC_LOG_KEEP = 160   # long /presign payloads are truncated in logs
+ 
+@@ -287,6 +316,9 @@
+     _p11 = _phase11bc_log_redact(s)
+     if _p11 is not None:
+         return _p11
++    _p12 = _phase12_log_redact(s)
++    if _p12 is not None:
++        return _p12
+     if looks_like_secret(s, context="log"):
+         m = _CMD_PREFIX_RE.match(s)
+         return (s[:m.end()] + " " + REDACTED_SECRET) if m else REDACTED_SECRET

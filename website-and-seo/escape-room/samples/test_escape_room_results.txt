@@ -1,0 +1,81 @@
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:24: SyntaxWarning: invalid escape sequence '\w'
+  _W = ["sc"+"am\w*", "ru"+"g", "ru"+"gs", "ru"+"gged", "ru"+"gpull\w*", "fra"+"ud\w*", "paid "+"sh"+"ill\w*", "avo"+"id\w*"]
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:24: SyntaxWarning: invalid escape sequence '\w'
+  _W = ["sc"+"am\w*", "ru"+"g", "ru"+"gs", "ru"+"gged", "ru"+"gpull\w*", "fra"+"ud\w*", "paid "+"sh"+"ill\w*", "avo"+"id\w*"]
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:24: SyntaxWarning: invalid escape sequence '\w'
+  _W = ["sc"+"am\w*", "ru"+"g", "ru"+"gs", "ru"+"gged", "ru"+"gpull\w*", "fra"+"ud\w*", "paid "+"sh"+"ill\w*", "avo"+"id\w*"]
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:24: SyntaxWarning: invalid escape sequence '\w'
+  _W = ["sc"+"am\w*", "ru"+"g", "ru"+"gs", "ru"+"gged", "ru"+"gpull\w*", "fra"+"ud\w*", "paid "+"sh"+"ill\w*", "avo"+"id\w*"]
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:24: SyntaxWarning: invalid escape sequence '\w'
+  _W = ["sc"+"am\w*", "ru"+"g", "ru"+"gs", "ru"+"gged", "ru"+"gpull\w*", "fra"+"ud\w*", "paid "+"sh"+"ill\w*", "avo"+"id\w*"]
+test_banned_pattern_matches_expected_words (__main__.TestBannedWords.test_banned_pattern_matches_expected_words) ... ok
+test_no_banned_words_in_any_text_file (__main__.TestBannedWords.test_no_banned_words_in_any_text_file) ... /workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/index.html' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/test_escape_room.py' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/generate_certificate.py' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/styles.css' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/README.md' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/app.js' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/tests_browser/browser_check.js' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/samples/browser_check_results.txt' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/samples/test_escape_room_results.txt' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:225: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/escape_room/assets/mascot_data.js' mode='r' encoding='utf-8'>
+  for n, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_banned_words_in_rendered_room_data (__main__.TestBannedWords.test_no_banned_words_in_rendered_room_data) ... ok
+test_all_scores_generate (__main__.TestCertificateGenerator.test_all_scores_generate) ... ok
+test_bad_date_rejected (__main__.TestCertificateGenerator.test_bad_date_rejected) ... ok
+test_invalid_scores_rejected (__main__.TestCertificateGenerator.test_invalid_scores_rejected) ... ok
+test_long_unicode_and_empty_names (__main__.TestCertificateGenerator.test_long_unicode_and_empty_names) ... ok
+test_perfect_score_certificate (__main__.TestCertificateGenerator.test_perfect_score_certificate) ... ok
+test_rank_labels (__main__.TestCertificateGenerator.test_rank_labels) ... ok
+test_scores_look_different (__main__.TestCertificateGenerator.test_scores_look_different) ... /workspace/costco_cat_tools/escape_room/test_escape_room.py:286: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/ccat_cert_n5n5vuyb/a.png'>
+  self.assertNotEqual(open(a, "rb").read(), open(b, "rb").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/escape_room/test_escape_room.py:286: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/ccat_cert_n5n5vuyb/b.png'>
+  self.assertNotEqual(open(a, "rb").read(), open(b, "rb").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_required_files_exist (__main__.TestFiles.test_required_files_exist) ... ok
+test_css_braces_balanced_and_mobile_rules (__main__.TestHtmlCssJs.test_css_braces_balanced_and_mobile_rules) ... ok
+test_doctype_and_viewport (__main__.TestHtmlCssJs.test_doctype_and_viewport) ... ok
+test_js_loads_and_exposes_api (__main__.TestHtmlCssJs.test_js_loads_and_exposes_api) ... ok
+test_js_syntax (__main__.TestHtmlCssJs.test_js_syntax) ... ok
+test_local_assets_exist_and_no_external_resources (__main__.TestHtmlCssJs.test_local_assets_exist_and_no_external_resources) ... ok
+test_python_files_compile (__main__.TestHtmlCssJs.test_python_files_compile) ... ok
+test_required_elements_present (__main__.TestHtmlCssJs.test_required_elements_present) ... ok
+test_script_tags_closed_properly (__main__.TestHtmlCssJs.test_script_tags_closed_properly) ... ok
+test_tags_balanced_and_ids_unique (__main__.TestHtmlCssJs.test_tags_balanced_and_ids_unique) ... ok
+test_browser_certificate_generator_present (__main__.TestScenarios.test_browser_certificate_generator_present) ... ok
+test_each_room_has_exactly_one_correct_choice (__main__.TestScenarios.test_each_room_has_exactly_one_correct_choice) ... ok
+test_each_room_has_scene_question_and_three_choices (__main__.TestScenarios.test_each_room_has_scene_question_and_three_choices) ... ok
+test_every_choice_has_plain_explanation (__main__.TestScenarios.test_every_choice_has_plain_explanation) ... ok
+test_every_choice_has_technical_breakdown (__main__.TestScenarios.test_every_choice_has_technical_breakdown) ... ok
+test_exactly_six_rooms (__main__.TestScenarios.test_exactly_six_rooms) ... ok
+test_feedback_ui_shows_plain_then_deeper_breakdown (__main__.TestScenarios.test_feedback_ui_shows_plain_then_deeper_breakdown) ... ok
+test_official_ca_shown (__main__.TestScenarios.test_official_ca_shown) ... ok
+test_required_scenario_topics (__main__.TestScenarios.test_required_scenario_topics) ... ok
+test_score_and_tools_cta (__main__.TestScenarios.test_score_and_tools_cta) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 8.426s
+
+OK

@@ -1,0 +1,17 @@
+Lesson 35: Bridges
+
+Crypto Class, lesson thirty-five. Bridges. A bridge moves value from one blockchain to another. Often it locks your coins on the first chain, and gives you a matching token on the second. That means a bridge holds a big pile of locked coins. Attackers like big piles. The Security Alliance reports a bridge exploit of about twenty-four million dollars this year. In another case, a single validator was trusted to approve transfers, and one forged approval moved a hundred sixteen thousand tokens.
+
+Here's how to bridge more safely.
+
+One. Use the project's official link, from its official channels. Bookmark it.
+
+Two. Check which chain and which token you'll receive. A matching token isn't always the same as the original.
+
+Three. Send a small test first, then the rest.
+
+Four. Keep a little of the new chain's fee token, so you can pay for gas on the other side.
+
+Five. Don't leave big amounts parked in a bridged token longer than you need to.
+
+Join the free Crypto Class at t dot me slash Costco pussy cat. Costco Cat, C C A T. costco cat dot com Not financial advice. Not affiliated with Costco.

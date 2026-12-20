@@ -1,0 +1,14 @@
+{
+ "enabled": {
+  "weekend_recap": true,
+  "day2": true,
+  "quieter": true,
+  "kit_share": true
+ },
+ "topics": {
+  "weekend_recap": "crypto_class",
+  "day2": "announcements",
+  "quieter": "announcements",
+  "kit_share": "announcements"
+ }
+}

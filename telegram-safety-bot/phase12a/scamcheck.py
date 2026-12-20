@@ -230,8 +230,11 @@ def analyze_scamcheck(text, url_checker=None):
     if not body:
         return {"secret": False, "score": 0, "flags": [], "urls": [], "risk": "low",
                 "reply": "📨 Message Check: paste the DM, email or post you want checked (up to 4,000 characters).\nExample: /scamcheck <paste the message here>\n🐱 Tip: never paste your seed phrase or private key anywhere."}
-    truncated = len(body) > MAX_INPUT_CHARS
-    body = body[:MAX_INPUT_CHARS]
+    orig_len = len(body)
+    truncated = orig_len > MAX_INPUT_CHARS
+    if truncated:
+        half = MAX_INPUT_CHARS // 2
+        body = body[:half - 1] + "\n" + body[-half:]
     norm = _normalize_text(body)
     checker = url_checker or default_url_checker
 
@@ -285,11 +288,24 @@ def analyze_scamcheck(text, url_checker=None):
         score += 5
     if "seed_request" in ids:
         score = max(score, 90)
+    if truncated:
+        flags.append({
+            "id": "truncated_input",
+            "title": "Message was too long to verify completely (middle section was skipped)",
+            "weight": 25,
+            "matches": [f"{orig_len} chars total"],
+        })
+        score = max(score, 25)
     score = max(0, min(100, score))
     risk, short, plain = _verdict(score)
+    if truncated and score < 50:
+        risk = "caution"
+        short = "⚠️ TOO LONG TO VERIFY COMPLETELY"
+        plain = ("This message was too long to check every word, so I cannot call it clean. "
+                 "Paste just the suspicious part (under 4,000 characters) to get a complete check.")
     res = {"secret": False, "score": score, "risk": risk, "verdict_short": short, "plain": plain,
            "flags": flags, "urls": urls, "addresses": addrs[:5], "truncated": truncated,
-           "chars_checked": len(body)}
+           "chars_checked": len(body), "orig_len": orig_len}
     res["reply"] = format_scamcheck_report(res)
     return res
 
@@ -315,7 +331,7 @@ def format_scamcheck_report(res):
     lines.append("")
     lines.append("🐱 Remember: nobody real asks for your seed phrase, and real admins never DM you first. 🐾")
     if res.get("truncated"):
-        lines.append("✂️ The message was longer than 4,000 characters, so only the first 4,000 were checked.")
+        lines.append("✂️ The message was longer than 4,000 characters, so only the first 2,000 and last 2,000 were checked — it cannot be marked clean.")
     lines.append("")
     lines.append("—— Technical details ——")
     lines.append(f"Characters checked: {res['chars_checked']} | Rules matched: {len(res['flags'])}")
@@ -326,7 +342,11 @@ def format_scamcheck_report(res):
         lines.append(f"  link {u['defanged']}: level={u['level']} via {u['source']}")
     lines.append("Score bands: 0–24 low · 25–49 caution · 50–79 high · 80–100 very likely a trick. Seed/private-key requests are floored at 90.")
     lines.append(NFA)
-    return "\n".join(lines)
+    out = "\n".join(lines)
+    if len(out) > 3900:
+        footer = "\n…(truncated)\n" + NFA
+        out = out[:3900 - len(footer)] + footer
+    return out
 
 
 def scamcheck_reply(text, url_checker=None):

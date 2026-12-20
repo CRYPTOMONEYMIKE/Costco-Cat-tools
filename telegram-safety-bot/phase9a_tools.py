@@ -250,8 +250,8 @@ def looks_like_secret(text, context="generic"):
     return False
 
 
-_P12_LOG_CMD_RE = re.compile(r"^\s*/(admincheck|scamcheck|sendcheck|sweeper|approvals)(?:@\w+)?(?=\s|$)", re.I)
-_P12_LOG_KEEP = {"admincheck": 200, "scamcheck": 200, "sendcheck": 160, "sweeper": 160, "approvals": 160}
+_P12_LOG_CMD_RE = re.compile(r"^\s*/(admincheck|scamcheck|sendcheck|sweeper|approvals|nftcheck|meet|repocheck|locks|hlwallet|copytrap|polycheck|airdrop|bridge)(?:@\w+)?(?=\s|$)", re.I)
+_P12_LOG_KEEP = {"admincheck": 200, "scamcheck": 200, "sendcheck": 160, "sweeper": 160, "approvals": 160, "nftcheck": 160, "meet": 200, "repocheck": 200, "locks": 160, "hlwallet": 160, "copytrap": 160, "polycheck": 200, "airdrop": 200, "bridge": 160}
 
 
 def _phase12_log_redact(s):
@@ -268,7 +268,14 @@ def _phase12_log_redact(s):
     if body:
         try:
             import safety_tools
-            secret = bool(safety_tools.phase12_secret_pasted(cmd, body))
+            secret = bool(
+                safety_tools.phase13a_secret_pasted(cmd, body) if cmd == "nftcheck" else (
+                safety_tools.phase13b_secret_pasted(cmd, body) if cmd == "meet" else (
+                safety_tools.phase13c_secret_pasted(cmd, body) if cmd in ("repocheck", "locks") else (
+                safety_tools.phase14a_secret_pasted(cmd, body) if cmd in ("hlwallet", "copytrap", "polycheck") else (
+                safety_tools.phase15_secret_pasted(cmd, body) if cmd in ("airdrop", "bridge") else
+                safety_tools.phase12_secret_pasted(cmd, body)))))
+            )
         except Exception:
             secret = looks_like_secret(s, context="log") or bool(_JSON_ARRAY_RE.search(body)) or bool(_HEX_KEY_RE.search(body))
     if secret:

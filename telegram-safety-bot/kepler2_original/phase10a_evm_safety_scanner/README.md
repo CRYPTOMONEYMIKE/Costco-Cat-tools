@@ -48,7 +48,7 @@ In-memory TTL cache, 10 minutes by default (`TTLCache`). **Only complete, non-pa
 
 ## Output layout
 
-Mike's Dec 18 2026 post rule: a plain-English summary a 13-year-old can follow at the top, in Mike's voice, with 3+ emojis and a clear verdict badge (🔴 / 🟡 / 🟢). Then "── Technical Details (GoPlus Security + DexScreener) ──" below, and NFA at the end. Token names are cleaned (links and @ stripped). The banned-word check (the bot's standing banned-word list, including "doxxed" and "zero minimum holding threshold", plus AI giveaways like delve / tapestry / game-changer) is run by the unit tests on every output and every source string.
+Mike's Dec 18 2026 post rule: a plain-English summary a 13-year-old can follow at the top, in Mike's voice, with 3+ emojis and a clear verdict badge (🔴 / 🟡 / 🟢). Then "── Technical Details (GoPlus Security + DexScreener) ──" below, and NFA at the end. Token names are cleaned (links and @ stripped). The banned-word check (the bot's standing banned-word list, including "publicly named" and "zero minimum holding threshold", plus AI giveaways like delve / tapestry / game-changer) is run by the unit tests on every output and every source string.
 
 ## Telegram bot integration
 

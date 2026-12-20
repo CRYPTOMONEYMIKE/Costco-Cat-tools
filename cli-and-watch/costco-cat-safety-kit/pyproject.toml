@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "costco-cat-safety-kit"
+version = "1.0.0"
+description = "Offline crypto safety checks for links, meeting invites, wallet addresses, EVM calldata and leaked secrets."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Costco Cat" }]
+keywords = ["crypto", "security", "phishing", "wallet", "solana", "evm", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://costcocat.com"
+Repository = "https://github.com/CRYPTOMONEYMIKE/Costco-Cat-tools"
+
+[project.scripts]
+ccat-safety = "ccat_safety.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ccat_safety*"]
+
+[tool.setuptools.package-data]
+ccat_safety = ["data/*"]

@@ -23,7 +23,7 @@ Supporting live pages (non-blog): `/nft-collection`, Token Hub, Holder Rewards, 
 
 ### Live posts by cluster
 
-- **C1 Costco Cat basics and brand:** What Is Costco Cat ($CCAT)? Solana Meme Coin Explained; What Is a CCAT Meme Coin? Meet Costco Cat ($CCAT); Solana Cat Meme Coins: Meet Costco Cat ($CCAT); Is There a Costco Meme Coin? Meet Costco Cat ($CCAT); Join the Costco Cat ($CCAT) Community on X and Telegram; Meme Coin Trust Checks: Costco Cat ($CCAT); What Is EmberCurve? How Costco Cat ($CCAT) Launched; Costco Cat ($CCAT) Transparency Report: On-Chain Checks; Meet the Doxxed Dev Behind Costco Cat ($CCAT); Publicly Named Dev Meaning in Crypto | Costco Cat ($CCAT); Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)
+- **C1 Costco Cat basics and brand:** What Is Costco Cat ($CCAT)? Solana Meme Coin Explained; What Is a CCAT Meme Coin? Meet Costco Cat ($CCAT); Solana Cat Meme Coins: Meet Costco Cat ($CCAT); Is There a Costco Meme Coin? Meet Costco Cat ($CCAT); Join the Costco Cat ($CCAT) Community on X and Telegram; Meme Coin Trust Checks: Costco Cat ($CCAT); What Is EmberCurve? How Costco Cat ($CCAT) Launched; Costco Cat ($CCAT) Transparency Report: On-Chain Checks; Meet the Publicly Named Dev Behind Costco Cat ($CCAT); Publicly Named Dev Meaning in Crypto | Costco Cat ($CCAT); Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)
 - **C2 Buying, selling and swaps:** How to Buy Costco Cat ($CCAT) on Solana: Step by Step; How to Add a Token in Phantom: Costco Cat ($CCAT); What Is Slippage on Solana? Costco Cat ($CCAT) Guide
 - **C3 Scam and wallet safety:** Stay Safe: Costco Cat ($CCAT) Scam and Wallet Safety Guide; Solana Wallet Safety for Costco Cat ($CCAT) Holders; How to Recognize Official Costco Cat ($CCAT) Links; Which CCAT Is Costco Cat ($CCAT)? Verify the Contract
 - **C4 Token due diligence and rug-pull signals:** How to Spot a Rug Pull on Solana | Costco Cat ($CCAT); Mint and Freeze Authority: How to Check Costco Cat ($CCAT)
@@ -368,7 +368,7 @@ Lowest search-demand Nov 11 items, suggested to move to the very end if Mike wan
 
 6. **Anchor text:** use the target's focus keyword or its title, not "click here". Keep 3 to 6 internal links per post.
 
-7. **Do not link** the two live posts whose slugs contain the banned brand word (`what-does-doxxed-dev-mean-in-crypto`, `meet-the-doxxed-dev-behind-costco-cat`) from new drafts: the brand checker rejects that string anywhere in a draft, URL included. If Mike wants those linked, the check needs an allowlist for those two URLs.
+7. **Do not link** the two live posts whose slugs contain the banned brand word (`what-does-publicly-named-dev-mean-in-crypto`, `meet-the-publicly-named-dev-behind-costco-cat`) from new drafts: the brand checker rejects that string anywhere in a draft, URL included. If Mike wants those linked, the check needs an allowlist for those two URLs.
 
 ## 5. Proposed reciprocal links from live pillars to batch 3 spokes (live edits, NOT applied, needs Mike)
 

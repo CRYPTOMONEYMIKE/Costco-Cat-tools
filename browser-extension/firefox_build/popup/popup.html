@@ -11,7 +11,7 @@
     <img src="../icons/icon48.png" alt="Costco Cat" class="logo">
     <div>
       <h1>Costco Cat Safety Check</h1>
-      <p class="tag">Read-only scam domain checker 🐱🛡️</p>
+      <p class="tag">Read-only scam domain + paste checker 🐱🛡️</p>
     </div>
   </header>
 
@@ -32,6 +32,25 @@
       <div id="manual-domain" class="domain"></div>
       <div class="verdict-row"><span id="manual-badge" class="pill">…</span></div>
       <p id="manual-reason" class="reason"></p>
+    </div>
+  </section>
+
+  <section class="card paste" id="paste-section">
+    <label class="label" for="paste-input">📋 Paste to Check (runs on your device only)</label>
+    <p class="small">Paste a link or meeting invite, a wallet address, two addresses with "vs" between them, EVM transaction data (0x…), or a raw Solana transaction. Nothing is sent anywhere.</p>
+    <textarea id="paste-input" rows="3" placeholder="Paste here…" spellcheck="false" autocomplete="off"></textarea>
+    <div class="paste-actions">
+      <button type="button" id="paste-check">Check paste</button>
+      <button type="button" id="paste-clear" class="secondary">Clear</button>
+    </div>
+    <div id="paste-result" class="manual hidden" aria-live="polite">
+      <div class="verdict-row"><span id="paste-badge" class="pill">…</span> <span id="paste-title" class="paste-title"></span></div>
+      <p id="paste-plain" class="reason"></p>
+      <ul id="paste-items" class="paste-items"></ul>
+      <details id="paste-details-box" class="paste-details hidden">
+        <summary>Technical details</summary>
+        <ul id="paste-details"></ul>
+      </details>
     </div>
   </section>
 

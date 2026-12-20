@@ -30,6 +30,59 @@ class FetchError(Exception):
         self.status = status
 
 
+
+def _ip_literal_kind(host):
+    """Classify host as ('none', None), ('canonical', ip), or ('noncanonical', ip|None).
+    Catches 0x7f000001, 2130706433, 127.1, 0177.0.0.1, 0x7f.1, zoned IPv6, etc."""
+    h = (host or "").strip().lower()
+    if h.startswith("[") and h.endswith("]"):
+        h = h[1:-1]
+    if not h:
+        return ("none", None)
+    try:
+        ip = ipaddress.ip_address(h)
+        if ip.version == 4 and str(ip) != h:
+            return ("noncanonical", ip)
+        return ("canonical", ip)
+    except ValueError:
+        pass
+    cand = h.split("%", 1)[0]
+    if ":" in cand:
+        return ("noncanonical", None)
+    try:
+        packed = socket.inet_aton(cand)
+        return ("noncanonical", ipaddress.IPv4Address(packed))
+    except (OSError, UnicodeEncodeError):
+        pass
+    if all(c in "0123456789abcdefx." for c in cand) and any(c.isdigit() for c in cand):
+        try:
+            infos = socket.getaddrinfo(cand, None, socket.AF_INET, socket.SOCK_STREAM, 0, socket.AI_NUMERICHOST)
+            if infos:
+                return ("noncanonical", ipaddress.IPv4Address(infos[0][4][0]))
+        except (socket.gaierror, OSError, UnicodeError):
+            pass
+        if cand.replace(".", "").isdigit() or cand.startswith("0x"):
+            return ("noncanonical", None)
+    return ("none", None)
+
+
+def _embedded_v4(ip):
+    if ip.version != 6:
+        return None
+    if getattr(ip, "ipv4_mapped", None) is not None:
+        return ip.ipv4_mapped
+    if getattr(ip, "sixtofour", None) is not None:
+        return ip.sixtofour
+    if getattr(ip, "teredo", None) is not None:
+        return ip.teredo[1]
+    b = ip.packed
+    if b[:12] == b"\x00\x64\xff\x9b" + b"\x00" * 8:
+        return ipaddress.IPv4Address(b[12:])
+    if b[:12] == b"\x00" * 12 and b[12:] != b"\x00" * 4:
+        return ipaddress.IPv4Address(b[12:])
+    return None
+
+
 def check_url(url):
     """Raise FetchError('blocked_url') unless url is a public https URL."""
     try:
@@ -41,15 +94,16 @@ def check_url(url):
         raise FetchError("blocked_url", "The data source URL isn't an allowed public https API.")
     if host == "localhost" or host.endswith((".localhost", ".local", ".internal", ".lan", ".home.arpa")):
         raise FetchError("blocked_url", "The data source URL isn't an allowed public https API.")
-    try:
-        ip = ipaddress.ip_address(host.strip("[]"))
-    except ValueError:
-        ip = None
-    if ip is not None:
-        if getattr(ip, "ipv4_mapped", None) is not None:
-            ip = ip.ipv4_mapped
+    kind, ip = _ip_literal_kind(host)
+    if kind == "noncanonical":
+        raise FetchError("blocked_url", "The data source URL isn't an allowed public https API.")
+    if kind == "canonical" and ip is not None:
+        inner = _embedded_v4(ip)
+        if inner is not None:
+            ip = inner
         if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
-                or ip.is_multicast or ip.is_unspecified):
+                or ip.is_multicast or ip.is_unspecified
+                or not ip.is_global):  # K2 [M-2]: blocks RFC 6598 CGNAT 100.64.0.0/10 and other non-global ranges
             raise FetchError("blocked_url", "The data source URL isn't an allowed public https API.")
 
 

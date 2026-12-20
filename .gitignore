@@ -38,6 +38,9 @@ node_modules/
 
 # Build output and media
 *.zip
+# ...except the reviewed store upload packages for the browser extension
+!/browser-extension/costco_cat_safety_chrome_v1.1.0.zip
+!/browser-extension/costco_cat_safety_firefox_v1.1.0.zip
 *.tar.gz
 dist/
 build/

@@ -23,7 +23,7 @@ Local source files remain in `/workspace/wix/extra_posts_2026-11-10/`.
 | Proposed live URL | https://www.costcocat.com/post/how-to-check-liquidity-solana-costco-cat (currently 404) |
 | Cover | 9d1798_19910a3fb3484c078bf6d13975accb01~mv2.jpg |
 
-Brand checklist: Costco Cat ($CCAT) wording; not affiliated with Costco Wholesale near the top and at the end; Warehouse only; no Costco logos; no price predictions or gains talk; no "doxxed" or "KYC"; no em dashes; full CA in the body; Telegram https://t.me/costcopussycat; official site costcocat.com; NFA at the end. Internal links verified HTTP 200: Rug Pull, Which CCAT, How to Buy, Chart and Token Stats, Wallet Safety.
+Brand checklist: Costco Cat ($CCAT) wording; not affiliated with Costco Wholesale near the top and at the end; Warehouse only; no Costco logos; no price predictions or gains talk; no "publicly named" or "KYC"; no em dashes; full CA in the body; Telegram https://t.me/costcopussycat; official site costcocat.com; NFA at the end. Internal links verified HTTP 200: Rug Pull, Which CCAT, How to Buy, Chart and Token Stats, Wallet Safety.
 
 ## Draft 2: Slippage
 

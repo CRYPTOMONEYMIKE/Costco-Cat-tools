@@ -2351,7 +2351,8 @@ def drain_reply(arg=""):
 
 # ---------------- Phase 12A (/admincheck, /scamcheck, /sendcheck) + Phase 12B (/sweeper, /approvals) ----------------
 PHASE12_CMDS = ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals")
-PHASE12_TEXT_MAX = 4000    # /scamcheck + /admincheck pasted DMs
+PHASE12_TEXT_MAX = 4000    # /scamcheck + /admincheck soft display cap
+PHASE12_TEXT_SCAN_MAX = 20000  # hard scan cap so padded payloads past 4,000 chars are still caught
 PHASE12_ADDR_MAX = 400     # /sendcheck, /sweeper, /approvals
 _PHASE12_ADMIN_CACHE = {"at": 0.0, "roster": None}
 _PHASE12_ADMIN_TTL = 600
@@ -2378,7 +2379,8 @@ def phase12_secret_pasted(cmd, arg):
 
 
 def phase12_bound_arg(cmd, arg):
-    """Bound Phase 12 arguments (/scamcheck + /admincheck 4,000 chars; address commands 400 chars).
+    """Bound Phase 12 arguments (/scamcheck + /admincheck 4,001 chars via head+tail so padded lures
+    past 4,000 chars are caught AND truncation is flagged; address commands 400 chars).
     A pasted secret is NEVER truncated: it is passed through as '/<cmd> <secret>' so the Stop! guard
     answers with zero echo."""
     arg = arg or ""
@@ -2387,6 +2389,9 @@ def phase12_bound_arg(cmd, arg):
         return arg
     if phase12_secret_pasted(cmd, arg):
         return "/" + cmd + " " + arg
+    if cmd in ("admincheck", "scamcheck"):
+        half = limit // 2
+        return arg[:half] + "\n" + arg[-half:]  # 4,001 chars: preserves head + tail & signals > 4,000
     return arg[:limit + 1]
 
 
@@ -2439,12 +2444,14 @@ def _phase12_too_long(cmd):
 
 def _phase12_dispatch(cmd, arg, real_admins=None):
     body, prefixed = _phase12_body(cmd, arg)
-    limit = PHASE12_TEXT_MAX if cmd in ("admincheck", "scamcheck") else PHASE12_ADDR_MAX
+    limit = PHASE12_TEXT_SCAN_MAX if cmd in ("admincheck", "scamcheck") else PHASE12_ADDR_MAX
     if len(body) > limit:
         if phase12_secret_pasted(cmd, body):
             body = body  # keep whole so the package Stop! guard runs
         elif cmd in ("admincheck", "scamcheck"):
-            body = body[:PHASE12_TEXT_MAX]   # package truncates with a note at 4,000 chars
+            # Keep full body for phase12a to handle head+tail scanning and explicit truncation warning
+            # (never silently slice at 4,000 chars and allow a false-clean 0/100 verdict).
+            body = body
         else:
             return _phase12_too_long(cmd)
     text = "/" + cmd + (" " + body if body else "")
@@ -2515,6 +2522,62 @@ def phase12_dm_text(text):
     return t
 
 
+# ---------------- Phase 13A (/nftcheck — Solana Spam/Drainer NFT & cNFT Link/Metadata Checker) ----------------
+PHASE13A_CMDS = ("nftcheck",)
+PHASE13A_ADDR_MAX = 400
+
+
+def phase13a_secret_pasted(cmd, arg):
+    """True if the argument after /nftcheck looks like a seed phrase / private key / keypair."""
+    arg = arg or ""
+    if not arg.strip():
+        return False
+    text = "/" + cmd + " " + arg
+    try:
+        from phase13a.safety import looks_like_secret as _p13_secret
+        if _p13_secret(text, context=cmd):
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def phase13a_bound_arg(cmd, arg):
+    """Bound Phase 13A arguments (/nftcheck 400 chars). Pasted secrets are NEVER truncated before Stop!"""
+    arg = arg or ""
+    if len(arg) <= PHASE13A_ADDR_MAX:
+        return arg
+    if phase13a_secret_pasted(cmd, arg):
+        return "/" + cmd + " " + arg
+    return arg[:PHASE13A_ADDR_MAX + 1]
+
+
+def nftcheck_reply(arg="", client=None, url_checker=None):
+    """Phase 13A: /nftcheck <public Solana wallet or NFT mint> — Spam/Drainer NFT & cNFT Link Checker."""
+    try:
+        a = (arg or "").strip()
+        if a.lower().startswith("/nftcheck "):
+            body = a[len("/nftcheck"):].strip()
+        elif a.lower() == "/nftcheck":
+            body = ""
+        else:
+            body = a
+        if len(body) > PHASE13A_ADDR_MAX:
+            if not phase13a_secret_pasted("nftcheck", body):
+                return (
+                    "🟡 That is too long for /nftcheck. 🔎\n\n"
+                    "💡 Send just the PUBLIC Solana wallet or NFT mint address: "
+                    "/nftcheck <public Solana wallet or NFT mint>\n\n"
+                    "Read-only safety check. Not financial advice (NFA). Not affiliated with Costco Wholesale. 🛡️🐈"
+                )
+        from phase13a import nftcheck_reply as _f
+        text = "/nftcheck" + (" " + body if body else "")
+        out = _f(text, client=client, url_checker=url_checker)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /nftcheck right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /nftcheck right now. Please try again in a minute."
+
+
 def sandwich_reply(arg):
     import phase8c_tools
     return phase8c_tools.sandwich_reply(arg)
@@ -2555,3 +2618,285 @@ def report_full(arg, resolver=None):
 def report_reply(arg, resolver=None):
     import deep_report
     return deep_report.report_reply(arg, resolver)
+
+
+# ---------------- Phase 13B (/meet — Meeting & Invite Link Checker) ----------------
+PHASE13B_CMDS = ("meet",)
+PHASE13B_TEXT_MAX = 4000
+
+
+def phase13b_secret_pasted(cmd, arg):
+    """True if the argument after /meet looks like a seed phrase / private key / keypair."""
+    arg = arg or ""
+    if not arg.strip():
+        return False
+    text = "/" + cmd + " " + arg
+    try:
+        from phase13b_meet.safety import looks_like_secret as _p13b_secret
+        return bool(_p13b_secret(text))
+    except Exception:
+        return False
+
+
+def phase13b_bound_arg(cmd, arg):
+    """Bound Phase 13B arguments (/meet 4,000 chars). Pasted secrets are NEVER truncated before Stop!"""
+    arg = arg or ""
+    if len(arg) <= PHASE13B_TEXT_MAX:
+        return arg
+    if phase13b_secret_pasted(cmd, arg):
+        return "/" + cmd + " " + arg
+    return arg[:PHASE13B_TEXT_MAX + 1]
+
+
+def meet_reply(arg="", rdap=True, rdap_fetcher=None, now=None):
+    """Phase 13B: /meet <link or meeting invite text> — Fake Zoom/Teams/Meet/Calendly Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/meet "):
+        body = a[len("/meet"):].strip()
+    elif a.lower() == "/meet":
+        body = ""
+    else:
+        body = a
+    try:
+        from phase13b_meet import meet_reply as _f
+        out = _f(body, rdap=rdap, rdap_fetcher=rdap_fetcher, now=now)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /meet right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /meet right now. Please try again in a minute."
+# ---------------- Phase 13C (/repocheck & /locks — GitHub/npm/PyPI/MCP & Solana Token Locks) ----------------
+PHASE13C_CMDS = ("repocheck", "locks")
+PHASE13C_MAX = {"repocheck": 4000, "locks": 400}
+
+
+def phase13c_secret_pasted(cmd, arg):
+    """True if the argument after /repocheck or /locks looks like a seed phrase / private key / token."""
+    arg = arg or ""
+    if not arg.strip():
+        return False
+    text = "/" + cmd + " " + arg
+    try:
+        from phase13c.safety import looks_like_secret as _p13c_secret
+        return bool(_p13c_secret(text))
+    except Exception:
+        return False
+
+
+def phase13c_bound_arg(cmd, arg):
+    """Bound Phase 13C arguments (/repocheck 4,000 chars, /locks 400 chars). Pasted secrets are NEVER truncated before Stop!"""
+    arg = arg or ""
+    cap = PHASE13C_MAX.get(cmd, 400)
+    if len(arg) <= cap:
+        return arg
+    if phase13c_secret_pasted(cmd, arg):
+        return "/" + cmd + " " + arg
+    return arg[:cap + 1]
+
+
+def repocheck_reply(arg="", now_dt=None):
+    """Phase 13C: /repocheck <github/npm/pypi/mcp> — Repo, Package & MCP Safety Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/repocheck "):
+        body = a[len("/repocheck"):].strip()
+    elif a.lower() == "/repocheck":
+        body = ""
+    else:
+        body = a
+    try:
+        from phase13c import check_repo_or_package as _check, format_repocheck_reply as _fmt
+        res = _check(body, now_dt=now_dt) if now_dt is not None else _check(body)
+        out = _fmt(res)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /repocheck right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /repocheck right now. Please try again in a minute."
+
+
+def locks_reply(arg="", now_ts=None, check_streamflow_rpc=True):
+    """Phase 13C: /locks <Solana CA> — Solana Token Locks & Unlock Dates Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/locks "):
+        body = a[len("/locks"):].strip()
+    elif a.lower() == "/locks":
+        body = ""
+    else:
+        body = a
+    if len(body) > PHASE13C_MAX["locks"]:
+        if not phase13c_secret_pasted("locks", body):
+            return (
+                "🟡 That is too long for /locks. 🔒\n\n"
+                "💡 Send just the PUBLIC Solana token mint (contract address): "
+                "/locks <Solana CA>\n\n"
+                "Read-only safety check. Not financial advice (NFA). Not affiliated with Costco Wholesale. 🛡️🐈"
+            )
+    try:
+        from phase13c import check_solana_locks as _check, format_locks_reply as _fmt
+        res = _check(body, now_ts=now_ts, check_streamflow_rpc=check_streamflow_rpc)
+        out = _fmt(res)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /locks right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /locks right now. Please try again in a minute."
+
+
+# ---------------- Phase 14A (/hlwallet, /copytrap, /polycheck — Trader Safety & Research) ----------------
+PHASE14A_CMDS = ("hlwallet", "copytrap", "polycheck")
+PHASE14A_MAX = {"hlwallet": 400, "copytrap": 400, "polycheck": 2000}
+
+
+def phase14a_secret_pasted(cmd, arg):
+    """True if the argument after /hlwallet, /copytrap, or /polycheck looks like a seed phrase / private key / token."""
+    arg = arg or ""
+    if not arg.strip():
+        return False
+    text = "/" + cmd + " " + arg
+    try:
+        from phase14a.safety import detect_secret_paste as _p14a_secret
+        return bool(_p14a_secret(text, allow_hex64_in_url=(cmd == "polycheck")))
+    except Exception:
+        return False
+
+
+def phase14a_bound_arg(cmd, arg):
+    """Bound Phase 14A arguments (/hlwallet 400, /copytrap 400, /polycheck 2,000). Pasted secrets are NEVER truncated before Stop!"""
+    arg = arg or ""
+    cap = PHASE14A_MAX.get(cmd, 400)
+    if len(arg) <= cap:
+        return arg
+    if phase14a_secret_pasted(cmd, arg):
+        return "/" + cmd + " " + arg
+    return arg[:cap + 1]
+
+
+def hlwallet_reply(arg="", fetcher=None):
+    """Phase 14A: /hlwallet <0x address> — Hyperliquid Wallet & Whale Position Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/hlwallet "):
+        body = a[len("/hlwallet"):].strip()
+    elif a.lower() == "/hlwallet":
+        body = ""
+    else:
+        body = a
+    if len(body) > PHASE14A_MAX["hlwallet"]:
+        if not phase14a_secret_pasted("hlwallet", body):
+            return (
+                "🟡 That is too long for /hlwallet. 🐋\n\n"
+                "💡 Send just a PUBLIC 0x EVM wallet address: /hlwallet <0x address>\n\n"
+                "Read-only safety check. Not financial advice (NFA). Not affiliated with Costco Wholesale. 🛡️🐈"
+            )
+    try:
+        from phase14a import check_hlwallet as _check
+        res = _check(body, fetcher=fetcher)
+        out = res.get("text") if isinstance(res, dict) else str(res or "")
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /hlwallet right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /hlwallet right now. Please try again in a minute."
+
+
+def copytrap_reply(arg="", rpc_fetcher=None, dex_fetcher=None):
+    """Phase 14A: /copytrap <wallet> [token_CA] — Solana Copy-Trader Trap Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/copytrap "):
+        body = a[len("/copytrap"):].strip()
+    elif a.lower() == "/copytrap":
+        body = ""
+    else:
+        body = a
+    if len(body) > PHASE14A_MAX["copytrap"]:
+        if not phase14a_secret_pasted("copytrap", body):
+            return (
+                "🟡 That is too long for /copytrap. 🪤\n\n"
+                "💡 Send just a PUBLIC Solana wallet address (and optional token CA): /copytrap <wallet>\n\n"
+                "Read-only safety check. Not financial advice (NFA). Not affiliated with Costco Wholesale. 🛡️🐈"
+            )
+    try:
+        from phase14a import check_copytrap as _check
+        res = _check(body, rpc_fetcher=rpc_fetcher, dex_fetcher=dex_fetcher)
+        out = res.get("text") if isinstance(res, dict) else str(res or "")
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /copytrap right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /copytrap right now. Please try again in a minute."
+
+
+def polycheck_reply(arg="", fetcher=None, now_ts=None):
+    """Phase 14A: /polycheck <0x address or market/slug> — Polymarket Market & Fresh-Wallet Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/polycheck "):
+        body = a[len("/polycheck"):].strip()
+    elif a.lower() == "/polycheck":
+        body = ""
+    else:
+        body = a
+    try:
+        from phase14a import check_polycheck as _check
+        res = _check(body, fetcher=fetcher, now_ts=now_ts)
+        out = res.get("text") if isinstance(res, dict) else str(res or "")
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /polycheck right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /polycheck right now. Please try again in a minute."
+
+
+# ---------------- Phase 15 (/airdrop & /bridge — Airdrop/EIP-712 Trap & Canonical Bridge/Token Verifier) ----------------
+PHASE15_CMDS = ("airdrop", "bridge")
+PHASE15_MAX = {"airdrop": 6000, "bridge": 1500}
+
+
+def phase15_secret_pasted(cmd, arg):
+    """True if the argument after /airdrop or /bridge looks like a seed phrase / private key / token."""
+    arg = arg or ""
+    if not arg.strip():
+        return False
+    text = "/" + cmd + " " + arg
+    try:
+        from phase15.safety import detect_secret_paste as _p15_secret
+        return bool(_p15_secret(text, allow_eip712_hashes=(cmd == "airdrop")))
+    except Exception:
+        return False
+
+
+def phase15_bound_arg(cmd, arg):
+    """Bound Phase 15 arguments (/airdrop 6,000, /bridge 1,500). Pasted secrets are NEVER truncated before Stop!"""
+    arg = arg or ""
+    cap = PHASE15_MAX.get(cmd, 1500)
+    if len(arg) <= cap:
+        return arg
+    if phase15_secret_pasted(cmd, arg):
+        return arg
+    # Preserve head+tail for /airdrop so phase15/airdrop.py never silently truncates to a false-clean verdict
+    if cmd == "airdrop":
+        half = cap // 2
+        return arg[:half] + "\n...\n" + arg[-half:] + " "
+    return arg[:cap + 1]
+
+
+def airdrop_reply(arg="", offline=False, fetcher=None, now_dt=None):
+    """Phase 15: /airdrop <url, claim text, or EIP-712 JSON> — Airdrop & EIP-712 Drain Trap Checker."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/airdrop "):
+        body = a[len("/airdrop"):].strip()
+    elif a.lower() == "/airdrop":
+        body = ""
+    else:
+        body = a
+    try:
+        from phase15 import check_airdrop as _check, format_airdrop_reply as _fmt
+        res = _check(body, offline=offline, fetcher=fetcher, now_dt=now_dt)
+        out = _fmt(res)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /airdrop right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /airdrop right now. Please try again in a minute."
+
+
+def bridge_reply(arg="", offline=False, fetcher=None):
+    """Phase 15: /bridge <url, token CA, or ticker> — Canonical Bridge & Wrapped/Stablecoin Verifier."""
+    a = (arg or "").strip()
+    if a.lower().startswith("/bridge "):
+        body = a[len("/bridge"):].strip()
+    elif a.lower() == "/bridge":
+        body = ""
+    else:
+        body = a
+    try:
+        from phase15 import check_bridge as _check, format_bridge_reply as _fmt
+        res = _check(body, offline=offline, fetcher=fetcher)
+        out = _fmt(res)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /bridge right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /bridge right now. Please try again in a minute."

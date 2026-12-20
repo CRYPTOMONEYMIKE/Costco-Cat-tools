@@ -27,3 +27,17 @@ button:hover { filter:brightness(.95); }
 .links a:hover { text-decoration:underline; }
 .foot { padding:4px 14px 12px; font-size:11px; color:var(--muted); }
 .k-safe { color:var(--safe); } .k-warn { color:var(--warn); } .k-scam { color:var(--scam); } .k-nl { color:var(--nl); }
+
+/* v1.1.0 Paste to Check */
+textarea { width:100%; margin-top:6px; padding:7px 9px; border:1px solid #d6c9bb; border-radius:8px; font:12px/1.35 ui-monospace,Menlo,Consolas,monospace; resize:vertical; }
+.paste-actions { display:flex; gap:6px; margin-top:6px; }
+button.secondary { background:#e9dfd3; color:var(--ink); }
+.paste-title { font-weight:700; font-size:12px; margin-left:4px; }
+.pill-stop { background:#7f1d1d; }
+.manual.verdict-stop { border-color:#7f1d1d; background:#fde8e8; }
+.manual.verdict-info { border-color:var(--nl); }
+.paste-items, .paste-details ul { margin:6px 0 0; padding-left:16px; }
+.paste-items li { margin-bottom:4px; }
+.paste-link { font-weight:700; word-break:break-all; font-size:12px; }
+.paste-details { margin-top:6px; font-size:11px; color:var(--muted); }
+.paste-details li { word-break:break-all; }

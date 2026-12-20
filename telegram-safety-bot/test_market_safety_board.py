@@ -138,7 +138,8 @@ def main():
         check(f"Kepler #2 package tests pass ({res.testsRun} tests)", res.wasSuccessful() and res.testsRun >= 47,
               f"failures={len(res.failures)} errors={len(res.errors)}")
     else:
-        check("Kepler #2 package tests folder present", False, k2dir)
+        # K2 [M-1]: optional external test folder is not bundled in the release zip; skip cleanly instead of failing.
+        print("SKIP  Kepler #2 package tests folder msb_k2_tests/ not present (optional, not bundled in release zip)")
 
     bcp, poolp, scp = pdas(PUMP_STD)
     std = lambda k: (acct(FEES.TOKEN_2022_PROGRAM, mint_bytes()) if k == PUMP_STD else
@@ -319,7 +320,7 @@ def main():
     # ---------- 10. group wiring: topic gating + dispatch ----------
     fsrc = open(os.path.join(HERE, "features.py"), encoding="utf-8").read()
     check("features topic-gating tuple includes pegs, funding, fees",
-          ('"pegs", "funding", "fees", "sandwich", "report", "wrapped") and _outside_scans' in fsrc or '"pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm") and _outside_scans' in fsrc or '"pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain") and _outside_scans' in fsrc or '"presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans' in fsrc))
+          ('"pegs", "funding", "fees", "sandwich", "report", "wrapped") and _outside_scans' in fsrc or '"pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm") and _outside_scans' in fsrc or '"pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain") and _outside_scans' in fsrc or '"presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans' in fsrc or '"presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck") and _outside_scans' in fsrc or '"presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet") and _outside_scans' in fsrc or '"presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck") and _outside_scans' in fsrc or '"hlwallet", "copytrap", "polycheck", "airdrop", "bridge") and _outside_scans' in fsrc))
     check("features arg truncation tuple includes pegs, funding, fees",
           '"pegs", "funding", "fees", "sandwich", "report", "wrapped"): arg = arg[:400]' in fsrc)
     sent = []

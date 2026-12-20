@@ -52,3 +52,17 @@ Build and test:
     python3 tools/build_store_packages.py
     python3 test_store_kit.py
     node tests/adversarial_v103.mjs <extracted zip dir>
+
+## v1.1.0 (Dec 20, 2026): meeting-brand protection + Paste to Check
+Pre-change backup: ../browser_extension_v110_backup_pre/ (full copy of browser_extension/ and this store kit before v1.1.0).
+- costco_cat_safety_chrome_v1.1.0.zip / costco_cat_safety_firefox_v1.1.0.zip are the current packages.
+- Meeting & invite lookalikes (Phase 13B meeting_brands.json) in lib/checker.js; rules only touch sites v1.0.3 left NOT LISTED.
+- Paste to Check: lib/paste_checker.js + lib/bip39_words.js, popup section; offline, secret guard first.
+- Kepler #2 optional v1.0.3 notes: stale v1.0.2 zips and archive_v1.0.1/ removed (kept in the backup);
+  tests/firefox_manifest_compat.test.mjs is now standalone (no ./helpers.mjs import).
+- v1.0.3 store zips are kept here unchanged for reference.
+
+    python3 tools/build_store_packages.py
+    python3 test_store_kit.py
+    node tests/adversarial_v110.mjs <extracted zip dir>
+    node --test tests/firefox_manifest_compat.test.mjs

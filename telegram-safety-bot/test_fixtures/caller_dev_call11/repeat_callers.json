@@ -1,0 +1,70 @@
+{
+ "Dev_Call11": [
+  {
+   "acct": "Dev_Call11",
+   "symp": "DV",
+   "sym": "DV",
+   "mint": "BQn2Wz514RzRoMSg32wAa8YZa4xDvNSzh127SmYYpump",
+   "claim_quote": "Sweet 22X pump from my call on $DV",
+   "claim_url": "https://x.com/Dev_Call11/status/2119432588448456839",
+   "claim_time_utc7": "Nov 8 7:11 AM",
+   "claim_created_at_utc": "2026-11-08T14:11:20.000Z",
+   "n_claim_posts": 4,
+   "claim_multiples": [
+    14.5,
+    22.0
+   ],
+   "fdv_at_post": 391273.76686908666,
+   "fdv_now": 8281,
+   "pct_since_post": -97.8835790433222,
+   "pct_below_pool_high_at_post": -0.08076935293525045,
+   "first_claim_url": "https://x.com/Dev_Call11/status/2119427523285254151",
+   "source": "GeckoTerminal 1-min OHLCV (price at post minute) + DexScreener (current)",
+   "checked_at": "2026-11-09 08:48 MST"
+  },
+  {
+   "acct": "Dev_Call11",
+   "symp": "MELT",
+   "sym": "MELT",
+   "mint": "5PmU19opZfFbRTVHzhFdUDp5Z4RdaMxVh2uHxqbGpump",
+   "claim_quote": "12.8X pump from my call on $MELT",
+   "claim_url": "https://x.com/Dev_Call11/status/2119447145178873947",
+   "claim_time_utc7": "Nov 8 8:09 AM",
+   "claim_created_at_utc": "2026-11-08T15:09:11.000Z",
+   "n_claim_posts": 4,
+   "claim_multiples": [
+    6.1,
+    12.8
+   ],
+   "fdv_at_post": 336058.59026757244,
+   "fdv_now": 3435,
+   "pct_since_post": -98.97785680846157,
+   "pct_below_pool_high_at_post": -6.829369939167551,
+   "first_claim_url": "https://x.com/Dev_Call11/status/2119426571949785399",
+   "source": "GeckoTerminal 1-min OHLCV (price at post minute) + DexScreener (current)",
+   "checked_at": "2026-11-09 08:48 MST"
+  },
+  {
+   "acct": "Dev_Call11",
+   "symp": "NORTHKOREA",
+   "sym": "NORTHKOREA",
+   "mint": "FHBRQSunWqddao9zKC6AC3q6H3mtFuCXapdbg6Bpump",
+   "claim_quote": "2X from my call on $NORTHKOREA",
+   "claim_url": "https://x.com/Dev_Call11/status/2119811761088164304",
+   "claim_time_utc7": "Nov 9 8:18 AM",
+   "claim_created_at_utc": "2026-11-09T15:18:02.000Z",
+   "n_claim_posts": 1,
+   "claim_multiples": [
+    2.0,
+    2.0
+   ],
+   "fdv_at_post": 1710.6820028021239,
+   "fdv_now": 1708,
+   "pct_since_post": -0.15677974034512543,
+   "pct_below_pool_high_at_post": -97.75311099017509,
+   "first_claim_url": "https://x.com/Dev_Call11/status/2119811761088164304",
+   "source": "GeckoTerminal 1-min OHLCV (price at post minute) + DexScreener (current)",
+   "checked_at": "2026-11-09 08:48 MST"
+  }
+ ]
+}

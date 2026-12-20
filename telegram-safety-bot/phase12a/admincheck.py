@@ -354,9 +354,14 @@ def analyze_admincheck(text, real_admins=None, url_checker=None):
     body = raw.strip()
     if body.lower().startswith("/admincheck"):
         body = body[len("/admincheck"):].strip()
+    # K2 Bundle 1 [H-1]: the secret check on the FULL raw input already ran above, before any slicing.
+    # Then keep head + tail of oversized input (mirrors scamcheck Fix #1) so front padding cannot
+    # push a phishing tail past a prefix-only cut.
     truncated = False
+    full_body = body
     if len(body) > MAX_INPUT_CHARS:
-        body = body[:MAX_INPUT_CHARS]
+        half = MAX_INPUT_CHARS // 2
+        body = body[:half - 1] + "\n" + body[-half:]
         truncated = True
     admins = normalize_admins(real_admins)
     res = {
@@ -417,7 +422,8 @@ def analyze_admincheck(text, real_admins=None, url_checker=None):
 
     msg_res = None
     if is_msg:
-        msg_res = _sc.analyze_scamcheck(body, url_checker=url_checker)
+        # Pass the FULL body so analyze_scamcheck applies its own head + tail truncation handling.
+        msg_res = _sc.analyze_scamcheck(full_body if truncated else body, url_checker=url_checker)
         res["message_score"] = msg_res.get("score")
         res["message_result"] = msg_res
 
@@ -431,6 +437,8 @@ def analyze_admincheck(text, real_admins=None, url_checker=None):
         level = max(level, f["level"])
     if msg_res is not None:
         level = max(level, {"low": 0, "caution": 1, "high": 2, "critical": 3}.get(msg_res.get("risk"), 0))
+    if truncated:
+        level = max(level, 1)  # never a false-clean verdict on input too long to check fully
     res["risk"] = ["low", "caution", "high", "critical"][level]
     res["reply"] = format_admincheck_report(body, res)
     return res
@@ -489,7 +497,8 @@ def format_admincheck_report(body, res):
         lines.append("✅ No impersonation tricks found in what you pasted. Still remember: real admins never DM first. 🐾")
     lines.append("")
     for f in res["findings"]:
-        lines.append(f"Checked ({f['source']}): {f['shown']}")
+        shown_short = f["shown"][:120] + ("…" if len(f["shown"]) > 120 else "")
+        lines.append(f"Checked ({f['source']}): {shown_short}")
         if f["flags"]:
             for fl in f["flags"]:
                 lines.append(f"  🚩 {fl}")
@@ -506,14 +515,16 @@ def format_admincheck_report(body, res):
                 lines.append(f"  🔗 {u['defanged']}" + (f" — {u['note']}" if u.get("note") else ""))
     if res.get("truncated"):
         lines.append("")
-        lines.append("✂️ The pasted text was longer than 4,000 characters, so only the first 4,000 were checked.")
+        lines.append("✂️ The pasted text was longer than 4,000 characters. I checked the first and last ~2,000 characters (the middle was skipped), so this cannot be called clean. Paste just the suspicious part (under 4,000 characters) for a complete check.")
     lines.append("")
     lines.append(GOLDEN_RULE)
     lines.append("")
     lines.append("—— Technical details ——")
     lines.append(f"Admins compared: {res['admins_compared']} (live admin list if provided, else configured roster)")
     for f in res["findings"]:
-        lines.append(f"Skeleton of '{f['shown']}': {mask_banned_words(f['skeleton']) or '(empty)'}")
+        shown_short = f["shown"][:80] + ("…" if len(f["shown"]) > 80 else "")
+        skel_short = (mask_banned_words(f["skeleton"]) or "(empty)")[:80]
+        lines.append(f"Skeleton of '{shown_short}': {skel_short}")
         for m in f["matches"]:
             lines.append(f"  match={m['match']} on admin {m['admin']} ({m['matched_on']})"
                          + (f", id {m['admin_id']}" if m["admin_id"] is not None else ""))
@@ -521,7 +532,11 @@ def format_admincheck_report(body, res):
             lines.append("  invisible code points: " + ", ".join(cp for cp, _ in f["invisible"]))
     lines.append("Method: strip zero-width/bidi chars → NFKC (fullwidth/math fonts) → confusable map (Cyrillic/Greek/leet) → skeleton compare + edit distance.")
     lines.append(NFA)
-    return "\n".join(lines)
+    out = "\n".join(lines)
+    if len(out) > 3900:
+        footer = "\n…(truncated)\n" + NFA
+        out = out[:3900 - len(footer)] + footer
+    return out
 
 
 def usage_admincheck():

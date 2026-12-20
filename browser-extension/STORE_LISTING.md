@@ -1,4 +1,4 @@
-# Costco Cat Safety Check (Read-Only) v1.0.3: Store Listing Copy
+# Costco Cat Safety Check (Read-Only) v1.1.0: Store Listing Copy
 
 Ready to paste into the Chrome Web Store Developer Dashboard and Firefox Add-ons (AMO) Developer Hub.
 Nothing here has been submitted. Mike reviews and submits.
@@ -105,5 +105,16 @@ Certifications (tick all three):
 - Chrome small promo tile (440x280) and marquee (1400x560) are optional and not included.
 
 ## 11. Upload files
-- Chrome Web Store: costco_cat_safety_chrome_v1.0.3.zip
-- Firefox AMO: costco_cat_safety_firefox_v1.0.3.zip
+- Chrome Web Store: costco_cat_safety_chrome_v1.1.0.zip
+- Firefox AMO: costco_cat_safety_firefox_v1.1.0.zip
+
+## What's new in v1.1.0 (Dec 20, 2026)
+- Meeting & invite link protection: fake Zoom, Microsoft Teams, Google Meet, Calendly, Webex, Riverside, Loom,
+  DocSend and LinkedIn "update" / invite sites show WARN (SCAM if they link to a program file). Official
+  zoom.us, teams.microsoft.com, meet.google.com and calendly.com show SAFE.
+- New "Paste to Check" box in the popup: paste a link, meeting invite, wallet address, EVM transaction data or a
+  raw Solana transaction and get a plain-English answer with technical details underneath. It runs on your device
+  only and makes no network requests.
+- If you paste something that looks like a seed phrase or private key, it shows
+  "STOP — never paste a seed phrase or private key anywhere!" and never repeats what you pasted.
+- Permissions are unchanged: tabs + activeTab only. No host permissions, no content scripts, no data collection.

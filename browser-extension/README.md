@@ -1,8 +1,8 @@
-# Costco Cat Safety Check (Read-Only) browser extension v1.0.3 🐱🔍
+# Costco Cat Safety Check (Read-Only) browser extension v1.1.0 🐱🔍
 
 Checks the site in your current tab against a local list of known crypto scam and phishing domains. Read-only: it never reads or changes page content and never touches wallets. 🛡️✅🚫
 
-- `chrome_build/`: Chrome (Manifest V3) source, the v1.0.3 source of truth.
+- `chrome_build/`: Chrome (Manifest V3) source, the v1.1.0 source of truth.
 - `firefox_build/`: Firefox (MV3) build, with the classic-script background bundle.
 - `extension_tests/`, `tests/`: unit and harness tests.
 - `tools/`: store package builder, screenshot/preview renderers, phishing index builder.

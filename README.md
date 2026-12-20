@@ -29,10 +29,12 @@ Here's the simple version:
 
 | Folder | What it is |
 |---|---|
-| [`telegram-safety-bot/`](telegram-safety-bot/) | Telegram safety bot source as wired live through Phase 12B, plus all 19 test suites |
-| [`browser-extension/`](browser-extension/) | Costco Cat Safety Check v1.0.3 read-only extension for Chrome and Firefox, tests, store listing and privacy policy |
+| [`telegram-safety-bot/`](telegram-safety-bot/) | Telegram safety bot source as wired live through Phase 15.1 (`/airdrop`, `/bridge` and earlier), plus all 23 test suites |
+| [`browser-extension/`](browser-extension/) | Costco Cat Safety Check v1.1.0 read-only extension for Chrome and Firefox, tests, store listing and privacy policy |
 | [`website-and-seo/`](website-and-seo/) | Safety Lab, Escape Room, Telegram Mini App wrapper, tool guide pages, Wix page drafts, SEO guides and blog drafts for costcocat.com |
 | [`tools-and-research/`](tools-and-research/) | Build tracker, social tool discovery, deep research on next tools, standalone tool packages, review notes |
+| [`web-safety-hub/`](web-safety-hub/) | Costco Cat Web Safety Hub v1.0.2: offline, single-file, embeddable 5-tab safety toolkit for costcocat.com |
+| [`cli-and-watch/`](cli-and-watch/) | Safety Kit CLI (`costco-cat-safety-kit`) and Hijacked Front-End Watch (`frontend_watch`) |
 | [`education-and-guides/`](education-and-guides/) | 54 Crypto Class lessons (markdown), holiday lessons, voiceover scripts, Safety Quiz bank, community kit |
 
 ### Features
@@ -46,7 +48,8 @@ Here's the simple version:
 - Before-you-sign and after-drain (Phase 11B/11C, wired in): `/presign` unsigned-transaction decoder and `/drain` wallet drain tracer
 - Admin, DM and send checks (Phase 12A, wired in): `/admincheck` admin impersonator check, `/scamcheck` pasted DM/email/post scam scoring, `/sendcheck` destination check before you send
 - EVM wallet checks (Phase 12B, wired in): `/sweeper` EIP-7702 sweeper/delegation check and `/approvals` token approval check
-- Tests: 19 suites, 1,670/1,670 checks passing on the verified Phase 12 release
+- Phase 13 to 15 (wired in): `/nftcheck`, `/meet`, `/repocheck`, `/locks`, `/hlwallet`, `/copytrap`, `/polycheck`, `/airdrop` fake-airdrop and EIP-712 drain checker, `/bridge` canonical bridge and wrapped-token verifier
+- Tests: 23 suites, 2,052/2,052 checks passing (Phase 15.1 release)
 
 **Browser extension (v1.0.3)**
 - Manifest V3, Chrome and Firefox builds

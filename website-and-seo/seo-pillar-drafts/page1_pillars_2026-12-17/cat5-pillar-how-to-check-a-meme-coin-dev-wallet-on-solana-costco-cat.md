@@ -74,11 +74,11 @@ Combine the dev wallet with authorities, liquidity and holders. See [Mint and Fr
 
 ## Publicly named dev vs anonymous dev
 
-A dev wallet shows on-chain behavior, but not who is behind it. A publicly named developer adds accountability off-chain, because holders know who built the project. See [What Does a Publicly Named Dev Mean in Crypto?](https://www.costcocat.com/post/what-does-doxxed-dev-mean-in-crypto). A public name is still not a guarantee, so run the on-chain checks either way.
+A dev wallet shows on-chain behavior, but not who is behind it. A publicly named developer adds accountability off-chain, because holders know who built the project. See [What Does a Publicly Named Dev Mean in Crypto?](https://www.costcocat.com/post/what-does-publicly-named-dev-mean-in-crypto). A public name is still not a guarantee, so run the on-chain checks either way.
 
 ## How this ties to Costco Cat ($CCAT)
 
-The official Costco Cat ($CCAT) contract is **EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH**. Costco Cat ($CCAT) has a publicly named lead developer, explained in [Meet the Doxxed Dev Behind Costco Cat ($CCAT)](https://www.costcocat.com/post/meet-the-doxxed-dev-behind-costco-cat), and publishes on-chain details in the [Costco Cat ($CCAT) Transparency Report: On-Chain Checks](https://www.costcocat.com/post/costco-cat-transparency-report-on-chain). You can use the steps above on the official contract yourself.
+The official Costco Cat ($CCAT) contract is **EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH**. Costco Cat ($CCAT) has a publicly named lead developer, explained in [Meet the Publicly Named Dev Behind Costco Cat ($CCAT)](https://www.costcocat.com/post/meet-the-publicly-named-dev-behind-costco-cat), and publishes on-chain details in the [Costco Cat ($CCAT) Transparency Report: On-Chain Checks](https://www.costcocat.com/post/costco-cat-transparency-report-on-chain). You can use the steps above on the official contract yourself.
 
 Official Costco Cat ($CCAT) updates are posted on costcocat.com and in the [Costco Cat ($CCAT) Telegram](https://t.me/costcopussycat).
 

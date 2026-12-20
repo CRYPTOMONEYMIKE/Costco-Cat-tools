@@ -39,7 +39,7 @@
 /post/what-are-meme-coin-creator-rewards-costco-cat
 /post/how-to-switch-to-solana-in-your-wallet-costco-cat
 /post/reflection-tokens-vs-tax-rewards-costco-cat
-/post/meet-the-doxxed-dev-behind-costco-cat
+/post/meet-the-publicly-named-dev-behind-costco-cat
 /post/how-to-avoid-clipboard-address-scams-costco-cat
 /post/costco-cat-transparency-report-on-chain
 /post/rewards-paid-in-another-token-costco-cat
@@ -71,7 +71,7 @@
 /post/how-to-avoid-unlimited-token-approvals-costco-cat
 /post/which-ccat-is-costco-cat-verify-contract
 /post/how-to-avoid-signing-unexpected-prompts-costco-cat
-/post/what-does-doxxed-dev-mean-in-crypto
+/post/what-does-publicly-named-dev-mean-in-crypto
 /post/how-to-check-token-age-on-solana-costco-cat
 /post/what-is-a-self-custodial-wallet-costco-cat
 /post/how-to-see-cost-rewards-costco-cat-ccat

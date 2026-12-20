@@ -59,6 +59,7 @@ def _clear_cache():
 
 def _find_mini_app_dir():
     candidates = [
+        os.path.join(os.path.dirname(HERE), "website-and-seo", "telegram-mini-app"),
         os.path.join(os.path.dirname(HERE), "telegram_mini_app"),
         os.path.join("/workspace/costco_cat_tools", "telegram_mini_app"),
     ]
@@ -407,7 +408,11 @@ def main():
         # 4. Telegram Mini App wrapper checks
         # ============================================================
         ma_dir = _find_mini_app_dir()
-        check("telegram_mini_app directory present", ma_dir is not None)
+        # K2 [M-1]: the mini-app lives outside the release zip; when it is absent, skip cleanly instead of failing.
+        if ma_dir is None:
+            print("SKIP  telegram_mini_app not present (external repo, not bundled) - mini-app checks skipped")
+        else:
+            check("telegram_mini_app directory present", ma_dir is not None)
         if ma_dir:
             idx_p = os.path.join(ma_dir, "index.html")
             man_p = os.path.join(ma_dir, "manifest.json")
@@ -604,11 +609,11 @@ def run_k2_regressions():
 
     # ---------------- M1 ----------------
     fsrc = open(os.path.join(HERE, "features.py"), encoding="utf-8").read()
-    check("K2 M1 /wrapped in Contract Scans outside-topic redirect tuple", ('"report", "wrapped") and _outside_scans' in fsrc or '"report", "wrapped", "evm") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans' in fsrc))
+    check("K2 M1 /wrapped in Contract Scans outside-topic redirect tuple", ('"report", "wrapped") and _outside_scans' in fsrc or '"report", "wrapped", "evm") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck") and _outside_scans' in fsrc or '"hlwallet", "copytrap", "polycheck", "airdrop", "bridge") and _outside_scans' in fsrc))
     check("K2 M1 /wrapped in arg[:400] truncation tuple", '"report", "wrapped"): arg = arg[:400]' in fsrc)
     wsrc = open(os.path.join(HERE, "watch_bot.py"), encoding="utf-8").read()
     i_handler = wsrc.find('if cmd in ("wrapped", "walletstory", "tx",')
-    seg = wsrc[i_handler:i_handler + 360]   # Phase 11B/11C: tuple grew by presign/drain
+    seg = wsrc[i_handler:i_handler + 480]   # Phase 11B/11C: tuple grew by presign/drain
     check("K2 M1 DM 20s cooldown lives in wrapped/tx handler", i_handler > 0 and '20 if cmd in ("wrapped", "tx") else 5' in seg)
     i_wr = wsrc.find('if cmd == "weeklyreport":')
     check("K2 M1 weeklyreport DM cooldown back to 5s", '20 if cmd in ("wrapped", "tx")' not in wsrc[i_wr:i_handler])
@@ -702,13 +707,17 @@ def run_k2_regressions():
 
     # ---------------- L4 ----------------
     ma = _find_mini_app_dir()
-    html = open(os.path.join(ma, "index.html"), encoding="utf-8").read()
-    check("K2 L4 CSP meta present", 'http-equiv="Content-Security-Policy"' in html and "default-src 'none'" in html)
-    top = html[html.find('<header class="topbar">'):html.find("</header>")]
-    check("K2 L4 compact Open in Browser button in topbar", 'id="open-external"' in top and "btn-compact" in top)
-    check("K2 L4 only one open-external element", html.count('id="open-external"') == 1)
-    docs = open(os.path.join(ma, "README.md"), encoding="utf-8").read() + open(os.path.join(ma, "bot_wiring_guide.md"), encoding="utf-8").read()
-    check("K2 L4 docs cover separate origin / allow-same-origin", "separate origin" in docs.lower() and "allow-same-origin" in docs)
+    # K2 [M-1]: skip cleanly when the external mini-app is not present (e.g. standalone release zip).
+    if ma is None:
+        print("SKIP  K2 L4 mini-app checks: telegram_mini_app not present (external repo, not bundled)")
+    else:
+        html = open(os.path.join(ma, "index.html"), encoding="utf-8").read()
+        check("K2 L4 CSP meta present", 'http-equiv="Content-Security-Policy"' in html and "default-src 'none'" in html)
+        top = html[html.find('<header class="topbar">'):html.find("</header>")]
+        check("K2 L4 compact Open in Browser button in topbar", 'id="open-external"' in top and "btn-compact" in top)
+        check("K2 L4 only one open-external element", html.count('id="open-external"') == 1)
+        docs = open(os.path.join(ma, "README.md"), encoding="utf-8").read() + open(os.path.join(ma, "bot_wiring_guide.md"), encoding="utf-8").read()
+        check("K2 L4 docs cover separate origin / allow-same-origin", "separate origin" in docs.lower() and "allow-same-origin" in docs)
 
 if __name__ == "__main__":
     main()

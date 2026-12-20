@@ -399,9 +399,10 @@ def format_sendcheck_report(res):
 
 def analyze_sendcheck(text, rpc=None, rpc_url=None, timeout=8.0, now=None):
     raw = "" if text is None else str(text)
+    # K2 Bundle 1 [L-2]: run the secret check on the FULL un-truncated raw input before the length cap.
+    if looks_like_secret(raw, context="sendcheck"):
+        return {"secret": True, "reply": SECRET_WARNING}
     if len(raw) > MAX_INPUT_CHARS:
-        if looks_like_secret(raw[:MAX_INPUT_CHARS], context="sendcheck"):
-            return {"secret": True, "reply": SECRET_WARNING}
         return {"secret": False, "kind": "too_long",
                 "reply": "❌ That's too long for an address check. Paste one Solana address, or two addresses separated by 'vs'.\n" + NFA}
     if looks_like_secret(raw, context="sendcheck"):

@@ -1,0 +1,20 @@
+[
+  {
+    "chain": "solana",
+    "mint": "DKtofLM6bhb54GQy5YFSWQjQmGiZqAkjzkQJ1LTopump",
+    "role": "candidate",
+    "selection_reason": "Initial bounded X multi-account research sample; not qualified watchlist"
+  },
+  {
+    "chain": "solana",
+    "mint": "FEFEVFRRU3RzSaRhmgv9txwspMWpxvnx4QKhVxQLpump",
+    "role": "candidate",
+    "selection_reason": "Initial bounded X multi-account research sample; not qualified watchlist"
+  },
+  {
+    "chain": "solana",
+    "mint": "5pdu9jrUf9ryLzCsv3S92ikoBiK3n2zA9tMN9Rr7pump",
+    "role": "candidate",
+    "selection_reason": "Initial bounded X multi-account research sample; not qualified watchlist"
+  }
+]

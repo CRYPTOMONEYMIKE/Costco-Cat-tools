@@ -105,7 +105,7 @@ Checking a token should never need your wallet. You do not need to connect a wal
 
 ## How this ties to Costco Cat ($CCAT)
 
-You can run the official Costco Cat ($CCAT) contract **EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH** through any checker and compare the result with the [Costco Cat ($CCAT) Transparency Report: On-Chain Checks](https://www.costcocat.com/post/costco-cat-transparency-report-on-chain). Costco Cat ($CCAT) also has a publicly named lead developer, explained in [Meet the Doxxed Dev Behind Costco Cat ($CCAT)](https://www.costcocat.com/post/meet-the-doxxed-dev-behind-costco-cat). Passing checks does not remove meme coin risk.
+You can run the official Costco Cat ($CCAT) contract **EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH** through any checker and compare the result with the [Costco Cat ($CCAT) Transparency Report: On-Chain Checks](https://www.costcocat.com/post/costco-cat-transparency-report-on-chain). Costco Cat ($CCAT) also has a publicly named lead developer, explained in [Meet the Publicly Named Dev Behind Costco Cat ($CCAT)](https://www.costcocat.com/post/meet-the-publicly-named-dev-behind-costco-cat). Passing checks does not remove meme coin risk.
 
 Official Costco Cat ($CCAT) updates are posted on costcocat.com and in the [Costco Cat ($CCAT) Telegram](https://t.me/costcopussycat).
 

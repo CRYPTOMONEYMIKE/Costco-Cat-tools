@@ -3,10 +3,10 @@
 STATUS RE-CHECK 2026-10-28 ~8:20 PM PT (live curl + Portfolio API read, sweep_1028b/):
 - T1 DONE (live: "New to Costco Cat ($CCAT)? Start with..." + both links).
 - T3 DONE (no alt="logo" left; logos read "Costco Cat ($CCAT) logo").
-- T4 DONE but uses "doxxed" (alt "Mike Graham, doxxed lead developer of Costco Cat ($CCAT)"). Conflicts with the Oct 28 rule (use "publicly named lead developer"). Part of the doxxed decision awaiting Mike. Do NOT change until he answers.
+- T4 DONE but uses "publicly named" (alt "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)"). Conflicts with the Oct 28 rule (use "publicly named lead developer"). Part of the publicly named decision awaiting Mike. Do NOT change until he answers.
 - T5 DONE ("Costco Cat ($CCAT) robot mascot in a high-tech lab").
-- F1 DONE: doxxed-developer-showcase cover = Mike portrait 9d1798_96348937..., project now has 0 gallery items (no empty alts). Cover alt also says "doxxed" (same pending decision).
-- T2 STILL OPEN for 5 projects (not doxxed-developer-showcase): each 12 gallery <img alt="">. Cover alts already descriptive via API.
+- F1 DONE: publicly-named-developer-showcase cover = Mike portrait 9d1798_96348937..., project now has 0 gallery items (no empty alts). Cover alt also says "publicly named" (same pending decision).
+- T2 STILL OPEN for 5 projects (not publicly-named-developer-showcase): each 12 gallery <img alt="">. Cover alts already descriptive via API.
 - T6 still open (optional): portfolio-collections-sitemap.xml still lists /portfolio-collections/portfolio.
 - Who did T1/T3/T4/T5/F1 is not logged here (likely Kepler #2's Symphony session or Mike on Oct 27-28).
 
@@ -47,9 +47,9 @@ Alt text (written from the actual images; use the SAME text for all 6 images in 
      Laptop showing a crypto token dashboard, illustrating the Costco Cat ($CCAT) contract address and token hub
   3. community-marketing-center ("Costco Cat ($CCAT) Community: X and Telegram"), image 9d1798_6d4bbff946c14422844cecec9fe5c6b9 (megaphone icon):
      Blue megaphone icon on a beige wall, representing the Costco Cat ($CCAT) community on X and Telegram
-  4. doxxed-developer-showcase ("Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev"), image 9d1798_9346fb39150d4c3584b2af54898bcd7f (silhouetted person in a dark blazer):
-     Silhouetted person in a dark blazer, header image for meeting the doxxed Costco Cat ($CCAT) dev
-     (See FLAG F1: this stock image is not Mike. If Mike approves swapping it for his real portrait, use alt "Mike Graham, doxxed lead developer of Costco Cat ($CCAT)" instead.)
+  4. publicly-named-developer-showcase ("Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev"), image 9d1798_9346fb39150d4c3584b2af54898bcd7f (silhouetted person in a dark blazer):
+     Silhouetted person in a dark blazer, header image for meeting the publicly named Costco Cat ($CCAT) dev
+     (See FLAG F1: this stock image is not Mike. If Mike approves swapping it for his real portrait, use alt "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)" instead.)
   5. live-token-analytics-dashboard ("Costco Cat ($CCAT) Price Chart and Live Token Stats"), image 9d1798_850b820d8eab406184fb38d1d95f3001 (line chart on a screen):
      Line chart on a screen, illustrating live Costco Cat ($CCAT) token stats
   6. direct-token-trading-interface ("Buy Costco Cat ($CCAT): Direct Token Trading Interface"), image 9d1798_e523994dcd8c476d958193f86308f87a (tablet with a trading screen on a desk):
@@ -67,9 +67,9 @@ Verify after publish: curl home + one post + one feature page; no <img alt="logo
 ## T4. Homepage Lead Dev portrait alt (new, "any more" item)
 Where: Editor > Home > ANTI-SCAM COMMITMENT section > portrait photo (media 9d1798_96348937b6bd4bc5b375280d21d322ae, selfie of the lead dev in a car) > Settings > alt text.
 Now: "Lead Dev Portrait"
-Set to: Mike Graham, doxxed lead developer of Costco Cat ($CCAT)
+Set to: Mike Graham, publicly named lead developer of Costco Cat ($CCAT)
 (The homepage FAQ already names Mike Graham as lead dev, so this adds no new personal info.)
-Verify after publish: <img alt="Mike Graham, doxxed lead developer of Costco Cat ($CCAT)"> on the homepage.
+Verify after publish: <img alt="Mike Graham, publicly named lead developer of Costco Cat ($CCAT)"> on the homepage.
 
 ## T5. Homepage mission image alt: add ticker (new, minor)
 Where: Editor > Home > THE COSTCO CAT MISSION image (media 9d1798_2554486d2d2341e49bb0951679354e91) > Settings > alt text.
@@ -87,7 +87,7 @@ Verify: portfolio-collections-sitemap.xml no longer lists it; the 6 /portfolio-c
 
 ---------------------------------------------------------------------
 ## Flags for Mike
-UPDATE Oct 27 7:45 PM PT: Mike said YES to F1 ("yes change to me") and YES to F2 ("do what you suggest"). F1 = swap the Doxxed Dev feature page image(s) for his homepage portrait 9d1798_96348937b6bd4bc5b375280d21d322ae with alt "Mike Graham, doxxed lead developer of Costco Cat ($CCAT)"; do after T1-T5. F2 dispatched via Blog API.
+UPDATE Oct 27 7:45 PM PT: Mike said YES to F1 ("yes change to me") and YES to F2 ("do what you suggest"). F1 = swap the Publicly Named Dev feature page image(s) for his homepage portrait 9d1798_96348937b6bd4bc5b375280d21d322ae with alt "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)"; do after T1-T5. F2 dispatched via Blog API.
 
-- F1. The "Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev" feature page uses a stock-style image of a silhouetted (apparently female) person, not Mike. For a doxxed-dev page, his real portrait (already on the homepage, media 9d1798_96348937b6bd4bc5b375280d21d322ae) would fit better. Content change -> Mike decides.
+- F1. The "Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev" feature page uses a stock-style image of a silhouetted (apparently female) person, not Mike. For a publicly-named-dev page, his real portrait (already on the homepage, media 9d1798_96348937b6bd4bc5b375280d21d322ae) would fit better. Content change -> Mike decides.
 - F2. Today's post "Is There a Costco Meme Coin?" says rewards are "proportional to its holdings at each snapshot" (2 places, also in its FAQ schema). "Snapshot" isn't in Ember's captured wording; earlier posts say "paid by balance" / "pro-rata by balance". Suggested fix: replace "at each snapshot" with "by balance". Reward-wording change -> Mike decides (can be done via the Blog API, no browser needed).

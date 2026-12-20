@@ -95,6 +95,30 @@ BRANDS = [
     {"brand": "RugCheck", "official": ["rugcheck.xyz"], "tokens": ["rugcheck"]},
     {"brand": "Costco Cat", "official": ["costcocat.com", "costcopussycat.com"], "tokens": ["costcopussycat", "costcocat"]},
 ]
+try:
+    from phase13b_meet.brands import lookalike_v2_entries as _meet_lookalike_entries
+    _existing_brands = {b["brand"] for b in BRANDS}
+    for _e in _meet_lookalike_entries():
+        if _e["brand"] in _existing_brands:
+            continue
+        _e = dict(_e)
+        # Keep short 4-char 't.me' in extra_official (official recognition without 3-letter 'tme' substring FP)
+        if _e["brand"] == "Telegram":
+            _e["official"] = [d for d in _e.get("official", []) if d != "t.me"]
+            _e["extra_official"] = list(_e.get("extra_official", [])) + ["t.me"]
+        elif _e["brand"] == "Discord":
+            if "discordapp.net" not in _e.get("official", []):
+                _e["official"] = list(_e.get("official", [])) + ["discordapp.net"]
+        elif _e["brand"] == "Webex":
+            _e["weak"] = list(set(_e.get("weak", [])) | {"webex"})
+            _e["guard_prefix"] = list(set(_e.get("guard_prefix", [])) | {"webexperiments"})
+        elif _e["brand"] == "Microsoft Teams":
+            _e["guard_suffix"] = list(set(_e.get("guard_suffix", [])) | {"steamstatic"})
+        elif _e["brand"] == "LinkedIn":
+            _e["weak"] = list(set(_e.get("weak", [])) | {"linkedin"})
+        BRANDS.append(_e)
+except Exception:
+    pass
 for _b in BRANDS:
     _b["official"] = [d for d in _b["official"] if " " not in d]
 BRANDS[[b["brand"] for b in BRANDS].index("Coinbase")]["official"] = ["coinbase.com", "wallet.coinbase.com", "base.org"]
@@ -108,6 +132,7 @@ BENIGN_DOMAINS = {
     "backpacker.com", "tensorflow.org", "drift.com", "axiom.com", "ledger.com",
     "orca.com", "kraken.com", "tensor.com", "photon.com",
     "tenor.com", "tremorhub.com", "ledger-enquirer.com", "orca-sound.org",
+    "cloudflare.net", "msedge.net",
 }
 
 # Shared hosting: anyone can publish here, so the registrable domain is the platform, and the
@@ -621,7 +646,11 @@ def lookalike_v2(raw):
             dsk = skeleton(d)
             dashed = dsk.replace(".", "-")
             flat_d = dsk.replace(".", "")
-            if d in uni and not (uni == d or uni.endswith("." + d)):
+            _emb_hit = (
+                (uni.startswith(d + ".") or ("." + d + ".") in uni)
+                if len(d) < 6 else (d in uni)
+            )
+            if _emb_hit and not (uni == d or uni.endswith("." + d)):
                 found = ("embedded", d); break
             if dashed in uni and d not in uni and _dashed_bounded(uni, dashed):
                 found = ("mashup", dashed); break

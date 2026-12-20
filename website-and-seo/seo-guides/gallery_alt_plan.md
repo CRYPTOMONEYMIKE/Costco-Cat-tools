@@ -21,4 +21,4 @@ Approved by Mike Oct 28 (T2), re-confirmed "Do all seo ideas" Oct 31 7:19 PM PT.
 | Community Marketing Center | /portfolio-collections/portfolio/community-marketing-center | 1d3ee54c-8064-45cc-aa19-1135d2fc7063 | project media gallery (6 images, 9d1798_6d4bbff9...) | Blue megaphone icon on a beige wall, representing the Costco Cat ($CCAT) community on X and Telegram |
 | Live Token Analytics Dashboard | /portfolio-collections/portfolio/live-token-analytics-dashboard | 0c7b8c86-16df-460c-b9fd-a3fe348f4894 | project media gallery (6 images, 9d1798_850b820d...) | Line chart on a screen, illustrating live Costco Cat ($CCAT) token stats |
 | Direct Token Trading Interface | /portfolio-collections/portfolio/direct-token-trading-interface | ef01247b-ac04-44d2-ae2d-e0ce7ed0bc93 | project media gallery (6 images, 9d1798_e523994d...) | Tablet on a wooden desk showing a trading screen, illustrating how to buy Costco Cat ($CCAT) |
-Skip doxxed-developer-showcase (89fc7179, not in scope).
+Skip publicly-named-developer-showcase (89fc7179, not in scope).

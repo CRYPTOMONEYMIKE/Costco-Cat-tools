@@ -71,3 +71,20 @@ Version 1.0.3 (Dec 19, 2026), Phase 11A lookalike upgrade + Kepler #2 optional p
 - Popup footer shows the real bundled counts (entries in data/phishing_hashes.bin and
   data/path_hashes.bin), not the metadata number.
 - Firefox package no longer ships the unused background/service_worker.js.
+
+Version 1.1.0 (Dec 20, 2026), meeting-brand protection + Paste to Check:
+- Meeting & invite lookalike protection from Phase 13B meeting_brands.json: Zoom, Microsoft Teams,
+  Google Meet, Calendly, Webex, Riverside, Loom, DocSend, LinkedIn. Fake "meeting update" domains
+  (zoom-meeting-update.com, zoomus-meeting.live, teams-meet-update.com, calendly-call.io) show WARN
+  (SCAM if the link also points to a program/installer file). Official zoom.us, teams.microsoft.com,
+  meet.google.com, calendly.com etc. show SAFE.
+- The meeting rules only apply to sites that v1.0.3 left NOT LISTED, so every v1.0.3 SAFE/WARN/SCAM
+  verdict is unchanged.
+- New "Paste to Check" box in the popup. 100% local and offline. It checks pasted links/invites
+  (defanged output, ClickFix and installer flags), wallet addresses (burn addresses, address-poisoning
+  lookalikes, disguised number addresses), EVM calldata (approve / setApprovalForAll / permit /
+  transferFrom / multicall / increaseAllowance) and raw unsigned Solana transactions (SetAuthority,
+  Approve, System Assign, BPF Loader).
+- Secret guard runs first: a pasted seed phrase, private key or keypair array shows
+  "STOP — never paste a seed phrase or private key anywhere!" and is never repeated or stored.
+- Permissions unchanged: tabs + activeTab only. No host permissions, no content scripts.

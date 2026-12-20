@@ -1413,6 +1413,11 @@ export async function checkTarget(input, db) {
   //    as SCAM in steps 1-2. A lookalike brand name on a shared host is still WARN.
   if (onSharedHost) {
     const lookShared = findLookalike(host, rules);
+    if (!lookShared) {
+      // v1.1.0: meeting-brand lookalikes on shared hosts (e.g. zoom-update.pages.dev) are WARN too.
+      const mShared = meetingLookalikeV110(host, path, queryOfV110(input));
+      if (mShared.lookalike) return applyMeetingV110({ verdict: VERDICT.NOT_LISTED, host, path, sharedRoot: true }, host, path, queryOfV110(input));
+    }
     if (lookShared) {
       return {
         verdict: VERDICT.WARN, host, path, brand: lookShared.brand, officialDomains: lookShared.officialDomains, sharedRoot: true,
@@ -1453,8 +1458,17 @@ export async function checkTarget(input, db) {
     };
   }
 
-  // 6) Anything else is unknown / unlisted: neutral NOT LISTED, never SAFE.
-  return { verdict: VERDICT.NOT_LISTED, host, path, reason: NOT_LISTED_MESSAGE };
+  // 6) v1.1.0: meeting & invite brand rules, applied only to sites that v1.0.3 left NOT LISTED.
+  //    Official meeting sites -> SAFE; meeting-brand lookalikes -> WARN (SCAM if they also link to a program file).
+  const unlisted = { verdict: VERDICT.NOT_LISTED, host, path, reason: NOT_LISTED_MESSAGE };
+  return applyMeetingV110(unlisted, host, path, queryOfV110(input));
+}
+
+/** Query string (+ fragment) of a URL/domain input, lowercased; "" when absent. */
+function queryOfV110(input) {
+  const s = String(input ?? "");
+  const i = s.search(/[?#]/);
+  return i === -1 ? "" : s.slice(i + 1).toLowerCase();
 }
 
 /** Load the bundled index. resolveUrl maps a relative path to a fetchable URL. */
@@ -1466,3 +1480,660 @@ export async function loadDatabase(resolveUrl, fetchFn = fetch) {
   ]);
   return { phishing: makeIndex(ph), paths: makeIndex(pa), rules };
 }
+
+// ======================= v1.1.0 meeting & invite brand lookalike engine =======================
+// Phase 13B (/meet) meeting_brands.json rules, ported to JS. Catches fake Zoom / Microsoft Teams /
+// Google Meet / Calendly / Webex / Riverside / Loom / DocSend / LinkedIn "update", "download" and
+// invite domains (zoom-meeting-update.com, zoomus-meeting.live, teams-meet-update.com,
+// calendly-call.io, ...). Pure string logic: no network, no DOM.
+// Called from checkTarget ONLY when the v1.0.3 result would be NOT_LISTED, so every v1.0.3
+// SAFE / WARN / SCAM verdict stays exactly the same (zero regressions). Official meeting sites that
+// were NOT LISTED in v1.0.3 become SAFE.
+// Meeting-brand data generated from phase13_builds/phase13b_meet/meeting_brands.json
+// (Zoom, Microsoft Teams, Google Meet, Calendly, Webex, Riverside, Loom, DocSend, LinkedIn; the file's
+// Telegram/Discord entries are intentionally not added, so v1.0.3 verdicts for those stay unchanged).
+const MB110 = {
+ "brands": [
+  {
+   "brand": "Zoom",
+   "official": [
+    "zoom.us",
+    "zoom.com",
+    "zoomgov.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "zoomus",
+    "zoomgov",
+    "zoom"
+   ],
+   "weak": [],
+   "guard_prefix": [
+    "zookeeper",
+    "zoology",
+    "zoosk"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Microsoft Teams",
+   "official": [
+    "teams.live.com"
+   ],
+   "extra_official": [
+    "teams.microsoft.com",
+    "teams.microsoft.us",
+    "teams.cloud.microsoft"
+   ],
+   "official_parents": [
+    "microsoft.com",
+    "live.com",
+    "office.com",
+    "office365.com",
+    "microsoftonline.com",
+    "microsoft.us",
+    "cloud.microsoft",
+    "skype.com",
+    "outlook.com"
+   ],
+   "tokens": [
+    "microsoftteams",
+    "msteams",
+    "teams"
+   ],
+   "weak": [
+    "teams"
+   ],
+   "guard_prefix": [
+    "teaming",
+    "teamster",
+    "teamsters"
+   ],
+   "guard_suffix": [
+    "dreamteams",
+    "dreamteam",
+    "steamteams"
+   ]
+  },
+  {
+   "brand": "Google Meet",
+   "official": [],
+   "extra_official": [
+    "meet.google.com"
+   ],
+   "official_parents": [
+    "google.com",
+    "goo.gle",
+    "withgoogle.com"
+   ],
+   "tokens": [
+    "googlemeet",
+    "gmeet"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Calendly",
+   "official": [
+    "calendly.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "calendly"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Webex",
+   "official": [
+    "webex.com",
+    "webex.com.cn"
+   ],
+   "extra_official": [],
+   "official_parents": [
+    "cisco.com"
+   ],
+   "tokens": [
+    "webex"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Riverside",
+   "official": [
+    "riverside.fm"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "riversidefm",
+    "riverside"
+   ],
+   "weak": [
+    "riverside"
+   ],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Loom",
+   "official": [
+    "loom.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "loom"
+   ],
+   "weak": [
+    "loom"
+   ],
+   "guard_prefix": [
+    "loomis",
+    "loomer"
+   ],
+   "guard_suffix": [
+    "heirloom",
+    "bloom",
+    "gloom",
+    "abloom"
+   ]
+  },
+  {
+   "brand": "DocSend",
+   "official": [
+    "docsend.com"
+   ],
+   "extra_official": [],
+   "official_parents": [
+    "dropbox.com"
+   ],
+   "tokens": [
+    "docsend"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "LinkedIn",
+   "official": [
+    "linkedin.com",
+    "lnkd.in"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "linkedin"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  }
+ ],
+ "meeting_words": [
+  "meeting",
+  "meetings",
+  "meet",
+  "call",
+  "calls",
+  "conference",
+  "webinar",
+  "interview",
+  "podcast",
+  "invite",
+  "invitation",
+  "join",
+  "video",
+  "session",
+  "room"
+ ],
+ "update_bait_words": [
+  "update",
+  "updates",
+  "updated",
+  "upgrade",
+  "download",
+  "downloads",
+  "install",
+  "installer",
+  "setup",
+  "sdk",
+  "plugin",
+  "plugins",
+  "extension",
+  "addon",
+  "fix",
+  "repair",
+  "patch",
+  "audio",
+  "camera",
+  "microphone",
+  "mic",
+  "driver",
+  "codec",
+  "launcher",
+  "client",
+  "verify",
+  "verification",
+  "secure",
+  "security",
+  "support",
+  "login",
+  "signin",
+  "auth",
+  "web",
+  "app",
+  "desktop",
+  "online",
+  "live",
+  "official",
+  "recording",
+  "recordings",
+  "voicemail"
+ ],
+ "strong_update_bait": [
+  "update",
+  "updates",
+  "updated",
+  "upgrade",
+  "download",
+  "downloads",
+  "install",
+  "installer",
+  "setup",
+  "sdk",
+  "plugin",
+  "plugins",
+  "extension",
+  "addon",
+  "fix",
+  "repair",
+  "patch",
+  "driver",
+  "codec",
+  "launcher",
+  "verify",
+  "verification",
+  "login",
+  "signin",
+  "support"
+ ],
+ "executable_extensions": [
+  "exe",
+  "msi",
+  "dmg",
+  "pkg",
+  "zip",
+  "rar",
+  "7z",
+  "iso",
+  "img",
+  "bat",
+  "cmd",
+  "ps1",
+  "sh",
+  "scr",
+  "vbs",
+  "vbe",
+  "js",
+  "jse",
+  "hta",
+  "jar",
+  "apk",
+  "appx",
+  "msix",
+  "deb",
+  "rpm",
+  "lnk",
+  "wsf",
+  "pif",
+  "gadget",
+  "dll"
+ ],
+ "risky_tlds": [
+  "app.fake",
+  "bond",
+  "buzz",
+  "cam",
+  "cfd",
+  "click",
+  "cyou",
+  "download",
+  "fit",
+  "help",
+  "icu",
+  "info",
+  "live",
+  "lol",
+  "monster",
+  "mov",
+  "online",
+  "quest",
+  "rest",
+  "sbs",
+  "site",
+  "support",
+  "top",
+  "work",
+  "xyz",
+  "zip"
+ ],
+ "benign_domains": [
+  "riverside.com",
+  "riversidetheatre.com",
+  "loom.co",
+  "heirloom.com",
+  "bloom.com",
+  "jitsi.org",
+  "meet.jit.si",
+  "whereby.com",
+  "teamsnap.com",
+  "zoominfo.com",
+  "skype.com",
+  "gotomeeting.com",
+  "bluejeans.com",
+  "chime.aws"
+ ],
+ "shared_hosting_roots": [
+  "github.io",
+  "gitlab.io",
+  "pages.dev",
+  "workers.dev",
+  "vercel.app",
+  "netlify.app",
+  "web.app",
+  "firebaseapp.com",
+  "blogspot.com",
+  "wixsite.com",
+  "weebly.com",
+  "wordpress.com",
+  "sites.google.com",
+  "glitch.me",
+  "repl.co",
+  "replit.app",
+  "onrender.com",
+  "herokuapp.com",
+  "surge.sh",
+  "azurewebsites.net",
+  "r2.dev",
+  "ipfs.io",
+  "dweb.link",
+  "cf-ipfs.com",
+  "cloudflare-ipfs.com",
+  "ipfs.dweb.link",
+  "4everland.io",
+  "s3.amazonaws.com",
+  "storage.googleapis.com",
+  "notion.site",
+  "framer.website",
+  "carrd.co",
+  "webflow.io",
+  "godaddysites.com",
+  "typedream.app",
+  "000webhostapp.com",
+  "ngrok.io",
+  "ngrok-free.app",
+  "trycloudflare.com",
+  "translate.goog",
+  "appspot.com",
+  "fly.dev",
+  "railway.app",
+  "bitbucket.io",
+  "sharepoint.com",
+  "blob.core.windows.net",
+  "dropboxusercontent.com",
+  "googleusercontent.com",
+  "duckdns.org",
+  "ddns.net",
+  "hopto.org",
+  "zapto.org",
+  "serveo.net",
+  "loca.lt",
+  "telebit.io"
+ ],
+ "multi_suffixes": [
+  "co.uk",
+  "org.uk",
+  "me.uk",
+  "ac.uk",
+  "gov.uk",
+  "com.au",
+  "net.au",
+  "org.au",
+  "co.nz",
+  "org.nz",
+  "co.jp",
+  "ne.jp",
+  "or.jp",
+  "com.br",
+  "net.br",
+  "com.mx",
+  "com.ar",
+  "com.tr",
+  "com.cn",
+  "net.cn",
+  "org.cn",
+  "co.in",
+  "net.in",
+  "org.in",
+  "co.za",
+  "org.za",
+  "com.sg",
+  "com.hk",
+  "com.tw",
+  "co.kr",
+  "co.id",
+  "com.my",
+  "com.ph",
+  "com.vn",
+  "com.ua",
+  "com.pl",
+  "co.il",
+  "com.co",
+  "webex.com.cn",
+  "com.ng",
+  "co.ke"
+ ]
+};
+
+const MB_BRANDS = MB110.brands;
+const MB_BENIGN = new Set(MB110.benign_domains);
+const MB_RISKY = new Set(MB110.risky_tlds);
+const MB_EXEC = new Set(MB110.executable_extensions);
+const MB_ALL_TOKENS = new Set([...MB_BRANDS.flatMap((b) => b.tokens.map(skeletonV2)), "meet", "meeting", "meets"]);
+const MB_MEET_WORDS_4 = MB110.meeting_words.filter((w) => w.length >= 4).map(skeletonV2);
+
+function mbUnder(host, d) { return host === d || host.endsWith("." + d); }
+function mbOfficials(b) { return [...(b.official || []), ...(b.extra_official || [])]; }
+
+/** Official meeting/invite site for a host, or null. */
+export function meetingOfficialV110(host) {
+  const uni = decodeHostV2(normalizeHost(host)).host;
+  for (const b of MB_BRANDS) for (const d of mbOfficials(b)) if (mbUnder(uni, d)) return { brand: b.brand, domain: d };
+  return null;
+}
+
+function mbLev(a, b) {
+  if (a === b) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur.push(Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function mbGuarded(b, hay, pos, tok) {
+  for (const g of b.guard_prefix || []) if (hay.startsWith(skeletonV2(g), pos)) return true;
+  for (const g of b.guard_suffix || []) {
+    const gs = skeletonV2(g);
+    const start = pos + tok.length - gs.length;
+    if (start >= 0 && hay.startsWith(gs, start)) return true;
+  }
+  return false;
+}
+
+function mbPositions(hay, tok) {
+  const out = [];
+  let i = hay.indexOf(tok);
+  while (i !== -1) { out.push(i); i = hay.indexOf(tok, i + 1); }
+  return out;
+}
+
+/** Downloadable program/archive extensions in a path or query (fake "update" installers). */
+export function meetingDownloadExtsV110(path, query = "") {
+  const exts = new Set();
+  let q = String(query || "");
+  try { q = decodeURIComponent(q); } catch { /* keep raw */ }
+  for (const part of [String(path || ""), ...q.split(/[=&?/]/)]) {
+    const m = /\.([a-z0-9]{2,5})$/.exec(part.toLowerCase().replace(/\/+$/, ""));
+    if (m && MB_EXEC.has(m[1])) exts.add(m[1]);
+  }
+  return [...exts].sort();
+}
+
+/**
+ * Meeting-brand lookalike check. host = normalized hostname; path/query optional.
+ * Returns { lookalike, weak, official, benign, brand, officialDomains, reason, kind, downloadExts }.
+ */
+export function meetingLookalikeV110(host, path = "", query = "") {
+  const dec = decodeHostV2(normalizeHost(host));
+  const uni = dec.host;
+  const res = { lookalike: false, weak: false, official: null, benign: false, brand: null, officialDomains: [], reason: "", kind: null,
+    downloadExts: meetingDownloadExtsV110(path, query) };
+  if (!uni || !uni.includes(".") || isIpAddress(uni)) return res;
+  const off = meetingOfficialV110(uni);
+  if (off) { res.official = off; return res; }
+  const { base, name, suffix, subs, shared } = splitRegistrableV2(uni, { sharedHostingRoots: [] });
+  // shared-hosting roots are handled by the caller; still split on them when present
+  let labels;
+  const sr = sharedRootV2(uni, { sharedHostingRoots: MB110.shared_hosting_roots || [] });
+  if (sr && uni !== sr) labels = uni.slice(0, -(sr.length + 1)).split(".").filter(Boolean);
+  else labels = subs.concat([name]);
+  const reg = sr && uni !== sr ? labels[labels.length - 1] + "." + sr : base;
+  if (MB_BENIGN.has(uni) || MB_BENIGN.has(base) || MB_BENIGN.has(reg) || MB_BENIGN.has(baseDomainV2(uni))) { res.benign = true; return res; }
+
+  const labelSk = labels.map(skeletonV2);
+  const pieces = [];
+  for (const x of labelSk) for (const p of x.split(/[-_]+/)) if (p) pieces.push(p);
+  const flat = labelSk.join("").split("-").join("").split("_").join("");
+  let pth = String(path || "");
+  try { pth = decodeURIComponent(pth); } catch { /* keep raw */ }
+  const pathWords = skeletonV2(pth + " " + String(query || "")).split(/[^a-z0-9]+/);
+  const bait = MB110.update_bait_words.filter((w) => pieces.includes(w) || pathWords.includes(w));
+  const strongBait = MB110.strong_update_bait.filter((w) => pieces.includes(w) || pathWords.includes(w));
+  const meetWords = MB110.meeting_words.filter((w) => pieces.includes(w));
+  const tld = (sr || suffix || "").split(".").pop();
+
+  const found = [];
+  const strongBrands = new Set();
+  for (const b of MB_BRANDS) {
+    let hit = null;
+    const offs = mbOfficials(b);
+    for (const d of offs) {
+      const dsk = skeletonV2(d);
+      const flatD = dsk.split(".").join("");
+      if (uni.includes(dsk) && !mbUnder(uni, d)) { hit = ["embedded", "strong", "contains '" + d + "' but the real site is not " + d]; break; }
+      if (uni.includes(dsk.split(".").join("-"))) { hit = ["embedded", "strong", "writes '" + d + "' with a dash instead of a dot"]; break; }
+      if (flatD.length >= 6 && d.includes(".") && flat.includes(flatD)) { hit = ["embedded", "strong", "contains a squashed form of " + d]; break; }
+    }
+    if (!hit) {
+      for (const tok of b.tokens) {
+        const tsk = skeletonV2(tok);
+        const weak = (b.weak || []).includes(tok);
+        for (const pos of mbPositions(flat, tsk)) {
+          if (mbGuarded(b, flat, pos, tsk)) continue;
+          const exactPiece = pieces.includes(tsk);
+          if (weak && exactPiece) {
+            const others = [...new Set([...bait, ...meetWords].filter((w) => w !== tok))].sort();
+            if (others.length || MB_RISKY.has(tld)) {
+              hit = ["combo", "strong", "uses the " + b.brand + " name together with " + (others.length ? others.join(", ") : "a risky ending")];
+            } else {
+              hit = ["weak_exact", "weak", "uses the word '" + tok + "', which is also an ordinary word"];
+            }
+          } else {
+            hit = ["token", "strong", "uses the " + b.brand + " name '" + tok + "'" + (exactPiece ? "" : " inside the address")];
+          }
+          break;
+        }
+        if (hit) break;
+        if (tsk.length >= 4) {
+          const lim = tsk.length <= 6 ? 1 : 2;
+          for (const p of pieces) {
+            if (MB_ALL_TOKENS.has(p) || MB_MEET_WORDS_4.some((w) => p.includes(w) || w.includes(p))) continue;
+            if (p !== tsk && p[0] === tsk[0] && Math.abs(p.length - tsk.length) <= lim && mbLev(p, tsk) <= lim && !mbGuarded(b, p, 0, p)) {
+              hit = ["typo", "strong", "'" + p + "' looks like a misspelling of '" + tok + "'"];
+              break;
+            }
+          }
+        }
+        if (hit) break;
+      }
+    }
+    if (!hit) continue;
+    found.push({ brand: b.brand, kind: hit[0], strength: hit[1], detail: hit[2], official: offs });
+    if (hit[1] === "strong") strongBrands.add(b.brand);
+  }
+
+  if (!strongBrands.has("Google Meet")) {
+    const googleLike = pieces.some((p) => p === "google" || (p.length >= 5 && mbLev(p, "google") <= 1)) || flat.includes("google");
+    const meetPiece = pieces.some((p) => ["meet", "meeting", "meets"].includes(p));
+    const lureMeet = ["invite", "invitation", "interview", "podcast", "webinar"].some((w) => meetWords.includes(w));
+    if (meetPiece && (googleLike || lureMeet || (strongBait.length && !pieces.includes("meeting")))) {
+      const gb = MB_BRANDS.find((b) => b.brand === "Google Meet");
+      found.push({ brand: "Google Meet", kind: "meet_combo", strength: "strong",
+        detail: "uses 'meet' together with " + (googleLike ? "the Google name" : "meeting bait words"), official: mbOfficials(gb) });
+      strongBrands.add("Google Meet");
+    }
+  }
+  for (const f of found) {
+    if (f.strength === "weak" && strongBrands.size) { f.strength = "strong"; f.detail = "uses the " + f.brand + " name"; }
+  }
+  const strong = found.filter((f) => f.strength === "strong");
+  if (strong.length) {
+    const f = strong[0];
+    res.lookalike = true;
+    res.brand = f.brand;
+    res.officialDomains = f.official;
+    res.kind = f.kind;
+    res.reason = "'" + uni + "' " + f.detail + " but is NOT an official " + f.brand + " site";
+  } else if (found.length) {
+    res.weak = true;
+    res.brand = found[0].brand;
+    res.officialDomains = found[0].official;
+    res.kind = found[0].kind;
+    res.reason = "'" + uni + "' " + found[0].detail;
+  }
+  res.strongBait = strongBait;
+  return res;
+}
+
+/** Apply meeting rules to a v1.0.3 NOT_LISTED result (never called for SAFE / WARN / SCAM). */
+function applyMeetingV110(result, host, path, query) {
+  const m = meetingLookalikeV110(host, path, query);
+  if (m.official) {
+    return { ...result, verdict: VERDICT.SAFE, matched: m.official.domain, officialMeeting: true, meetingBrand: m.official.brand,
+      reason: "This is the official " + m.official.brand + " website (" + m.official.domain + ")." };
+  }
+  if (m.lookalike) {
+    const dl = m.downloadExts.length
+      ? " It also links straight to a downloadable program file (." + m.downloadExts.join(", .") + "), a common fake-meeting-update malware trick."
+      : "";
+    return { ...result, verdict: m.downloadExts.length ? VERDICT.SCAM : VERDICT.WARN, brand: m.brand, officialDomains: m.officialDomains,
+      meetingLookalike: true, engine: "meeting-v110", kind: m.kind,
+      reason: "Careful: this address " + m.reason + ". Official: " + (m.officialDomains.join(", ") || "the official site") + "." + dl
+        + " Fake meeting invites and 'updates' are used to steal passwords and crypto wallets." };
+  }
+  return result;
+}
+// ======================= end v1.1.0 meeting & invite brand lookalike engine =======================

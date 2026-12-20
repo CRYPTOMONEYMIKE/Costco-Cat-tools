@@ -2,7 +2,7 @@
 
 Eight unpublished Wix blog drafts on costcocat.com (Classic Editor, site id b9b91998-58ae-4af4-8eb6-8ee821d1fbdb). Nothing was published or scheduled. Aaaa Genetics and Symphony were not touched. Existing unpublished drafts were left unedited.
 
-The original WINNABLE SOON terms in `/workspace/wix/seo_targets.md` already have live posts (EmberCurve, Solana cat meme coins, CCAT meme coin, Costco meme coin, doxxed-dev explainer, reflection/rewards). This batch writes supporting disambiguation drafts for the remaining collisions and mixed-intent searches called out in that file: the CCAT aptitude exam, other tokens that use the Costco Wholesale name, tokenized-share confusion, reused CCAT tickers, meme coin creator rewards, mixed "Solana rewards token" results, telling Solana cat meme coins apart, and the not-affiliated line.
+The original WINNABLE SOON terms in `/workspace/wix/seo_targets.md` already have live posts (EmberCurve, Solana cat meme coins, CCAT meme coin, Costco meme coin, publicly-named-dev explainer, reflection/rewards). This batch writes supporting disambiguation drafts for the remaining collisions and mixed-intent searches called out in that file: the CCAT aptitude exam, other tokens that use the Costco Wholesale name, tokenized-share confusion, reused CCAT tickers, meme coin creator rewards, mixed "Solana rewards token" results, telling Solana cat meme coins apart, and the not-affiliated line.
 
 Local markdown is in this folder (`2172-*.md` to `2179-*.md`). All eight brand-check PASS (`brand_check_batch19.txt`). Public slugs returned HTTP 404 after the unpublished create.
 

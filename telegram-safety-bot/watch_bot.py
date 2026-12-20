@@ -637,6 +637,11 @@ USAGE = ("📬 Costco Cat Watch Bot v2 (private alerts) 🐾\n\n"
          "🧭 /drain <public wallet> - Post-Drain Tracer: where funds went (1-2 hops) + what to do next\n"
          "🕵️ /admincheck <name, @username or DM> - Fake Admin / Impersonation Check · 📨 /scamcheck <pasted message> - Message Check (0-100)\n"
          "🔍 /sendcheck <address> [vs <address>] - Before-You-Send Address Check · 🧹 /sweeper <0xWallet> - EIP-7702 Sweeper Check · 🔐 /approvals <0xWallet> [chain] - EVM Approval Viewer\n"
+         "🖼️ /nftcheck <Solana wallet or NFT mint> - Spam/Drainer NFT & cNFT Link/Metadata Checker\n"
+    "📅 /meet <link or invite text> - Meeting & Invite Link Checker (Zoom/Teams/Meet/Calendly)\n"
+         "📦 /repocheck <github/npm/pypi/mcp> - Repo, Package & MCP Safety Check · 🔒 /locks <Solana CA> - Token Locks & Unlocks\n"
+         "🐋 /hlwallet <0x address> - Hyperliquid Whale Check · 🪤 /copytrap <wallet> - Copy-Trader Trap Check · 🎯 /polycheck <0x or market> - Polymarket Check\n"
+         "🪂 /airdrop <url, text, or EIP-712 JSON> - Airdrop & Drain Trap Check · 🌉 /bridge <url, CA, or ticker> - Canonical Bridge & Token Check\n"
          "🥪 /sandwich <tx or wallet> - MEV / Sandwich Attack Detector\n"
          "📄 /report <CA or $TICKER> - Safety Lab Deep Report (summary + printable HTML file)\n\n"
          "Watched tokens also alert you if the creator or a top holder sells or moves a big chunk.\n"
@@ -1064,7 +1069,7 @@ def handle_private(b, msg):
             _cb_pool.submit(_run_report_dm)
         b.log("report_cmd", where="private", user_id=uid)
         return True
-    if cmd in ("wrapped", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
+    if cmd in ("wrapped", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge"):
         mark_dm(uid, True)
         if not _rate_ok(uid, 20 if cmd in ("wrapped", "tx") else 5): return True
         if cmd in ("pegs", "funding", "fees", "tx", "wrapped"):
@@ -1090,6 +1095,41 @@ def handle_private(b, msg):
                 rest = safety_tools.phase12_bound_arg(cmd, rest or "")
             except Exception:
                 rest = (rest or "")[:4001]
+        if cmd == "nftcheck":
+            # Phase 13A: secrets are detected on the full DM text first, then bounded to 400 chars
+            try:
+                import safety_tools
+                rest = safety_tools.phase13a_bound_arg(cmd, rest or "")
+            except Exception:
+                rest = (rest or "")[:401]
+        if cmd == "meet":
+            # Phase 13B: secrets are detected on the full DM text first, then bounded to 4,000 chars
+            try:
+                import safety_tools
+                rest = safety_tools.phase13b_bound_arg(cmd, rest or "")
+            except Exception:
+                rest = (rest or "")[:4001]
+        if cmd in ("repocheck", "locks"):
+            # Phase 13C: secrets are detected on the full DM text first, then bounded (4,000 / 400 chars)
+            try:
+                import safety_tools
+                rest = safety_tools.phase13c_bound_arg(cmd, rest or "")
+            except Exception:
+                rest = (rest or "")[:(4001 if cmd == "repocheck" else 401)]
+        if cmd in ("hlwallet", "copytrap", "polycheck"):
+            # Phase 14A: secrets are detected on the full DM text first, then bounded (400 / 400 / 2,000 chars)
+            try:
+                import safety_tools
+                rest = safety_tools.phase14a_bound_arg(cmd, rest or "")
+            except Exception:
+                rest = (rest or "")[:(2001 if cmd == "polycheck" else 401)]
+        if cmd in ("airdrop", "bridge"):
+            # Phase 15: secrets are detected on the full DM text first, then bounded (6,000 / 1,500 chars)
+            try:
+                import safety_tools
+                rest = safety_tools.phase15_bound_arg(cmd, rest or "")
+            except Exception:
+                rest = (rest or "")[:(6001 if cmd == "airdrop" else 1501)]
         def _run_p8c_dm():
             try:
                 import safety_tools, features
@@ -1167,6 +1207,24 @@ def handle_private(b, msg):
                 elif cmd in ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
                     _p12_fn = getattr(safety_tools, cmd + "_reply")
                     b.send(safety_tools.phase12_dm_text(_p12_fn(rest)), f"private:/{cmd}", chat_id=chat_id)
+                elif cmd == "nftcheck":
+                    b.send(safe_text(safety_tools.nftcheck_reply(rest)), "private:/nftcheck", chat_id=chat_id)
+                elif cmd == "meet":
+                    b.send(safe_text(safety_tools.meet_reply(rest)), "private:/meet", chat_id=chat_id)
+                elif cmd == "repocheck":
+                    b.send(safe_text(safety_tools.repocheck_reply(rest)), "private:/repocheck", chat_id=chat_id)
+                elif cmd == "locks":
+                    b.send(safe_text(safety_tools.locks_reply(rest)), "private:/locks", chat_id=chat_id)
+                elif cmd == "hlwallet":
+                    b.send(safe_text(safety_tools.hlwallet_reply(rest)), "private:/hlwallet", chat_id=chat_id)
+                elif cmd == "copytrap":
+                    b.send(safe_text(safety_tools.copytrap_reply(rest)), "private:/copytrap", chat_id=chat_id)
+                elif cmd == "polycheck":
+                    b.send(safe_text(safety_tools.polycheck_reply(rest)), "private:/polycheck", chat_id=chat_id)
+                elif cmd == "airdrop":
+                    b.send(safe_text(safety_tools.airdrop_reply(rest)), "private:/airdrop", chat_id=chat_id)
+                elif cmd == "bridge":
+                    b.send(safe_text(safety_tools.bridge_reply(rest)), "private:/bridge", chat_id=chat_id)
                 else:
                     b.send(safe_text(safety_tools.sandwich_reply(rest)), "private:/sandwich", chat_id=chat_id)
             except Exception as e:

@@ -25,7 +25,7 @@ No. Costco Cat ($CCAT) is a community meme coin on Solana. It is not affiliated 
 Not yet. The project is open to an audit. An audit would still not make a meme coin risk-free. This is not financial advice (NFA).
 
 **Who is the publicly named lead developer?**
-The lead developer is publicly named. Use the official site and official socials to confirm, and do not trust a "dev support" account that DMs first. (Do not use "doxxed" or "KYC" in the public FAQ text.)
+The lead developer is publicly named. Use the official site and official socials to confirm, and do not trust a "dev support" account that DMs first. (Do not use "publicly named" or "KYC" in the public FAQ text.)
 
 **How are rewards paid?**
 Rewards are paid in $COST, funded by a 2% tax, and paid by balance. Eligible wallets are the top 2,000 wallets holding at least 0.005% of supply, per EmberCurve. The creator's bag is excluded. A 15% airdrop at graduation is part of the stated design. Rewards are not guaranteed. Do not use the word "snapshot."

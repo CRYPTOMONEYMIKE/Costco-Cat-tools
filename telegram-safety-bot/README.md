@@ -2,10 +2,14 @@
 
 The free safety bot that runs in the Costco Cat ($CCAT) Telegram group. It checks tokens, wallets, links and transactions, and teaches people how to spot scams. 🔎🐾
 
-**Source snapshot:** the live bot as wired through Phase 12B, from the verified release `phase12_wired_2026-12-19.zip`.
+**Source snapshot:** the live bot as wired through Phase 15.1, from the verified release `phase15_1_patched_wired_2026-12-20.zip`.
 That release includes Phase 11A (lookalike v2 in `/link`), Phase 11B `/presign`, Phase 11C `/drain`, Phase 12A `/admincheck`, `/scamcheck`, `/sendcheck`, and Phase 12B `/sweeper`, `/approvals`, all wired directly into the bot. ✅
 
-**Tests:** 19 suites, **1,670/1,670 checks passing**, zero failures.
+**Tests:** 23 suites, **2,052/2,052 checks passing**, zero failures.
+
+Phase 15.1 fixes: `/airdrop` RDAP domain-age lookup now follows the `rdap.org` redirect only to registry RDAP servers listed in the IANA bootstrap (full SSRF checks kept), unofficial hosts are defanged in `/airdrop` and `/bridge` replies, `?`/`#` no longer pollute host parsing, and `jupiter` is recognised by `/bridge`.
+
+The test runner creates `config.json` from `config.example.json` and unpacks the blocklist `.gz` automatically if they are missing, so tests pass on a fresh checkout.
 
 ## Commands added in Phases 11B to 12B
 
@@ -41,7 +45,7 @@ That release includes Phase 11A (lookalike v2 in `/link`), Phase 11B `/presign`,
 ```bash
 cp config.example.json config.json
 gunzip -k job2a_phishing_drainer_domains.json.gz
-python3 test_phase7_suites_unittest.py          # runs all 19 suites
+python3 test_phase7_suites_unittest.py          # runs all 23 suites (config + blocklist prepared automatically)
 python3 -m unittest predict_bot.test_predict_bot
 python3 -m unittest discover -s phase11bc/tests -t phase11bc
 python3 -m unittest discover -s phase12a/tests -t .

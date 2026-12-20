@@ -33,8 +33,12 @@ import safety_tools as ST
 import phase9a_tools as P9A
 import phase10_tools as P10
 from evm_safety_scanner import scanner as ES, net as EN, format_evm_result, handle_evm_command
-from weekly_safety_recap import build_weekly_recap, redact_secrets
-from weekly_safety_recap import parsers as WP, redact as WR
+try:
+    from weekly_safety_recap import build_weekly_recap, redact_secrets
+    from weekly_safety_recap import parsers as WP, redact as WR
+    HAVE_RECAP = True
+except ModuleNotFoundError:  # K2 [M-1]: optional weekly_safety_recap package not bundled -> skip 10B cleanly
+    HAVE_RECAP = False
 
 FT.SYNC = True
 PASS = 0
@@ -81,6 +85,10 @@ def nonet(url, timeout=None):
 
 def run_k2():
     d = os.path.join(HERE, "p10_k2_tests")
+    if not os.path.isdir(d):
+        # K2 [M-1]: optional external test folder is not bundled in the release zip; skip cleanly instead of failing.
+        print("SKIP  Kepler #2 Phase 10A+10B package tests folder p10_k2_tests/ not present (optional, not bundled)")
+        return 0
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", d], cwd=HERE, capture_output=True, text=True, timeout=300)
     out = p.stdout + p.stderr
     ran = [l for l in out.splitlines() if l.startswith("Ran ")]
@@ -278,68 +286,73 @@ def main():
     check("config /help mentions /evm", "/evm <0xAddress>" in cfg["text"]["help"])
 
     # ---------- 10B ----------
-    d = tempfile.mkdtemp(prefix="phase10b_", dir=TMP)
-    now = time.time()
+    if not HAVE_RECAP:
+        print("SKIP  weekly_safety_recap/ package not present (optional, not bundled in release zip) - 10B checks skipped")
+    else:
+        d = tempfile.mkdtemp(prefix="phase10b_", dir=TMP)
+        now = time.time()
 
-    def w(name, lines):
-        with open(os.path.join(d, name), "w", encoding="utf-8") as f:
-            for l in lines:
-                f.write((json.dumps(l) if not isinstance(l, str) else l) + "\n")
-    stamp = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + " MST"
-    w("actions.log", [
-        {"ts": stamp(now - 3600), "dry_run": False, "action": "sendMessage", "why": "command:/scan", "params": {"text": "🟢 LOOKS CLEAN"}, "ok": True},
-        {"ts": stamp(now - 3500), "dry_run": True, "action": "scan_cmd", "where": "private"},
-        "{broken json", "[1,2,3]", "",
-    ])
-    w("recent.jsonl", [
-        {"message_id": 1, "date": int(now - 3600), "user_id": 900001, "first_name": "Tester", "text": "/scan " + "E" * 43, "outcome": "command"},
-        {"message_id": 2, "date": int(now - 100), "user_id": 910001, "first_name": "Tester", "text": "/tx abc", "outcome": "command"},
-    ])
-    w("red_flags_watch_queue.jsonl", [
-        {"mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "symbol": "TKN", "triggers": ["severe_liq_drop"], "timestamp_epoch": int(now - 3505)},
-        {"mint": "RealMint111111111111111111111111111111111111", "triggers": [KEY64, SEED, "scam rug"], "timestamp_epoch": int(now - 90000)},
-        {"mint": "x", "triggers": "oops", "timestamp_epoch": "bad"},
-    ])
-    out = build_weekly_recap(log_dir=d, days=7)
-    m = out["metrics"]
-    check("10B test 'Tester' rows in recent.jsonl not counted", m["by_command"].get("tx", 0) == 0 and m["total_checks"] == 1, m["by_command"])
-    check("10B test Red Flags queue row near dry-run activity left out", m["test_red_flags_skipped"] == 1, m.get("test_red_flags_skipped"))
-    check("10B real Red Flags row kept", m["red_flags_queued"] == 1, m["red_flags_queued"])
-    blob = out["telegram"] + out["x"]["main"] + out["x"]["reply"] + json.dumps(m)
-    check("10B secrets in trigger labels redacted (hex key, seed)", "a1b2c3d4" not in blob and "abandon" not in blob.lower(), m["top_categories"])
-    check("10B banned words from logs masked in drafts", not any(b in blob.lower() for b in ("scam", "rug")), m["top_categories"])
-    check("10B malformed lines skipped without crash", m["lines_skipped"] >= 2, m["lines_skipped"])
-    check("10B drafts pass checks", out["problems"] == [], out["problems"])
-    check("10B X main <= 280", out["x"]["main_length"] <= 280)
-    check("10B drafts marked for approval, nothing auto-posts", "Nothing posts until you approve" in out["telegram"])
+        def w(name, lines):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                for l in lines:
+                    f.write((json.dumps(l) if not isinstance(l, str) else l) + "\n")
+        from datetime import datetime as _dt, timezone as _tz, timedelta as _td
+        _mst = _tz(_td(hours=-7))
+        stamp = lambda t: _dt.fromtimestamp(t, _mst).strftime("%Y-%m-%d %H:%M:%S") + " MST"
+        w("actions.log", [
+            {"ts": stamp(now - 3600), "dry_run": False, "action": "sendMessage", "why": "command:/scan", "params": {"text": "🟢 LOOKS CLEAN"}, "ok": True},
+            {"ts": stamp(now - 3500), "dry_run": True, "action": "scan_cmd", "where": "private"},
+            "{broken json", "[1,2,3]", "",
+        ])
+        w("recent.jsonl", [
+            {"message_id": 1, "date": int(now - 3600), "user_id": 900001, "first_name": "Tester", "text": "/scan " + "E" * 43, "outcome": "command"},
+            {"message_id": 2, "date": int(now - 100), "user_id": 910001, "first_name": "Tester", "text": "/tx abc", "outcome": "command"},
+        ])
+        w("red_flags_watch_queue.jsonl", [
+            {"mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "symbol": "TKN", "triggers": ["severe_liq_drop"], "timestamp_epoch": int(now - 3505)},
+            {"mint": "RealMint111111111111111111111111111111111111", "triggers": [KEY64, SEED, "scam rug"], "timestamp_epoch": int(now - 90000)},
+            {"mint": "x", "triggers": "oops", "timestamp_epoch": "bad"},
+        ])
+        out = build_weekly_recap(log_dir=d, days=7)
+        m = out["metrics"]
+        check("10B test 'Tester' rows in recent.jsonl not counted", m["by_command"].get("tx", 0) == 0 and m["total_checks"] == 1, m["by_command"])
+        check("10B test Red Flags queue row near dry-run activity left out", m["test_red_flags_skipped"] == 1, m.get("test_red_flags_skipped"))
+        check("10B real Red Flags row kept", m["red_flags_queued"] == 1, m["red_flags_queued"])
+        blob = out["telegram"] + out["x"]["main"] + out["x"]["reply"] + json.dumps(m)
+        check("10B secrets in trigger labels redacted (hex key, seed)", "a1b2c3d4" not in blob and "abandon" not in blob.lower(), m["top_categories"])
+        check("10B banned words from logs masked in drafts", not any(b in blob.lower() for b in ("scam", "rug")), m["top_categories"])
+        check("10B malformed lines skipped without crash", m["lines_skipped"] >= 2, m["lines_skipped"])
+        check("10B drafts pass checks", out["problems"] == [], out["problems"])
+        check("10B X main <= 280", out["x"]["main_length"] <= 280)
+        check("10B drafts marked for approval, nothing auto-posts", "Nothing posts until you approve" in out["telegram"])
 
-    live = build_weekly_recap(log_dir=HERE, days=7)
-    lm = live["metrics"]
-    check("10B live logs readable, drafts clean", live["problems"] == [] and lm["test_red_flags_skipped"] >= 0, live["problems"])
-    lb = live["telegram"] + live["x"]["main"] + live["x"]["reply"]
-    check("10B live drafts contain no [redacted] mangling of boilerplate", "[redacted]" not in lb, lb[:200])
+        live = build_weekly_recap(log_dir=HERE, days=7)
+        lm = live["metrics"]
+        check("10B live logs readable, drafts clean", live["problems"] == [] and lm["test_red_flags_skipped"] >= 0, live["problems"])
+        lb = live["telegram"] + live["x"]["main"] + live["x"]["reply"]
+        check("10B live drafts contain no [redacted] mangling of boilerplate", "[redacted]" not in lb, lb[:200])
 
-    # corrupted / missing files
-    d2 = tempfile.mkdtemp(prefix="phase10b2_", dir=TMP)
-    os.mkdir(os.path.join(d2, "actions.log"))
-    with open(os.path.join(d2, "recent.jsonl"), "wb") as f:
-        f.write(b"\xff\xfe\x00garbage\n{\"date\": ")
-    o = build_weekly_recap(log_dir=d2)
-    check("10B directory-as-log + binary garbage handled", o["problems"] == [] or isinstance(o["problems"], list))
-    o = build_weekly_recap(log_dir="/nonexistent_dir_p10")
-    check("10B missing log dir -> honest quiet draft", o["metrics"]["quiet"] and len(o["metrics"]["files_missing"]) == 3)
+        # corrupted / missing files
+        d2 = tempfile.mkdtemp(prefix="phase10b2_", dir=TMP)
+        os.mkdir(os.path.join(d2, "actions.log"))
+        with open(os.path.join(d2, "recent.jsonl"), "wb") as f:
+            f.write(b"\xff\xfe\x00garbage\n{\"date\": ")
+        o = build_weekly_recap(log_dir=d2)
+        check("10B directory-as-log + binary garbage handled", o["problems"] == [] or isinstance(o["problems"], list))
+        o = build_weekly_recap(log_dir="/nonexistent_dir_p10")
+        check("10B missing log dir -> honest quiet draft", o["metrics"]["quiet"] and len(o["metrics"]["files_missing"]) == 3)
 
-    cli = os.path.join(HERE, "weekly_recap_cli.py")
-    p = subprocess.run([sys.executable, cli, "--log-dir", d, "--days", "7"], capture_output=True, text=True, timeout=60)
-    check("10B CLI runner works", p.returncode == 0 and "TELEGRAM WEEKLY RECAP DRAFT" in p.stdout, p.stderr[-300:])
-    p = subprocess.run([sys.executable, cli, "--days", "100000000"], capture_output=True, text=True, timeout=60)
-    check("10B CLI huge --days -> clean error exit 2", p.returncode == 2 and "Traceback" not in p.stderr, p.stderr[-200:])
-    p = subprocess.run([sys.executable, cli, "--since", "0001-01-01", "--until", "9999-12-31"], capture_output=True, text=True, timeout=60)
-    check("10B CLI out-of-range dates -> clean error exit 2", p.returncode == 2 and "Traceback" not in p.stderr, p.stderr[-200:])
-    p = subprocess.run([sys.executable, cli, "--out-dir", os.path.join(d, "actions.log")], capture_output=True, text=True, timeout=60)
-    check("10B CLI --out-dir pointing at a file -> clean error exit 2", p.returncode == 2 and "Traceback" not in p.stderr, p.stderr[-200:])
-    src = open(cli, encoding="utf-8").read() + open(os.path.join(HERE, "weekly_safety_recap", "cli.py"), encoding="utf-8").read()
-    check("10B CLI has no posting code", not any(k in src for k in ("sendMessage", "api.telegram.org", "create_tweet", "requests.post")))
+        cli = os.path.join(HERE, "weekly_recap_cli.py")
+        p = subprocess.run([sys.executable, cli, "--log-dir", d, "--days", "7"], capture_output=True, text=True, timeout=60)
+        check("10B CLI runner works", p.returncode == 0 and "TELEGRAM WEEKLY RECAP DRAFT" in p.stdout, p.stderr[-300:])
+        p = subprocess.run([sys.executable, cli, "--days", "100000000"], capture_output=True, text=True, timeout=60)
+        check("10B CLI huge --days -> clean error exit 2", p.returncode == 2 and "Traceback" not in p.stderr, p.stderr[-200:])
+        p = subprocess.run([sys.executable, cli, "--since", "0001-01-01", "--until", "9999-12-31"], capture_output=True, text=True, timeout=60)
+        check("10B CLI out-of-range dates -> clean error exit 2", p.returncode == 2 and "Traceback" not in p.stderr, p.stderr[-200:])
+        p = subprocess.run([sys.executable, cli, "--out-dir", os.path.join(d, "actions.log")], capture_output=True, text=True, timeout=60)
+        check("10B CLI --out-dir pointing at a file -> clean error exit 2", p.returncode == 2 and "Traceback" not in p.stderr, p.stderr[-200:])
+        src = open(cli, encoding="utf-8").read() + open(os.path.join(HERE, "weekly_safety_recap", "cli.py"), encoding="utf-8").read()
+        check("10B CLI has no posting code", not any(k in src for k in ("sendMessage", "api.telegram.org", "create_tweet", "requests.post")))
 
     print("\nPhase 10A+10B tests: %d/%d passed (Kepler #2 package tests counted: %d)  FAILS: %d" % (PASS + k2, PASS + FAIL + k2, k2, FAIL))
     shutil.rmtree(TMP, ignore_errors=True)

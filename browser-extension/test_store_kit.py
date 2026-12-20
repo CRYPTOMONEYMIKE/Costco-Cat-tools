@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Store-kit validation for Costco Cat Safety Check v1.0.3 (Chrome + Firefox packages).
+"""Store-kit validation for Costco Cat Safety Check v1.1.0 (includes all v1.0.3 checks) (Chrome + Firefox packages).
 Run from the store kit folder: python3 test_store_kit.py
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -8,7 +8,7 @@ from PIL import Image
 KIT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KIT, "chrome_build")  # v1.0.3: the kit builds from its own chrome_build/ (../browser_extension is still v1.0.2)
 TESTS_SRC = os.path.join(SRC, "tests") if os.path.isdir(os.path.join(SRC, "tests")) else os.path.join(KIT, "extension_tests")
-V = "1.0.3"
+V = "1.1.0"
 CHROME_ZIP = os.path.join(KIT, f"costco_cat_safety_chrome_v{V}.zip")
 FF_ZIP = os.path.join(KIT, f"costco_cat_safety_firefox_v{V}.zip")
 results = []
@@ -94,7 +94,7 @@ for label, d in [("chrome", C), ("firefox", F)]:
         r2 = run(["node", "--test"] + files, cwd=d)
         m2 = re.search(r"^. pass (\d+)", r2.stdout, re.M); f2 = re.search(r"^. fail (\d+)", r2.stdout, re.M)
         check("firefox extracted zip: all non-Chrome-manifest tests + Firefox manifest compat test pass",
-              int(f2.group(1)) == 0 and int(m2.group(1)) == 41, f"{m2.group(1)} pass {f2.group(1)} fail")
+              int(f2.group(1)) == 0 and int(m2.group(1)) == 42, f"{m2.group(1)} pass {f2.group(1)} fail")
     shutil.rmtree(os.path.join(d, "tests"))
     if label == "firefox" and ff_stub and os.path.exists(ff_stub):
         os.remove(ff_stub)
@@ -157,6 +157,41 @@ for label, d in [("chrome", C), ("firefox", F)]:
     bad = {k: (got.get(k), v) for k, v in v103.items() if got.get(k) != v}
     check(f"{label}: background harness badges correct for all {len(v103)} v1.0.3 cases", not bad and got, str(bad) + r.stderr[-300:])
     check(f"{label}: no v1.0.3 lookalike case is a false SAFE", all(got.get(k) != "SAFE" for k, v in v103.items() if v != "SAFE") and got, str(got))
+
+# ---------------- v1.1.0 checks ----------------
+for label, d in [("chrome", C), ("firefox", F)]:
+    for f in ["lib/paste_checker.js", "lib/bip39_words.js"]:
+        check(f"{label}: v1.1.0 {f} shipped and identical to chrome_build", os.path.exists(os.path.join(d, f)) and sha(os.path.join(d, f)) == sha(os.path.join(SRC, f)))
+    html = open(os.path.join(d, "popup/popup.html")).read()
+    check(f"{label}: popup has the Paste to Check box", 'id="paste-input"' in html and 'id="paste-check"' in html)
+    for f in ["lib/paste_checker.js", "popup/popup.js", "lib/checker.js"]:
+        src_txt = open(os.path.join(d, f)).read()
+        remote = re.findall(r"fetch\w*\s*\(\s*([\"'`])(https?:)", src_txt)
+        check(f"{label}: {f} makes no remote network calls", not remote and "XMLHttpRequest" not in src_txt and "WebSocket" not in src_txt)
+    r = run(["node", os.path.join(KIT, "tests/adversarial_v110.mjs"), d])
+    m110 = re.search(r"ADVERSARIAL v1\.1\.0 \S+: (\d+)/(\d+) passed", r.stdout)
+    check(f"{label}: adversarial_v110 all pass", r.returncode == 0 and m110 and m110.group(1) == m110.group(2),
+          (m110.group(0) if m110 else r.stdout[-200:] + r.stderr[-300:]))
+    if m110:
+        print(f"      ({label}: {m110.group(0)})")
+
+# Firefox manifest compat test runs standalone (no ./helpers.mjs) from the kit and from an extracted Firefox zip
+standalone = tempfile.mkdtemp(prefix="ff_compat_")
+os.makedirs(os.path.join(standalone, "tests"))
+zipfile.ZipFile(FF_ZIP).extractall(standalone)
+shutil.copy(os.path.join(KIT, "tests/firefox_manifest_compat.test.mjs"), os.path.join(standalone, "tests"))
+check("firefox_manifest_compat.test.mjs has no ./helpers.mjs import",
+      "helpers.mjs" not in open(os.path.join(KIT, "tests/firefox_manifest_compat.test.mjs")).read().split("\n", 6)[-1] or "from \"./helpers.mjs\"" not in open(os.path.join(KIT, "tests/firefox_manifest_compat.test.mjs")).read())
+for label, cwd in [("store kit folder", KIT), ("extracted firefox zip", standalone)]:
+    r = run(["node", "--test", "tests/firefox_manifest_compat.test.mjs"], cwd=cwd)
+    mp = re.search(r"^. pass (\d+)", r.stdout, re.M); mf = re.search(r"^. fail (\d+)", r.stdout, re.M)
+    check(f"firefox_manifest_compat standalone from {label}: 2/2 pass", mp and mf and mp.group(1) == "2" and mf.group(1) == "0",
+          (mp.group(1) if mp else "?") + " pass " + (mf.group(1) if mf else "?") + " " + r.stderr[-200:])
+shutil.rmtree(standalone)
+
+# Kepler #2 optional LOW notes from v1.0.3: stale v1.0.2 zips and archive_v1.0.1 removed
+stale = [n for n in os.listdir(KIT) if "v1.0.2" in n or "v1.0.1" in n] + (["archive_v1.0.1"] if os.path.isdir(os.path.join(KIT, "archive_v1.0.1")) else [])
+check("no stale v1.0.1 / v1.0.2 zips or archive_v1.0.1 in the store kit", not stale, str(stale))
 
 # Listing + privacy docs
 listing = open(os.path.join(KIT, "STORE_LISTING.md")).read()

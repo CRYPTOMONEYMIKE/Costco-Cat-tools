@@ -175,34 +175,49 @@ finally:
 # =====================================================================
 # 3. Caller Track-Record (/caller <handle>)
 # =====================================================================
-chk(caller_history.normalize_handle("@Dev_Call11") == "Dev_Call11", "normalize_handle strips @")
-chk(caller_history.normalize_handle("https://x.com/Dev_Call11/status/123") == "Dev_Call11", "normalize_handle parses x.com URL")
-chk(caller_history.normalize_handle("!!!bad!!!") is None, "normalize_handle rejects invalid handle")
+# K2 [M-1]: if neither the live caller datasets nor the bundled fixture exist, skip these 4 checks cleanly.
+_caller_data_ok = all(os.path.exists(p) for p in (caller_history.REPEAT_CALLERS_PATH, caller_history.CALLER_SCORES_PATH)) or \
+    os.path.isdir(os.path.join(HERE, "test_fixtures", "caller_dev_call11"))
+if not _caller_data_ok:
+    print("SKIP  /caller Dev_Call11 checks: caller datasets and bundled fixture not present")
+else:
+    chk(caller_history.normalize_handle("@Dev_Call11") == "Dev_Call11", "normalize_handle strips @")
+    chk(caller_history.normalize_handle("https://x.com/Dev_Call11/status/123") == "Dev_Call11", "normalize_handle parses x.com URL")
+    chk(caller_history.normalize_handle("!!!bad!!!") is None, "normalize_handle rejects invalid handle")
 
-info_dev = caller_history.lookup_caller("@dev_call11")
-chk(info_dev["ok"] and info_dev["has_records"], "lookup_caller finds Dev_Call11 case-insensitively")
-chk(info_dev["total_appearances"] == 3, "lookup_caller deduplicates Dev_Call11 across repeat_callers & caller_scores", info_dev["total_appearances"])
-rep_dev = ST.caller_reply("@Dev_Call11")
-chk("── Technical Breakdown ──" in rep_dev and "Not financial advice. DYOR. Not affiliated with Costco." in rep_dev, "caller_reply formats Dev_Call11 with breakdown & disclaimer")
-chk(clean(rep_dev), "caller_reply Dev_Call11 passes banned-word audit")
+    # K2 [M-1]: the caller datasets live outside the release zip. When they are absent (standalone zip), use the
+    # bundled Dev_Call11 fixture so these checks still run; on the box the full live datasets are used.
+    _fx_dir = os.path.join(HERE, "test_fixtures", "caller_dev_call11")
+    if not os.path.exists(caller_history.REPEAT_CALLERS_PATH) and os.path.exists(os.path.join(_fx_dir, "repeat_callers.json")):
+        caller_history.REPEAT_CALLERS_PATH = os.path.join(_fx_dir, "repeat_callers.json")
+        print("INFO  repeat_callers.json not present; using bundled Dev_Call11 fixture")
+    if not os.path.exists(caller_history.CALLER_SCORES_PATH) and os.path.exists(os.path.join(_fx_dir, "caller_scores.json")):
+        caller_history.CALLER_SCORES_PATH = os.path.join(_fx_dir, "caller_scores.json")
+        print("INFO  caller_scores.json not present; using bundled Dev_Call11 fixture")
+    info_dev = caller_history.lookup_caller("@dev_call11")
+    chk(info_dev["ok"] and info_dev["has_records"], "lookup_caller finds Dev_Call11 case-insensitively")
+    chk(info_dev["total_appearances"] == 3, "lookup_caller deduplicates Dev_Call11 across repeat_callers & caller_scores", info_dev["total_appearances"])
+    rep_dev = ST.caller_reply("@Dev_Call11")
+    chk("── Technical Breakdown ──" in rep_dev and "Not financial advice. DYOR. Not affiliated with Costco." in rep_dev, "caller_reply formats Dev_Call11 with breakdown & disclaimer")
+    chk(clean(rep_dev), "caller_reply Dev_Call11 passes banned-word audit")
 
-rep_unk = ST.caller_reply("@NoSuchCaller99999")
-chk("No records found" in rep_unk and clean(rep_unk) and "Not financial advice. DYOR. Not affiliated with Costco." in rep_unk, "caller_reply unknown handle is neutral & never fabricates")
+    rep_unk = ST.caller_reply("@NoSuchCaller99999")
+    chk("No records found" in rep_unk and clean(rep_unk) and "Not financial advice. DYOR. Not affiliated with Costco." in rep_unk, "caller_reply unknown handle is neutral & never fabricates")
 
-# DM /caller via watch_bot.handle_private
-orig_send2 = bot.send
-dm_out = []
-bot.send = lambda text, why, reply_to=None, thread=None, chat_id=None, reply_markup=None: dm_out.append((why, text, chat_id)) or {"ok": True}
-try:
-    dm_caller = {"message_id": 11, "date": int(ST.now()), "chat": {"id": 888222, "type": "private"},
-                 "from": {"id": 888222, "first_name": "Test"}, "text": "/caller @Dev_Call11"}
-    ok_c = watch_bot.handle_private(bot, dm_caller)
-    chk(ok_c and len(dm_out) == 1 and dm_out[0][0] == "private:/caller" and "Dev_Call11" in dm_out[0][1], "DM /caller returns instant local track-record")
-finally:
-    bot.send = orig_send2
+    # DM /caller via watch_bot.handle_private
+    orig_send2 = bot.send
+    dm_out = []
+    bot.send = lambda text, why, reply_to=None, thread=None, chat_id=None, reply_markup=None: dm_out.append((why, text, chat_id)) or {"ok": True}
+    try:
+        dm_caller = {"message_id": 11, "date": int(ST.now()), "chat": {"id": 888222, "type": "private"},
+                     "from": {"id": 888222, "first_name": "Test"}, "text": "/caller @Dev_Call11"}
+        ok_c = watch_bot.handle_private(bot, dm_caller)
+        chk(ok_c and len(dm_out) == 1 and dm_out[0][0] == "private:/caller" and "Dev_Call11" in dm_out[0][1], "DM /caller returns instant local track-record")
+    finally:
+        bot.send = orig_send2
 
 
-# =====================================================================
+    # =====================================================================
 # 4. Wallet Exposure & Token-Health Radar (/wallet v2)
 # =====================================================================
 W = "11111111111111111111111111111111"

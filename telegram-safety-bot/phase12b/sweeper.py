@@ -23,7 +23,7 @@ RPC_TIMEOUT = 6.0
 GOPLUS_TIMEOUT = 8.0
 CHAIN_BUDGET_SEC = 16.0  # hard wall-clock cap per chain across all fallback RPCs
 
-DESIGNATOR_RE = re.compile(r"^0xef0100([0-9a-fA-F]{40})$")
+DESIGNATOR_RE = re.compile(r"^0xef0100([0-9a-f]{40})$", re.IGNORECASE)
 
 # Well-known EIP-7702 delegate implementations (informational label only).
 KNOWN_DELEGATES = {

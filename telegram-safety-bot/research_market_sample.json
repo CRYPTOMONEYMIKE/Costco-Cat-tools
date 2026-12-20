@@ -1,0 +1,239 @@
+{
+  "url": "https://api.dexscreener.com/tokens/v1/solana/DKtofLM6bhb54GQy5YFSWQjQmGiZqAkjzkQJ1LTopump,FEFEVFRRU3RzSaRhmgv9txwspMWpxvnx4QKhVxQLpump,5pdu9jrUf9ryLzCsv3S92ikoBiK3n2zA9tMN9Rr7pump",
+  "pairs": [
+    {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/ans69udtbmcwbw7zucyxlz4hmcqkvzpmtcw9zjpzqgkr",
+      "pairAddress": "ANS69UDTbMCWbW7ZuCYXLZ4HMCQkvzPMtCW9zjPZQGKR",
+      "baseToken": {
+        "address": "DKtofLM6bhb54GQy5YFSWQjQmGiZqAkjzkQJ1LTopump",
+        "name": "Diamond Hands",
+        "symbol": "HODL"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00004434",
+      "priceUsd": "0.003983",
+      "txns": {
+        "m5": {
+          "buys": 875,
+          "sells": 196
+        },
+        "h1": {
+          "buys": 10088,
+          "sells": 3464
+        },
+        "h6": {
+          "buys": 87134,
+          "sells": 27702
+        },
+        "h24": {
+          "buys": 87134,
+          "sells": 27702
+        }
+      },
+      "volume": {
+        "h24": 2019183.98,
+        "h6": 2019183.98,
+        "h1": 78169.62,
+        "m5": 4375.95
+      },
+      "priceChange": {
+        "m5": 4.7,
+        "h1": -0.07,
+        "h6": 7936,
+        "h24": 7936
+      },
+      "liquidity": {
+        "usd": 164443.73,
+        "base": 20859178,
+        "quote": 905.6934
+      },
+      "fdv": 3965329,
+      "marketCap": 3965329,
+      "pairCreatedAt": 1794006579000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/9O6sRVd7a47T3cn7?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/knQ94oZ6rqKbmJz4?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DKtofLM6bhb54GQy5YFSWQjQmGiZqAkjzkQJ1LTopump?timestamp=1794027900000",
+        "websites": [
+          {
+            "url": "https://hodlonsol.vip",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/hodlonsolvip",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/hodlsolsite",
+            "type": "telegram"
+          }
+        ]
+      },
+      "boosts": {
+        "active": 100
+      }
+    },
+    {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/6tb8h1uwuqzuc2jdb8vuzkn9n1esfxzzknscbhnzjeht",
+      "pairAddress": "6TB8H1UWuQzuC2JdB8VUzKN9N1eSfXZzkNSCBHNZjeHt",
+      "baseToken": {
+        "address": "FEFEVFRRU3RzSaRhmgv9txwspMWpxvnx4QKhVxQLpump",
+        "name": "Coinly Fans",
+        "symbol": "CF"
+      },
+      "quoteToken": {
+        "address": "C5xph2yL6gMdxmuLGxJBkGpmuDFfyi5fqkBNhvL6pump",
+        "name": "Big Titty Coin",
+        "symbol": "BTC"
+      },
+      "priceNative": "0.009883",
+      "priceUsd": "0.0001314",
+      "txns": {
+        "m5": {
+          "buys": 13,
+          "sells": 2
+        },
+        "h1": {
+          "buys": 328,
+          "sells": 352
+        },
+        "h6": {
+          "buys": 408,
+          "sells": 380
+        },
+        "h24": {
+          "buys": 684,
+          "sells": 420
+        }
+      },
+      "volume": {
+        "h24": 37252.46,
+        "h6": 33703.55,
+        "h1": 33329.31,
+        "m5": 849.87
+      },
+      "priceChange": {
+        "m5": 5.23,
+        "h1": 210,
+        "h6": 191,
+        "h24": 134
+      },
+      "liquidity": {
+        "usd": 38656.84,
+        "base": 160727576,
+        "quote": 1317974
+      },
+      "fdv": 122222,
+      "marketCap": 122222,
+      "pairCreatedAt": 1793147607000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/lcnin1b_wmEojDxH?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/oUVgIkgB6z0hI43w?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/FEFEVFRRU3RzSaRhmgv9txwspMWpxvnx4QKhVxQLpump?timestamp=1794027900000",
+        "websites": [
+          {
+            "url": "https://coinlyfans.fun/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/CoinlyFanss",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/coinlyfans",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/gbczv3vf1lpzoqypoalnvfzhbak3zqc3ajca9g79vhgn",
+      "pairAddress": "GbCzV3VF1LPzoqyPoaLNvfzHBAK3ZQc3AJCA9G79VHgn",
+      "baseToken": {
+        "address": "5pdu9jrUf9ryLzCsv3S92ikoBiK3n2zA9tMN9Rr7pump",
+        "name": "Diamond Cat",
+        "symbol": "DCAT"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.000004027",
+      "priceUsd": "0.0003617",
+      "txns": {
+        "m5": {
+          "buys": 653,
+          "sells": 574
+        },
+        "h1": {
+          "buys": 8384,
+          "sells": 7713
+        },
+        "h6": {
+          "buys": 58241,
+          "sells": 38921
+        },
+        "h24": {
+          "buys": 61838,
+          "sells": 39785
+        }
+      },
+      "volume": {
+        "h24": 949466.76,
+        "h6": 747432.27,
+        "h1": 78504.15,
+        "m5": 5509.52
+      },
+      "priceChange": {
+        "m5": -0.28,
+        "h1": 1.7,
+        "h6": 78.7,
+        "h24": 790
+      },
+      "liquidity": {
+        "usd": 48441.13,
+        "base": 68723211,
+        "quote": 262.4754
+      },
+      "fdv": 358534,
+      "marketCap": 358534,
+      "pairCreatedAt": 1794005401000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/oZXUnU8aHv3R4yRS?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/sTXoiW9Zc-x_gfI8?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5pdu9jrUf9ryLzCsv3S92ikoBiK3n2zA9tMN9Rr7pump?timestamp=1794027900000",
+        "websites": [
+          {
+            "url": "https://diamondcat.lol/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/diamondcat_x",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/diamondcat_tg",
+            "type": "telegram"
+          }
+        ]
+      }
+    }
+  ]
+}

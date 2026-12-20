@@ -1,0 +1,40 @@
+{
+  "_note": "Red Flags X research query sets (Mike approved broader search Nov 15 2026 5:42 PM Pacific). Used by x_scan.py. Read-only X searches only. Never post, like, follow or reply. '$' is stripped by X search, so tickers are matched by text/mint, not cashtag operator.",
+  "version": 1,
+  "window_hours": 6,
+  "slices": 3,
+  "results_per_call": 25,
+  "budget": {
+    "per_run_hard_cap": 30,
+    "per_minute_x_limit": 30,
+    "per_day_x_limit": 1000,
+    "wait_when_minute_remaining_below": 4,
+    "stop_when_day_remaining_below": 150,
+    "max_parallel_calls": 8,
+    "busiest_slice_extra_pages": 4,
+    "set_B2_pages": 2,
+    "mint_followups": 6
+  },
+  "sets": {
+    "A": {
+      "label": "core: on/from my call (existing set, unchanged)",
+      "query": "(\"on my call\" OR \"from my call\") pump -is:retweet",
+      "sliced": true
+    },
+    "B1": {
+      "label": "broad: Nx-on-my-call / TG printing phrases, incl. retweets and quotes so amplification can be separated",
+      "query": "(\"up on my call\" OR \"x on my call\" OR \"x from my call\" OR \"pump on my call\" OR \"pump from my call\" OR \"TG printing\" OR \"printing on my call\" OR \"my call on\") (solana OR pump OR memecoin OR CA OR sol)",
+      "sliced": true,
+      "busiest_slice_paging": true
+    },
+    "B2": {
+      "label": "ticker+mint style: CA/contract posts with profit-call wording",
+      "query": "(CA OR contract) (\"my call\" OR \"x up\" OR printing OR \"sweet profits\") (solana OR memecoin OR pump) -is:retweet",
+      "sliced": false
+    },
+    "M": {
+      "label": "per-mint follow-up: exact mint string over the 6h window (all post types) + 24h hourly counts",
+      "query_template": "{mint}"
+    }
+  }
+}

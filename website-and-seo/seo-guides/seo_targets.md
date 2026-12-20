@@ -16,7 +16,7 @@ Every cell below comes from data pulled in this run. Anything that couldn't be p
 - **Search Console:** no connector and no exports in /workspace/wix/.
 - **Search volumes:** no free source returns numbers. Autocomplete only shows that a query exists, not how big it is.
 - **Brave Search:** HTTP 429 rate-limit.
-- **Bing result pages:** fetched results ignored most of the query words (for example, "what does doxxed dev mean in crypto" returned dictionary pages for "does"), so they were discarded as unreliable.
+- **Bing result pages:** fetched results ignored most of the query words (for example, "what does publicly named dev mean in crypto" returned dictionary pages for "does"), so they were discarded as unreliable.
 - **DuckDuckGo bot challenge:** DDG showed a challenge for 7 terms. I did not solve it, and those terms are marked NOT MEASURED.
 - **Engine caveat:** DDG rankings are mostly built on Bing's index. Google rankings may differ.
 
@@ -73,9 +73,9 @@ Every cell below comes from data pulled in this run. Anything that couldn't be p
 | meme coin rewards | Google echo (+ "meme coin creator rewards") | NOT MEASURED | – | – | NOT MEASURED |
 | meme coin holder rewards | none | forbes ($TRUMP), news.bitcoin.com, memecoinist (pump.fun holder rewards), insumermodel blog, airdropalert, htx, **moneycatmeme.com** ("Money Cat: The Holder Rewards Era"), beincrypto, x, cbsnews | none | news plus one small cat holder-rewards coin at #7 | **NO DEMAND EVIDENCE** (beatable SERP, but nobody autocompletes it) |
 | solana tax token / token-2022 transfer fee | Google echo / suggested | smithii, tokentoolbox, solatify, createmycoin, quicknode, solana.com and others (token-creator tools) | none | tool sites; the searcher wants to create a token | **LONG SHOT** (intent mismatch) |
-| what does doxxed dev mean in crypto | Google suggested (from "doxxed dev"); also "doxxed dev meaning" | NOT MEASURED (DDG challenge) | – | – | Demand: yes. Competition: **NOT MEASURED** |
-| doxxed developer | Google echo | steamcommunity ×2, wikipedia ×2, gamerant, rockpapershotgun, gate, reddit, inverse, gate | none | gaming news (the Webfishing developer story) | **LONG SHOT** (wrong intent) |
-| doxxed dev meme coin | none | gate.com blog, reddit, x posts, CMC "Doxxed" token, youtube, x, facebook ×2, bmic.ai listicle, binance square | none | weak (posts, listicles) | **NO DEMAND EVIDENCE** (beatable SERP) |
+| what does publicly named dev mean in crypto | Google suggested (from "publicly named dev"); also "publicly named dev meaning" | NOT MEASURED (DDG challenge) | – | – | Demand: yes. Competition: **NOT MEASURED** |
+| publicly named developer | Google echo | steamcommunity ×2, wikipedia ×2, gamerant, rockpapershotgun, gate, reddit, inverse, gate | none | gaming news (the Webfishing developer story) | **LONG SHOT** (wrong intent) |
+| publicly named dev meme coin | none | gate.com blog, reddit, x posts, CMC "Publicly Named" token, youtube, x, facebook ×2, bmic.ai listicle, binance square | none | weak (posts, listicles) | **NO DEMAND EVIDENCE** (beatable SERP) |
 | how to buy solana meme coins on phantom | Google + YouTube suggested | mexc, phantom.com, youtube ×2, investor.org, coinbureau, oneunitacademy, shironeko.gg, bybit, tradersunion | none | big (Phantom, exchanges) | **LONG SHOT** |
 | how to buy meme coins on solana | Google + YouTube suggested | tradersunion, mexc, zerion, phantom, dextools, gate, coin360, madeonsol, coinbureau, bitdegree | none | big | **LONG SHOT** |
 | check if meme coin is safe / rug pull check solana | Google suggested / echo | gate, gmgn, fomo.family, safuscan, tokensniffer, dappradar, solanatracker / rugcheck.xyz, rug.tools, memecheck | none | checker tools | **LONG SHOT** (tool intent) |
@@ -83,7 +83,7 @@ Every cell below comes from data pulled in this run. Anything that couldn't be p
 | legit meme coins / meme coin with utility | Google suggested / echo | cryptonews, dappradar, gate, coinranking, 99bitcoins, investopedia, coingecko, binance | none | big | **LONG SHOT** |
 | bonding curve solana | Google echo (+ "solana bonding curve github") | bybit, jetforge, github, gate, madeonsol, github, madeonsol, binance, chaotic.markets, airdropalert | none | mid to big | **LONG SHOT** |
 | solana contract address checker | Google suggested | NOT MEASURED | – | – | NOT MEASURED |
-| warehouse cat coin / holder rewards crypto / meme coin passive income / doxxed meme coin | none | (warehouse cat coin: NOT MEASURED) | – | – | **NO DEMAND EVIDENCE** |
+| warehouse cat coin / holder rewards crypto / meme coin passive income / publicly named meme coin | none | (warehouse cat coin: NOT MEASURED) | – | – | **NO DEMAND EVIDENCE** |
 
 ### YouTube results (youtube.com search, Oct 24, 7:02 PM PDT)
 | Query | Autocomplete (YouTube) | Who ranks (views of the top results) | Ours | Class |
@@ -98,7 +98,7 @@ Every cell below comes from data pulled in this run. Anything that couldn't be p
 | how to spot a rug pull meme coin | yes | 1.7k–51k views | none | LONG SHOT |
 | how to buy solana meme coins on phantom | yes | 1.7k–657k views (Baird Business 657k, Posty 260k) | none | LONG SHOT |
 | how to find legit meme coins / safe meme coin | yes | 17k–517k views (Crypto Vic, Alex Choi, Jesse Eckel) | none | LONG SHOT |
-| doxxed dev | none crypto-related (YouTube suggests "webfishing dev doxxed") | gaming drama, 400–900k views | none | LONG SHOT (wrong intent) |
+| publicly named dev | none crypto-related (YouTube suggests "webfishing dev publicly named") | gaming drama, 400–900k views | none | LONG SHOT (wrong intent) |
 
 ## What we already win (measured)
 - **Web (DDG):**
@@ -108,7 +108,7 @@ Every cell below comes from data pulled in this run. Anything that couldn't be p
   - @CostcoPussyCat holds #1–#7 for "costco pussy cat".
   - @early4lph4 posts rank #3 and #6 for "costco cat crypto" and #4 for "costco cat ccat".
 - **YouTube:**
-  - Video PgZAdoz_Ysk ("Meet the doxxed dev…") ranks on DDG web at #5 for "costco cat crypto" and #2 for "costco cat ccat".
+  - Video PgZAdoz_Ysk ("Meet the publicly named dev…") ranks on DDG web at #5 for "costco cat crypto" and #2 for "costco cat ccat".
   - On YouTube search, @EARLY4LPH4 is #5 for "costco cat coin" and #2 and #10 for "costco cat crypto".
 - **Instagram:** reel De4x9sPE0jF ("How to buy Costco Cat ($CCAT) on Solana") ranks on DDG web at #2 for "costco cat solana" and #3 for "costco cat ccat". So Instagram reels do get indexed.
 - **Caveat:** no engine autocompletes any "costco cat …" crypto phrase yet. These wins are real, but there's no measured demand behind them yet.
@@ -118,7 +118,7 @@ Every cell below comes from data pulled in this run. Anything that couldn't be p
 1. **EmberCurve:** blog post #4 (already planned in seo_sweeps.md). Phrases: "EmberCurve token", "EmberCurve Solana", "EmberCurve launchpad". Use only facts from the Ember page. Several look-alike domains rank (embercurve.net, embercurve.shop, distribution-embercurve.com, tokens-embercurve.com, embercurves.fun). The post could warn readers to use only the official link. Whether those domains are malicious was not verified.
 2. **Solana cat meme coins:** a page or post for "cat meme coin solana" and "solana cat meme coin". Single-coin sites (catesolana.com, cate.meme, shironeko.gg, solanacat.life) already hold #7–#10.
 3. **"ccat meme coin" / "costco meme coin":** we're on page 1 at #9 and #7. Strengthen with "Costco Cat ($CCAT) meme coin" wording and the not-affiliated line. Never "Costco" alone.
-4. **"What does doxxed dev mean in crypto":** an explainer post. Demand is shown in Google autocomplete, but the SERP is NOT MEASURED.
+4. **"What does publicly named dev mean in crypto":** an explainer post. Demand is shown in Google autocomplete, but the SERP is NOT MEASURED.
 5. **"Solana reflection token":** only if Mike confirms the term is accurate for how $COST rewards are paid.
 
 **YouTube / Instagram (Kepler #2)**

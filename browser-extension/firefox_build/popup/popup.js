@@ -77,3 +77,79 @@ async function showDbInfo() {
 void BADGE;
 loadCurrent();
 showDbInfo();
+
+// ---- v1.1.0 Paste to Check: runs fully inside the popup, offline. The pasted text is never sent,
+// stored or logged. If it looks like a seed phrase / private key, the box is cleared right away.
+import { pasteCheck } from "../lib/paste_checker.js";
+import { loadDatabase } from "../lib/checker.js";
+
+let pasteDbPromise = null;
+function getPasteDb() {
+  if (!pasteDbPromise) {
+    pasteDbPromise = loadDatabase((p) => chrome.runtime.getURL(p)).catch((e) => { pasteDbPromise = null; throw e; });
+  }
+  return pasteDbPromise;
+}
+
+const PASTE_TITLES = { STOP: "STOP", SCAM: "SCAM - do not sign or open", WARN: "WARN - be careful", INFO: "INFO - unknown", SAFE: "SAFE", OK: "OK" };
+
+function clearChildren(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+function renderPaste(result) {
+  const box = $("paste-result");
+  box.classList.remove("hidden");
+  const lvl = Object.prototype.hasOwnProperty.call(PASTE_TITLES, result.level) ? result.level : "INFO";
+  const pill = $("paste-badge");
+  pill.textContent = PASTE_TITLES[lvl];
+  pill.className = "pill pill-" + (lvl === "STOP" ? "stop" : lvl.toLowerCase());
+  box.className = "manual verdict-" + (lvl === "STOP" ? "stop" : lvl.toLowerCase());
+  $("paste-title").textContent = result.title || "";
+  $("paste-plain").textContent = result.plain || "";
+  const items = $("paste-items");
+  clearChildren(items);
+  for (const it of result.items || []) {
+    const li = document.createElement("li");
+    const head = document.createElement("div");
+    head.className = "paste-link";
+    head.textContent = (it.level === "INFO" ? "NOT LISTED" : it.level) + ": " + it.link;
+    li.appendChild(head);
+    for (const n of it.notes || []) {
+      const d = document.createElement("div");
+      d.className = "small";
+      d.textContent = n;
+      li.appendChild(d);
+    }
+    items.appendChild(li);
+  }
+  const det = $("paste-details");
+  clearChildren(det);
+  for (const d of result.details || []) {
+    const li = document.createElement("li");
+    li.textContent = d;
+    det.appendChild(li);
+  }
+  $("paste-details-box").classList.toggle("hidden", !(result.details || []).length);
+}
+
+async function runPasteCheck() {
+  const input = $("paste-input");
+  const value = input.value;
+  if (!value.trim()) { $("paste-result").classList.add("hidden"); return; }
+  let db = null;
+  try { db = await getPasteDb(); } catch { db = { phishing: null, paths: null, rules: {} }; }
+  let result;
+  try {
+    result = await pasteCheck(value, db);
+  } catch {
+    result = { level: "INFO", title: "Could not check", plain: "Something went wrong while checking. Nothing was sent anywhere.", details: [], items: [] };
+  }
+  if (result.kind === "secret") input.value = ""; // never keep a pasted secret in the box
+  renderPaste(result);
+}
+
+$("paste-check").addEventListener("click", () => { void runPasteCheck(); });
+$("paste-input").addEventListener("paste", () => { setTimeout(() => { void runPasteCheck(); }, 0); });
+$("paste-clear").addEventListener("click", () => {
+  $("paste-input").value = "";
+  $("paste-result").classList.add("hidden");
+});

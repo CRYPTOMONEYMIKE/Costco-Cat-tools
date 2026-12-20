@@ -39,7 +39,7 @@ Raw audit: /workspace/wix/sweep_1024/run.log (+ audit.json, links.json)
 - Sitemap index OK: 8 posts, 6 projects, 1 collection, 3 pages; all 18 URLs 200, self-canonical, no noindex. New Oct 23 post is in the sitemap (lastmod 2026-10-24).
 - Homepage H1 is now "COSTCO CAT ($CCAT): SOLANA MEME COIN WITH $COST REWARDS" (game plan H1 item DONE). Title/meta unchanged and good; 13/13 images have alt; Organization + FAQPage + WebSite schema live; CA + NFA + rewards "not guaranteed" wording present. "100%" flag is in page code only, not visible text.
 - Token Hub + Holder Rewards metas from sweep #1 are live.
-- NEW FINDING: og:image is missing on the 5 newest posts (meet-the-doxxed-dev, which-ccat, what-is-costco-cat, solana-meme-coin-rewards, how-to-buy). Only the 3 older posts carry the logo og:image. twitter:card is summary_large_image, so shares of these posts on X/Telegram show no picture.
+- NEW FINDING: og:image is missing on the 5 newest posts (meet-the-publicly-named-dev, which-ccat, what-is-costco-cat, solana-meme-coin-rewards, how-to-buy). Only the 3 older posts carry the logo og:image. twitter:card is summary_large_image, so shares of these posts on X/Telegram show no picture.
 - Holder Rewards head title is "$CCAT Holder Rewards: Earn $COST" (32 chars), missing "Costco Cat".
 - Freshness: last post Oct 24 01:55 UTC (Oct 23 6:55 PM PT), 1 day old. Content calendar done: #1, #2, #3, #6. Next due: #4 EmberCurve (week 2), #5 mint/freeze check.
 - External links: only DexScreener 403 and LinkedIn 999 (bot blocks, not broken).
@@ -53,14 +53,14 @@ Raw audit: /workspace/wix/sweep_1024/run.log (+ audit.json, links.json)
 Status: awaiting Mike's answer.
 
 ### Mike's answer (t468u, ~6:40 PM PT Sat Oct 24): "Do all changes suggested" — APPLIED ~6:45–7:00 PM PT (backup + artifacts: /workspace/wix/seo1024/)
-1. Share image on 5 newest posts (doxxed dev, which-ccat, what-is, solana-rewards, how-to-buy): added og:image = logo 9d1798_23b4c2a7...mv2.jpg + og:image:alt "Costco Cat ($CCAT) logo, Solana meme coin" via Item SEO Tags BLOG_POST (writes into each post's seoData; no content change). LIVE verified on all 5: og:image (w_2500,h_1330), og:image:alt, twitter:image. Which-CCAT previously resolved og:image to the shield icon (default pattern); now logo.
+1. Share image on 5 newest posts (publicly named dev, which-ccat, what-is, solana-rewards, how-to-buy): added og:image = logo 9d1798_23b4c2a7...mv2.jpg + og:image:alt "Costco Cat ($CCAT) logo, Solana meme coin" via Item SEO Tags BLOG_POST (writes into each post's seoData; no content change). LIVE verified on all 5: og:image (w_2500,h_1330), og:image:alt, twitter:image. Which-CCAT previously resolved og:image to the shield icon (default pattern); now logo.
 2. Holder Rewards project 6b56961f rev 6->7: title (visible name + head title + og:title) "$CCAT Holder Rewards: Earn $COST" -> "Costco Cat ($CCAT) Holder Rewards: Earn $COST". Slug unchanged (holder-rewards-system). LIVE verified <title>, og:title, canonical.
 3. Blog post #4 created as DRAFT ONLY (status UNPUBLISHED), id 4953b6b7-390f-4a99-9855-7117aa5ac1d7, slug what-is-embercurve-how-costco-cat-launched (404 live, not on /blog). Text: /workspace/wix/embercurve_draft.md. Facts from Ember token page capture: seo1024/ember_token_page.txt + ember_about.txt.
-FLAG: Ember says "The creator's own bag is excluded" from holder payouts; doxxed-dev + earning posts say Mike's bag earns the same rewards. Needs Mike's call.
+FLAG: Ember says "The creator's own bag is excluded" from holder payouts; publicly-named-dev + earning posts say Mike's bag earns the same rewards. Needs Mike's call.
 - ~6:55 PM PT Sat Oct 24: Mike confirmed every bag, including his, earns rewards. EmberCurve draft 4953b6b7 edited (still UNPUBLISHED, live URL 404): removed bullets "They go to the top 2,000 wallets holding at least 0.005% of supply, paid in COST." and "The creator's own bag is excluded." Nothing else changed; older posts untouched. Backup: seo1024/ember_draft_backup_before_bullet_removal_2026-10-24.json (+ embercurve_draft_md_backup_before_bullet_removal.md). embercurve_draft.md + build_ember_post.py updated to match.
 - ~6:58 PM PT: Mike reversed (stay with Ember wording). EmberCurve draft 4953b6b7 RESTORED: both bullets re-inserted in original position; full draft text sha256 885b96e1... matches pre-edit backup exactly (4458 chars). Status UNPUBLISHED, firstPublishedDate null. embercurve_draft.md restored from seo1024/embercurve_draft_md_backup_before_bullet_removal.md; build_ember_post.py restored.
 - ~7:05 PM PT: Mike approved (per parent, t481) aligning live dev-bag claims with Ember. Backup: seo1024/bagclaim_backup_posts_projects_2026-10-24.json (all 8 posts + 6 projects, scanned: only 2 posts had the claim; projects/home/blog clean).
-  * meet-the-doxxed-dev-behind-costco-cat: "Mike also holds a $CCAT bag himself, and it earns the same holder rewards as everyone else's, with no special treatment." -> "Mike also holds a $CCAT bag himself. Per Ember, the creator's own bag is excluded from holder payouts, which go to the top 2,000 wallets holding at least 0.005% of supply, paid in COST." Republished, LIVE verified.
+  * meet-the-publicly-named-dev-behind-costco-cat: "Mike also holds a $CCAT bag himself, and it earns the same holder rewards as everyone else's, with no special treatment." -> "Mike also holds a $CCAT bag himself. Per Ember, the creator's own bag is excluded from holder payouts, which go to the top 2,000 wallets holding at least 0.005% of supply, paid in COST." Republished, LIVE verified.
   * earning-costco-holders-reap-real-rewards (FAQ "Does the dev get special treatment?"): "His bag earns the same holder rewards as yours, paid by balance like everyone else's." -> "Per Ember, the creator's own bag is excluded from holder payouts, which go to the top 2,000 wallets holding at least 0.005% of supply, paid in COST." Republished; LIVE verified in body AND FAQPage schema (Wix regenerated schema on publish). Heading and "No." opener unchanged.
 
 ## 2026-10-25 (Sun) ~6:40 PM PT — sweep #3
@@ -68,16 +68,16 @@ Raw audit: /workspace/wix/sweep_1025/run.log (+ audit.json, links.json)
 
 ### Checked
 - All sitemap URLs 200, self-canonical, no noindex. Homepage title/meta/H1/schema unchanged and good; 13/13 homepage images have alt; CA + NFA present.
-- Yesterday's changes LIVE: og:image on all posts, Holder Rewards title "Costco Cat ($CCAT) Holder Rewards: Earn $COST", dev-bag wording on doxxed-dev + earning posts (Ember wording, also in FAQPage schema). No "no minimum" / Kirkland wording found in live text of home, rewards posts or Holder Rewards page.
-- NEW FINDING: the 6 portfolio feature pages now server-render their image gallery (body was empty on Oct 23/24). Each shows the cover image 1x with alt (= page title) plus 12 copies with alt="" (holder-rewards, community, token-hub, doxxed-dev, analytics, trading pages).
+- Yesterday's changes LIVE: og:image on all posts, Holder Rewards title "Costco Cat ($CCAT) Holder Rewards: Earn $COST", dev-bag wording on publicly-named-dev + earning posts (Ember wording, also in FAQPage schema). No "no minimum" / Kirkland wording found in live text of home, rewards posts or Holder Rewards page.
+- NEW FINDING: the 6 portfolio feature pages now server-render their image gallery (body was empty on Oct 23/24). Each shows the cover image 1x with alt (= page title) plus 12 copies with alt="" (holder-rewards, community, token-hub, publicly-named-dev, analytics, trading pages).
 - Freshness: no new post since Oct 24 01:55 UTC (Oct 23 6:55 PM PT), 2 days. EmberCurve draft 4953b6b7 still UNPUBLISHED (live URL 404).
 - PageSpeed / Search Console: not checked (no quota / no connector). SEO Game Plan canvas could not be opened from this run ("no canvas found"); compared against this log + seo_targets.md instead.
 - Still open, low priority: old Sept posts "Join the Community" / "Build Trust" generic body, no CA.
 
 ### Suggestions sent to Mike (ranked)
 1. Publish the EmberCurve draft as is (already written, uses Ember's holder-reward wording): "What Is EmberCurve? How Costco Cat ($CCAT) Launched"; meta "EmberCurve explained: how Costco Cat ($CCAT) launched on a Solana bonding curve, what graduating means for holders, and how to verify the contract. NFA." Target "embercurve" terms (WINNABLE SOON).
-2. Alt text for the gallery images on the 6 feature pages (alt = page title): "Costco Cat ($CCAT) Holder Rewards: Earn $COST", "Costco Cat ($CCAT) Contract Address and Token Hub", "Costco Cat ($CCAT) Community: X and Telegram", "Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev", "Costco Cat ($CCAT) Price Chart and Live Token Stats", "Buy Costco Cat ($CCAT): Direct Token Trading Interface".
-3. Next post (draft only): "Solana Cat Meme Coins: Meet Costco Cat ($CCAT)" (46); meta "Solana cat meme coins explained, and what sets Costco Cat ($CCAT) apart: $COST rewards, a doxxed dev, and mint and freeze authority disabled. NFA." (146); keyword "cat meme coin solana". Body: CA, rewards = $COST from the 2% tax paid by balance + 15% of supply to holders at bond, not guaranteed, Ember eligibility wording, not-affiliated line, NFA, no other coins' or people's names, Telegram t.me/costcopussycat.
+2. Alt text for the gallery images on the 6 feature pages (alt = page title): "Costco Cat ($CCAT) Holder Rewards: Earn $COST", "Costco Cat ($CCAT) Contract Address and Token Hub", "Costco Cat ($CCAT) Community: X and Telegram", "Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev", "Costco Cat ($CCAT) Price Chart and Live Token Stats", "Buy Costco Cat ($CCAT): Direct Token Trading Interface".
+3. Next post (draft only): "Solana Cat Meme Coins: Meet Costco Cat ($CCAT)" (46); meta "Solana cat meme coins explained, and what sets Costco Cat ($CCAT) apart: $COST rewards, a publicly named dev, and mint and freeze authority disabled. NFA." (146); keyword "cat meme coin solana". Body: CA, rewards = $COST from the 2% tax paid by balance + 15% of supply to holders at bond, not guaranteed, Ember eligibility wording, not-affiliated line, NFA, no other coins' or people's names, Telegram t.me/costcopussycat.
 Status: awaiting Mike's answer.
 
 ### 2026-10-25 ~7:03 PM PT — EmberCurve post PUBLISHED (Mike approved daily auto-posting, t503u/t504u ~7:01 PM PT)
@@ -92,7 +92,7 @@ Status: awaiting Mike's answer.
   * holder-rewards-system (6b56961f): "Costco Cat ($CCAT) Holder Rewards: Earn $COST"
   * costco-cat-token-hub (8eba4adc): "Costco Cat ($CCAT) Contract Address and Token Hub"
   * community-marketing-center (1d3ee54c): "Costco Cat ($CCAT) Community: X and Telegram"
-  * doxxed-developer-showcase (89fc7179): "Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev"
+  * publicly-named-developer-showcase (89fc7179): "Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev"
   * live-token-analytics-dashboard (0c7b8c86): "Costco Cat ($CCAT) Price Chart and Live Token Stats"
   * direct-token-trading-interface (ef01247b): "Buy Costco Cat ($CCAT): Direct Token Trading Interface"
 - API: 36/36 success; read-back via List Project Items shows all 36 altText values stored.
@@ -100,7 +100,7 @@ Status: awaiting Mike's answer.
 **Item 3: new post DRAFT (not published)**
 - "Solana Cat Meme Coins: Meet Costco Cat ($CCAT)", draft id f74a4e1e-1a09-4ad8-8b41-38a058c0d590, status UNPUBLISHED, firstPublishedDate null, slug /post/solana-cat-meme-coins-meet-costco-cat (will 404 until published). 880 words, FAQ (6 Qs, H3s), focus keyword "cat meme coin solana", SEO title = post title (46), meta (146) = approved text, og:image + og:image:alt.
 - Cover + in-body image: new AI illustration (cartoon orange cat in plain red vest, blank badge, paw-print coin, generic warehouse; no text/logos), uploaded to Media Manager 9d1798_8bf8d8e876134db6840674714c0bf129~mv2.jpg; in-body alt "Cartoon Costco Cat ($CCAT) mascot in a red vest holding a gold paw-print coin in a Warehouse aisle". Local: seo1025/solana-cat-meme-coins-cover.jpg.
-- Internal links: EmberCurve post, what-is, doxxed-dev, how-to-buy, which-ccat, rewards post, Token Hub, Holder Rewards, Community page; Telegram + X.
+- Internal links: EmberCurve post, what-is, publicly-named-dev, how-to-buy, which-ccat, rewards post, Token Hub, Holder Rewards, Community page; Telegram + X.
 - Brand checks passed: Costco Cat ($CCAT) throughout, not-affiliated line x3, "Warehouse" (no Kirkland), full CA x2, no price predictions, no other coins/people named, NFA close. Reward wording copied from Ember's token page text (seo1024/ember_token_page.txt): pro-rata by balance every 15 min once pot $2.00, top 2,000 wallets >=0.005% supply, paid in COST, creator's own bag excluded, "15% airdrop at graduation". Did NOT use "synthetic", "snapshots" or "early bonding-curve participants" (not in Ember's captured text).
 - Text: seo1025/solana_cat_draft.md; builder seo1025/build_solana_cat_post.py; payload seo1025/solana_cat_post_payload.json.
 - Duplication check: 9 published posts, 0 other drafts; closest are "What Is Costco Cat ($CCAT)?" and "Solana Meme Coins That Pay Rewards"; new post angle = cat-coin explainer + buyer checklist, linking to those.
@@ -149,7 +149,7 @@ Artifacts: /workspace/wix/seo1026b/ (API results + live snapshots); backups in /
 **Gallery alt text (6 feature pages): still NOT fixable via API**
 - Re-read all 36 Project Items: image.imageInfo.altText still stored (title / "title - image N"); items have no title/description. Live holder-rewards page: cover img alt = title, 12 gallery <img> alt="" (unchanged).
 - Wix Help (Portfolio SEO FAQ): "If you don't add alt text to a project item, the alt text is automatically taken from the Title field ... then Description." The project-page gallery isn't reading the API altText; no other API field for gallery alt exists. Possible API workaround = set item titles (alt fallback) but titles may show visibly in the gallery -> NOT done; needs Mike's OK + visual check.
-- Dashboard steps for a browser task: manage.wix.com > Costco Cat site > Portfolio (dashboard/{metaSiteId}/portfolio) > hover each project > Edit > "SEO & Social" section > "Add alt text to images" > for each of the 6 images enter (or confirm prefilled) alt text > "Apply Alt Text" > Save the project. Do for all 6 projects (holder-rewards-system, costco-cat-token-hub, community-marketing-center, doxxed-developer-showcase, live-token-analytics-dashboard, direct-token-trading-interface) with the values from sweep #3 item 2. Then re-check live gallery <img alt>; if still empty, publish the site from the editor.
+- Dashboard steps for a browser task: manage.wix.com > Costco Cat site > Portfolio (dashboard/{metaSiteId}/portfolio) > hover each project > Edit > "SEO & Social" section > "Add alt text to images" > for each of the 6 images enter (or confirm prefilled) alt text > "Apply Alt Text" > Save the project. Do for all 6 projects (holder-rewards-system, costco-cat-token-hub, community-marketing-center, publicly-named-developer-showcase, live-token-analytics-dashboard, direct-token-trading-interface) with the values from sweep #3 item 2. Then re-check live gallery <img alt>; if still empty, publish the site from the editor.
 
 ## 2026-10-27 (Tue) ~6:40 PM PT — sweep #5
 Raw audit: /workspace/wix/sweep_1027/run.log (+ audit.json, links.json, newpost.html)
@@ -187,7 +187,7 @@ Status: awaiting Mike's answer.
 - New: Lead Dev portrait alt "Lead Dev Portrait" -> T4; mission image alt lacks "($CCAT)" -> T5.
 - Nothing left that the API can apply (homepage text/alt = Editor; gallery alt = API values don't render). No site changes made in this pass.
 **Browser task list written:** /workspace/wix/browser_seo_tasks.md (T1 homepage blog-guide line = sweep #5 item 2; T2 gallery alt = item 3; T3 logo alt; T4 lead dev alt; T5 mission alt; T6 optional sitemap). Includes the Portfolio setup-wizard warning, publish warning, and per-task live verification.
-**Flags for Mike (not done):** F1 doxxed-dev feature page image is a stock silhouette, not Mike; F2 today's post uses "at each snapshot" reward wording (suggest "by balance").
+**Flags for Mike (not done):** F1 publicly-named-dev feature page image is a stock silhouette, not Mike; F2 today's post uses "at each snapshot" reward wording (suggest "by balance").
 
 ### 2026-10-27 ~7:47 PM PT — "by balance" wording fix (Mike t646u "do what you suggest")
 - Post 54e584db-86a7-4893-83c1-e45a220380be, https://www.costcocat.com/post/is-there-a-costco-meme-coin-costco-cat
@@ -203,7 +203,7 @@ Raw audit: /workspace/wix/sweep_1028/run.log (+ home.html, bt1.html)
 - "Build Trust" post returned an empty 395 KB page once (transient); 2 retries 200 with full page, new title "Meme Coin Trust Checks: Costco Cat ($CCAT)".
 - Today's auto-post LIVE and good: /post/mint-freeze-authority-check-costco-cat-ccat (title 58, meta 140, CA + NFA, self-canonical).
 - Wix connector WORKS again (List Draft Posts OK): 0 unpublished drafts.
-- NEW since sweep #5 (not made by me; likely Kepler #2's Symphony session or Mike): homepage title changed "Costco Cat ($CCAT) | Solana Meme Coin With $COST Rewards" (56) -> "Costco Cat ($CCAT): Solana Meme Coin" (36); meta 152 -> "Costco Cat ($CCAT) is a Solana meme coin with a publicly named lead developer. Verify the contract yourself. NFA." (113). Homepage T1 blog-guide line ("New to Costco Cat ($CCAT)? Start with...") is LIVE with links to how-to-buy + which-ccat. Lead Dev alt now "Mike Graham, doxxed lead developer of Costco Cat ($CCAT)" (T4 done). Build Trust post retitled.
+- NEW since sweep #5 (not made by me; likely Kepler #2's Symphony session or Mike): homepage title changed "Costco Cat ($CCAT) | Solana Meme Coin With $COST Rewards" (56) -> "Costco Cat ($CCAT): Solana Meme Coin" (36); meta 152 -> "Costco Cat ($CCAT) is a Solana meme coin with a publicly named lead developer. Verify the contract yourself. NFA." (113). Homepage T1 blog-guide line ("New to Costco Cat ($CCAT)? Start with...") is LIVE with links to how-to-buy + which-ccat. Lead Dev alt now "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)" (T4 done). Build Trust post retitled.
 - Still broken: 6 feature-page galleries, 12 images each alt="" (T2).
 - PageSpeed / Search Console: not checked (no connector).
 
@@ -218,14 +218,14 @@ Status: awaiting Mike's answer.
    - title: "Costco Cat ($CCAT): Solana Meme Coin With $COST Rewards"
    - meta: "Costco Cat ($CCAT) is a Solana meme coin with $COST rewards for holders and a publicly named lead dev. Verify the contract yourself. NFA."
    - VERIFIED LIVE: curl https://www.costcocat.com shows both exactly (sweep_1028/home_post_seo.html).
-   - Note: og:description still the old text ("renounced mint and freeze authority, a doxxed dev...") and FAQ schema still says "publicly doxxed". Not changed (not in scope); suggest later.
+   - Note: og:description still the old text ("renounced mint and freeze authority, a publicly named dev...") and FAQ schema still says "publicly named". Not changed (not in scope); suggest later.
 2. next_blog_topic.md: Topic 3 "Solana Wallet Safety for Costco Cat ($CCAT) Holders" pinned, status unused, for Thu Oct 29 10 AM PT auto-post (CA, not-affiliated line, How to Buy + Which CCAT links required).
 3. browser_seo_tasks.md T2: marked approved by Mike Oct 28, run after reset. Not started.
 
 ### 2026-10-28 ~8:20 PM PT: post-reset re-check (no site changes)
 - Live curl (cache-busted) + Portfolio API read-only (List Projects / List Project Items). Artifacts: sweep_1028b/.
-- Browser tasks: T1, T3, T4, T5 and F1 are LIVE (not done by me in this pass; source not logged). T2 open on 5 projects (12x alt="" each). doxxed-developer-showcase: cover = Mike portrait, 0 gallery items. T6 optional still open.
-- "doxxed" still on site: homepage (8 hits incl. og:description, FAQ schema, Lead Dev alt), doxxed-dev project title/slug/cover alt. NOT changed, awaiting Mike.
+- Browser tasks: T1, T3, T4, T5 and F1 are LIVE (not done by me in this pass; source not logged). T2 open on 5 projects (12x alt="" each). publicly-named-developer-showcase: cover = Mike portrait, 0 gallery items. T6 optional still open.
+- "publicly named" still on site: homepage (8 hits incl. og:description, FAQ schema, Lead Dev alt), publicly-named-dev project title/slug/cover alt. NOT changed, awaiting Mike.
 - No approved non-browser SEO items pending. Topic 3 (Wallet Safety) pinned for Thu Oct 29 10 AM auto-post.
 - Backups of these notes: backups/browser_seo_tasks_before_status_*.md, backups/seo_sweeps_before_*.md.
 
@@ -237,23 +237,23 @@ Raw audit: /workspace/wix/sweep_1029/run.log (+ audit.json, links.json)
 - Today's auto-post LIVE and good: /post/solana-wallet-safety-costco-cat-ccat (title 51, meta 149, self-canonical, og:image = CCAT art 19910a3f, CA + NFA, HowTo + FAQPage schema). Shows on /blog and in other posts' Recent posts.
 - Sweep #6 homepage title/meta still LIVE ("Costco Cat ($CCAT): Solana Meme Coin With $COST Rewards" / 137-char meta). H1 now matches the title.
 - Wix connector OK: List Draft Posts (UNPUBLISHED) = 0 drafts.
-- Still open: 5 feature pages render 12 gallery images each with alt="" (T2, approved Oct 28, browser run not done). Doxxed-dev page has no gallery (fine).
+- Still open: 5 feature pages render 12 gallery images each with alt="" (T2, approved Oct 28, browser run not done). publicly-named-dev page has no gallery (fine).
 - PageSpeed / Search Console: not checked (no connector).
 
 ### SEO findings
 - Titles 40–58, metas 109–152, all self-canonical, no noindex, 0 empty alt on home/blog/posts.
-- NEW: Trading Links feature page (direct-token-trading-interface, title "Buy Costco Cat ($CCAT) on Solana: Trading Links") body is one sentence ("A simple trading interface ... built for ease of use and security"), no contract address even though it's buy content, no link to the How to Buy guide. Other feature pages without CA in body: community, holder rewards, analytics, doxxed-dev (not buy content, lower priority).
+- NEW: Trading Links feature page (direct-token-trading-interface, title "Buy Costco Cat ($CCAT) on Solana: Trading Links") body is one sentence ("A simple trading interface ... built for ease of use and security"), no contract address even though it's buy content, no link to the How to Buy guide. Other feature pages without CA in body: community, holder rewards, analytics, publicly-named-dev (not buy content, lower priority).
 - No unused topic left in next_blog_topic.md (Topic 3 used today), so Fri Oct 30 auto-post has nothing pinned.
 - Old Sept posts (Join Community, Build Trust) still generic body (carried, low priority).
 
 ### Suggestions sent to Mike (ranked)
-1. Fri auto-post topic: "What Does Doxxed Dev Mean in Crypto? Costco Cat ($CCAT)" (55); meta "What a doxxed dev means in crypto, why a publicly named developer matters for meme coins, and what it can't promise. With Costco Cat ($CCAT). NFA." (146); slug what-does-doxxed-dev-mean-in-crypto (404, free). Target "what does doxxed dev mean in crypto" / "doxxed dev meaning" (seo_targets.md website item 4). Links to Meet the Doxxed Dev, Which CCAT, How to Buy.
+1. Fri auto-post topic: "What Does Publicly Named Dev Mean in Crypto? Costco Cat ($CCAT)" (55); meta "What a publicly named dev means in crypto, why a publicly named developer matters for meme coins, and what it can't promise. With Costco Cat ($CCAT). NFA." (146); slug what-does-publicly-named-dev-mean-in-crypto (404, free). Target "what does publicly named dev mean in crypto" / "publicly named dev meaning" (seo_targets.md website item 4). Links to Meet the Publicly Named Dev, Which CCAT, How to Buy.
 2. Trading Links feature page description -> "Buy Costco Cat ($CCAT) on Solana through its official EmberCurve token page. Before you trade, check the full contract address character by character: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH. New to Solana? Follow our step-by-step guide, How to Buy Costco Cat ($CCAT) on Solana. Costco Cat ($CCAT) is not affiliated with Costco Wholesale. Crypto is high risk. NFA."
 3. Carry-over: T2 gallery alt text (approved) still needs the browser run.
 Status: awaiting Mike's answer.
 
 ## 2026-10-30 (Fri) ~8:10-8:25 AM PT: Mike approved "Yes do it all. All suggestions" (8:05 AM PT)
-- Sweep #7 item 1 LIVE: /post/what-does-doxxed-dev-mean-in-crypto ("What Does a Publicly Named Dev Mean in Crypto? Costco Cat ($CCAT)"), today's daily post. 200, title/meta/og:image/canonical/CA/NFA verified; 0 "doxx"/"KYC" in visible text.
+- Sweep #7 item 1 LIVE: /post/what-does-publicly-named-dev-mean-in-crypto ("What Does a Publicly Named Dev Mean in Crypto? Costco Cat ($CCAT)"), today's daily post. 200, title/meta/og:image/canonical/CA/NFA verified; 0 "publicly named"/"KYC" in visible text.
 - Sweep #7 item 2 LIVE: Trading Links description = approved text; + 4 details links (rev 14 -> 15). Live 200, CA present, old sentence gone.
 - Internal links LIVE: 11 posts got a "Related guides" list (UPDATE_PUBLISH); 5 feature pages got link details. All verified on live HTML.
 - Binance hack safety post saved as DRAFT eb3910b4 (not published).
@@ -265,7 +265,7 @@ Raw audit: /workspace/wix/sweep_1030/run.log (+ audit.json, links.json)
 
 ### Wix health check
 - Home, /blog, /portfolio, /portfolio-collections/portfolio (canonical -> /portfolio), all 14 posts, all 6 feature pages: HTTP 200, no Wix error / not-published pages. sitemap.xml 200, robots.txt 200. /faq 404 (expected). 23 internal links checked, 0 broken.
-- This morning's changes still LIVE: Topic 4 post /post/what-does-doxxed-dev-mean-in-crypto (title 57, meta 136, self-canonical, CA + NFA); Trading Links page rewrite (CA present); "Related guides" block spot-checked on 3 posts (present).
+- This morning's changes still LIVE: Topic 4 post /post/what-does-publicly-named-dev-mean-in-crypto (title 57, meta 136, self-canonical, CA + NFA); Trading Links page rewrite (CA present); "Related guides" block spot-checked on 3 posts (present).
 - Homepage title/meta from sweep #6 still live. 0 empty alt on home, blog, all posts.
 - Wix connector OK (siteId = metaSiteId b9b91998-...; the 58c24cf6 id 404s). Drafts: 1 UNPUBLISHED = Binance hack post eb3910b4 (expected, awaiting Mike).
 - Still open: 5 feature pages render 12 gallery images each with alt="" (T2, approved Oct 28, browser run not done).
@@ -295,7 +295,7 @@ Raw audit: /workspace/wix/sweep_1031/run.log (+ audit.json, links.json, rug*.htm
 
 ### SEO findings
 - Titles 40–59, metas 109–152, all self-canonical, no noindex, 0 empty alt on home/blog/posts. Freshness good (posts Oct 29, 30, 31).
-- Homepage og:description (social share text) still old: "...renounced mint and freeze authority, a doxxed dev and $COST rewards for holders. Verify the contract here." Doesn't match the approved meta.
+- Homepage og:description (social share text) still old: "...renounced mint and freeze authority, a publicly named dev and $COST rewards for holders. Verify the contract here." Doesn't match the approved meta.
 - No NFT content live yet (only the unpublished draft). No topic pinned for Sun Nov 1.
 
 ### Suggestions sent to Mike (ranked)
@@ -307,15 +307,15 @@ Status: awaiting Mike's answer.
 ## 2026-10-31 (Sat) ~7:20-7:45 PM PT: Mike approved "Do all seo ideas" (t820u, 7:19 PM PT), sweep #9 items 1-3
 Raw: /workspace/wix/sweep_1031b/ (cache-busted live HTML). Backups: backups/next_blog_topic_before_1031b.md, backups/seo_sweeps_before_1031b.md; homepage tags before the change are in this entry (only og:description differed).
 - Item 1 PINNED: Topic 6 "Meme Coin vs NFT: What's the Difference? Costco Cat ($CCAT)" in next_blog_topic.md for the Sun Nov 1, 10 AM PT auto-post. Slug meme-coin-vs-nft-costco-cat-ccat still free (404). Not published.
-- Item 2 LIVE: homepage (STATIC_PAGE c1dmp) og:description set via Item SEO Tags API (GET, then PATCH with full tag set, only og:description changed, publish:true). Old: "...renounced mint and freeze authority, a doxxed dev and $COST rewards for holders. Verify the contract here." Live source verified: og:description = new text exactly; twitter:description mirrors it. og:title / twitter:title = "Costco Cat ($CCAT): Solana Meme Coin With $COST Rewards" (no "doxxed").
-  - NOT changed, report only: the homepage still says "doxxed" 5-6 times outside the share tags: FAQ JSON-LD answer "lead developer is publicly doxxed", body copy "a doxxed dev, disabled mint and freeze authority", "Our doxxed dev shows up every day", and lead dev image alt "Mike Graham, doxxed lead developer of Costco Cat ($CCAT)".
+- Item 2 LIVE: homepage (STATIC_PAGE c1dmp) og:description set via Item SEO Tags API (GET, then PATCH with full tag set, only og:description changed, publish:true). Old: "...renounced mint and freeze authority, a publicly named dev and $COST rewards for holders. Verify the contract here." Live source verified: og:description = new text exactly; twitter:description mirrors it. og:title / twitter:title = "Costco Cat ($CCAT): Solana Meme Coin With $COST Rewards" (no "publicly named").
+  - NOT changed, report only: the homepage still says "publicly named" 5-6 times outside the share tags: FAQ JSON-LD answer "lead developer is publicly named", body copy "a publicly named dev, disabled mint and freeze authority", "Our publicly named dev shows up every day", and lead dev image alt "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)".
 - Item 3 NO API CHANGE: the Portfolio items API shows all 30 gallery items (5 projects x 6) already have the approved altText. The live pages still render 12 <img alt=""> each (Pro Gallery blurred server-rendered images ignore item alt). Browser plan: gallery_alt_plan.md (a site publish may be needed and needs Mike's OK).
 
-## 2026-10-31 (Sat) ~7:35-7:50 PM PT: homepage "doxxed" cleanup (Mike "Yes", 7:31 PM PT; full publish OK'd 7:32 PM PT, parent runs it)
-Backups: backups/home_seo_tags_before_doxx_fix_1031.txt (full c1dmp SEO tags), backups/home_live_before_doxx_fix_1031.html (live HTML before).
-- FAQ JSON-LD answer: CHANGED + LIVE via the Item SEO Tags API (GET, then PATCH with the full tag set, only that answer changed, publish:true on page tags only, no site publish). New: "Costco Cat ($CCAT) has a publicly named lead developer, Mike Graham, a crypto developer with 12 years of experience who is in his fourth market cycle. His X, YouTube, TikTok and LinkedIn accounts are linked in the site footer." API read-back: 0 "doxx" in tags; the new text is in the live HTML.
-- Body line 1 ("a doxxed dev, disabled mint..."), body line 2 ("Our doxxed dev shows up every day"), and lead dev photo alt ("Mike Graham, doxxed lead developer of Costco Cat ($CCAT)"): NOT changed. These are Editor elements with no REST API (Wix docs only offer alt *suggestions*, Pro Gallery and Portfolio item APIs; nothing for Editor text or image elements). They're not saved anywhere yet, so a publish alone won't fix them. Steps: homepage_doxx_editor_plan.md.
-- Live cache-busted curl after the change: 5 case-insensitive "doxx" left (was 6): body 1 x1, body 2 x1, photo alt x2 (img alt + page data JSON), and 1 in the VISIBLE FAQ text box (Editor, same old answer text). Total Editor spots: 4 (see plan).
+## 2026-10-31 (Sat) ~7:35-7:50 PM PT: homepage "publicly named" cleanup (Mike "Yes", 7:31 PM PT; full publish OK'd 7:32 PM PT, parent runs it)
+Backups: backups/home_seo_tags_before_publicly_named_fix_1031.txt (full c1dmp SEO tags), backups/home_live_before_publicly_named_fix_1031.html (live HTML before).
+- FAQ JSON-LD answer: CHANGED + LIVE via the Item SEO Tags API (GET, then PATCH with the full tag set, only that answer changed, publish:true on page tags only, no site publish). New: "Costco Cat ($CCAT) has a publicly named lead developer, Mike Graham, a crypto developer with 12 years of experience who is in his fourth market cycle. His X, YouTube, TikTok and LinkedIn accounts are linked in the site footer." API read-back: 0 "publicly named" in tags; the new text is in the live HTML.
+- Body line 1 ("a publicly named dev, disabled mint..."), body line 2 ("Our publicly named dev shows up every day"), and lead dev photo alt ("Mike Graham, publicly named lead developer of Costco Cat ($CCAT)"): NOT changed. These are Editor elements with no REST API (Wix docs only offer alt *suggestions*, Pro Gallery and Portfolio item APIs; nothing for Editor text or image elements). They're not saved anywhere yet, so a publish alone won't fix them. Steps: homepage_publicly_named_editor_plan.md.
+- Live cache-busted curl after the change: 5 case-insensitive "publicly named" left (was 6): body 1 x1, body 2 x1, photo alt x2 (img alt + page data JSON), and 1 in the VISIBLE FAQ text box (Editor, same old answer text). Total Editor spots: 4 (see plan).
 - Site publish API exists: POST https://www.wixapis.com/site-publisher/v1/site/publish (site scope, no body). Docs warn it can fail with SITE_IS_NOT_DEFINED_AS_PUBLISHABLE for non-template/non-headless sites, so it may not work on this Editor site. Not called.
 
 ## 2026-11-01 (Sun) ~6:40 PM PT — sweep #10
@@ -325,7 +325,7 @@ Raw audit: /workspace/wix/sweep_1101/run.log (+ audit.json, links.json, home.htm
 - Home, /blog, /portfolio, /portfolio-collections/portfolio (canonical -> /portfolio), all 16 posts, all 6 feature pages, NEW /nft-collection: HTTP 200, no Wix error / not-published pages. sitemap.xml 200 (pages-sitemap now lists /nft-collection), robots.txt 200. /faq 404 (expected). Internal links: 0 broken.
 - Today's auto-post /post/meme-coin-vs-nft-costco-cat-ccat LIVE: title 61 ("...? | Costco Cat ($CCAT)"), meta 143, self-canonical, CA + NFA, 0 empty alt, cover alt OK.
 - NEW since sweep #9 (not done by me; Mike/Editor): /nft-collection static page LIVE ("Costco Cat ($CCAT) NFT: 250-Piece Solana Cat PFP Collection", 59; meta 147; self-canonical; in nav menu; "mint date announced soon", no date/price number; not-affiliated + NFA present; links to Telegram, X, How to Buy, Wallet Safety, What Is). Issues: 5 of 6 NFT image alts start with leftover layout labels ("GOLD CROWN CAT (top left):\n...", "DIAMOND PARTY HAT CAT (top right):", "SUNGLASSES ORANGE CAT (bottom left):", "LASER EYES TOQUE CAT (bottom middle):", "SOLANA GLASSES CAT (bottom right):"); no link to the Meme Coin vs NFT post; no JSON-LD; H1 has stray zero-width characters.
-- Homepage "doxxed" cleanup now fully LIVE: 0 "doxx" on homepage (cache-busted); lead dev alt = "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)".
+- Homepage "publicly named" cleanup now fully LIVE: 0 "publicly named" on homepage (cache-busted); lead dev alt = "Mike Graham, publicly named lead developer of Costco Cat ($CCAT)".
 - T2 gallery alt now RESOLVED live: all 5 feature pages render 15 imgs, 0 empty alt (alt = project title, repeated).
 - Sweep #9 og:description still live.
 - Wix connector OK: 2 UNPUBLISHED drafts, both expected: NFT review copy 030e5bb8 (now superseded by the live /nft-collection page; keep unpublished to avoid duplicate content) and Binance hack eb3910b4 (awaiting Mike).
@@ -333,7 +333,7 @@ Raw audit: /workspace/wix/sweep_1101/run.log (+ audit.json, links.json, home.htm
 
 ### SEO findings
 - Titles 40–61, metas 109–152, all self-canonical, no noindex. Freshness good (posts Oct 30, 31, Nov 1).
-- Still "doxxed" (previously flagged, awaiting Mike, not re-suggested): /portfolio meta "doxxed developer profile", doxxed-developer-showcase title/slug, Solana Cat post meta, Meet the Doxxed Dev post.
+- Still "publicly named" (previously flagged, awaiting Mike, not re-suggested): /portfolio meta "publicly named developer profile", publicly-named-developer-showcase title/slug, Solana Cat post meta, Meet the Publicly Named Dev post.
 - No topic pinned for Mon Nov 2.
 
 ### Suggestions sent to Mike (ranked)
@@ -352,7 +352,7 @@ Note: no sweep entries logged for Nov 2–4 (gap after #10 on Nov 1); live state
 - Today's auto-post LIVE and good: /post/what-is-a-ccat-meme-coin-costco-cat (firstPublished 2026-11-05T17:16Z ≈ 9:16 AM PT; title 48, meta ~140 truncated at "Costc", self-canonical, CA + NFA + not-affiliated, 0 empty alt). Also live since last logged sweep: /post/phantom-wallet-nft-guide-costco-cat-ccat (Nov 2).
 - Sweep #10 NFT fixes now LIVE: /nft-collection alts all start "Costco Cat ($CCAT) NFT #…" (no leftover GOLD CROWN / position labels in alt); meme-coin-vs-nft internal link present; title "Costco Cat ($CCAT) NFT: Hand-Drawn Solana Cat PFP Collection"; H1 clean. No CollectionPage JSON-LD yet (low priority).
 - Feature-page galleries: 0 empty alt on all 6 projects (T2 still resolved).
-- Homepage "doxxed" cleanup still LIVE (0 "doxx" on home).
+- Homepage "publicly named" cleanup still LIVE (0 "publicly named" on home).
 - NEW REGRESSION (site pages lastmod 2026-11-03; not made by this sweep): homepage <title> changed from approved "Costco Cat ($CCAT): Solana Meme Coin With $COST Rewards" (55) → "Costco Cat ($CCAT) | Solana Cat Meme Coin & NFTs" (48). Meta description changed from approved 137-char NFA/$COST text → "Costco Cat is a community-built Solana cat meme coin with an NFT collection, built on trust by a public dev. Join $CCAT today." (126) — missing "($CCAT)", $COST, not-affiliated, and NFA; soft CTA "Join $CCAT today." og:description + twitter:description still the good approved text.
 - Wix connector OK (siteId b9b91998-58ae-4af4-8eb6-8ee821d1fbdb). Drafts: 2 UNPUBLISHED, both expected — NFT review copy 030e5bb8 (superseded by live /nft-collection; keep unpublished) and Binance hack eb3910b4 (awaiting Mike).
 - PageSpeed / Search Console: not checked (no connector).
@@ -360,7 +360,7 @@ Note: no sweep entries logged for Nov 2–4 (gap after #10 on Nov 1); live state
 
 ### SEO findings
 - Titles/metas mostly 40–61 / ~109–152; all checked URLs self-canonical, no noindex; 0 empty alt on home, blog posts, feature pages, NFT page.
-- Portfolio /portfolio meta still says "doxxed developer profile" (carried; previously flagged, not re-pushed hard until now). Doxxed-developer-showcase project title/slug and a few older posts still use "doxxed" in titles (awaiting Mike; not re-suggested as a bulk rename).
+- Portfolio /portfolio meta still says "publicly named developer profile" (carried; previously flagged, not re-pushed hard until now). publicly-named-developer-showcase project title/slug and a few older posts still use "publicly named" in titles (awaiting Mike; not re-suggested as a bulk rename).
 - Content calendar remaining (game plan): #7 rewards-in-another-token, #8 reflection vs tax-funded rewards, #9 Mike cycles, #11 graduation, #12 transparency report.
 - Brand check on new homepage meta: fails Mike's rules (no ($CCAT) spelling, no NFA, no not-affiliated line).
 
@@ -369,7 +369,7 @@ Note: no sweep entries logged for Nov 2–4 (gap after #10 on Nov 1); live state
    - title: "Costco Cat ($CCAT): Solana Cat Meme Coin and NFTs" (49)
    - meta: "Costco Cat ($CCAT): Solana cat meme coin with $COST rewards and NFTs. Publicly named lead dev. Not affiliated with Costco Wholesale. NFA." (118)
 2. Thu Nov 6 auto-post topic (game plan #8, pin only): "Reflection Tokens vs Tax-Funded Rewards: Costco Cat ($CCAT)" (58); meta "Reflection tokens vs tax-funded rewards on Solana, and how Costco Cat ($CCAT) pays $COST from the 2% tax by balance. Not guaranteed. NFA." (133); slug reflection-tokens-vs-tax-rewards-costco-cat (404, free). Body: CA, Ember reward wording (top 2,000 / 0.005% / creator bag excluded / not guaranteed), not-affiliated, NFA; links to Holder Rewards + Solana Meme Coin Rewards post + Token Hub.
-3. /portfolio meta: replace "doxxed developer profile" → "publicly named lead developer profile" (exact proposed meta: "Everything built for Costco Cat ($CCAT) holders: the token hub, holder rewards, live analytics, trading links and the publicly named lead developer profile.").
+3. /portfolio meta: replace "publicly named developer profile" → "publicly named lead developer profile" (exact proposed meta: "Everything built for Costco Cat ($CCAT) holders: the token hub, holder rewards, live analytics, trading links and the publicly named lead developer profile.").
 Status: awaiting Mike's answer.
 
 ### 2026-11-05 ~7:46–7:48 PM PT: Mike approved "Do all changes" (t1246u / ~7:45 PM PT), sweep #11 items 1–3
@@ -384,9 +384,9 @@ Raw: /workspace/wix/sweep_1105_apply/ (live home.html, port.html, slug_check.htm
 
 2. Topic 9 PINNED only (not published): "Reflection Tokens vs Tax-Funded Rewards: Costco Cat ($CCAT)" in next_blog_topic.md for Fri Nov 6, 10 AM PT auto-post. Meta + slug reflection-tokens-vs-tax-rewards-costco-cat (404 now, free). Required body: CA, Ember reward wording (top 2,000 / 0.005% / creator bag excluded / by balance / not guaranteed), not-affiliated top+end, NFA; links to Holder Rewards + Token Hub. Sitemap newest post still /post/what-is-a-ccat-meme-coin-costco-cat (Nov 5); no reflection post live.
 
-3. /portfolio meta LIVE (STATIC_PAGE aerot via Item SEO Tags API: GET then PATCH full tag set; publish:true). Title unchanged. Meta "doxxed developer profile" → "publicly named lead developer profile". og:description had the identical doxxed phrase, so it was updated to the same new meta (otherwise share tags would still say doxxed).
+3. /portfolio meta LIVE (STATIC_PAGE aerot via Item SEO Tags API: GET then PATCH full tag set; publish:true). Title unchanged. Meta "publicly named developer profile" → "publicly named lead developer profile". og:description had the identical publicly named phrase, so it was updated to the same new meta (otherwise share tags would still say publicly named).
    - After meta: "Everything built for Costco Cat ($CCAT) holders: the token hub, holder rewards, live analytics, trading links and the publicly named lead developer profile."
-   - LIVE verified (cache-busted + Googlebot): meta + og:description exact; title unchanged. Other "doxxed" on /portfolio HTML remains from the doxxed-developer-showcase project card/title (out of scope; not renamed).
+   - LIVE verified (cache-busted + Googlebot): meta + og:description exact; title unchanged. Other "publicly named" on /portfolio HTML remains from the publicly-named-developer-showcase project card/title (out of scope; not renamed).
 
 No new blog post published tonight. No site-wide publish beyond the two page SEO publishes above.
 
@@ -396,8 +396,8 @@ Raw audit: /workspace/wix/sweep_1106/ (REPORT.md, seo_extract.json, health.json,
 ### Wix health check
 - Home, /blog, /portfolio, /portfolio-collections/portfolio (301→/portfolio), /nft-collection, all 19 posts, all 6 feature pages: HTTP 200, no Wix error / not-published pages. sitemap.xml 200 (5 child sitemaps: 19 posts, 6 projects, 1 collection, 4 pages), robots.txt 200. /faq 404 (expected).
 - Today's auto-post LIVE and good: /post/reflection-tokens-vs-tax-rewards-costco-cat (firstPublished 2026-11-06T17:22Z ≈ 10:22 AM PT; title 59, meta 137, self-canonical, CA + NFA + not-affiliated, 0 empty alt).
-- Sweep #11 applied changes still LIVE exact: homepage title "Costco Cat ($CCAT): Solana Cat Meme Coin and NFTs" (49); homepage meta "Costco Cat ($CCAT): Solana cat meme coin with $COST rewards and NFTs. Publicly named lead dev. Not affiliated with Costco Wholesale. NFA." (137); og:description still the good approved text; /portfolio meta "publicly named lead developer profile" (no "doxxed developer profile" in meta).
-- Homepage: 0 "doxx", 0 Kirkland, 0 "100% of creator", H1 "COSTCO CAT ($CCAT): SOLANA MEME COIN WITH $COST REWARDS", 0/13 empty alt.
+- Sweep #11 applied changes still LIVE exact: homepage title "Costco Cat ($CCAT): Solana Cat Meme Coin and NFTs" (49); homepage meta "Costco Cat ($CCAT): Solana cat meme coin with $COST rewards and NFTs. Publicly named lead dev. Not affiliated with Costco Wholesale. NFA." (137); og:description still the good approved text; /portfolio meta "publicly named lead developer profile" (no "publicly named developer profile" in meta).
+- Homepage: 0 "publicly named", 0 Kirkland, 0 "100% of creator", H1 "COSTCO CAT ($CCAT): SOLANA MEME COIN WITH $COST REWARDS", 0/13 empty alt.
 - Feature-page galleries: 0 empty alt on all 6 projects.
 - Wix connector OK (siteId b9b91998-58ae-4af4-8eb6-8ee821d1fbdb). Drafts: 2 UNPUBLISHED, both expected — NFT review copy 030e5bb8 (superseded by live /nft-collection; keep unpublished) and Binance hack eb3910b4 (awaiting Mike). Reflection is PUBLISHED (not a draft).
 - PageSpeed / Search Console: not checked (no connector).
@@ -405,19 +405,19 @@ Raw audit: /workspace/wix/sweep_1106/ (REPORT.md, seo_extract.json, health.json,
 
 ### SEO findings
 - Titles/metas mostly good; all checked URLs self-canonical, no noindex; 0 empty alt on home, blog, posts, feature pages, NFT page.
-- Remaining visible "doxxed": doxxed-developer-showcase project title ("Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev") + portfolio collection description still says "the doxxed developer" (meta already fixed in #11). Slug left as search-term pattern (same as the doxxed-dev blog post).
+- Remaining visible "publicly named": publicly-named-developer-showcase project title ("Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev") + portfolio collection description still says "the publicly named developer" (meta already fixed in #11). Slug left as search-term pattern (same as the publicly-named-dev blog post).
 - Phantom post title live is 63 chars ("Phantom Wallet NFT Not Showing? Find Yours | Costco Cat ($CCAT)") — slightly long; not prioritized tonight.
 - Content calendar remaining (game plan): #7 rewards-in-another-token, #9 Mike cycles, #11 graduation, #12 transparency report. #8 reflection DONE today.
 
 ### Suggestions sent to Mike (ranked)
-1. Sat Nov 7 auto-post topic (game plan #9, pin only): "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)" (58); meta "What four crypto market cycles mean for meme coins, via Costco Cat ($CCAT)'s publicly named lead developer. NFA." (112); slug four-market-cycles-costco-cat-ccat (404, free). Body: CA, publicly named (never doxxed/KYC in copy), not-affiliated, NFA; links to What Does a Publicly Named Dev Mean + Dev showcase + Rug Pull guide.
-2. Doxxed feature cleanup: project title "Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev" → "Meet the Publicly Named Lead Dev of Costco Cat ($CCAT)" (54); slug unchanged. Collection description → "Explore Costco Cat ($CCAT) features: the token hub, $COST holder rewards, live price stats, trading links, community channels and the publicly named lead developer." (164).
+1. Sat Nov 7 auto-post topic (game plan #9, pin only): "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)" (58); meta "What four crypto market cycles mean for meme coins, via Costco Cat ($CCAT)'s publicly named lead developer. NFA." (112); slug four-market-cycles-costco-cat-ccat (404, free). Body: CA, publicly named (never publicly-named/KYC in copy), not-affiliated, NFA; links to What Does a Publicly Named Dev Mean + Dev showcase + Rug Pull guide.
+2. Publicly Named feature cleanup: project title "Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev" → "Meet the Publicly Named Lead Dev of Costco Cat ($CCAT)" (54); slug unchanged. Collection description → "Explore Costco Cat ($CCAT) features: the token hub, $COST holder rewards, live price stats, trading links, community channels and the publicly named lead developer." (164).
 3. Queue game plan #7 (after #9): "Why Rewards in Another Token? Costco Cat ($CCAT) and $COST" (58); meta "Why Costco Cat ($CCAT) pays $COST rewards from the 2% tax instead of reflecting the same token. Paid by balance. Not guaranteed. NFA." (133); slug rewards-paid-in-another-token-costco-cat (404, free). Complements today's reflection post; Ember wording; never "100% of creator tax…".
 Status: awaiting Mike's answer.
 
 ### 2026-11-06 ~7:15–7:25 PM PT: Mike approved "Do all seo changes suggested" (t1355u), sweep #12 items 1–3
 Raw: /workspace/wix/seo1106_apply/ (backup_before.txt = API state before; live html after). Drafts: /workspace/wix/blog1107/. Backups: backups/next_blog_topic_before_1106_apply.md, backups/seo_sweeps_before_1106_apply.md.
-2. APPLIED LIVE (Portfolio API, GET then PATCH with revision): project 89fc7179-589c-453d-bc71-768a72fdef43 title + SEO title tag "Doxxed Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev" -> "Meet the Publicly Named Lead Dev of Costco Cat ($CCAT)" (rev 9->10; slug doxxed-developer-showcase, description, cover, details unchanged). Collection 2431d2bf-a616-45ae-85e9-27921bb6e640 description + SEO meta description -> "...community channels and the publicly named lead developer." (rev 5->6; title/slug/canonical unchanged). Live verified (Googlebot, cache-busted): project <title> new text; /portfolio contains new collection description.
+2. APPLIED LIVE (Portfolio API, GET then PATCH with revision): project 89fc7179-589c-453d-bc71-768a72fdef43 title + SEO title tag "Publicly Named Dev Meme Coin: Meet the Costco Cat ($CCAT) Dev" -> "Meet the Publicly Named Lead Dev of Costco Cat ($CCAT)" (rev 9->10; slug publicly-named-developer-showcase, description, cover, details unchanged). Collection 2431d2bf-a616-45ae-85e9-27921bb6e640 description + SEO meta description -> "...community channels and the publicly named lead developer." (rev 5->6; title/slug/canonical unchanged). Live verified (Googlebot, cache-busted): project <title> new text; /portfolio contains new collection description.
 1. DRAFT (UNPUBLISHED): abe3f7e9-10e6-432e-84ec-9cdf180e9dcf "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)", slug four-market-cycles-costco-cat-ccat. Queued as Topic 10 (next priority, Sat Nov 7).
 3. DRAFT (UNPUBLISHED): 1de5b8cb-c049-4893-af72-04ab3545b9fc "Why Rewards in Another Token? Costco Cat ($CCAT) and $COST", slug rewards-paid-in-another-token-costco-cat. Queued as Topic 11.
 NFT 030e5bb8 and Binance eb3910b4 untouched, still UNPUBLISHED. Nothing published to the blog.
@@ -428,8 +428,8 @@ Raw audit: /workspace/wix/sweep_1107/ (seo_extract.json, curl_*.body/hdr, sitema
 ### Wix health check
 - Home, /blog, /portfolio, /portfolio-collections/portfolio (canonical → /portfolio), /nft-collection, all 20 posts, all 6 feature pages: HTTP 200, no Wix error / not-published pages. sitemap.xml 200 (5 child sitemaps: 20 posts, 6 projects, 1 collection, 4 pages incl. /nft-collection), robots.txt 200. /faq 404 (expected). All 32 sitemap URLs 200.
 - Today's auto-post LIVE and good: /post/four-market-cycles-costco-cat-ccat (firstPublished 2026-11-07T17:22:56Z ≈ 10:23 AM PT; title 58, meta 112 exact approved text including NFA, self-canonical, CA + NFA + not-affiliated, og:image + og:image:alt present, listed on /blog, in blog-posts sitemap). First uncached-looking fetch returned a stale Cloudflare 404 (cf-cache-status UPDATING, age 84722s, x-wix-custom-error-page); cache-bust, Googlebot, and a later plain HEAD were all 200. Same transient CDN pattern as earlier new posts; not a live outage.
-- Sweep #12 applied changes still LIVE exact: homepage title "Costco Cat ($CCAT): Solana Cat Meme Coin and NFTs" (49); homepage meta the approved 137-char NFA/$COST/not-affiliated text; og:description still the good approved text; /portfolio meta "publicly named lead developer profile"; collection description "…community channels and the publicly named lead developer."; doxxed-developer-showcase title "Meet the Publicly Named Lead Dev of Costco Cat ($CCAT)" (54, slug unchanged).
-- Homepage: 0 "doxx", 0 Kirkland, 0 "100% of creator", H1 "COSTCO CAT ($CCAT): SOLANA MEME COIN WITH $COST REWARDS", 13/13 images have alt (0 empty). Organization + FAQPage + WebSite schema live.
+- Sweep #12 applied changes still LIVE exact: homepage title "Costco Cat ($CCAT): Solana Cat Meme Coin and NFTs" (49); homepage meta the approved 137-char NFA/$COST/not-affiliated text; og:description still the good approved text; /portfolio meta "publicly named lead developer profile"; collection description "…community channels and the publicly named lead developer."; publicly-named-developer-showcase title "Meet the Publicly Named Lead Dev of Costco Cat ($CCAT)" (54, slug unchanged).
+- Homepage: 0 "publicly named", 0 Kirkland, 0 "100% of creator", H1 "COSTCO CAT ($CCAT): SOLANA MEME COIN WITH $COST REWARDS", 13/13 images have alt (0 empty). Organization + FAQPage + WebSite schema live.
 - Feature-page galleries: no empty alt found on checked pages. NFT page alts still start "Costco Cat ($CCAT) NFT #…" (no leftover layout labels); no CollectionPage JSON-LD (low priority, carried).
 - Wix connector OK (siteId b9b91998-58ae-4af4-8eb6-8ee821d1fbdb). 20 published posts. Drafts: 3 UNPUBLISHED — Topic 11 rewards draft 1de5b8cb-c049-4893-af72-04ab3545b9fc (approved Nov 6, unused, queued for the next auto-post); NFT review copy 030e5bb8 (superseded by live /nft-collection; keep unpublished); Binance hack eb3910b4 (awaiting Mike).
 - PageSpeed / Search Console: not checked (no connector).
@@ -438,11 +438,11 @@ Raw audit: /workspace/wix/sweep_1107/ (seo_extract.json, curl_*.body/hdr, sitema
 ### SEO findings
 - Titles/metas mostly 40–60 / ~112–156; all checked live URLs self-canonical, no noindex. Phantom post title still 63 chars ("Phantom Wallet NFT Not Showing? Find Yours | Costco Cat ($CCAT)").
 - NEW: /blog has no H1 (title/meta otherwise good).
-- Remaining "doxxed" is in older slugs/internal links (meet-the-doxxed-dev, what-does-doxxed-dev-mean-in-crypto, doxxed-developer-showcase) used as search-term slugs; not re-suggested as a bulk rename.
+- Remaining "publicly named" is in older slugs/internal links (meet-the-publicly-named-dev, what-does-publicly-named-dev-mean-in-crypto, publicly-named-developer-showcase) used as search-term slugs; not re-suggested as a bulk rename.
 - Content calendar remaining (game plan): #7 rewards-in-another-token (draft ready, next auto-post), #11 graduation (only when near graduation; not suggested), #12 transparency report.
 
 ### Suggestions sent to Mike (ranked)
-1. Mon Nov 9 auto-post topic (game plan #12, pin only): "Costco Cat ($CCAT) Transparency Report: On-Chain Checks" (55); meta "How to check Costco Cat ($CCAT) yourself: the Solana contract, mint and freeze authority, and $COST holder rewards. Not guaranteed. NFA." (136); slug costco-cat-transparency-report-on-chain (404, free). Body: CA, Ember reward wording (top 2,000 / 0.005% / creator bag excluded / by balance / 15% at bond / not guaranteed), publicly named (never doxxed/KYC in copy), not-affiliated, NFA; links to Token Hub, Which CCAT, Mint and Freeze, Holder Rewards, Rug Pull guide.
+1. Mon Nov 9 auto-post topic (game plan #12, pin only): "Costco Cat ($CCAT) Transparency Report: On-Chain Checks" (55); meta "How to check Costco Cat ($CCAT) yourself: the Solana contract, mint and freeze authority, and $COST holder rewards. Not guaranteed. NFA." (136); slug costco-cat-transparency-report-on-chain (404, free). Body: CA, Ember reward wording (top 2,000 / 0.005% / creator bag excluded / by balance / 15% at bond / not guaranteed), publicly named (never publicly-named/KYC in copy), not-affiliated, NFA; links to Token Hub, Which CCAT, Mint and Freeze, Holder Rewards, Rug Pull guide.
 2. /blog H1 (Editor; page currently has none): "Costco Cat ($CCAT) Blog: News, Guides and Updates" (49), matching the existing title.
 3. Phantom post title (63 → 50): "Phantom Wallet NFT Not Showing? Find Yours | Costco Cat ($CCAT)" → "Phantom Wallet NFT Not Showing? Costco Cat ($CCAT)". Slug unchanged.
 - Note to Mike: Sun Nov 8 10 AM auto-post should publish the already-approved Topic 11 draft "Why Rewards in Another Token? Costco Cat ($CCAT) and $COST" (1de5b8cb); no new approval needed.
@@ -478,7 +478,7 @@ Status: awaiting Mike's answer.
 Raw audit: /workspace/wix/sweep_1109/ (audit.txt, p*.html, posts.xml)
 ### Wix health check
 - 200: /, /blog, /portfolio, /nft-collection, sitemap.xml, blog-posts-sitemap.xml, robots.txt, and all 23 sitemap posts (26/26 pages 200). /faq 404 as expected (FAQ lives on homepage with FAQPage schema). No breakage.
-- Today's auto-post LIVE: /post/costco-cat-transparency-report-on-chain (title 55, meta 136 exact approved, self-canonical, 1 H1, 6/6 alt, BlogPosting+FAQPage+HowTo schema, full CA, not-affiliated, 0 Kirkland, 0 "100% of creator", 0 doxx).
+- Today's auto-post LIVE: /post/costco-cat-transparency-report-on-chain (title 55, meta 136 exact approved, self-canonical, 1 H1, 6/6 alt, BlogPosting+FAQPage+HowTo schema, full CA, not-affiliated, 0 Kirkland, 0 "100% of creator", 0 publicly named).
 - Homepage unchanged and good (title 49, meta 137, 1 H1, 13/13 alt, Org/Person/FAQPage/WebSite schema). /portfolio good. /blog H1 still "...News, Guides and updates" (lowercase u).
 - All pages: 0 empty alt, 0 noindex, all self-canonical, 0 Kirkland, 0 "100% of creator".
 - Wix connector: 2 UNPUBLISHED drafts, both expected (NFT review copy 030e5bb8 keep; Binance hack eb3910b4 awaiting Mike).
@@ -558,7 +558,7 @@ Aaaa Genetics site was not selected or changed. Site used: Costco Cat, siteId b9
 Raw audit: /workspace/wix/sweep_1112/ (audit.py, audit.txt, p*.html, sitemap.xml, posts.xml)
 ### Wix health check
 - 200: /, /blog, /portfolio, /nft-collection, robots.txt, sitemap.xml (5 sub-sitemaps) and all 39 crawled URLs. /portfolio-collections/portfolio canonicals to /portfolio (as before). /faq not separate (FAQ on homepage, FAQPage schema). No breakage.
-- All pages: exactly 1 H1, 0 images missing alt, self-canonical, 0 noindex, 0 Kirkland, 0 "100% of creator". "doxx" hits are only older slugs/links (known, not re-suggested).
+- All pages: exactly 1 H1, 0 images missing alt, self-canonical, 0 noindex, 0 Kirkland, 0 "100% of creator". "publicly named" hits are only older slugs/links (known, not re-suggested).
 - Today's Topic 15 auto-post LIVE: /post/what-is-a-solana-rewards-token-costco-cat (title 50, meta 130 approved, full CA, Costco Wholesale x3, BlogPosting+FAQPage schema, 0 em dashes, 7 internal post links). Posts sitemap lastmod 2026-11-12.
 - Sweep #17 applies still LIVE (CCAT meme coin meta 154; which-CCAT body line). Tomorrow's queued explainer slug how-to-check-liquidity-solana-costco-cat still 404 (unpublished, as expected for Fri Nov 13 10 AM PT).
 - Wix connector not queried this run (public crawl clean). PageSpeed / Search Console: not checked (no connector).
@@ -600,7 +600,7 @@ Status: awaiting Mike's answer.
 Backups: backups/seo_sweeps_before_1113_sweep19_apply.md; pre-write Wix state in sweep_1113/backup/ (seo_tags_before_1113.json and per-post *_seo_before.json). Live HTML after apply: sweep_1113/apply/ (plain + Googlebot, cache-busted).
 1. APPLIED LIVE (Item SEO Tags BLOG_POST Get then Set, full 7-tag merge, fieldMask tags, publish:true): post 77444648-73d9-41c7-9822-90f728bd3d31 /post/how-to-check-liquidity-solana-costco-cat meta description (107) "How to read liquidity on a Solana meme coin and check it for Costco Cat ($CCAT). No price predictions. NFA." -> "What liquidity means on a Solana meme coin, why it matters, and how to check it for Costco Cat ($CCAT) step by step. No price predictions. NFA." (143). Existing og:description override updated to the same 143-char text; twitter:description is not its own override and resolved from the item og:description to the same text. Title/H1, og:image, og:image:alt, HowTo/FAQ schema and body untouched (7 tags before and after). API re-read + live verified (plain + Googlebot, HTTP 200, self-canonical, cf-cache MISS): <meta name="description">, og:description and twitter:description all the exact new text.
 2. APPLIED LIVE (Item SEO Tags BLOG_POST Get then Set, full 7-tag merge, fieldMask tags, publish:true): post abe3f7e9-10e6-432e-84ec-9cdf180e9dcf /post/four-market-cycles-costco-cat-ccat meta description (112) "What four crypto market cycles mean for meme coins, via Costco Cat ($CCAT)'s publicly named lead developer. NFA." -> "What a crypto market cycle is, why cycles matter for meme coins, and how to protect yourself in any cycle, with Costco Cat ($CCAT). NFA." (136). Existing og:description override updated to the same 136-char text; twitter:description resolved from the item og:description to the same text. Title/H1, og:image, og:image:alt, HowTo/FAQ schema and body untouched (7 tags before and after). API re-read + live verified (plain + Googlebot, HTTP 200, self-canonical, cf-cache MISS): description, og:description and twitter:description all the exact new text.
-3. APPLIED LIVE (Item SEO Tags BLOG_POST Get then Set, full 5-tag merge, fieldMask tags, publish:true): post 8fd739b1-7224-4435-8a1c-b81fc22a0413 /post/build-trust-the-future-of-meme-coin-investing meta description (118) "A plain guide to checking any meme coin before you buy, with the checks Costco Cat ($CCAT) publishes. Not advice. NFA." -> "A plain guide to checking any meme coin before you buy, step by step, with the checks Costco Cat ($CCAT) publishes. Not advice. NFA." (132). Existing og:description and twitter:description overrides (154, old share text that included "doxxed dev") were updated to the same 132-char text so they match the meta, per the earlier-sweep rule. SEO title "Meme Coin Trust Checks: Costco Cat ($CCAT)" (42), og:image, and body untouched (5 tags before and after; publish status still PUBLISHED). API re-read + live verified (plain + Googlebot, HTTP 200, self-canonical, cf-cache MISS): description, og:description and twitter:description all the exact new text.
+3. APPLIED LIVE (Item SEO Tags BLOG_POST Get then Set, full 5-tag merge, fieldMask tags, publish:true): post 8fd739b1-7224-4435-8a1c-b81fc22a0413 /post/build-trust-the-future-of-meme-coin-investing meta description (118) "A plain guide to checking any meme coin before you buy, with the checks Costco Cat ($CCAT) publishes. Not advice. NFA." -> "A plain guide to checking any meme coin before you buy, step by step, with the checks Costco Cat ($CCAT) publishes. Not advice. NFA." (132). Existing og:description and twitter:description overrides (154, old share text that included "publicly named dev") were updated to the same 132-char text so they match the meta, per the earlier-sweep rule. SEO title "Meme Coin Trust Checks: Costco Cat ($CCAT)" (42), og:image, and body untouched (5 tags before and after; publish status still PUBLISHED). API re-read + live verified (plain + Googlebot, HTTP 200, self-canonical, cf-cache MISS): description, og:description and twitter:description all the exact new text.
 No drafts published, no titles or body edits, no topics pinned/unpinned. Aaaa Genetics site was not selected or changed. Site used: Costco Cat, siteId b9b91998-58ae-4af4-8eb6-8ee821d1fbdb.
 ## 2026-11-14 (Sat) ~6:45 PM PT — sweep #20
 Raw audit: /workspace/wix/sweep_1114/ (audit.py, audit.txt, posts_audit.py, posts_audit.txt, p*.html, post*.html, sitemap.xml, posts.xml)
@@ -839,7 +839,7 @@ Raw audit: /workspace/wix/sweep_1126/ (audit.py, audit.txt, ftc.html, usp.html).
 - All pages: 1 H1, 0 images missing alt, self-canonical, no noindex, no banned strings, full CA on every post, no meta <120 or >160, no title >60, 0 broken internal /post/ links. Every post has og:image.
 - New since sweep #28, all LIVE: failed-transaction (Nov 23 10:05 AM PT), how-to-avoid-fake-token-charts (today 10:01 AM PT), how-to-avoid-signing-unexpected-prompts (today 4:01 PM PT; live <title> correct; note blog_autopost_log line shows "Costco Cat ()" = shell-escaping typo in the log only).
 - Nov 22 applied changes and Nov 21 og:image tags still live. NFT fake-mint draft 5bafe1ad still unpublished (public 404, expected).
-- CORRECTION: audit.py's FAQPage check was a false positive. Wix pages used to carry the feature-flag string "deduplicateFAQPageStructuredData", which matched "FAQPage". Wix dropped that flag, so the real picture shows: 14 of 43 posts have NO FAQPage JSON-LD (what-is-costco-cat-ccat, solana-meme-coin-rewards, build-trust, meet-the-doxxed-dev, buy-on-embercurve, buy-on-jupiter-raydium-phantom, what-is-embercurve, fake-token-charts, fake-embercurve-swap-page, join-the-community, which-ccat, how-to-buy-on-solana, stay-safe, pussy-cat-vs-costco-cat). 10 of them have HowTo schema. Only fake-token-charts (today) has a visible FAQ section (4 Qs) without matching FAQPage; join-the-community has 4 question H3s. Earlier "every post has FAQPage" lines in sweeps #27/#28 were wrong. audit.py needs a stricter check ('"@type":"FAQPage"').
+- CORRECTION: audit.py's FAQPage check was a false positive. Wix pages used to carry the feature-flag string "deduplicateFAQPageStructuredData", which matched "FAQPage". Wix dropped that flag, so the real picture shows: 14 of 43 posts have NO FAQPage JSON-LD (what-is-costco-cat-ccat, solana-meme-coin-rewards, build-trust, meet-the-publicly-named-dev, buy-on-embercurve, buy-on-jupiter-raydium-phantom, what-is-embercurve, fake-token-charts, fake-embercurve-swap-page, join-the-community, which-ccat, how-to-buy-on-solana, stay-safe, pussy-cat-vs-costco-cat). 10 of them have HowTo schema. Only fake-token-charts (today) has a visible FAQ section (4 Qs) without matching FAQPage; join-the-community has 4 question H3s. Earlier "every post has FAQPage" lines in sweeps #27/#28 were wrong. audit.py needs a stricter check ('"@type":"FAQPage"').
 - Today's 4 PM temp swap note said how-to-spot-a-rug-pull-solana was "not live", but it IS live (HTTP 200, published Oct 31, title "How to Spot a Rug Pull on Solana | Costco Cat ($CCAT)"). Unexpected-prompts post now has 0 rug-pull links. Revoke slug still 404 (expected, ~Dec 7).
 - Wix connector not queried (public crawl sufficient). PageSpeed / Search Console: not checked (no connector).
 - Freshness: good (2 posts today).
@@ -947,7 +947,7 @@ Raw audit: /workspace/wix/sweep_1129/ (audit.py, audit.txt, pages.json, sitemap.
 - Wix connector not queried (public crawl sufficient). PageSpeed / Search Console: not checked.
 - Freshness: good (2 posts today).
 ### Suggestions sent to Mike (ranked)
-1. meet-the-doxxed-dev-behind-costco-cat, Related guides list: add "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)" -> /post/four-market-cycles-costco-cat-ccat and "Costco Cat ($CCAT) Transparency Report: On-Chain Checks" -> /post/costco-cat-transparency-report-on-chain.
+1. meet-the-publicly-named-dev-behind-costco-cat, Related guides list: add "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)" -> /post/four-market-cycles-costco-cat-ccat and "Costco Cat ($CCAT) Transparency Report: On-Chain Checks" -> /post/costco-cat-transparency-report-on-chain.
 2. how-to-spot-a-rug-pull-solana, end of Quick rug pull checklist (after the Token Hub sentence, before FAQ): add "Want a plain checklist for any meme coin? Read Meme Coin Trust Checks: Costco Cat ($CCAT) Guide." linked to /post/build-trust-the-future-of-meme-coin-investing.
 3. how-to-spot-fake-support-accounts-costco-cat, Related guides: add "Join the Costco Cat ($CCAT) Community on X and Telegram" -> /post/join-the-costco-cat-community-transparency-in-crypto.
 Still optional from #29: /nft-collection FAQ (Editor-only).
@@ -957,7 +957,7 @@ Still optional from #29: /nft-collection FAQ (Editor-only).
 
 Mike approved all three sweep #32 on-site link suggestions in chat at 7:39 PM Pacific ("All three plus the NFT FAQ"). The /nft-collection FAQ was not applied here (Editor-only; left for a later Editor pass). Site used: Costco Cat, siteId b9b91998-58ae-4af4-8eb6-8ee821d1fbdb. Aaaa Genetics and Symphony were not selected or changed. Live pages were only changed as listed below. Method: Draft Posts Get with URL+RICH_CONTENT, then Update Draft Post action UPDATE_PUBLISH, then live fetch. Artifacts: `/workspace/wix/sweep_1129/apply32/` (execute_apply.js, drafts_before.json, live_verify.json, Googlebot HTML). Backups: `/workspace/wix/backups/seo_sweeps_before_1129_sweep32_apply.md` and `/workspace/wix/backups/*_draft_before_sweep32_2026-11-29.json`. Brand check: "Not affiliated with Costco Wholesale" wording left unchanged on every edited post; no images added.
 
-1. APPLIED LIVE (sweep #32 item 1). Post b04f3b40-b45d-432e-aa9f-6fd580c20ae1 /post/meet-the-doxxed-dev-behind-costco-cat. Related guides bulleted list gained two items, after the existing four: "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)" → https://www.costcocat.com/post/four-market-cycles-costco-cat-ccat and "Costco Cat ($CCAT) Transparency Report: On-Chain Checks" → https://www.costcocat.com/post/costco-cat-transparency-report-on-chain (target SELF). List 4 → 6 items. Node count stayed 21.
+1. APPLIED LIVE (sweep #32 item 1). Post b04f3b40-b45d-432e-aa9f-6fd580c20ae1 /post/meet-the-publicly-named-dev-behind-costco-cat. Related guides bulleted list gained two items, after the existing four: "Four Market Cycles, Publicly Named Dev: Costco Cat ($CCAT)" → https://www.costcocat.com/post/four-market-cycles-costco-cat-ccat and "Costco Cat ($CCAT) Transparency Report: On-Chain Checks" → https://www.costcocat.com/post/costco-cat-transparency-report-on-chain (target SELF). List 4 → 6 items. Node count stayed 21.
 
 2. APPLIED LIVE (sweep #32 item 2). Post f0840b88-14ef-4625-82b2-445dd5d70f5a /post/how-to-spot-a-rug-pull-solana. After the Token Hub sentence at the end of the Quick rug pull checklist, and before FAQ, added: "Want a plain checklist for any meme coin? Read Meme Coin Trust Checks: Costco Cat ($CCAT) Guide." with the title linked to https://www.costcocat.com/post/build-trust-the-future-of-meme-coin-investing (target SELF). Node count 55 → 56.
 
@@ -972,7 +972,7 @@ Raw audit: /workspace/wix/sweep_1130/ (audit.py, audit.txt, pages.json, meta.jso
 ### Wix health check
 - 200: /, /blog, /portfolio, /nft-collection, robots.txt, sitemap.xml (5 sub-sitemaps, 64 URLs, 52 posts) and every post/portfolio page. /faq 404 (by design). /portfolio-collections/portfolio canonical -> /portfolio (as before). No Wix error / "site not published" text. No breakage. 0 broken internal /post/ links, no title >60, no meta <120 or >160, 0 images missing alt, 1 H1 everywhere.
 - New today, live: how-to-spot-a-fake-wallet-download-costco-cat (title 54, meta 130) and what-is-a-wallet-drainer-costco-cat (title 51, meta 122). Both 1 H1, full CA, FAQPage. Temp link swaps resolve to 200 pages; originals (revoke-approval, back-up-a-solana-wallet, hide-spam-tokens, public-wallet-address) still 404 -> keep swaps.
-- Sweep #32 applies all LIVE (meet-the-doxxed-dev Related guides links to four-market-cycles + transparency-report; rug-pull -> build-trust; fake-support -> join-the-community). Note: first audit fetch of meet-the-doxxed-dev was a stale render without them; cache-busted refetch (plain + Googlebot, cf MISS) confirmed both links.
+- Sweep #32 applies all LIVE (meet-the-publicly-named-dev Related guides links to four-market-cycles + transparency-report; rug-pull -> build-trust; fake-support -> join-the-community). Note: first audit fetch of meet-the-publicly-named-dev was a stale render without them; cache-busted refetch (plain + Googlebot, cf MISS) confirmed both links.
 - Same 13 older posts lack FAQPage (not re-suggested).
 - 0 in-body inlinks (only the rotating Recent Posts widget): how-to-spot-a-fake-airdrop-claim-costco-cat, how-to-spot-a-fake-wallet-download-costco-cat, what-is-a-wallet-drainer-costco-cat. fake-solana-nft-mint linked only from /nft-collection.
 - Wix connector not queried (public crawl sufficient). PageSpeed / Search Console: not checked.

@@ -83,7 +83,7 @@ SESSION = requests.Session()
 RUNNING = True
 class_mode.B = sys.modules[__name__]
 features.B = sys.modules[__name__]           # bind this module (works whether run as __main__ or imported as bot)
-CMD_SHAPE = re.compile(r"(?i)^/(check|scan|paper|mycoin|score|ascore|dev|twins|wallet|bundle|watch|unwatch|watchlist|watchwallet|unwatchwallet|watchset|watchdigest|fund|map|poison|caller|exit|fresh|launchcheck|hype|socials|trackrecord|early|walletstory|tx|pegs|funding|fees|sandwich|report|link|evm)(?:@\w+)?(?:\s+\S+){0,6}\s*$|^/(?:presign|drain|admincheck|scamcheck|sendcheck|sweeper|approvals)(?:@\w+)?(?:\s|$)")   # dev/twins added Dec 18 2026 (Phase 1 tools); wallet/bundle added Dec 18 2026 (Phase 2)   # /check X, /paper buy X 50, /score X, /ascore X
+CMD_SHAPE = re.compile(r"(?i)^/(check|scan|paper|mycoin|score|ascore|dev|twins|wallet|bundle|watch|unwatch|watchlist|watchwallet|unwatchwallet|watchset|watchdigest|fund|map|poison|caller|exit|fresh|launchcheck|hype|socials|trackrecord|early|walletstory|tx|pegs|funding|fees|sandwich|report|link|evm)(?:@\w+)?(?:\s+\S+){0,6}\s*$|^/(?:presign|drain|admincheck|scamcheck|sendcheck|sweeper|approvals|nftcheck|meet|repocheck|locks|hlwallet|copytrap|polycheck|airdrop|bridge)(?:@\w+)?(?:\s|$)")   # dev/twins added Dec 18 2026 (Phase 1 tools); wallet/bundle added Dec 18 2026 (Phase 2)   # /check X, /paper buy X 50, /score X, /ascore X
 
 # ---------- forum topics (Telegram Topics) ----------
 # Everything here is inert until a contract_scans topic id is known (config "topics" or learned in topics.json),
@@ -990,9 +990,11 @@ def record_recent(msg, privileged, outcome):
 def enqueue(msg, kind):
     s = sender(msg)
     rt = msg.get("reply_to_message") or {}
+    raw_text = msg.get("text") or msg.get("caption") or ""
+    raw_rt = (rt.get("text") or rt.get("caption")) if rt else None
     rec = {"chat_id": CHAT_ID, "message_id": msg["message_id"], "thread_id": msg_thread(msg), "user_id": s["user_id"], "username": s["username"],
-           "first_name": s["first_name"], "text": msg.get("text") or msg.get("caption") or "", "date": msg.get("date"),
-           "reply_to": (rt.get("text") or rt.get("caption")) if rt else None,
+           "first_name": s["first_name"], "text": _recent_safe_text(raw_text)[:2000], "date": msg.get("date"),
+           "reply_to": _recent_safe_text(raw_rt)[:2000] if raw_rt else None,
            "reply_to_from": ((rt.get("from") or {}).get("username") or (rt.get("from") or {}).get("first_name")) if rt else None,
            "kind": kind, "queued_at": int(time.time())}
     append_jsonl(QUEUE_PATH, rec)

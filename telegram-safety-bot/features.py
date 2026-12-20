@@ -586,8 +586,8 @@ def watchlog_text(days=30, show=12):
     return "\n".join(lines)
 
 # ---------------- bot command entry ----------------
-NET_CMDS = {"check", "scan", "paper", "leaderboard", "watchlog", "dev", "twins", "link", "wallet", "bundle", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"}   # Phase 12: admincheck/scamcheck/sendcheck/sweeper/approvals; Phase 7: fund/map/poison; 7C: exit/fresh/launchcheck; 9A: wrapped; 10A: evm; 11B/11C: presign/drain
-TOOL_CMDS = {"dev", "twins", "link", "wallet", "bundle", "scan", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"}
+NET_CMDS = {"check", "scan", "paper", "leaderboard", "watchlog", "dev", "twins", "link", "wallet", "bundle", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge"}   # Phase 15: airdrop/bridge; Phase 13C/14A: repocheck/locks/hlwallet/copytrap/polycheck; Phase 13A: nftcheck; Phase 12: admincheck/scamcheck/sendcheck/sweeper/approvals; Phase 7: fund/map/poison; 7C: exit/fresh/launchcheck; 9A: wrapped; 10A: evm; 11B/11C: presign/drain
+TOOL_CMDS = {"dev", "twins", "link", "wallet", "bundle", "scan", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge"}
 _tool_cool = {}
 
 def _tool_rate(cmd, uid):
@@ -635,6 +635,33 @@ def tool_redirect(b, msg, cmd):
                    "approvals": "<0x public wallet>"}[cmd]
         text = (f"No worries 🙏 /{cmd} works in 🔎 Contract Scans" + (f": {link}" if link else "") +
                 f". Example: /{cmd} {_p12_ex}. Only ever paste PUBLIC info, never a private key or seed phrase. No strike.")
+    elif cmd == "nftcheck":
+        text = (f"No worries 🙏 /nftcheck works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /nftcheck <public Solana wallet or NFT mint>. Only ever paste a PUBLIC address, never a private key or seed phrase. No strike.")
+    elif cmd == "meet":
+        text = (f"No worries 🙏 /meet works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /meet <paste a Zoom/Teams/Meet/Calendly link or invite text>. Never paste a private key or seed phrase. No strike.")
+    elif cmd == "repocheck":
+        text = (f"No worries 🙏 /repocheck works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /repocheck <github-url, npm:pkg, pypi:pkg, or MCP JSON>. Never paste a private key, seed phrase, or token. No strike.")
+    elif cmd == "locks":
+        text = (f"No worries 🙏 /locks works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /locks <Solana CA>. Only ever paste a PUBLIC token mint, never a private key or seed phrase. No strike.")
+    elif cmd == "hlwallet":
+        text = (f"No worries 🙏 /hlwallet works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /hlwallet <0x public wallet>. Only ever paste a PUBLIC address, never a private key or seed phrase. No strike.")
+    elif cmd == "copytrap":
+        text = (f"No worries 🙏 /copytrap works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /copytrap <public Solana wallet>. Only ever paste a PUBLIC address, never a private key or seed phrase. No strike.")
+    elif cmd == "polycheck":
+        text = (f"No worries 🙏 /polycheck works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /polycheck <Polymarket URL, slug, or 0x wallet>. Only ever paste PUBLIC info, never a private key or seed phrase. No strike.")
+    elif cmd == "airdrop":
+        text = (f"No worries 🙏 /airdrop works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /airdrop <claim URL, text, or EIP-712 JSON>. Never paste a private key or seed phrase. No strike.")
+    elif cmd == "bridge":
+        text = (f"No worries 🙏 /bridge works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /bridge <bridge URL, token CA, or ticker like USDC>. Never paste a private key or seed phrase. No strike.")
     elif cmd in ("tx", "sandwich"):
         text = (f"No worries 🙏 /{cmd} works in 🔎 Contract Scans" + (f": {link}" if link else "") +
                 f". Example: /{cmd} <Solana tx signature>. No strike.")
@@ -726,6 +753,24 @@ def _run_tool(cmd, arg, mid):
             txt = safety_tools.sweeper_reply(arg)
         elif cmd == "approvals":
             txt = safety_tools.approvals_reply(arg)
+        elif cmd == "nftcheck":
+            txt = safety_tools.nftcheck_reply(arg)
+        elif cmd == "meet":
+            txt = safety_tools.meet_reply(arg)
+        elif cmd == "repocheck":
+            txt = safety_tools.repocheck_reply(arg)
+        elif cmd == "locks":
+            txt = safety_tools.locks_reply(arg)
+        elif cmd == "hlwallet":
+            txt = safety_tools.hlwallet_reply(arg)
+        elif cmd == "copytrap":
+            txt = safety_tools.copytrap_reply(arg)
+        elif cmd == "polycheck":
+            txt = safety_tools.polycheck_reply(arg)
+        elif cmd == "airdrop":
+            txt = safety_tools.airdrop_reply(arg)
+        elif cmd == "bridge":
+            txt = safety_tools.bridge_reply(arg)
         elif cmd == "sandwich":
             txt = safety_tools.sandwich_reply(arg)
         elif cmd == "report":
@@ -943,7 +988,7 @@ def handle(cmd, rest, msg, auto=False):
         b.send(points_text(uid, frm.get("first_name"), frm.get("username")), "command:/points", reply_to=mid); return
     if cmd in TOOL_CMDS:
         arg = rest.strip()
-        if cmd in ("dev", "twins", "bundle", "wallet", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans(b, msg):
+        if cmd in ("dev", "twins", "bundle", "wallet", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge") and _outside_scans(b, msg):
             first = arg.split()[0] if arg else ""
             if not (first and is_ccat(first)):
                 tool_redirect(b, msg, cmd); return
@@ -973,6 +1018,41 @@ def handle(cmd, rest, msg, auto=False):
                 arg = safety_tools.phase12_bound_arg(cmd, arg)
             except Exception:
                 arg = arg[:4001]
+        if cmd == "nftcheck":
+            # Phase 13A: secrets are detected on the full text first, then bounded to 400 chars
+            try:
+                import safety_tools
+                arg = safety_tools.phase13a_bound_arg(cmd, arg)
+            except Exception:
+                arg = arg[:401]
+        if cmd == "meet":
+            # Phase 13B: secrets are detected on the full text first, then bounded to 4,000 chars
+            try:
+                import safety_tools
+                arg = safety_tools.phase13b_bound_arg(cmd, arg)
+            except Exception:
+                arg = arg[:4001]
+        if cmd in ("repocheck", "locks"):
+            # Phase 13C: secrets are detected on the full text first, then bounded (4,000 / 400 chars)
+            try:
+                import safety_tools
+                arg = safety_tools.phase13c_bound_arg(cmd, arg)
+            except Exception:
+                arg = arg[:(4001 if cmd == "repocheck" else 401)]
+        if cmd in ("hlwallet", "copytrap", "polycheck"):
+            # Phase 14A: secrets are detected on the full text first, then bounded (400 / 400 / 2,000 chars)
+            try:
+                import safety_tools
+                arg = safety_tools.phase14a_bound_arg(cmd, arg)
+            except Exception:
+                arg = arg[:(2001 if cmd == "polycheck" else 401)]
+        if cmd in ("airdrop", "bridge"):
+            # Phase 15: secrets are detected on the full text first, then bounded (6,000 / 1,500 chars)
+            try:
+                import safety_tools
+                arg = safety_tools.phase15_bound_arg(cmd, arg)
+            except Exception:
+                arg = arg[:(6001 if cmd == "airdrop" else 1501)]
         job = lambda: _run_tool(cmd, arg, mid)
         submit(job, cmd)
         return

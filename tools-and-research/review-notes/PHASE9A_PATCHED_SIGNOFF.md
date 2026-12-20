@@ -16,7 +16,7 @@ All 13 original findings are fixed in the source. I re-ran each original repro a
 | Size | 4,904,421 bytes | 4,904,421 bytes | ✅ exact match |
 | SHA-256 | a5fa99479f92e78e2da9731d6acf736538d1b3b33d28ae00e1087c7895f0c128 | a5fa99479f92e78e2da9731d6acf736538d1b3b33d28ae00e1087c7895f0c128 | ✅ exact match |
 
-The zip holds 101 files and has no path traversal entries (`..`) or absolute paths. Diffed against the original Phase 9A bundle, only these files changed: `bot.py`, `features.py`, `watch_bot.py`, `phase9a_tools.py`, `phase9a_cards.py`, `test_phase9a_tools.py`, `BUILD_TRACKER.md`, `README_REVIEW.md`, `sample_wrapped_2026.png`, and the three `telegram_mini_app/` files. The sample PNG is a valid 1200x675 RGB image. Phase 9A files contain no "doxxed" or "zero minimum holding threshold".
+The zip holds 101 files and has no path traversal entries (`..`) or absolute paths. Diffed against the original Phase 9A bundle, only these files changed: `bot.py`, `features.py`, `watch_bot.py`, `phase9a_tools.py`, `phase9a_cards.py`, `test_phase9a_tools.py`, `BUILD_TRACKER.md`, `README_REVIEW.md`, `sample_wrapped_2026.png`, and the three `telegram_mini_app/` files. The sample PNG is a valid 1200x675 RGB image. Phase 9A files contain no "publicly named" or "zero minimum holding threshold".
 
 ## 2. Test suite results
 

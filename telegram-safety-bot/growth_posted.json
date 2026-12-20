@@ -1,0 +1,29 @@
+{
+ "start_here": {
+  "message_id": 4666,
+  "thread_id": null,
+  "pinned": true,
+  "posted_at": "2026-12-09 18:33:24 MST"
+ },
+ "trading_fees_2026-12-13": {
+  "text_message_id": 4735,
+  "chart_message_ids": [
+   4736,
+   4737,
+   4738
+  ],
+  "thread_id": 2169,
+  "posted_at": "2026-12-13 10:01:01 MST"
+ },
+ "builder_log_2026-12-13": {
+  "message_id": 4743,
+  "thread_id": 2171,
+  "posted_at": "2026-12-13 11:04:38 MST"
+ },
+ "captions_week2": {
+  "message_id": 4750,
+  "thread_id": 2173,
+  "pinned": null,
+  "posted_at": "2026-12-13 14:37:59 MST"
+ }
+}

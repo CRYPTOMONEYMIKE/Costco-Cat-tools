@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Chrome Web Store and Firefox AMO packages for Costco Cat Safety Check v1.0.3.
+"""Build the Chrome Web Store and Firefox AMO packages for Costco Cat Safety Check v1.1.0.
 
 v1.0.3: the store kit builds from its OWN chrome_build/ folder (the v1.0.3 source of truth),
 not from ../browser_extension (which still holds v1.0.2).
@@ -17,11 +17,11 @@ import hashlib, json, os, re, shutil, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.dirname(HERE)
 SRC = os.path.join(KIT, "chrome_build")  # v1.0.3 source of truth
-V = "1.0.3"
+V = "1.1.0"
 RUNTIME = ["background/service_worker.js", "lib/checker.js", "popup/popup.html", "popup/popup.js",
-           "popup/popup.css", "data/phishing_hashes.bin", "data/path_hashes.bin", "data/rules.json",
+           "popup/popup.css", "lib/paste_checker.js", "lib/bip39_words.js", "data/phishing_hashes.bin", "data/path_hashes.bin", "data/rules.json",
            "icons/icon16.png", "icons/icon48.png", "icons/icon128.png", "README.md"]
-STAMP = (2026, 12, 19, 0, 0, 0)
+STAMP = (2026, 12, 20, 0, 0, 0)
 
 
 def firefox_background():

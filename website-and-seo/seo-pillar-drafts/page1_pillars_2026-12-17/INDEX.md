@@ -59,7 +59,7 @@ These are not added anywhere yet. Each target must return 200 before its link go
 
 **Cat 5**
 - how-to-check-top-holders-solana-costco-cat and how-to-read-solscan-token-page-costco-cat: "To look at the creator specifically, see [How to Check a Meme Coin Dev Wallet on Solana](new)."
-- meet-the-doxxed-dev-behind-costco-cat and what-does-doxxed-dev-mean-in-crypto: link to the dev wallet pillar.
+- meet-the-publicly-named-dev-behind-costco-cat and what-does-publicly-named-dev-mean-in-crypto: link to the dev wallet pillar.
 
 ## Publish order if approved
 1. Cat 1 pillar + RugCheck report.

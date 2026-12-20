@@ -15,7 +15,7 @@ The 91 live posts cluster into:
 - **Wallet and signing safety:** wallet drainer, unexpected prompts, simulation warning, unlimited approvals, revoke approvals, disconnect a site, check a website before connecting, fake wallet download, seed/backup, clipboard scams, address poisoning, fake airdrop claims, fake support, migration scams, giveaway scams.
 - **Phantom and token lists:** add token in Phantom, hide spam tokens, hidden vs missing tokens, Phantom NFT not showing, switch to Solana.
 - **Transactions and swaps:** swap quote, price impact, slippage, priority fees, transaction fee, failed transaction, confirm transaction, signature, activity list, swap vs transfer, burn vs transfer.
-- **Brand and $COST rewards:** what is Costco Cat ($CCAT), contract verification, which CCAT, rewards explainers, transparency report, doxxed dev, EmberCurve.
+- **Brand and $COST rewards:** what is Costco Cat ($CCAT), contract verification, which CCAT, rewards explainers, transparency report, publicly named dev, EmberCurve.
 This is a solid Solana safety base. The gaps are the **"checker" and "what to do after" searches**, where people look for a tool or a fix: rug/scam checkers, bundle checks, dev wallet checks, and a drained wallet.
 
 ## Ranking logic
@@ -105,14 +105,14 @@ Score = demand evidence (autocomplete) × category size × how weak the current 
 **SERP reality check:**
 - "dev wallet checker solana": solbundle, trenchbay, glassdex, halvion, a GitHub Pages demo. All small tools.
 - "how to check dev wallet solana token": rich.tools, dexdata docs, Birdeye API docs, OKX API docs, **a Reddit r/solana thread at #5**.
-- **Why we can compete:** small tools and docs pages, plus a forum thread. Our live doxxed-dev, top holders and transparency posts fit naturally. Local drafts: `what-is-a-dev-wallet-in-crypto-costco-cat`, `a-dev-sold-what-does-it-mean-for-a-token-costco-cat`.
+- **Why we can compete:** small tools and docs pages, plus a forum thread. Our live publicly-named-dev, top holders and transparency posts fit naturally. Local drafts: `what-is-a-dev-wallet-in-crypto-costco-cat`, `a-dev-sold-what-does-it-mean-for-a-token-costco-cat`.
 
 **Pillar/cluster posts to publish next:**
 1. **Pillar:** "How to Check a Meme Coin Dev Wallet on Solana: Costco Cat ($CCAT)".
 2. "What Is a Dev Wallet in Crypto? Costco Cat ($CCAT)" (existing local draft).
 3. "A Dev Sold: What Does It Mean for a Token? Costco Cat ($CCAT)" (existing local draft).
 4. "How to Find the Creator Wallet on Solscan: Costco Cat ($CCAT)".
-5. "Publicly Named Dev vs Anonymous Dev: What to Check: Costco Cat ($CCAT)" (links the live doxxed-dev posts).
+5. "Publicly Named Dev vs Anonymous Dev: What to Check: Costco Cat ($CCAT)" (links the live publicly-named-dev posts).
 
 ---
 

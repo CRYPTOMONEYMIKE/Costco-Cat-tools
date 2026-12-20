@@ -15,6 +15,8 @@ cookies*
 
 # Live bot config and runtime state (use config.example.json)
 /telegram-safety-bot/config.json
+/telegram-safety-bot/mod_state.json
+/telegram-safety-bot/points.json
 class/state.json
 *.sqlite
 *.sqlite3

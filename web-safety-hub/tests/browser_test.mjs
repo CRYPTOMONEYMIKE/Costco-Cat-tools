@@ -110,8 +110,8 @@ try {
 
   // ---------- v1.0.1 regression tests for Kepler #2 review of v1.0.0 (Findings 1-7) ----------
   await evalJs("document.getElementById('secret-stop').hidden = true");
-  check("v1.0.2 UI: footer badge shows v1.0.2", await evalJs("/Web Safety Hub v1\\.0\\.2/.test(document.querySelector('footer').textContent)"));
-  check("v1.0.2 UI: engine version 1.0.2", (await evalJs("CostcoCatSafetyHub.version")) === "1.0.2");
+  check("v1.0.3 UI: footer badge shows v1.0.3", await evalJs("/Web Safety Hub v1\\.0\\.3/.test(document.querySelector('footer').textContent)"));
+  check("v1.0.3 UI: engine version 1.0.3", (await evalJs("CostcoCatSafetyHub.version")) === "1.0.3");
   const clickSel = (sel) => evalJs("document.querySelector(" + JSON.stringify(sel) + ").click()");
   // [HIGH 2] built-in disguised-IP example button
   await click("tab-link");

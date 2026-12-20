@@ -2,12 +2,14 @@
 
 The free safety bot that runs in the Costco Cat ($CCAT) Telegram group. It checks tokens, wallets, links and transactions, and teaches people how to spot scams. 🔎🐾
 
-**Source snapshot:** the live bot as wired through Phase 15.1, from the verified release `phase15_1_patched_wired_2026-12-20.zip`.
+**Source snapshot:** the live bot as wired through Phase 15.2, from the verified release `phase15_2_patched_wired_2026-12-20.zip`.
 That release includes Phase 11A (lookalike v2 in `/link`), Phase 11B `/presign`, Phase 11C `/drain`, Phase 12A `/admincheck`, `/scamcheck`, `/sendcheck`, and Phase 12B `/sweeper`, `/approvals`, all wired directly into the bot. ✅
 
-**Tests:** 23 suites, **2,052/2,052 checks passing**, zero failures.
+**Tests:** 23 suites, **2,092/2,092 checks passing**, zero failures.
 
 Phase 15.1 fixes: `/airdrop` RDAP domain-age lookup now follows the `rdap.org` redirect only to registry RDAP servers listed in the IANA bootstrap (full SSRF checks kept), unofficial hosts are defanged in `/airdrop` and `/bridge` replies, `?`/`#` no longer pollute host parsing, and `jupiter` is recognised by `/bridge`.
+
+Phase 15.2 fix (Kepler #2 [B1-1]): `/bridge <name>` replies for bridges whose display name ends in "Bridge" (`jupiter`, `debridge`, `superbridge`, `arbitrum`, `optimism`) are no longer cut down to the header line. `phase15/bridge.py` now builds the header first and then appends the Plain English text, `Verified Domain(s)`, and the NFA footer. Regression tests cover every `BRIDGE_KEYWORDS` key.
 
 The test runner creates `config.json` from `config.example.json` and unpacks the blocklist `.gz` automatically if they are missing, so tests pass on a fresh checkout.
 

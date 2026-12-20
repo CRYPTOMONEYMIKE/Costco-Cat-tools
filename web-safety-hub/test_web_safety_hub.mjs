@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Costco Cat Web Safety Hub v1.0.2 — automated test suite (Node.js, no dependencies, no network).
+// Costco Cat Web Safety Hub v1.0.3 — automated test suite (Node.js, no dependencies, no network).
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -207,8 +207,8 @@ check("xss: verdict text never contains raw user HTML", !L("<img src=x onerror=a
 
 
 // ---------- 10. v1.0.1 regression tests for Kepler #2 review of v1.0.0 (Findings 1-7) ----------
-check("v1.0.2: engine version is 1.0.2", H.version === "1.0.2", H.version);
-check("v1.0.2: footer badge says v1.0.2", /Web Safety Hub v1\.0\.2/.test(html) &&  !/Web Safety Hub v1\.0\.[01]\b/.test(html));
+check("v1.0.3: engine version is 1.0.3", H.version === "1.0.3", H.version);
+check("v1.0.3: footer badge says v1.0.3", /Web Safety Hub v1\.0\.3/.test(html) &&  !/Web Safety Hub v1\.0\.[012]\b/.test(html));
 const w101 = (n) => BigInt(n).toString(16).padStart(64, "0");
 const APPROVE_MAX = "095ea7b3" + "0".repeat(24) + "dead".repeat(10) + "f".repeat(64);
 const padBytes = (h) => h + "0".repeat((64 - (h.length % 64)) % 64);
@@ -353,6 +353,37 @@ for (const dead of ["KNOWN_BRIDGED", "isPrivateIp", "google.com/sites", '"b88d4f
   for (const u of ["https://etherscan-evil.com/tx/", "etherscan-evil.com/tx/0x", "https://etherscan.io.evil.com/tx/0x", "https://evil.com/etherscan.io/tx/0x", "https://notetherscan.io/tx/0x", "tx/0x"])
     check("v1.0.2 (d) lookalike/unknown /tx/ host with 64-hex is SECRET_STOP: " + u, H.detectSecret(u + k) === true);
   check("v1.0.2 (d) Tab 1 lookalike etherscan /tx/ key -> SECRET_STOP", L("https://etherscan-evil.com/tx/0x" + k).verdict === "SECRET_STOP");
+}
+
+// ---------- 12. v1.0.3 [B2-1] zero-padded bare numeric IPs (Kepler #2 12:36 PM PT correction) ----------
+{
+  for (const x of ["0002130706433", "02130706433", "017700000001", "0002130706433/meet", "go to 02130706433 now",
+                   "017700000000", "0000000000000002130706433", "06045551234", "000000000037777777777",
+                   "http://0002130706433", "https://017700000001/meet"]) {
+    for (const [tab, fn] of [["Tab 1", L], ["Tab 2", A]]) {
+      const r = fn(x);
+      check("v1.0.3 [B2-1] " + tab + " zero-padded numeric IP -> STOP 95: " + x, r.verdict === "STOP" && r.score >= 95, r.verdict + " " + r.score + " " + (r.flags || []).join(" / "));
+    }
+  }
+  // bare numbers a browser does NOT resolve as an IP stay unflagged (no false STOP)
+  for (const x of ["0004294967296", "040000000000", "000000000040000000000", "012345678901", "6045551234", "4294967296", "call 6045551234 now", "99999999999"]) {
+    const r = L(x);
+    check("v1.0.3 [B2-1] Tab 1 bare number that is not a resolvable IP is not STOP: " + x, r.verdict !== "STOP" && !(r.flags || []).some(f => /Disguised IP/.test(f)), r.verdict + " " + r.score + " " + (r.flags || []).join(" / "));
+  }
+  // plain decimal IPs within uint32 still STOP (v1.0.2 behaviour kept)
+  for (const x of ["2130706433", "4294967295", "2130706433/login", "0x7f000001"]) {
+    const r = L(x);
+    check("v1.0.3 [B2-1] Tab 1 plain decimal/hex IP still STOP 95: " + x, r.verdict === "STOP" && r.score >= 95, r.verdict + " " + r.score);
+  }
+  // normal domains are unaffected
+  for (const x of ["zoom.us", "jup.ag/swap", "https://portalbridge.com", "meet.google.com/abc-defg-hij", "across.to"]) {
+    const r = L(x);
+    check("v1.0.3 [B2-1] Tab 1 normal domain unaffected (not STOP): " + x, r.verdict !== "STOP" && !(r.flags || []).some(f => /Disguised IP/.test(f)), r.verdict + " " + r.score);
+  }
+  for (const x of ["meeting tomorrow", "order 42", "call me at 5"]) {
+    const r = L(x);
+    check("v1.0.3 [B2-1] Tab 1 plain text without a link is not STOP: " + x, r.verdict !== "STOP", r.verdict + " " + r.score);
+  }
 }
 
 const total = pass + fail;

@@ -308,9 +308,17 @@ def format_bridge_reply(res: dict[str, Any]) -> str:
     if mode == "bridge_info":
         bname = res["bridge"]
         doms = ", ".join(res["official_domains"])
+        # Phase 15.2 [B1-1]: build the header first. Previously an inline ternary was followed by
+        # adjacent string literals, which attach only to the else branch, so every bridge whose
+        # name ends in "Bridge" lost the Plain English text, Verified Domain(s), and NFA footer.
+        header = (
+            f"🌉 Official {bname} Domains 🛡️\n\n"
+            if bname.endswith("Bridge")
+            else f"🌉 Official {bname} Bridge Domains 🛡️\n\n"
+        )
         return enforce_telegram_cap(
-            f"🌉 Official {bname} Domains 🛡️\n\n" if bname.endswith("Bridge") else f"🌉 Official {bname} Bridge Domains 🛡️\n\n"
-            "🧒 Plain English: Only use the exact official domain(s) below — bookmark them and never click sponsored ads for bridges.\n\n"
+            header
+            + "🧒 Plain English: Only use the exact official domain(s) below — bookmark them and never click sponsored ads for bridges.\n\n"
             f"🔧 Verified Domain(s): {doms}\n\n"
             + NFA_LINE
         )

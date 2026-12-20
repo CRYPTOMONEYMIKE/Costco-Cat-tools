@@ -1,4 +1,4 @@
-# Costco Cat Web Safety Hub (v1.0.2) — Offline, Single-File, Embeddable
+# Costco Cat Web Safety Hub (v1.0.3) — Offline, Single-File, Embeddable
 
 A standalone **100% client-side, zero-backend, zero-network-call** HTML5 safety toolkit for `costcocat.com`.
 Everything (HTML, CSS, JS, wordlist, registries) is inlined into **one file: `index.html`** (100 KB). It works offline, from a `file://` path, inside a Wix HTML embed, or on any static host.
@@ -68,6 +68,9 @@ Offline checks use built-in lists; they cannot see domain age or live blocklists
 *Not financial advice — just education & safety tools. Costco Cat is not affiliated with Costco Wholesale.*
 
 ## Changelog
+### v1.0.3 (2026-12-20) — fix for Kepler #2 Medium regression [B2-1] in v1.0.2
+1. **Tab 1 Link checker / Tab 2 Airdrop:** the bare-number IP check now judges the numeric VALUE a browser resolves instead of the string length. The v1.0.2 `host.length > 10` test skipped zero-padded forms such as `0002130706433`, `02130706433` and `017700000001` (CAUTION 25 "No link found"); they are STOP 95 again. A leading `0` is read as octal, as browsers do, and zero-padded values above 4,294,967,295 (e.g. `0004294967296`) or with invalid octal digits are not treated as IPs. Plain decimal IPs within uint32 and normal domains are unchanged.
+
 ### v1.0.2 (2026-12-20) — optional polish from Kepler #2 notes on v1.0.1
 1. **Tab 5 Bridge lookup:** `blob:` added to the raw-text dangerous-scheme check, so `blob:https://portalbridge.com/<uuid>` is STOP (90) instead of LOOKS OFFICIAL.
 2. **Tab 1 Link checker:** bare decimal integers above the uint32 maximum (4,294,967,295), such as phone numbers like `6045551234`, are no longer treated as disguised decimal IPs. Decimal IPs within uint32 (`2130706433`, `4294967295`) are still STOP 95. Note: 8-9 digit numbers in prose (e.g. `order 12345678`) are within uint32 and are still flagged.

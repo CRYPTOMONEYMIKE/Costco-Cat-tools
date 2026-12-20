@@ -1,7 +1,7 @@
 // Costco Cat Web Safety Hub — core analysis engine (pure JS, zero network, zero storage).
 "use strict";
 
-const HUB_VERSION = "1.0.2";
+const HUB_VERSION = "1.0.3";
 const MAX_INPUT_CHARS = 4000;
 const MAX_UINT256 = (1n << 256n) - 1n;
 const MAX_UINT160 = (1n << 160n) - 1n;
@@ -166,7 +166,15 @@ function extractUrls(text) {
       if (!/^\d+\.\d+\.\d+\.\d+$/.test(host) && !/^\d{8,}$/.test(host)) continue;
       // v1.0.2 (K2 optional): a bare decimal integer bigger than uint32 max (4294967295) cannot be an IPv4 address
       // (e.g. phone numbers like 6045551234), so do not treat it as a disguised IP.
-      if (/^\d+$/.test(host) && host.length >= 10 && (host.length > 10 || Number(host) > 4294967295)) continue;
+      // v1.0.3 [B2-1]: judge by the numeric VALUE the browser resolves, not by string length. The old
+      // host.length > 10 test skipped zero-padded forms such as 0002130706433 / 017700000001, which browsers
+      // open as IPs. A leading 0 means the browser reads the digits as OCTAL (invalid octal digits 8/9 -> not a host).
+      if (/^\d+$/.test(host) && host.length >= 10) {
+        let bareVal;
+        if (host.length > 1 && host[0] === "0") bareVal = /^0[0-7]*$/.test(host) ? parseInt(host, 8) : NaN;
+        else bareVal = Number(host);
+        if (!(bareVal >= 0 && bareVal <= 4294967295)) continue;
+      }
     }
     out.push({ raw: m[0], scheme, userinfo: m[2] || "", host: host.toLowerCase().replace(/\.$/, ""), port: m[4] || "", rest: m[5] || "" });
     if (out.length > 20) break;

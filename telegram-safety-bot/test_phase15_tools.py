@@ -391,6 +391,24 @@ def run_all():
     _r = _BR.check_bridge("https://jupiter-bridge.xyz")
     check("[L-3] jupiter-bridge.xyz -> STOP", _r.get("verdict") == "STOP", str(_r))
 
+    # ---------------- Phase 15.2 regressions (Kepler #2 12:36 PM PT correction) ----------------
+    # [B1-1] /bridge <name> replies must never be truncated to the header line for bridges whose
+    # display name ends in "Bridge" (ternary precedence vs adjacent string-literal concatenation).
+    from phase15.bridge import NFA_LINE as _NFA15
+    for _kw in ("jupiter", "debridge", "superbridge", "arbitrum", "optimism"):
+        _r = _BR.check_bridge(_kw, offline=True)
+        _rep = _BR.format_bridge_reply(_r)
+        _doms = _r.get("official_domains") or []
+        check(f"[B1-1] /bridge {_kw} reply contains 'Verified Domain(s)'", "Verified Domain(s)" in _rep, _rep)
+        check(f"[B1-1] /bridge {_kw} reply has Plain English + NFA footer", "Plain English:" in _rep and _NFA15 in _rep, _rep)
+        check(f"[B1-1] /bridge {_kw} reply lists every official domain", bool(_doms) and all(d in _rep for d in _doms), f"{_doms} {_rep}")
+        check(f"[B1-1] /bridge {_kw} reply is full output (not header-only)", len(_rep.splitlines()) >= 6 and len(_rep) > 200, f"len {len(_rep)}")
+        _bn = _r.get("bridge", "")
+        check(f"[B1-1] /bridge {_kw} header has no doubled 'Bridge'", f"Official {_bn} Domains" in _rep and "Bridge Bridge" not in _rep, _rep.splitlines()[0])
+    for _kw in _BR.BRIDGE_KEYWORDS:
+        _rep = _BR.format_bridge_reply(_BR.check_bridge(_kw, offline=True))
+        check(f"[B1-1] /bridge {_kw} (every BRIDGE_KEYWORDS key) contains 'Verified Domain(s)'", "Verified Domain(s)" in _rep and _NFA15 in _rep, _rep)
+
     total = PASS + FAIL
     print(f"test_phase15_tools.py: {PASS}/{total} passed — FAILS: {FAIL}")
     sys.exit(0 if FAIL == 0 else 1)

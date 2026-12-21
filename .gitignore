@@ -43,6 +43,8 @@ node_modules/
 # ...except the reviewed store upload packages for the browser extension
 !/browser-extension/costco_cat_safety_chrome_v1.1.0.zip
 !/browser-extension/costco_cat_safety_firefox_v1.1.0.zip
+!/browser-extension/store_packages/costco_cat_safety_chrome_v2.0.9_2026-12-20.zip
+!/browser-extension/store_packages/costco_cat_safety_firefox_v2.0.9_2026-12-20.zip
 *.tar.gz
 dist/
 build/

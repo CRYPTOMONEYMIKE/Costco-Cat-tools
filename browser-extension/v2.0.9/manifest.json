@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Costco Cat Safety Check & Pre-Sign Firewall",
+  "version": "2.0.9",
+  "description": "Pre-Sign Firewall (EVM & Solana), DeFi Hijack Guard, inline token safety badges, and offline scam/paste checker. Zero tracking.",
+  "minimum_chrome_version": "137",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/CRYPTOMONEYMIKE/Costco-Cat-tools/*",
+    "https://api.dexscreener.com/*",
+    "https://api.rugcheck.xyz/*"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content/firewall_overlay.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content/presign_hook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://dexscreener.com/*",
+        "https://*.dexscreener.com/*",
+        "https://pump.fun/*",
+        "https://*.pump.fun/*"
+      ],
+      "js": [
+        "content/token_badge.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Costco Cat Safety Check & Pre-Sign Firewall",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

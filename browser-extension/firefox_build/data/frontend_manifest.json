@@ -1,0 +1,194 @@
+{
+  "schema": "costco_cat.frontend_manifest.v1",
+  "version": 2,
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "source": "Phase 14b Hijacked Front-End Watch (20 curated official sites)",
+  "globalAllowedScriptHosts": [
+    "challenges.cloudflare.com",
+    "static.cloudflareinsights.com",
+    "www.googletagmanager.com",
+    "www.google-analytics.com",
+    "js.sentry-cdn.com",
+    "browser.sentry-cdn.com"
+  ],
+  "sites": {
+    "jup.ag": {
+      "name": "Jupiter",
+      "allowedScriptHosts": [
+        "jup.ag",
+        "*.jup.ag",
+        "static.jup.ag",
+        "terminal.jup.ag",
+        "vercel.live"
+      ],
+      "pinnedScripts": {}
+    },
+    "raydium.io": {
+      "name": "Raydium",
+      "allowedScriptHosts": [
+        "raydium.io",
+        "*.raydium.io"
+      ],
+      "pinnedScripts": {}
+    },
+    "phantom.app": {
+      "name": "Phantom",
+      "allowedScriptHosts": [
+        "phantom.app",
+        "*.phantom.app",
+        "phantom.com",
+        "*.phantom.com"
+      ],
+      "pinnedScripts": {}
+    },
+    "solflare.com": {
+      "name": "Solflare",
+      "allowedScriptHosts": [
+        "solflare.com",
+        "*.solflare.com"
+      ],
+      "pinnedScripts": {}
+    },
+    "pump.fun": {
+      "name": "pump.fun",
+      "allowedScriptHosts": [
+        "pump.fun",
+        "*.pump.fun",
+        "frontend-api.pump.fun",
+        "auth.privy.io",
+        "*.privy.io"
+      ],
+      "pinnedScripts": {}
+    },
+    "magiceden.io": {
+      "name": "Magic Eden",
+      "allowedScriptHosts": [
+        "magiceden.io",
+        "*.magiceden.io",
+        "magiceden.us",
+        "*.magiceden.us"
+      ],
+      "pinnedScripts": {}
+    },
+    "tensor.trade": {
+      "name": "Tensor",
+      "allowedScriptHosts": [
+        "tensor.trade",
+        "*.tensor.trade"
+      ],
+      "pinnedScripts": {}
+    },
+    "uniswap.org": {
+      "name": "Uniswap",
+      "allowedScriptHosts": [
+        "uniswap.org",
+        "*.uniswap.org"
+      ],
+      "pinnedScripts": {}
+    },
+    "app.uniswap.org": {
+      "name": "Uniswap App",
+      "allowedScriptHosts": [
+        "app.uniswap.org",
+        "*.uniswap.org"
+      ],
+      "pinnedScripts": {}
+    },
+    "across.to": {
+      "name": "Across",
+      "allowedScriptHosts": [
+        "across.to",
+        "*.across.to"
+      ],
+      "pinnedScripts": {}
+    },
+    "app.hyperliquid.xyz": {
+      "name": "Hyperliquid App",
+      "allowedScriptHosts": [
+        "app.hyperliquid.xyz",
+        "*.hyperliquid.xyz"
+      ],
+      "pinnedScripts": {}
+    },
+    "aave.com": {
+      "name": "Aave",
+      "allowedScriptHosts": [
+        "aave.com",
+        "*.aave.com",
+        "app.aave.com"
+      ],
+      "pinnedScripts": {}
+    },
+    "lido.fi": {
+      "name": "Lido",
+      "allowedScriptHosts": [
+        "lido.fi",
+        "*.lido.fi",
+        "stake.lido.fi"
+      ],
+      "pinnedScripts": {}
+    },
+    "polymarket.com": {
+      "name": "Polymarket",
+      "allowedScriptHosts": [
+        "polymarket.com",
+        "*.polymarket.com"
+      ],
+      "pinnedScripts": {}
+    },
+    "dexscreener.com": {
+      "name": "DexScreener",
+      "allowedScriptHosts": [
+        "dexscreener.com",
+        "*.dexscreener.com",
+        "dd.dexscreener.com"
+      ],
+      "pinnedScripts": {}
+    },
+    "birdeye.so": {
+      "name": "Birdeye",
+      "allowedScriptHosts": [
+        "birdeye.so",
+        "*.birdeye.so"
+      ],
+      "pinnedScripts": {}
+    },
+    "rugcheck.xyz": {
+      "name": "RugCheck",
+      "allowedScriptHosts": [
+        "rugcheck.xyz",
+        "*.rugcheck.xyz"
+      ],
+      "pinnedScripts": {}
+    },
+    "revoke.cash": {
+      "name": "Revoke.cash",
+      "allowedScriptHosts": [
+        "revoke.cash",
+        "*.revoke.cash"
+      ],
+      "pinnedScripts": {}
+    },
+    "costcocat.com": {
+      "name": "Costco Cat",
+      "allowedScriptHosts": [
+        "costcocat.com",
+        "*.costcocat.com",
+        "static.parastorage.com",
+        "static.wixstatic.com"
+      ],
+      "pinnedScripts": {}
+    },
+    "zoom.us": {
+      "name": "Zoom",
+      "allowedScriptHosts": [
+        "zoom.us",
+        "*.zoom.us",
+        "st1.zoom.us",
+        "st2.zoom.us",
+        "st3.zoom.us"
+      ],
+      "pinnedScripts": {}
+    }
+  }
+}

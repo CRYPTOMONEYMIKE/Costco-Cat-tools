@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Costco Cat Safety Check</title>
+  <title>Costco Cat Safety Check & Pre-Sign Firewall</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header class="hdr">
     <img src="../icons/icon48.png" alt="Costco Cat" class="logo">
     <div>
-      <h1>Costco Cat Safety Check</h1>
-      <p class="tag">Read-only scam domain + paste checker 🐱🛡️</p>
+      <h1>Costco Cat Safety v2.0</h1>
+      <p class="tag">Pre-Sign Firewall + Hijack Guard + Scam &amp; Paste Checker 🐱🛡️</p>
     </div>
   </header>
 
@@ -20,6 +20,24 @@
     <div id="current-domain" class="domain">Checking…</div>
     <div class="verdict-row"><span id="current-badge" class="pill">…</span></div>
     <p id="current-reason" class="reason"></p>
+    <p id="hijack-status" class="small hidden"></p>
+  </section>
+
+  <section class="card firewall-card" id="firewall-card">
+    <div class="fw-row">
+      <div>
+        <div class="label">🛡️ Real-Time Pre-Sign Firewall</div>
+        <div id="fw-summary" class="small">Active · Blocked: <b id="fw-blocked">0</b></div>
+      </div>
+      <label class="switch" title="Enable/Disable Pre-Sign Firewall">
+        <input type="checkbox" id="fw-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="threat-row">
+      <span id="threat-status" class="small">Threat list: Checking…</span>
+      <button type="button" id="threat-refresh" class="mini-btn">Sync</button>
+    </div>
   </section>
 
   <section class="card">
@@ -68,7 +86,7 @@
   <footer class="foot">
     <span id="db-info"></span>
     Badge key: <b class="k-safe">SAFE</b> = official costcocat.com or trusted allowlist · <b class="k-nl">INFO / NOT LISTED</b> = unknown, double-check · <b class="k-warn">WARN</b> = looks like a fake · <b class="k-scam">SCAM</b> = known scam.<br>
-    Checks run on your device only. Nothing is sent anywhere. Not financial advice.
+    Zero tracking. Never logs wallet addresses, balances, or keys. Not financial advice.
   </footer>
   <script type="module" src="popup.js"></script>
 </body>

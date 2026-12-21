@@ -43,6 +43,9 @@ async function loadCurrent() {
     if (resp.hijack.status === "HIJACK_SUSPECTED") {
       hs.textContent = "🚨 Front-End Hijack Alert on " + resp.hijack.siteName + "!";
       hs.style.color = "#d93025";
+    } else if (resp.hijack.status === "WARN") {
+      hs.textContent = "⚠️ Front-End Guard (" + resp.hijack.siteName + "): Warning";
+      hs.style.color = "#b7791f";
     } else {
       hs.textContent = "🛡️ Front-End Guard (" + resp.hijack.siteName + "): Clean";
       hs.style.color = "#1e8e3e";

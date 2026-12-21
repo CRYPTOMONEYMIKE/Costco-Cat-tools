@@ -226,6 +226,16 @@ export async function updateTabBadge(tabId, url) {
   } catch {
     result = { verdict: VERDICT.NA, host: "", reason: "The local scam list could not be loaded." };
   }
+  // Hijack Guard owns the toolbar badge until the tab navigates away. Tab complete,
+  // tab switch, window focus, and the popup all call updateTabBadge; without this
+  // a later SAFE/NOT_LISTED URL check paints over the red SCAM badge.
+  if (tabHijackStatus.get(tabId)?.status === "HIJACK_SUSPECTED" && result.verdict !== VERDICT.SCAM) {
+    result = {
+      ...result,
+      verdict: VERDICT.SCAM,
+      reason: "This watched site shows signs of a hijacked front-end. Do not connect a wallet or sign anything.",
+    };
+  }
   await setBadge(tabId, result.verdict);
   return result;
 }

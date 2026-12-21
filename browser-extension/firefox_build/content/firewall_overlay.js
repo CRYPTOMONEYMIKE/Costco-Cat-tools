@@ -352,12 +352,22 @@
     (document.documentElement || document.body).appendChild(host);
   }
 
+  // Prefer the browser-resolved URL (catches protocol-relative "//evil.com/…" and
+  // <base href> rewrites). Keep the raw attribute for data:/blob:/javascript:,
+  // because the resolved .src can be empty or stripped for those schemes.
+  function scriptSrcForSnapshot(rawAttr, resolvedSrc) {
+    const raw = rawAttr || "";
+    if (/^(data|blob|javascript):/i.test(String(raw).trim())) return raw;
+    return resolvedSrc || raw;
+  }
+
   function collectFrontendSnapshot() {
     const scripts = [];
     for (const s of document.querySelectorAll("script")) {
-      const srcAttr = s.getAttribute("src") || s.src || "";
-      if (srcAttr) {
-        scripts.push({ src: srcAttr });
+      const rawAttr = s.getAttribute("src") || "";
+      const src = scriptSrcForSnapshot(rawAttr, s.src);
+      if (src) {
+        scripts.push({ src });
       } else if (s.textContent && s.textContent.trim()) {
         // Scan up to 64 KB of inline script content (not truncated at 4 KB)
         scripts.push({ inlineSnippet: s.textContent.slice(0, 65536) });

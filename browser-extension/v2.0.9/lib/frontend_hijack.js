@@ -104,7 +104,9 @@ export function evaluateFrontendSnapshot(snapshot, manifest) {
         });
       }
       let parsed = null;
-      try { parsed = new URL(trimmedSrc); } catch { /* ignore relative or malformed */ }
+      // Resolve against the watched site so protocol-relative ("//evil.com/…") and
+      // root-relative URLs are checked instead of throwing and skipping the origin test.
+      try { parsed = new URL(trimmedSrc, "https://" + domain); } catch { /* ignore malformed */ }
       if (parsed && (parsed.protocol === "http:" || parsed.protocol === "https:")) {
         const scriptHost = normalizeHost(parsed.hostname);
         const allowed = allowedHosts.some(p => hostMatchesPattern(scriptHost, p));

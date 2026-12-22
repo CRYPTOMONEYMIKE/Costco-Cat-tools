@@ -1,0 +1,596 @@
+{
+ "schema": "costco_cat.crypto_brands.v1",
+ "source": "lookalike_v2 BRANDS (Phase 11A)",
+ "brands": [
+  {
+   "brand": "pump.fun",
+   "official": [
+    "pump.fun"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "pumpfun",
+    "pump"
+   ],
+   "weak": [
+    "pump"
+   ],
+   "guard_prefix": [
+    "pumpkin",
+    "pumpspot",
+    "pumpingiron"
+   ],
+   "guard_suffix": [
+    "waterpump",
+    "heatpump",
+    "fuelpump",
+    "sumppump"
+   ]
+  },
+  {
+   "brand": "Hyperliquid",
+   "official": [
+    "hyperliquid.xyz"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "hyperliquid"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Phantom",
+   "official": [
+    "phantom.app",
+    "phantom.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "phantom"
+   ],
+   "weak": [
+    "phantom"
+   ],
+   "guard_prefix": [
+    "phantomjs",
+    "phantomopera",
+    "phantomoftheopera"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Solflare",
+   "official": [
+    "solflare.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "solflare"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Backpack",
+   "official": [
+    "backpack.app",
+    "backpack.exchange"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "backpack"
+   ],
+   "weak": [
+    "backpack"
+   ],
+   "guard_prefix": [
+    "backpacker",
+    "backpacking",
+    "backpacks"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "MetaMask",
+   "official": [
+    "metamask.io"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "metamask"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Rabby",
+   "official": [
+    "rabby.io"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "rabbywallet",
+    "rabby"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Ledger",
+   "official": [
+    "ledger.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "ledgerwallet",
+    "ledgerlive",
+    "ledger"
+   ],
+   "weak": [
+    "ledger"
+   ],
+   "guard_prefix": [
+    "ledgergate",
+    "ledgerstone"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Trezor",
+   "official": [
+    "trezor.io"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "trezor"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Coinbase",
+   "official": [
+    "coinbase.com",
+    "wallet.coinbase.com",
+    "base.org"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "coinbasewallet",
+    "coinbase"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Trust Wallet",
+   "official": [
+    "trustwallet.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "trustwallet"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Jupiter",
+   "official": [
+    "jup.ag",
+    "jupiter.ag"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "jupiter",
+    "jup"
+   ],
+   "weak": [
+    "jupiter"
+   ],
+   "guard_prefix": [
+    "jupiterplus"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Raydium",
+   "official": [
+    "raydium.io"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "raydium"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Orca",
+   "official": [
+    "orca.so"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "orca"
+   ],
+   "weak": [
+    "orca"
+   ],
+   "guard_prefix": [
+    "orcas",
+    "orcacard",
+    "orcasound",
+    "orcamedia"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Meteora",
+   "official": [
+    "meteora.ag"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "meteora"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Birdeye",
+   "official": [
+    "birdeye.so"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "birdeye"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "DexScreener",
+   "official": [
+    "dexscreener.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "dexscreener"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Tensor",
+   "official": [
+    "tensor.trade"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "tensor"
+   ],
+   "weak": [
+    "tensor"
+   ],
+   "guard_prefix": [
+    "tensorflow",
+    "tensorwave",
+    "tensors"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Magic Eden",
+   "official": [
+    "magiceden.io",
+    "magiceden.us"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "magiceden"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Drift",
+   "official": [
+    "drift.trade"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "drift"
+   ],
+   "weak": [
+    "drift"
+   ],
+   "guard_prefix": [
+    "driftwood",
+    "drifters",
+    "drifting",
+    "driftaway",
+    "drifts"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Kamino",
+   "official": [
+    "kamino.finance"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "kamino"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "marginfi",
+   "official": [
+    "marginfi.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "marginfi"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Axiom",
+   "official": [
+    "axiom.trade"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "axiom"
+   ],
+   "weak": [
+    "axiom"
+   ],
+   "guard_prefix": [
+    "axioms",
+    "axiomatic"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Photon",
+   "official": [],
+   "extra_official": [
+    "photon-sol.tinyastro.io"
+   ],
+   "official_parents": [],
+   "tokens": [
+    "photon"
+   ],
+   "weak": [
+    "photon"
+   ],
+   "guard_prefix": [
+    "photonics",
+    "photonic",
+    "photons",
+    "photonstar"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "BullX",
+   "official": [
+    "bullx.io"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "bullx"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "GMGN",
+   "official": [
+    "gmgn.ai"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "gmgn"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Uniswap",
+   "official": [
+    "uniswap.org"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "uniswap"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Aave",
+   "official": [
+    "aave.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "aave"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "OpenSea",
+   "official": [
+    "opensea.io",
+    "opensea.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "opensea"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Binance",
+   "official": [
+    "binance.com",
+    "binance.us"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "binance"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "OKX",
+   "official": [
+    "okx.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "okxwallet",
+    "okx"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Bybit",
+   "official": [
+    "bybit.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "bybit"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Kraken",
+   "official": [
+    "kraken.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "kraken"
+   ],
+   "weak": [
+    "kraken"
+   ],
+   "guard_prefix": [
+    "krakens"
+   ],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Solscan",
+   "official": [
+    "solscan.io"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "solscan"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "RugCheck",
+   "official": [
+    "rugcheck.xyz"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "rugcheck"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  },
+  {
+   "brand": "Costco Cat",
+   "official": [
+    "costcocat.com",
+    "costcopussycat.com"
+   ],
+   "extra_official": [],
+   "official_parents": [],
+   "tokens": [
+    "costcopussycat",
+    "costcocat"
+   ],
+   "weak": [],
+   "guard_prefix": [],
+   "guard_suffix": []
+  }
+ ]
+}

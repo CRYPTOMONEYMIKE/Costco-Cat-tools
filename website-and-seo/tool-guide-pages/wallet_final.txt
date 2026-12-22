@@ -1,0 +1,50 @@
+
+
+Is your Solana wallet healthy? 🐱 Check it for free, without connecting anything. 👛
+✅ How to use it
+
+Open Phantom or Solflare and tap Receive. Copy your public wallet address. (What is a public wallet address?)In the Costco Cat Telegram group, go to the 🔎 Contract Scans topic and type /wallet followed by your public address.Read the short answer at the top. The details are under it. 📋
+
+🔒 Only paste a PUBLIC address. Never type your seed phrase or private key anywhere. This check never asks to connect your wallet and never asks you to sign anything.
+
+📋 What the check tells you
+
+💰 SOL balance: how much SOL the wallet holds.🫙 Empty token accounts: every token you trade leaves behind a small account. When it's empty, about 0.002 SOL is still locked inside it as "rent". Close the empty account and that SOL comes back to you. (What is account rent?)🔑 Active token approvals (delegates): if an approval is still on, another address is allowed to move those tokens. If you don't know who it is, turn it off (revoke) in your wallet app. (How to revoke a token approval)🧹 Spam and dust tokens: junk tokens people send you. Some have links or QR codes inside. Don't open them.
+
+⚠️ Big safety warning
+
+🚫 NEVER connect your main wallet to a random "free SOL reclaim" or "clean your wallet" site.🕳️ Fake reclaim sites are wallet drainers. One approval and your SOL and tokens are gone. (What is a wallet drainer?)✅ Only close empty accounts inside your own wallet app (Phantom and Solflare have a built-in clean-up option), or with an open-source tool you already trust. (How to close an empty token account)🙅 Real teams never DM you first. Nobody from Costco Cat will ever ask for your seed phrase.
+
+🛡️ Read-only, always
+
+🔒 These tools are read-only. They only look at public blockchain info.🚫 Never connect your wallet to use them. They never ask you to.🙅 Never share your seed phrase or private key with anyone, anywhere. Nobody from Costco Cat will ever ask for it.
+
+🧰 More free tools in our Telegram bot
+
+The wallet check runs in @CostcopussycatCCAT_bot. The same bot has more free tools in 🔎 Contract Scans. 🤖
+👯 /twins $CCAT (or a contract address): lists every coin using the same name or ticker. The official Costco Cat is always pinned at the top 📌🧪 /check <CA>: the full safety scan of a coin, including hidden Token-2022 traps and a short dev summary🕵️ /dev <CA>: shows who made a coin and how their earlier coins did🔗 /link <url>: checks a website for fake lookalike pages and phishing before you connect anything👛 /wallet <public address>: a read-only check of a Solana wallet (SOL balance, empty token accounts, leftover approvals, spam tokens)📦 /bundle <CA>: shows if early wallets grabbed a big chunk of a coin at launch, and if they still hold it📬 /watch <CA>: Watch Bot. Get a private DM if a coin's liquidity suddenly drops, its price swings hard, or its mint or freeze authority changes. /unwatch and /watchlist manage your list🧰 /tools: lists all the free tools in one place
+
+Holding Costco Cat? The official $CCAT contract address is EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH. 📌
+Costco Cat ($CCAT) is a community meme coin and is not affiliated with Costco Wholesale. Not financial advice. DYOR. 🐾
+
+
+🔧 Technical details (for people who want more)
+
+Data sources (all free, no keys, no wallet connection)
+
+SOL balance: Public Solana RPC getBalanceAddress type (wallet vs token CA vs token account vs program): Public Solana RPC getAccountInfo (jsonParsed)Classic SPL token accounts: Public Solana RPC getTokenAccountsByOwner with program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (jsonParsed)Token-2022 accounts: Public Solana RPC getTokenAccountsByOwner with program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (jsonParsed)Spam / junk labels: Jupiter lite-api.jup.ag/tokens/v2/search (comma-separated mint batch, up to 100 per call)
+
+How each number is worked out
+
+Empty token accounts: token accounts whose raw amount is 0 (wrapped SOL accounts are not counted).Locked rent: the exact sum of the lamports on those empty accounts, not an estimate. A standard account holds about 0.00203928 SOL, but Token-2022 accounts with extensions can hold a little more, so the real lamports are used.Active approvals: any token account with a non-null delegate. The reply lists the token, the delegate, and the delegated amount.Close authority warning: if an empty account has a close authority that is not the wallet itself, the reply warns the member to leave it alone.Likely spam / junk: token name or symbol looks like an ad or link (URLs, "claim", "reward", "airdrop", "visit"), the account is frozen by the token's creator, the token is not listed on Jupiter, or it is unverified with under $100 of liquidity.Dust: a non-empty, unverified token balance under 1 token.Address check: base58 decode must give exactly 32 bytes. Pasting a token CA gets a friendly "this is a token contract, use /check" note.
+
+Telegram behaviour (live since Dec 18, 2026)
+
+/wallet <public address> works in 🔎 Contract Scans. Used elsewhere, the bot tells the member where to use it and does not delete their message./wallet with an address is treated as a command, so the pasted-address moderation rule does not fire on it. A bare wallet address posted without /wallet is still handled by the existing rule.20-second cooldown per person.
+
+Privacy
+
+Only the public address is sent to the public Solana RPC and Jupiter. Nothing is stored about you.
+Related guides
+
+What Is Account Rent on Solana? Costco Cat ($CCAT)How to Revoke a Solana Token Approval: Costco Cat ($CCAT)How to Avoid Unlimited Token Approvals: Costco Cat ($CCAT)What Is a Wallet Drainer? Costco Cat ($CCAT) SafetyHow to Hide Spam Tokens in Phantom: Costco Cat ($CCAT)

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<title>Costco Cat Web Safety Hub — Offline Link, Airdrop, Signature &amp; Address Checker</title>
+<meta name="description" content="Free offline Costco Cat safety tools: check links and meeting invites, fake airdrops and signature traps, transaction data, address poisoning, and official bridge/token contracts. Runs 100% in your browser.">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<header>
+  <h1>🐱🛡️ Costco Cat Web Safety Hub</h1>
+  <p>Check links, airdrops, signatures, transactions and addresses BEFORE you click or sign. 100% offline: nothing you type ever leaves this page.</p>
+</header>
+<main>
+  <div id="secret-stop" role="alert" hidden>
+    <strong>🛑 STOP! That looked like a secret.</strong>
+    It was erased right away. Never paste your seed phrase (12/24 words) or private key into ANY website, chat, app, or tool, including this one. If you already typed it somewhere else, move your funds to a brand-new wallet.
+    <br><button type="button" id="secret-dismiss">OK, I understand</button>
+  </div>
+  <p class="privacy">🔒 <b>Private by design:</b> everything runs inside your browser. No servers, no tracking, no saving. If a seed phrase or private key is pasted, it is erased instantly and never shown.</p>
+
+  <div class="tabs" role="tablist" aria-label="Safety tools">
+    <button role="tab" id="tab-link" aria-controls="panel-link" aria-selected="true">🔗 Link &amp; Meeting Checker</button>
+    <button role="tab" id="tab-airdrop" aria-controls="panel-airdrop" aria-selected="false" tabindex="-1">🎁 Airdrop &amp; Signature Traps</button>
+    <button role="tab" id="tab-calldata" aria-controls="panel-calldata" aria-selected="false" tabindex="-1">🧾 Transaction Decoder</button>
+    <button role="tab" id="tab-address" aria-controls="panel-address" aria-selected="false" tabindex="-1">👯 Address Poisoning</button>
+    <button role="tab" id="tab-bridge" aria-controls="panel-bridge" aria-selected="false" tabindex="-1">🌉 Bridge &amp; Token Lookup</button>
+  </div>
+
+  <section class="panel" role="tabpanel" id="panel-link" aria-labelledby="tab-link">
+    <h2>🔗 Link &amp; Meeting Checker</h2>
+    <p class="hint">Paste a link or a meeting invite. We look for fake Zoom / Teams / Google Meet / Calendly / Discord / Telegram / Phantom / Jupiter / Uniswap / Costco Cat sites, lookalike letters, and disguised IP addresses.</p>
+    <label for="in-link">Link or message</label>
+    <textarea id="in-link" data-guard="1" spellcheck="false" placeholder="Example: zoom.us/j/123456"></textarea>
+    <div class="actions"><button type="button" class="go" id="run-link">Check link</button><button type="button" class="clear">Clear</button></div>
+    <div class="examples"><span class="hint">Try:</span>
+      <button type="button" data-example="in-link|zoom.us/j/123456">real Zoom</button>
+      <button type="button" data-example="in-link|zoom-us-meeting.xyz/join">fake Zoom</button>
+      <button type="button" data-example="in-link|0x7f000001/meet">disguised IP</button></div>
+    <div class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-airdrop" aria-labelledby="tab-airdrop" hidden>
+    <h2>🎁 Airdrop &amp; EIP-712 Signature Trap Checker</h2>
+    <p class="hint">Paste a claim/airdrop link or message, OR the signature request (EIP-712 JSON) your wallet shows. We decode Permit, Permit2, Seaport and SetApprovalForAll traps.</p>
+    <label for="in-airdrop">Airdrop link, message, or signature JSON</label>
+    <textarea id="in-airdrop" data-guard="typed" spellcheck="false" placeholder="Example: claim-jupiter-s2.xyz   or   {&quot;primaryType&quot;:&quot;Permit&quot;, ...}"></textarea>
+    <div class="actions"><button type="button" class="go" id="run-airdrop">Check airdrop / signature</button><button type="button" class="clear">Clear</button></div>
+    <div class="examples"><span class="hint">Try:</span>
+      <button type="button" data-example="in-airdrop|jup.ag">real Jupiter</button>
+      <button type="button" data-example="in-airdrop|claim-jupiter-s2.xyz">fake claim</button>
+      <button type="button" data-example="in-airdrop|Send 0.1 SOL gas fee to unlock your airdrop">gas fee scam</button></div>
+    <div class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-calldata" aria-labelledby="tab-calldata" hidden>
+    <h2>🧾 EVM Transaction Data Decoder</h2>
+    <p class="hint">Paste the hex "data" / "input" of a transaction from your wallet or explorer. We decode approve, setApprovalForAll, permit, increaseAllowance, transferFrom and multicall, and flag UNLIMITED approvals.</p>
+    <label for="in-calldata">Transaction data (hex)</label>
+    <textarea id="in-calldata" data-guard="1" spellcheck="false" placeholder="0x095ea7b3..."></textarea>
+    <div class="actions"><button type="button" class="go" id="run-calldata">Decode transaction</button><button type="button" class="clear">Clear</button></div>
+    <div class="examples"><span class="hint">Try:</span>
+      <button type="button" data-example="in-calldata|0x095ea7b3000000000000000000000000dead00000000000000000000000000000000beefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff">unlimited approve</button>
+      <button type="button" data-example="in-calldata|0xa22cb465000000000000000000000000dead00000000000000000000000000000000beef0000000000000000000000000000000000000000000000000000000000000001">approve all NFTs</button></div>
+    <div class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-address" aria-labelledby="tab-address" hidden>
+    <h2>👯 Address Poisoning Comparator</h2>
+    <p class="hint">Scammers make fake addresses that copy the start and end of a real one. Paste the address you TRUST and the one you are about to send to. We compare them side by side.</p>
+    <label for="in-addr-a">1. Address you trust (address book / official site)</label>
+    <input type="text" id="in-addr-a" data-guard="1" spellcheck="false" autocomplete="off">
+    <label for="in-addr-b">2. Address you are about to send to</label>
+    <input type="text" id="in-addr-b" data-guard="1" spellcheck="false" autocomplete="off">
+    <div class="actions"><button type="button" class="go" id="run-address">Compare addresses</button><button type="button" class="clear">Clear</button></div>
+    <div class="examples"><span class="hint">Try:</span>
+      <button type="button" data-example="in-addr-a|0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" data-example2="in-addr-b|0xA0b869000000000000000000000000000006eB48">poisoned lookalike</button></div>
+    <div class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-bridge" aria-labelledby="tab-bridge" hidden>
+    <h2>🌉 Bridge &amp; Canonical Token Lookup</h2>
+    <p class="hint">Paste a bridge link, a token ticker (USDC, USDT, WBTC, WETH, cbBTC, JitoSOL, mSOL, stETH, $CCAT), or a token contract address. We match it against official bridges and official contracts.</p>
+    <label for="in-bridge">Bridge link, ticker, or contract address</label>
+    <textarea id="in-bridge" data-guard="1" spellcheck="false" placeholder="Example: portalbridge.com   or   USDC   or   0xA0b8..."></textarea>
+    <div class="actions"><button type="button" class="go" id="run-bridge">Look it up</button><button type="button" class="clear">Clear</button></div>
+    <div class="examples"><span class="hint">Try:</span>
+      <button type="button" data-example="in-bridge|portalbridge.com">real bridge</button>
+      <button type="button" data-example="in-bridge|wormhole-claim.xyz">fake bridge</button>
+      <button type="button" data-example="in-bridge|$CCAT">$CCAT contract</button></div>
+    <div class="result" aria-live="polite" hidden></div>
+  </section>
+</main>
+<footer>
+  <p>Not financial advice — just education &amp; safety tools. Costco Cat is not affiliated with Costco Wholesale.</p>
+  <p>Costco Cat Web Safety Hub v1.0.3 · Offline checks can miss brand-new tricks. When in doubt, don't click, don't sign, don't send.</p>
+</footer>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Costco Cat Safety Lab & Escape Room",
+  "short_name": "CCAT Safety Lab",
+  "version": "1.0.0",
+  "description": "Read-only Solana token safety scanner and interactive Safety Escape Room inside Telegram.",
+  "safety_lab_project_id": "bc-171a423c-d12b-5fb4-b328-f30d99cd2e20",
+  "SAFETY_LAB_URL": "__SAFETY_LAB_URL__",
+  "routes": {
+    "safety_lab": "/",
+    "escape_room": "/#escape-room"
+  },
+  "fallback_url": "https://costcocat.com",
+  "read_only": true,
+  "wallet_connect_required": false,
+  "theme_color": "#0b1220",
+  "background_color": "#0b1220",
+  "accent_color": "#f59e0b"
+}

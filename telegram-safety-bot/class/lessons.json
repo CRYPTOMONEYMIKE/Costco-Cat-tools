@@ -1,0 +1,4308 @@
+{
+ "meta": {
+  "class_time": "11:00 AM PT",
+  "window_minutes": 60,
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale.",
+  "order": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "order_note": "Dec 16 2026: holiday sequence. After each lesson the class goes to the next number in this list (wraps to 42 after 31). Remove meta.order to restore the plain 1..N cycle."
+ },
+ "common_faq": [
+  {
+   "keys": [
+    "nfa",
+    "dyor"
+   ],
+   "a": "NFA = not financial advice. DYOR = do your own research. Everything in class is education, never a tip to buy or sell."
+  },
+  {
+   "keys": [
+    "next class",
+    "what time class",
+    "when class",
+    "when lesson",
+    "next lesson"
+   ],
+   "a": "A new Crypto Class starts every day at {TIME}. Missed one? /lessons lists them and /lesson <number> reposts one."
+  },
+  {
+   "keys": [
+    "quiz points",
+    "how points",
+    "earn points",
+    "get points",
+    "quiz"
+   ],
+   "a": "Near the end of class there's a 3-question quiz. Each right answer earns 3 points on the weekly board. Check yours with /points."
+  },
+  {
+   "keys": [
+    "price prediction",
+    "will ccat",
+    "ccat moon",
+    "wen moon",
+    "price go",
+    "go up"
+   ],
+   "a": "No price predictions here, ever. Nobody can promise where any price goes. NFA, DYOR."
+  },
+  {
+   "keys": [
+    "where buy ccat",
+    "how buy ccat",
+    "ccat contract",
+    "ccat ca",
+    "official ca"
+   ],
+   "a": "Use /ca for the official $CCAT contract and /socials for the official links. Always match the full CA before you trade. NFA, DYOR."
+  }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "title": "👛 What a crypto wallet really is",
+   "keywords": [
+    "wallet",
+    "address",
+    "private key",
+    "public",
+    "phantom",
+    "solflare",
+    "custody"
+   ],
+   "body": "A crypto wallet doesn't hold coins. Your coins live on the blockchain. The wallet holds the keys that prove they're yours.\n\n• Public address: like an email address. Safe to share so people can send to you.\n• Private key: like the password. Whoever has it controls the funds.\n\nWallet apps like Phantom or Solflare (for Solana) store your keys and let you sign transactions. That's self-custody: no bank, no reset button, no support desk that can undo a mistake.\n\nOn an exchange account, the exchange holds the keys for you. Handy, but you're trusting them.",
+   "try": "Open your wallet app and find your public address. Notice it never shows your private key unless you dig into settings. That's on purpose.",
+   "quiz": [
+    {
+     "q": "What does your wallet app actually store?",
+     "options": [
+      "Your coins",
+      "Your keys",
+      "A copy of the blockchain",
+      "Your bank details"
+     ],
+     "answer": 1,
+     "explain": "Coins live on the blockchain. The wallet stores the keys that control them."
+    },
+    {
+     "q": "Which one is safe to share?",
+     "options": [
+      "Private key",
+      "Seed phrase",
+      "Public address",
+      "Wallet password"
+     ],
+     "answer": 2,
+     "explain": "Your public address is for receiving. Never share the private key or seed phrase."
+    },
+    {
+     "q": "What is self-custody?",
+     "options": [
+      "An exchange holds your keys",
+      "You hold your own keys",
+      "A bank insures your coins",
+      "Your coins are frozen"
+     ],
+     "answer": 1,
+     "explain": "Self-custody means you control the keys, and nobody can reverse your mistakes."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "share address",
+      "safe share",
+      "send address"
+     ],
+     "a": "Yes, your public address is safe to share. It's how people send you crypto. Never share your private key or seed phrase."
+    },
+    {
+     "keys": [
+      "exchange wallet",
+      "exchange safer",
+      "exchange vs",
+      "coinbase",
+      "binance"
+     ],
+     "a": "On an exchange the company holds the keys. Easy to use, but you trust them. In a self-custody wallet you hold the keys yourself."
+    },
+    {
+     "keys": [
+      "which wallet",
+      "best wallet",
+      "good wallet"
+     ],
+     "a": "For Solana, Phantom and Solflare are widely used. Only download from the official site or app store, and double-check the developer name."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "🔐 Seed phrase 101: never share it",
+   "keywords": [
+    "seed",
+    "phrase",
+    "recovery",
+    "backup",
+    "private key"
+   ],
+   "body": "Your seed phrase (recovery phrase) is 12 or 24 words that can rebuild your whole wallet on any device. Anyone who has it owns everything in it.\n\nRules that never change:\n• Never type it into a website, a form, a bot or a DM.\n• Never screenshot it or save it in notes, email or the cloud.\n• Write it on paper (or metal) and keep it somewhere safe and private.\n• No real admin, support team or app will ever ask for it.\n\nIf anyone asks for your seed phrase, it's a scam. Every time. If you think it leaked, make a new wallet right away and move your funds there.",
+   "try": "Check where your seed phrase is stored right now. If it's a screenshot or in a notes app, write it on paper and delete the digital copy.",
+   "quiz": [
+    {
+     "q": "Who should you give your seed phrase to?",
+     "options": [
+      "Group admins",
+      "Wallet support",
+      "A trusted website",
+      "Nobody, ever"
+     ],
+     "answer": 3,
+     "explain": "Nobody legit will ever ask for it. Anyone who asks is trying to steal."
+    },
+    {
+     "q": "What's the safest way to back it up?",
+     "options": [
+      "Screenshot",
+      "Paper, kept private",
+      "Email it to yourself",
+      "Cloud notes"
+     ],
+     "answer": 1,
+     "explain": "Offline on paper or metal. Digital copies can be hacked or synced."
+    },
+    {
+     "q": "You think your seed leaked. What now?",
+     "options": [
+      "Wait and see",
+      "Change the wallet password",
+      "New wallet, move funds now",
+      "Post it in chat"
+     ],
+     "answer": 2,
+     "explain": "A password change doesn't help. The seed rebuilds the wallet, so move funds to a fresh wallet fast."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "lost seed",
+      "forgot seed",
+      "lose seed",
+      "recover"
+     ],
+     "a": "If you lose your seed phrase and your device, nobody can recover the wallet. While you still have access, write a new backup or move funds to a new wallet you've backed up properly."
+    },
+    {
+     "keys": [
+      "seed password",
+      "password same"
+     ],
+     "a": "The app password only unlocks the app on that device. The seed phrase is the master key that restores the wallet anywhere."
+    },
+    {
+     "keys": [
+      "verify seed",
+      "validate",
+      "sync wallet",
+      "connect seed"
+     ],
+     "a": "There's no such thing as verifying, syncing or validating your seed on a website. Those pages exist to steal it. Only enter it in your wallet app when restoring."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "🎭 Scam DMs & fake support",
+   "keywords": [
+    "dm",
+    "support",
+    "admin",
+    "impersonat",
+    "fake",
+    "scam",
+    "message"
+   ],
+   "body": "The #1 way people lose crypto in Telegram groups: a DM right after they ask a question.\n\nHow it works:\n• You post \"my swap failed?\"\n• A \"support agent\" or \"admin\" DMs you within minutes.\n• They send a link to \"fix\" or \"validate\" your wallet, or ask for your seed phrase.\n\nFacts:\n• Our admins never DM first.\n• Real support never asks for your seed phrase or private key.\n• Scammers copy admin names and photos. Check the @username, not the name.\n\nAsk questions here in the group, in the open, where everyone can help.",
+   "try": "Open Telegram's privacy settings and limit who can add you to groups. It cuts down on scam invites.",
+   "quiz": [
+    {
+     "q": "Someone DMs offering wallet support. What is it?",
+     "options": [
+      "Probably real help",
+      "Almost certainly a scam",
+      "An admin checking in",
+      "A giveaway"
+     ],
+     "answer": 1,
+     "explain": "Our admins never DM first. Unsolicited support DMs are a classic scam."
+    },
+    {
+     "q": "Best way to check if someone is really an admin?",
+     "options": [
+      "Their display name",
+      "Their profile photo",
+      "Their @username vs the admin list",
+      "How friendly they are"
+     ],
+     "answer": 2,
+     "explain": "Names and photos are easy to copy. The @username and the group's admin list are what count."
+    },
+    {
+     "q": "Where should you ask for help?",
+     "options": [
+      "In private DMs",
+      "In the open group chat",
+      "On any link they send",
+      "In a new group"
+     ],
+     "answer": 1,
+     "explain": "Asking in the open means many eyes, and fake helpers get called out."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "got dm",
+      "someone dm",
+      "dmed me",
+      "messaged me"
+     ],
+     "a": "If someone DMs you offering help, an airdrop or a deal, assume it's a scam. Don't click their links. Report and block them, and tell an admin in the group."
+    },
+    {
+     "keys": [
+      "real admin",
+      "who admin",
+      "which admin"
+     ],
+     "a": "Tap the group info to see the real admin list and their @usernames. Our admins never DM first."
+    },
+    {
+     "keys": [
+      "clicked link",
+      "already clicked",
+      "entered seed",
+      "gave seed"
+     ],
+     "a": "If you entered your seed phrase or signed something, create a new wallet now and move what's left there. Then tell an admin in the group so others are warned."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "🧲 Wallet drainers & fake sites",
+   "keywords": [
+    "drainer",
+    "sign",
+    "approve",
+    "fake site",
+    "claim",
+    "link",
+    "phishing"
+   ],
+   "body": "A drainer is a malicious site that tricks you into signing a transaction that sends your tokens to the scammer.\n\nCommon bait: \"free airdrop claim\", \"mint now\", \"migrate your tokens\", fake copies of real sites with a slightly different URL.\n\nHow to stay safe:\n• Only use links from official channels, and bookmark them.\n• Read what your wallet shows before you approve. If assets you didn't expect are leaving your wallet, reject.\n• Use a separate \"burner\" wallet with small amounts for new sites.\n• Signing is the danger. You can't undo a confirmed transaction.\n\nIf you signed something bad, move what's left to a brand-new wallet right away.",
+   "try": "Bookmark the official sites you use most (like costcocat.com) so you never have to search or click random links for them.",
+   "quiz": [
+    {
+     "q": "What does a drainer do?",
+     "options": [
+      "Speeds up your wallet",
+      "Tricks you into signing away tokens",
+      "Lowers your fees",
+      "Backs up your seed"
+     ],
+     "answer": 1,
+     "explain": "Drainers get you to sign a transaction that moves your assets to them."
+    },
+    {
+     "q": "Your wallet preview shows tokens leaving that you didn't expect. You…",
+     "options": [
+      "Approve quickly",
+      "Reject",
+      "Approve, cancel later",
+      "Refresh and approve"
+     ],
+     "answer": 1,
+     "explain": "Reject. Confirmed transactions can't be undone."
+    },
+    {
+     "q": "What's a burner wallet for?",
+     "options": [
+      "Holding everything",
+      "Testing new sites with small amounts",
+      "Storing your seed",
+      "Avoiding fees"
+     ],
+     "answer": 1,
+     "explain": "A burner keeps your main stash away from risky or unknown sites."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "signed",
+      "approved",
+      "drained"
+     ],
+     "a": "If you signed something bad, make a brand-new wallet now (new seed phrase) and move whatever is left there. Assume the old wallet is unsafe."
+    },
+    {
+     "keys": [
+      "free airdrop",
+      "airdrop claim",
+      "claim airdrop"
+     ],
+     "a": "Random \"claim your airdrop\" links are the most common drainer bait. Only trust announcements from a project's official channels, and still use a burner wallet."
+    },
+    {
+     "keys": [
+      "burner"
+     ],
+     "a": "A burner is just a second wallet with a small amount in it, used for new or risky sites. If it gets drained, your main funds stay safe."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "☀️ Solana basics: SOL, fees & tokens",
+   "keywords": [
+    "solana",
+    "sol",
+    "fee",
+    "gas",
+    "spl",
+    "token",
+    "rent"
+   ],
+   "body": "Solana is a fast blockchain with very low fees. SOL is its native coin and pays for every transaction.\n\n• Base fee: 0.000005 SOL per signature. Busy times add optional priority fees.\n• Other tokens on Solana (memecoins, USDC and so on) are SPL tokens.\n• Holding a new token opens a small token account that needs about 0.002 SOL as a refundable deposit (called rent). Close the empty account and you get it back.\n\nAlways keep a little SOL in your wallet. With zero SOL you can't pay fees, so you can't even sell your other tokens.",
+   "try": "Open your wallet's transaction history and look at the fee on your last swap. Notice how small it was.",
+   "quiz": [
+    {
+     "q": "What pays for transactions on Solana?",
+     "options": [
+      "USDC",
+      "SOL",
+      "Any token",
+      "Nothing, it's free"
+     ],
+     "answer": 1,
+     "explain": "Every Solana transaction fee is paid in SOL."
+    },
+    {
+     "q": "You hold memecoins but 0 SOL. Can you sell?",
+     "options": [
+      "Yes, always",
+      "No, you need SOL for fees",
+      "Only on weekends",
+      "Only via email"
+     ],
+     "answer": 1,
+     "explain": "No SOL, no fees, no transaction. Keep a small SOL buffer."
+    },
+    {
+     "q": "The ~0.002 SOL for a new token account is…",
+     "options": [
+      "A permanent fee",
+      "A refundable deposit",
+      "A tip to the dev",
+      "A scam"
+     ],
+     "answer": 1,
+     "explain": "It's a rent deposit you can reclaim by closing the empty token account."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "how much sol",
+      "keep sol",
+      "enough sol"
+     ],
+     "a": "Keep a small buffer, like 0.02 to 0.05 SOL, so you can always pay fees and open token accounts. Fees are tiny but never zero."
+    },
+    {
+     "keys": [
+      "rent",
+      "reclaim",
+      "close account",
+      "close token"
+     ],
+     "a": "Each token you hold uses a token account with a small refundable deposit (about 0.002 SOL). Many wallets and tools let you close empty token accounts to get it back."
+    },
+    {
+     "keys": [
+      "priority fee",
+      "fee high",
+      "transaction failed",
+      "failed transaction"
+     ],
+     "a": "When the network is busy, priority fees help your transaction land. Failed transactions still cost a small fee. Retrying with a slightly higher priority fee often works."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "🔎 The contract address (CA) is everything",
+   "keywords": [
+    "contract",
+    "ca",
+    "mint",
+    "address",
+    "ticker",
+    "fake",
+    "verify",
+    "copycat"
+   ],
+   "body": "On Solana, each token has a unique mint address, usually called the CA (contract address). The name and ticker are NOT unique. Anyone can launch a token with the same name in minutes.\n\nThat's why copycats exist: same name, same logo, different CA.\n\nBefore you trade any token:\n• Get the CA from the project's official channels.\n• Match the FULL address, not just the first and last few characters.\n• Paste the CA into your swap app instead of searching by name.\n\nFor Costco Cat ($CCAT), /ca shows the official contract right here in the group.",
+   "try": "Type /ca and compare the full address to the one in your wallet's token details, character by character.",
+   "quiz": [
+    {
+     "q": "Is a token's ticker unique?",
+     "options": [
+      "Yes, always",
+      "No, anyone can reuse it",
+      "Only on Solana",
+      "Only for big coins"
+     ],
+     "answer": 1,
+     "explain": "Tickers and names can be copied. Only the CA is unique."
+    },
+    {
+     "q": "Safest way to find a token in a swap app?",
+     "options": [
+      "Search by name",
+      "Pick the top result",
+      "Paste the verified CA",
+      "Use any link from DMs"
+     ],
+     "answer": 2,
+     "explain": "Paste the CA you verified from official channels."
+    },
+    {
+     "q": "How much of the CA should you check?",
+     "options": [
+      "First 4 characters",
+      "Last 4 characters",
+      "The full address",
+      "Just the logo"
+     ],
+     "answer": 2,
+     "explain": "Scammers make look-alike addresses. Match the whole thing."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fake ca",
+      "copycat",
+      "same name",
+      "two tokens",
+      "wrong token"
+     ],
+     "a": "Tokens with the same name but a different CA are different tokens. Only the CA from official channels is the real one. Check it with /check <CA> if you're unsure."
+    },
+    {
+     "keys": [
+      "what ca",
+      "mint address",
+      "contract address"
+     ],
+     "a": "The CA (or mint address) is the token's unique ID on Solana. Names and tickers can be copied, the CA can't."
+    },
+    {
+     "keys": [
+      "check token",
+      "how check",
+      "scan"
+     ],
+     "a": "Use /check <CA> here in the group for a free red-flag scan, and compare the CA with the project's official links."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "🏪 DEX vs CEX",
+   "keywords": [
+    "dex",
+    "cex",
+    "exchange",
+    "jupiter",
+    "raydium",
+    "orca",
+    "meteora",
+    "swap",
+    "aggregator"
+   ],
+   "body": "Two ways to trade crypto:\n\nCEX (centralized exchange): a company like Coinbase or Kraken. You sign up, verify your identity, and they hold your coins. Easy, with customer support, but you trust the company.\n\nDEX (decentralized exchange): you swap straight from your own wallet through on-chain liquidity pools. No signup, you keep your keys. On Solana: Raydium, Orca, Meteora and more.\n\nAggregators like Jupiter check many DEX pools and route your swap for a better price.\n\nMost new memecoins only trade on DEXs, so DEX safety (CA checks, slippage) matters.",
+   "try": "Open a swap app, paste a token's CA and look at the route it shows. You'll often see it split across pools.",
+   "quiz": [
+    {
+     "q": "Who holds your coins on a CEX?",
+     "options": [
+      "You",
+      "The exchange",
+      "The blockchain",
+      "Nobody"
+     ],
+     "answer": 1,
+     "explain": "On a centralized exchange, the company holds custody."
+    },
+    {
+     "q": "What does an aggregator like Jupiter do?",
+     "options": [
+      "Holds your coins",
+      "Routes swaps across many pools",
+      "Creates new tokens",
+      "Prints SOL"
+     ],
+     "answer": 1,
+     "explain": "It compares pools and routes for a better price."
+    },
+    {
+     "q": "Where do most brand-new memecoins trade?",
+     "options": [
+      "Only on big CEXs",
+      "On DEXs and launchpads",
+      "Nowhere",
+      "At banks"
+     ],
+     "answer": 1,
+     "explain": "New tokens start on launchpads and DEXs, long before any CEX."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "dex or cex",
+      "cex or dex",
+      "which better",
+      "safer"
+     ],
+     "a": "Neither is perfect. A CEX is easier but holds your coins. A DEX keeps you in control, but you're responsible for checking CAs and settings. Many people use both."
+    },
+    {
+     "keys": [
+      "jupiter"
+     ],
+     "a": "Jupiter is a Solana swap aggregator. It finds routes across many DEX pools so you get a better price in one swap."
+    },
+    {
+     "keys": [
+      "liquidity pool",
+      "what pool"
+     ],
+     "a": "A liquidity pool holds two tokens (like SOL and a memecoin). Traders swap against it, and the ratio sets the price. Liquidity gets its own lesson soon!"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "🎢 How Solana memecoins launch: bonding curves",
+   "keywords": [
+    "bonding",
+    "curve",
+    "launchpad",
+    "launch",
+    "graduat",
+    "migrat",
+    "pump.fun",
+    "embercurve"
+   ],
+   "body": "Most Solana memecoins start on a launchpad such as pump.fun or EmberCurve (the official $CCAT launchpad).\n\nThey use a bonding curve: a formula that sets the price. Each buy moves the price up along the curve, each sell moves it down. Nobody has to add liquidity at the start.\n\nWhen enough is bought and the curve fills, the token \"graduates\" (migrates): its liquidity moves into a regular DEX pool and trading continues there.\n\nGood to know:\n• Early on, a few buys can move the price a lot, both ways.\n• Most launches never graduate.\n• Graduating is a milestone, not a guarantee of anything.",
+   "try": "Open a launchpad page for any token and find its bonding curve progress bar. Watch how price relates to that progress.",
+   "quiz": [
+    {
+     "q": "What sets the price on a bonding curve?",
+     "options": [
+      "The dev, by hand",
+      "A formula tied to buys and sells",
+      "A bank",
+      "Twitter votes"
+     ],
+     "answer": 1,
+     "explain": "The curve's formula moves price up with buys and down with sells."
+    },
+    {
+     "q": "What happens when a token graduates?",
+     "options": [
+      "It's deleted",
+      "Liquidity moves to a regular DEX pool",
+      "Price is locked forever",
+      "It's guaranteed to go up"
+     ],
+     "answer": 1,
+     "explain": "Graduation migrates liquidity to a DEX pool. A milestone, not a promise."
+    },
+    {
+     "q": "Do most launches graduate?",
+     "options": [
+      "Yes, almost all",
+      "No, most never do",
+      "Only on weekends",
+      "Only cat coins"
+     ],
+     "answer": 1,
+     "explain": "Most tokens never fill their curve. Size your risk for that."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bonding curve",
+      "what bonding"
+     ],
+     "a": "A bonding curve is a pricing formula: buys push the price up, sells push it down. It lets a token trade from minute one without anyone seeding a pool."
+    },
+    {
+     "keys": [
+      "graduat",
+      "migrat",
+      "curve fill"
+     ],
+     "a": "When the curve fills, the token graduates: liquidity moves into a regular DEX pool and trading continues there. It's a milestone, not a guarantee."
+    },
+    {
+     "keys": [
+      "embercurve",
+      "ember"
+     ],
+     "a": "EmberCurve is the official $CCAT launchpad and our source for $CCAT numbers. /check $CCAT shows them, and /ca has the official contract."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "🕯️ Reading a chart: candles",
+   "keywords": [
+    "candle",
+    "chart",
+    "wick",
+    "timeframe",
+    "green",
+    "red",
+    "ohlc"
+   ],
+   "body": "Each candle shows price over one time period (1 minute, 1 hour, 1 day…).\n\n• Body: from the open price to the close price.\n• Green: closed higher than it opened. Red: closed lower.\n• Wicks: the thin lines show the highest and lowest prices in that period.\n\nTips:\n• Switch timeframes. A scary 1-minute candle can be noise on the 1-hour chart.\n• Long wicks mean price got pushed there and rejected.\n• Check the volume bars under the candles: a move on tiny volume means less.\n\nCharts show what happened, not what will happen. NFA, DYOR.",
+   "try": "Open any chart on Dexscreener and switch between 1m, 15m and 1h. Notice how the story changes with the timeframe.",
+   "quiz": [
+    {
+     "q": "A green candle means…",
+     "options": [
+      "Closed higher than it opened",
+      "Closed lower",
+      "No trades",
+      "A whale bought"
+     ],
+     "answer": 0,
+     "explain": "Green = close above open for that period."
+    },
+    {
+     "q": "What do the wicks show?",
+     "options": [
+      "Volume",
+      "Highest and lowest price in the period",
+      "Number of holders",
+      "Fees"
+     ],
+     "answer": 1,
+     "explain": "Wicks mark the high and low reached during that candle."
+    },
+    {
+     "q": "Why switch timeframes?",
+     "options": [
+      "To change the price",
+      "To see noise vs the bigger trend",
+      "To earn points",
+      "To lower fees"
+     ],
+     "answer": 1,
+     "explain": "Short timeframes are noisy. Longer ones show the bigger picture."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "best timeframe",
+      "which timeframe",
+      "what timeframe"
+     ],
+     "a": "There's no single best one. Many people check a longer timeframe for the trend, then a shorter one for detail."
+    },
+    {
+     "keys": [
+      "long wick",
+      "wick mean",
+      "what wick"
+     ],
+     "a": "A long wick means price reached that level during the candle but got pushed back before it closed."
+    },
+    {
+     "keys": [
+      "predict",
+      "will it go",
+      "chart say"
+     ],
+     "a": "Charts show what already happened. They can't predict the future, and nobody here makes price predictions. NFA, DYOR."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "💰 Market cap vs price",
+   "keywords": [
+    "market cap",
+    "mcap",
+    "mc",
+    "price",
+    "supply",
+    "fdv",
+    "cheap",
+    "circulating"
+   ],
+   "body": "Price alone tells you almost nothing. Market cap does.\n\n• Market cap (MC) = price × circulating supply.\n• FDV (fully diluted value) = price × total supply, including tokens not in circulation yet.\n\nA token at $0.0001 isn't \"cheap\". With 1 trillion tokens, that's a $100M market cap. A $50 token with only 1,000 tokens is a $50K market cap.\n\nMany Solana memecoins have a supply of about 1 billion and all of it circulating, so MC and FDV are often the same.\n\nAsk \"what market cap am I buying at?\", not \"is the price low?\"",
+   "try": "Pick any token on Dexscreener and check: does price × supply roughly equal the market cap shown?",
+   "quiz": [
+    {
+     "q": "Market cap equals…",
+     "options": [
+      "Price × circulating supply",
+      "Price × holders",
+      "Liquidity × 2",
+      "Volume ÷ price"
+     ],
+     "answer": 0,
+     "explain": "MC = price × circulating supply."
+    },
+    {
+     "q": "A $0.0001 token with 1 trillion supply has a market cap of…",
+     "options": [
+      "$100",
+      "$100K",
+      "$100M",
+      "$1B"
+     ],
+     "answer": 2,
+     "explain": "0.0001 × 1,000,000,000,000 = $100,000,000."
+    },
+    {
+     "q": "FDV counts…",
+     "options": [
+      "Only circulating tokens",
+      "All tokens, incl. locked or unissued",
+      "Only the dev's tokens",
+      "Only LP tokens"
+     ],
+     "answer": 1,
+     "explain": "Fully diluted value uses the total supply."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fdv",
+      "fully diluted"
+     ],
+     "a": "FDV = price × total supply. If lots of tokens are locked or not issued yet, FDV can be much higher than market cap."
+    },
+    {
+     "keys": [
+      "low price",
+      "cheap",
+      "penny"
+     ],
+     "a": "A low price doesn't mean cheap. Multiply by the supply. Market cap is the real size."
+    },
+    {
+     "keys": [
+      "market cap",
+      "what mc",
+      "mcap"
+     ],
+     "a": "Market cap = price × circulating supply. It's the quickest way to compare the size of two tokens."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "💧 Liquidity: why it matters",
+   "keywords": [
+    "liquidity",
+    "liq",
+    "pool",
+    "lp",
+    "burn",
+    "lock",
+    "price impact",
+    "depth"
+   ],
+   "body": "Liquidity is the money sitting in a token's trading pool (for example SOL + the token). It's what you trade against.\n\n• High liquidity: bigger trades barely move the price.\n• Low liquidity: small trades swing the price hard, and selling can cost you a lot.\n\nWhoever adds liquidity gets LP tokens. If the LP is burned or locked, that liquidity can't simply be pulled out. If it isn't, the holder can remove it, which is one classic rug.\n\nCompare liquidity to market cap. A big market cap sitting on a tiny pool is fragile.",
+   "try": "Use /check <CA> on any token and compare the Liq number with the market cap next to it.",
+   "quiz": [
+    {
+     "q": "Low liquidity means…",
+     "options": [
+      "Trades barely move price",
+      "Small trades can swing price hard",
+      "No fees",
+      "Guaranteed gains"
+     ],
+     "answer": 1,
+     "explain": "A shallow pool moves a lot on small orders."
+    },
+    {
+     "q": "Why does burned or locked LP matter?",
+     "options": [
+      "It raises the price",
+      "The liquidity can't simply be pulled",
+      "It pays holders",
+      "It's required by law"
+     ],
+     "answer": 1,
+     "explain": "Unlocked LP can be removed by its holder, a classic rug."
+    },
+    {
+     "q": "A big market cap on a tiny pool is…",
+     "options": [
+      "Very stable",
+      "Fragile",
+      "Guaranteed safe",
+      "Impossible"
+     ],
+     "answer": 1,
+     "explain": "Thin liquidity under a large MC means big swings on exits."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "lp burn",
+      "burned lp",
+      "lp lock",
+      "locked lp",
+      "what lp"
+     ],
+     "a": "LP tokens are a share of the pool. Burned LP can never be withdrawn. Locked LP can't be withdrawn until the lock ends. RugCheck and /check show this."
+    },
+    {
+     "keys": [
+      "how much liquidity",
+      "enough liquidity",
+      "good liquidity"
+     ],
+     "a": "There's no magic number. Compare it to the market cap and to the size you want to trade. If your sell is a big chunk of the pool, expect big price impact."
+    },
+    {
+     "keys": [
+      "remove liquidity",
+      "pull liquidity",
+      "pulled"
+     ],
+     "a": "If LP isn't burned or locked, whoever holds the LP tokens can withdraw the pool. That's why LP status matters."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "📊 Volume & fake volume",
+   "keywords": [
+    "volume",
+    "wash",
+    "fake volume",
+    "bots",
+    "makers",
+    "transactions",
+    "txns"
+   ],
+   "body": "Volume is how much was traded in a period. Real interest shows up as volume, but volume is easy to fake.\n\nWash trading = the same people or bots buying and selling to themselves so a token looks busy.\n\nClues it might be fake:\n• Huge volume vs a small pool (e.g. 50x the liquidity in a day).\n• Many trades of nearly identical size, at regular times.\n• Few unique wallets (\"makers\") compared with the number of trades.\n• Price barely moves despite \"millions\" in volume.\n\nLook at the makers and the trade list, not just the headline number.",
+   "try": "On Dexscreener, open a token's trades tab and look for repeating identical amounts.",
+   "quiz": [
+    {
+     "q": "What is wash trading?",
+     "options": [
+      "Cleaning your wallet",
+      "Trading with yourself to fake activity",
+      "A type of airdrop",
+      "Staking"
+     ],
+     "answer": 1,
+     "explain": "It inflates volume without real buyers."
+    },
+    {
+     "q": "Which is a fake-volume clue?",
+     "options": [
+      "Many unique makers",
+      "Lots of identical-size trades",
+      "Normal price moves",
+      "Steady holder growth"
+     ],
+     "answer": 1,
+     "explain": "Repeating identical trades suggest bots."
+    },
+    {
+     "q": "Huge volume but price barely moves suggests…",
+     "options": [
+      "Strong demand",
+      "Possible wash trading",
+      "Locked LP",
+      "Low fees"
+     ],
+     "answer": 1,
+     "explain": "Real buying pressure usually moves price."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "makers"
+     ],
+     "a": "Makers are the unique wallets that traded. Lots of trades from very few makers points to bots or wash trading."
+    },
+    {
+     "keys": [
+      "volume good",
+      "volume mean",
+      "high volume"
+     ],
+     "a": "Volume can mean interest, but it can be faked. Check makers, trade sizes and whether price actually responds."
+    },
+    {
+     "keys": [
+      "volume bot",
+      "bots"
+     ],
+     "a": "Volume bots trade back and forth to make a token look active. Repeated equal-sized trades are the giveaway."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "🎚️ Slippage & price impact",
+   "keywords": [
+    "slippage",
+    "price impact",
+    "swap",
+    "failed",
+    "tolerance",
+    "setting"
+   ],
+   "body": "Price impact: how much your own trade moves the price because of the pool size. Bigger trade or smaller pool = bigger impact.\n\nSlippage tolerance: the most extra you'll accept between the quote and the final fill. Set 1% and the swap fails rather than fill more than 1% worse.\n\n• Too low: swaps fail when price moves fast.\n• Too high: you can get a bad fill, and bots can take advantage (next lesson: MEV).\n\nTips: check the price impact before confirming, split big trades in thin pools, and don't leave slippage high by default.",
+   "try": "In your swap app, open settings and find the slippage setting. Note whether it's on auto or a fixed number.",
+   "quiz": [
+    {
+     "q": "Slippage tolerance is…",
+     "options": [
+      "A fee to the dev",
+      "The max worse fill you'll accept",
+      "Your profit target",
+      "The token's tax"
+     ],
+     "answer": 1,
+     "explain": "It caps how far the final price can move from your quote."
+    },
+    {
+     "q": "What causes big price impact?",
+     "options": [
+      "Large trade vs a small pool",
+      "Using SOL",
+      "Trading at night",
+      "Low fees"
+     ],
+     "answer": 0,
+     "explain": "The smaller the pool relative to your trade, the bigger the impact."
+    },
+    {
+     "q": "Risk of very high slippage settings?",
+     "options": [
+      "Faster swaps only",
+      "Bad fills and bot sandwiches",
+      "Free tokens",
+      "None"
+     ],
+     "answer": 1,
+     "explain": "High tolerance invites worse fills and MEV bots."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "swap failed",
+      "failed swap",
+      "keeps failing",
+      "slippage error"
+     ],
+     "a": "If a swap fails on a fast-moving token, slippage was probably exceeded. You can raise it a little, but check the price impact first and avoid going very high."
+    },
+    {
+     "keys": [
+      "best slippage",
+      "how much slippage",
+      "what slippage"
+     ],
+     "a": "There's no one right number, and many apps have an auto setting. Higher tolerance fills in fast markets but risks worse prices and bot sandwiches."
+    },
+    {
+     "keys": [
+      "price impact"
+     ],
+     "a": "Price impact is how much your own trade moves the price. If it's high, try a smaller size or wait for more liquidity."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "🥪 MEV & sandwich attacks",
+   "keywords": [
+    "mev",
+    "sandwich",
+    "front",
+    "bot",
+    "slippage",
+    "bundle"
+   ],
+   "body": "MEV (maximal extractable value) is profit bots squeeze out by ordering transactions around yours.\n\nThe sandwich:\n1. A bot sees your swap coming.\n2. It buys just before you, pushing the price up.\n3. Your buy fills at the worse price, up to your slippage limit.\n4. The bot sells right after you for a profit.\n\nYou end up paying more than you needed to.\n\nProtect yourself:\n• Keep slippage as low as practical.\n• Use MEV-protection options when your swap app offers them.\n• Avoid big swaps in thin pools.",
+   "try": "Look up one of your past swaps on Solscan and check the transactions right before and after yours in the same block.",
+   "quiz": [
+    {
+     "q": "In a sandwich attack the bot…",
+     "options": [
+      "Buys after you only",
+      "Buys before you and sells after",
+      "Sends you free tokens",
+      "Locks your wallet"
+     ],
+     "answer": 1,
+     "explain": "It wraps your trade: buy before, sell after."
+    },
+    {
+     "q": "What makes you an easier target?",
+     "options": [
+      "Low slippage",
+      "High slippage on a thin pool",
+      "A hardware wallet",
+      "Small trades"
+     ],
+     "answer": 1,
+     "explain": "High tolerance leaves room for the bot's profit."
+    },
+    {
+     "q": "A good defense is…",
+     "options": [
+      "Max slippage",
+      "Low slippage + MEV protection",
+      "Trading only at night",
+      "Posting your trades"
+     ],
+     "answer": 1,
+     "explain": "Tight slippage and MEV protection shrink the opportunity."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sandwiched",
+      "sandwich"
+     ],
+     "a": "Check your swap on Solscan: if the same wallet bought just before you and sold just after in the same block, you were likely sandwiched."
+    },
+    {
+     "keys": [
+      "what mev",
+      "mev"
+     ],
+     "a": "MEV is profit taken by reordering or inserting transactions around yours. Sandwich attacks are the most common kind that hits traders."
+    },
+    {
+     "keys": [
+      "mev protection",
+      "protect"
+     ],
+     "a": "Some swap apps and wallets offer MEV-protection options that make your transaction harder for bots to front-run. Combine that with sensible slippage."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "🔑 Mint & freeze authority",
+   "keywords": [
+    "mint authority",
+    "freeze",
+    "authority",
+    "revoked",
+    "token-2022",
+    "honeypot"
+   ],
+   "body": "Solana tokens can keep special powers:\n\n• Mint authority: can create new tokens out of thin air, diluting everyone.\n• Freeze authority: can freeze token accounts so holders can't sell or move their tokens.\n\nIf these are revoked (disabled), nobody can ever use them. For a memecoin you usually want both revoked.\n\nToken-2022 tokens can add extensions, like transfer fees or a permanent delegate that can move tokens. Worth checking too.\n\nRugCheck shows these at a glance, and /check flags them for you.",
+   "try": "Run /check <CA> on any token and look for anything about mint or freeze authority in the result.",
+   "quiz": [
+    {
+     "q": "Mint authority lets someone…",
+     "options": [
+      "Freeze wallets",
+      "Create new tokens",
+      "Lock liquidity",
+      "Lower fees"
+     ],
+     "answer": 1,
+     "explain": "It can print more supply and dilute holders."
+    },
+    {
+     "q": "An active freeze authority could…",
+     "options": [
+      "Stop holders from selling",
+      "Make price go up",
+      "Refund fees",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Frozen accounts can't transfer or sell."
+    },
+    {
+     "q": "For a memecoin, you usually want these…",
+     "options": [
+      "Active",
+      "Revoked",
+      "Hidden",
+      "Doubled"
+     ],
+     "answer": 1,
+     "explain": "Revoked means nobody can use them."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "revoked"
+     ],
+     "a": "Revoked means the authority was set to nobody, so it can never be used again."
+    },
+    {
+     "keys": [
+      "freeze"
+     ],
+     "a": "Freeze authority can freeze holders' token accounts so they can't sell or move tokens. That's why /check and RugCheck flag it."
+    },
+    {
+     "keys": [
+      "token 2022",
+      "token-2022",
+      "transfer fee",
+      "extension"
+     ],
+     "a": "Token-2022 is a newer Solana token standard with optional extensions like transfer fees or a permanent delegate. Check which ones a token has before trading."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "🚩 Spotting rug pulls",
+   "keywords": [
+    "rug",
+    "rugpull",
+    "red flag",
+    "exit",
+    "dev dump",
+    "honeypot",
+    "scam"
+   ],
+   "body": "A rug pull is when the people behind a token take the money and leave holders with something they can't sell for much.\n\nCommon types:\n• Liquidity pull: unlocked LP removed from the pool.\n• Dev/insider dump: big hidden bags sold at once.\n• Mint abuse: new tokens printed and sold.\n• Freeze/honeypot: you can buy but can't sell.\n\nRed flags: active mint/freeze authority, unlocked LP, a few wallets holding most of the supply, a bundled launch, fake volume, hype with big promises.\n\nNo single check proves a token is safe. Red flags just tell you where to look harder.",
+   "try": "Pick a token and run /check <CA>. Read every flag it shows and what it means.",
+   "quiz": [
+    {
+     "q": "A honeypot is a token you…",
+     "options": [
+      "Can't buy",
+      "Can buy but can't sell",
+      "Get for free",
+      "Stake for honey"
+     ],
+     "answer": 1,
+     "explain": "Buys work, sells are blocked."
+    },
+    {
+     "q": "Which is a classic rug setup?",
+     "options": [
+      "Burned LP",
+      "Unlocked LP held by the dev",
+      "Revoked mint",
+      "Many small holders"
+     ],
+     "answer": 1,
+     "explain": "Unlocked LP can be pulled."
+    },
+    {
+     "q": "No red flags on a scan means…",
+     "options": [
+      "Guaranteed safe",
+      "Fewer warning signs, not a guarantee",
+      "Price will rise",
+      "It's a CEX"
+     ],
+     "answer": 1,
+     "explain": "Scans reduce risk, they don't remove it."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "is rug",
+      "is scam",
+      "is safe",
+      "safe buy",
+      "legit"
+     ],
+     "a": "Nobody can promise a token is safe. Run /check <CA> to see red flags, then decide for yourself. NFA, DYOR."
+    },
+    {
+     "keys": [
+      "honeypot"
+     ],
+     "a": "A honeypot lets you buy but blocks selling, often through freeze authority or token tricks. If a token has buys but almost no successful sells, be careful."
+    },
+    {
+     "keys": [
+      "soft rug",
+      "slow rug"
+     ],
+     "a": "A slow or soft rug is when insiders sell gradually instead of all at once. Watching big holders and dev wallets helps spot it."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "🧺 Bundles & linked wallets",
+   "keywords": [
+    "bundle",
+    "bundled",
+    "linked",
+    "wallets",
+    "cluster",
+    "same block",
+    "funded",
+    "insider"
+   ],
+   "body": "A bundled launch is when the creator buys from many wallets in the same block as the launch, often all funded from one source. It hides how much supply one person really controls.\n\nWhy it matters: those wallets can sell together later and crash the price, while the token looked \"spread out\".\n\nHow to spot it:\n• Many wallets bought in the very first block.\n• Those wallets were funded by the same wallet just before launch.\n• They hold almost identical amounts.\n• Bubble maps show them linked in a cluster.\n\nOur /check looks for linked wallets and identical holdings. More: /learn bundles",
+   "try": "Open app.bubblemaps.io for any token and look for clusters of connected bubbles.",
+   "quiz": [
+    {
+     "q": "A bundled launch hides…",
+     "options": [
+      "The ticker",
+      "How much supply one group controls",
+      "The chart",
+      "The fees"
+     ],
+     "answer": 1,
+     "explain": "Many wallets, one controller."
+    },
+    {
+     "q": "A strong bundle clue is…",
+     "options": [
+      "Wallets funded from the same source",
+      "Lots of tweets",
+      "A cat logo",
+      "High price"
+     ],
+     "answer": 0,
+     "explain": "Shared funding links wallets to one owner."
+    },
+    {
+     "q": "What do bubble maps show?",
+     "options": [
+      "Price history",
+      "Links between holder wallets",
+      "Fees paid",
+      "Tax owed"
+     ],
+     "answer": 1,
+     "explain": "They visualize transfers linking holders."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bundle",
+      "bundled"
+     ],
+     "a": "A bundle is many wallets buying in the same block at launch, usually controlled by one person. It hides real concentration. /check flags linked wallets."
+    },
+    {
+     "keys": [
+      "bubblemap",
+      "bubble map",
+      "bubbles"
+     ],
+     "a": "Bubblemaps shows each big holder as a bubble and draws links when wallets sent tokens or SOL to each other. Linked clusters often mean one owner."
+    },
+    {
+     "keys": [
+      "how tell",
+      "how know",
+      "how spot",
+      "how find"
+     ],
+     "a": "Look for many wallets buying in the first block, funded from one source, holding near-identical amounts. /check and Bubblemaps help."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "🐋 Holder concentration",
+   "keywords": [
+    "holder",
+    "holders",
+    "top 10",
+    "whale",
+    "concentration",
+    "distribution",
+    "supply"
+   ],
+   "body": "Who holds the supply matters as much as the price.\n\nCheck the top holders list:\n• Skip pools and program accounts (the bonding curve, the DEX pool, exchanges). Those aren't people.\n• Add up the top 10 real wallets. If a handful control a big chunk, a few sells can move price a lot.\n• One wallet with a huge share is a big risk.\n• Watch the dev wallet: did it keep a lot, or sell?\n\nVery early on, concentration is normal and drops as more people buy. What matters is the trend: is it spreading out over time?",
+   "try": "Open a token on Solscan, go to the Holders tab, and work out the top 10 share without the pool.",
+   "quiz": [
+    {
+     "q": "Which top holder should you usually leave out?",
+     "options": [
+      "The dev",
+      "The liquidity pool account",
+      "A whale",
+      "Yourself"
+     ],
+     "answer": 1,
+     "explain": "Pools and program accounts aren't people."
+    },
+    {
+     "q": "One wallet with a huge share means…",
+     "options": [
+      "Low risk",
+      "One sell could move price a lot",
+      "Guaranteed pump",
+      "Locked forever"
+     ],
+     "answer": 1,
+     "explain": "Concentration = big single-seller risk."
+    },
+    {
+     "q": "Early high concentration is…",
+     "options": [
+      "Always a rug",
+      "Common, watch the trend",
+      "Impossible",
+      "Illegal"
+     ],
+     "answer": 1,
+     "explain": "It's normal at first. Watch whether it spreads out."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "top 10",
+      "top holders",
+      "how many holders"
+     ],
+     "a": "Look at the share held by the top 10 real wallets, leaving out pools and exchanges. The more spread out, the less one seller can hurt price."
+    },
+    {
+     "keys": [
+      "whale"
+     ],
+     "a": "A whale is a wallet holding a large amount. Whales aren't bad by themselves, but heavy concentration means a few sells can move price a lot."
+    },
+    {
+     "keys": [
+      "dev wallet",
+      "dev hold",
+      "dev sold",
+      "dev sell"
+     ],
+     "a": "You can often find the creator wallet on the launchpad page or Solscan, then check its token balance and recent transfers."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "🛠️ Your toolkit: Solscan, Dexscreener, RugCheck",
+   "keywords": [
+    "solscan",
+    "dexscreener",
+    "rugcheck",
+    "bubblemaps",
+    "tools",
+    "explorer",
+    "check"
+   ],
+   "body": "Free tools that do most of the work:\n\n• Solscan: Solana block explorer. Look up any wallet, token or transaction, plus the holders list.\n• Dexscreener: charts, liquidity, volume, trades and makers for each pool.\n• RugCheck: a risk report covering mint/freeze authority, LP status, top holders and more.\n• Bubblemaps: shows links between top holders.\n\nAnd in this group: /check <CA or $TICKER> runs a free red-flag scan and links you to the above.\n\nTools give data, not verdicts. Read them together.",
+   "try": "Run /check on a token, then open each verify link it gives and find the same numbers there.",
+   "quiz": [
+    {
+     "q": "Which tool is a Solana block explorer?",
+     "options": [
+      "Solscan",
+      "Bubblemaps",
+      "Telegram",
+      "Excel"
+     ],
+     "answer": 0,
+     "explain": "Solscan lets you look up wallets, tokens and transactions."
+    },
+    {
+     "q": "Where do you see a pool's chart and makers?",
+     "options": [
+      "RugCheck",
+      "Dexscreener",
+      "Your seed phrase",
+      "Email"
+     ],
+     "answer": 1,
+     "explain": "Dexscreener shows charts, trades and makers."
+    },
+    {
+     "q": "A clean scan from any tool means…",
+     "options": [
+      "Guaranteed safe",
+      "Data, not a verdict",
+      "Buy now",
+      "Price goes up"
+     ],
+     "answer": 1,
+     "explain": "Tools give data. You still decide."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "use check",
+      "check command",
+      "/check"
+     ],
+     "a": "Type /check followed by a Solana CA or a $TICKER, for example /check $CCAT. It's free, one per person every 2 minutes."
+    },
+    {
+     "keys": [
+      "rugcheck"
+     ],
+     "a": "RugCheck gives a risk report with flags like mint authority, LP status and top holders. Read the individual flags, not just the score."
+    },
+    {
+     "keys": [
+      "solscan"
+     ],
+     "a": "On Solscan, paste a token CA to see supply, holders and transfers, or a wallet address to see its balances and history."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "🎯 Snipers & insiders",
+   "keywords": [
+    "sniper",
+    "snipe",
+    "insider",
+    "first block",
+    "early",
+    "dev",
+    "team"
+   ],
+   "body": "Snipers are bots that buy a token in the first seconds or blocks after launch, then often sell into the first wave of real buyers.\n\nInsiders are people tied to the launch (team, friends, paid groups) who get in before everyone else.\n\nSigns:\n• A big share bought in the first block or minute.\n• Wallets that only ever buy at launch and sell fast.\n• Supply sent to wallets that never bought on the open market.\n\nLots of snipers and insiders means more people waiting to sell. Check before you chase a fresh launch.",
+   "try": "On a new token's Dexscreener trades tab, scroll to the very first trades and see how much was bought in the first minute.",
+   "quiz": [
+    {
+     "q": "A sniper is usually…",
+     "options": [
+      "A long-term holder",
+      "A bot buying in the first seconds",
+      "A group admin",
+      "A wallet app"
+     ],
+     "answer": 1,
+     "explain": "Snipers race to buy at launch."
+    },
+    {
+     "q": "Why do heavy snipers matter?",
+     "options": [
+      "They lock liquidity",
+      "Many are waiting to sell",
+      "They pay you fees",
+      "They freeze tokens"
+     ],
+     "answer": 1,
+     "explain": "Early bots often sell into new buyers."
+    },
+    {
+     "q": "Where can you see the first trades?",
+     "options": [
+      "Dexscreener trades tab",
+      "Your seed phrase",
+      "A DM link",
+      "The ticker"
+     ],
+     "answer": 0,
+     "explain": "Scroll to the earliest trades on the pair."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sniper",
+      "snipe"
+     ],
+     "a": "Snipers are bots that buy instantly at launch and often sell into the first real buyers. A large sniped share is a risk to watch."
+    },
+    {
+     "keys": [
+      "insider"
+     ],
+     "a": "Insiders get tokens or buy before the public. Linked wallets and early transfers can reveal them."
+    },
+    {
+     "keys": [
+      "early good",
+      "being early"
+     ],
+     "a": "Being early can mean a better price, but the first minutes are also when snipers and insiders are most active. Size small and check first. NFA, DYOR."
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "📢 KOLs & paid shills",
+   "keywords": [
+    "kol",
+    "influencer",
+    "shill",
+    "paid",
+    "promo",
+    "call",
+    "caller"
+   ],
+   "body": "KOL = key opinion leader: crypto influencers with big followings.\n\nSome share honest research. Many are paid to post about tokens, and paid posts often aren't labeled. Some buy before posting and sell to their own followers.\n\nBefore trusting a call:\n• Did they disclose being paid or holding?\n• Check their past calls a week later, not just the winners they repost.\n• If a dozen accounts post the same token with the same words, it's likely a paid campaign.\n• \"Guaranteed\" and \"100x\" are red flags, every time.\n\nFollow people to learn, not for buy signals. NFA, DYOR.",
+   "try": "Pick one account that posts token calls and check how three of its calls from last month are doing today.",
+   "quiz": [
+    {
+     "q": "KOL stands for…",
+     "options": [
+      "Key opinion leader",
+      "King of liquidity",
+      "Keep on losing",
+      "Known on-chain lender"
+     ],
+     "answer": 0,
+     "explain": "Key opinion leader, i.e. an influencer."
+    },
+    {
+     "q": "Many accounts posting the same token with the same words suggests…",
+     "options": [
+      "Organic hype",
+      "A paid campaign",
+      "Locked LP",
+      "An airdrop"
+     ],
+     "answer": 1,
+     "explain": "Copy-paste posts across accounts point to paid promo."
+    },
+    {
+     "q": "A post promising \"guaranteed 100x\" is…",
+     "options": [
+      "Reliable",
+      "A red flag",
+      "Financial advice",
+      "Normal"
+     ],
+     "answer": 1,
+     "explain": "Nobody can guarantee returns."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "trust kol",
+      "trust influencer",
+      "follow call",
+      "good caller"
+     ],
+     "a": "Judge callers by their full track record, not their highlights, and assume promos may be paid. Use them for ideas, then do your own checks. NFA, DYOR."
+    },
+    {
+     "keys": [
+      "paid shill",
+      "paid promo",
+      "know paid"
+     ],
+     "a": "Clues: the same wording across many accounts, no disclosure, posts timed together, and the account selling soon after. When in doubt, assume it might be paid."
+    },
+    {
+     "keys": [
+      "kol"
+     ],
+     "a": "A KOL (key opinion leader) is an influencer whose posts move attention and sometimes prices."
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "title": "🌊 Narratives & market cycles",
+   "keywords": [
+    "narrative",
+    "cycle",
+    "bull",
+    "bear",
+    "halving",
+    "altseason",
+    "meta",
+    "trend"
+   ],
+   "body": "Crypto moves in cycles and narratives.\n\nNarratives are themes that grab attention for a while: AI coins, dog coins, cat coins, gaming… Money and attention rotate between them, often fast.\n\nCycles: crypto has had big bull and bear markets. Many people watch Bitcoin's halving, which cuts new BTC issuance in half about every 4 years (the latest was in April 2024). Past cycles don't guarantee future ones.\n\nLessons:\n• Narratives can fade as quickly as they start.\n• Bitcoin's direction often affects the whole market.\n• Being early to a narrative helps. Being last hurts.",
+   "try": "Look at today's trending tokens and group them by theme. Which narratives are hot this week?",
+   "quiz": [
+    {
+     "q": "The Bitcoin halving cuts…",
+     "options": [
+      "The price in half",
+      "New BTC issuance in half",
+      "Fees in half",
+      "Holders in half"
+     ],
+     "answer": 1,
+     "explain": "Block rewards (new supply) are halved about every 4 years."
+    },
+    {
+     "q": "When was the latest halving?",
+     "options": [
+      "2020",
+      "April 2024",
+      "2026",
+      "It never happened"
+     ],
+     "answer": 1,
+     "explain": "It happened in April 2024."
+    },
+    {
+     "q": "Narratives in crypto…",
+     "options": [
+      "Last forever",
+      "Rotate, sometimes fast",
+      "Are set by law",
+      "Never matter"
+     ],
+     "answer": 1,
+     "explain": "Attention moves between themes."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bull run",
+      "altseason",
+      "when bull",
+      "cycle top"
+     ],
+     "a": "Nobody can time cycles reliably, and we don't make predictions here. Watching Bitcoin and overall volume helps you read the mood. NFA, DYOR."
+    },
+    {
+     "keys": [
+      "halving"
+     ],
+     "a": "The Bitcoin halving cuts the new BTC created per block in half, roughly every 4 years. The latest one was in April 2024."
+    },
+    {
+     "keys": [
+      "narrative",
+      "meta"
+     ],
+     "a": "A narrative (or \"meta\") is a theme the market is excited about, like AI or animal coins. Money rotates between them, often quickly."
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "title": "😱 FOMO, FUD & trading psychology",
+   "keywords": [
+    "fomo",
+    "fud",
+    "psychology",
+    "emotion",
+    "panic",
+    "fear",
+    "greed",
+    "revenge"
+   ],
+   "body": "Most trading mistakes are emotional.\n\n• FOMO (fear of missing out): buying a green candle because everyone's posting rockets.\n• FUD (fear, uncertainty, doubt): panic-selling on a rumor you didn't check.\n• Revenge trading: forcing a new trade to win back a loss.\n\nHabits that help:\n• Decide your entry, exit and size BEFORE you buy.\n• Don't trade when angry, tired or drunk.\n• Verify news at the source before reacting.\n• Missing one move is fine. There's always another.",
+   "try": "Write down one rule for your next trade (for example \"no buying right after a 3x candle\") and keep it where you trade.",
+   "quiz": [
+    {
+     "q": "FOMO usually leads to…",
+     "options": [
+      "Buying after a big move",
+      "Better entries",
+      "Lower fees",
+      "Locked LP"
+     ],
+     "answer": 0,
+     "explain": "Chasing green candles often means buying near a top."
+    },
+    {
+     "q": "What should you do with a scary rumor?",
+     "options": [
+      "Sell instantly",
+      "Verify at the source first",
+      "Post it everywhere",
+      "Buy more blindly"
+     ],
+     "answer": 1,
+     "explain": "Check before reacting."
+    },
+    {
+     "q": "Revenge trading is…",
+     "options": [
+      "Trading to win back a loss",
+      "A tax rule",
+      "A DEX feature",
+      "Healthy"
+     ],
+     "answer": 0,
+     "explain": "It usually makes losses bigger."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fud"
+     ],
+     "a": "FUD = fear, uncertainty and doubt. Some concerns are real, some are spread on purpose. Check facts at the source before you act."
+    },
+    {
+     "keys": [
+      "fomo"
+     ],
+     "a": "Make your plan before you open the chart: entry, exit, size. If a trade isn't in the plan, skip it. Missing a move costs nothing."
+    },
+    {
+     "keys": [
+      "lost money",
+      "down bad",
+      "big loss"
+     ],
+     "a": "Take a break before the next trade. Losses hurt, but forcing trades to win it back usually makes it worse."
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "🔥 Pump & dumps and coordinated groups",
+   "keywords": [
+    "pump",
+    "dump",
+    "coordinated",
+    "group",
+    "signal",
+    "call group"
+   ],
+   "body": "A pump and dump is when a group hypes a token, buys early, gets others to buy, then sells into them.\n\nHow it usually looks:\n• \"Signal\" or \"call\" groups promising the next big win.\n• A countdown to a \"buy time\".\n• Members told to \"hold, don't sell\" while organizers exit.\n• A sharp spike, then a long slide.\n\nThe people who profit are the ones in first, and that's never the person reading the public call.\n\nProtect yourself: skip paid signal groups, be wary of sudden coordinated hype, and never buy because of a countdown.",
+   "try": "Find a token that spiked 10x in an hour on Dexscreener. Look at its chart a day later.",
+   "quiz": [
+    {
+     "q": "Who usually profits in a pump and dump?",
+     "options": [
+      "Late buyers",
+      "Organizers who bought first",
+      "Everyone equally",
+      "The blockchain"
+     ],
+     "answer": 1,
+     "explain": "Organizers sell into late buyers."
+    },
+    {
+     "q": "A countdown to \"buy time\" is…",
+     "options": [
+      "Normal investing",
+      "A coordinated pump sign",
+      "An airdrop",
+      "A tax event"
+     ],
+     "answer": 1,
+     "explain": "Timed buying is classic pump behavior."
+    },
+    {
+     "q": "Best response to paid signal groups?",
+     "options": [
+      "Join several",
+      "Avoid them",
+      "Pay for VIP",
+      "Share their links here"
+     ],
+     "answer": 1,
+     "explain": "They're set up so members are the exit."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "signal group",
+      "call group",
+      "vip group",
+      "paid group"
+     ],
+     "a": "Paid signal and call groups usually profit from members buying after them. Reminder: posting other groups here breaks the rules."
+    },
+    {
+     "keys": [
+      "pump and dump",
+      "pnd",
+      "is pump"
+     ],
+     "a": "Watch for sudden coordinated hype, countdowns and \"don't sell\" pressure. If the main reason to buy is that others are about to, step back."
+    },
+    {
+     "keys": [
+      "legal",
+      "illegal"
+     ],
+     "a": "Market rules differ by country and asset, and we don't give legal advice. Either way, coordinated pump and dumps hurt the people who buy last."
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "title": "🗂️ Hot, cold & burner wallets",
+   "keywords": [
+    "hot wallet",
+    "cold wallet",
+    "hardware",
+    "burner",
+    "ledger",
+    "multiple wallets",
+    "storage"
+   ],
+   "body": "Use more than one wallet, each with a job.\n\n• Hot wallet: an app on your phone or browser, always online. Handy for daily trading. Keep only what you're actively using in it.\n• Cold storage: a hardware wallet keeps keys offline and makes you confirm on the device. Best for long-term holdings.\n• Burner wallet: a throwaway wallet for new sites, mints and airdrops. If it gets drained, you lose little.\n\nEach wallet should have its own seed phrase, stored offline. Buy hardware wallets only from the maker's official store, never second-hand.",
+   "try": "Make a list: which wallet is your hot wallet, which is for long-term holding, and which (if any) is your burner?",
+   "quiz": [
+    {
+     "q": "Best place for long-term holdings?",
+     "options": [
+      "Burner wallet",
+      "Cold storage / hardware wallet",
+      "A DM",
+      "Exchange chat"
+     ],
+     "answer": 1,
+     "explain": "Offline keys are the hardest to steal."
+    },
+    {
+     "q": "A burner wallet is for…",
+     "options": [
+      "Life savings",
+      "Risky new sites, small amounts",
+      "Storing seed phrases",
+      "Taxes"
+     ],
+     "answer": 1,
+     "explain": "It limits what a bad signature can cost you."
+    },
+    {
+     "q": "Where should you buy a hardware wallet?",
+     "options": [
+      "Second-hand marketplace",
+      "The maker's official store",
+      "A DM seller",
+      "Anywhere cheap"
+     ],
+     "answer": 1,
+     "explain": "Used or resold devices can be tampered with."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "hardware wallet",
+      "cold wallet",
+      "ledger",
+      "trezor"
+     ],
+     "a": "A hardware wallet keeps keys offline and needs a button press on the device to sign. Buy only from the maker's official store and set it up yourself with a new seed phrase."
+    },
+    {
+     "keys": [
+      "how many wallets",
+      "multiple wallets",
+      "separate wallet"
+     ],
+     "a": "A common setup: one cold wallet for holding, one hot wallet for trading, one burner for new sites. Each with its own seed phrase."
+    },
+    {
+     "keys": [
+      "hot wallet safe",
+      "phone wallet",
+      "browser wallet"
+     ],
+     "a": "Hot wallets are fine for daily use, but they're online. Keep amounts sensible and long-term holdings in cold storage."
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "title": "🧠 Taking profit",
+   "keywords": [
+    "profit",
+    "take profit",
+    "sell",
+    "exit",
+    "plan",
+    "initial",
+    "scale out",
+    "target"
+   ],
+   "body": "A gain isn't real until you take it. Plenty of people watched a 5x go back to zero.\n\nCommon approaches (pick one before you buy):\n• Take out your initial: at 2x, sell half so the rest is \"house money\".\n• Scale out: sell pieces at targets set in advance (say 2x, 3x, 5x).\n• Time-based: if it hasn't done anything in your timeframe, move on.\n\nTips:\n• Write targets down. In the moment, greed moves them.\n• In thin liquidity, selling a big bag moves price, so scale out.\n• No one sells the exact top. Selling some is never a mistake.\n\nNFA, DYOR. This is how people plan, not what you should do.",
+   "try": "Before your next trade, write down two price targets and what % you'll sell at each.",
+   "quiz": [
+    {
+     "q": "\"Taking out your initial\" means…",
+     "options": [
+      "Selling your original stake amount",
+      "Buying more",
+      "Withdrawing LP",
+      "Closing your wallet"
+     ],
+     "answer": 0,
+     "explain": "You get back what you put in and let the rest ride."
+    },
+    {
+     "q": "When should you set profit targets?",
+     "options": [
+      "After it pumps",
+      "Before you buy",
+      "Never",
+      "When someone tells you"
+     ],
+     "answer": 1,
+     "explain": "Plans made in advance beat decisions made in the heat of the moment."
+    },
+    {
+     "q": "Why scale out in thin liquidity?",
+     "options": [
+      "To pay more fees",
+      "Selling all at once moves price more",
+      "It's required",
+      "To get airdrops"
+     ],
+     "answer": 1,
+     "explain": "Smaller sells mean less price impact."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "when sell",
+      "when take profit",
+      "should sell"
+     ],
+     "a": "We can't tell you when to sell (NFA). Many people set targets before buying and sell in pieces as targets hit."
+    },
+    {
+     "keys": [
+      "initial"
+     ],
+     "a": "Taking out your initial means selling enough to get back what you put in. The rest is profit you let ride."
+    },
+    {
+     "keys": [
+      "sell top",
+      "the top"
+     ],
+     "a": "Nobody consistently sells the top. Scaling out means you won't sell everything at the top, but you won't ride it all the way back down either."
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "title": "🛡️ Risk management & position sizing",
+   "keywords": [
+    "risk",
+    "position",
+    "size",
+    "sizing",
+    "stop loss",
+    "diversif",
+    "portfolio",
+    "afford"
+   ],
+   "body": "Survive first. Profits come second.\n\n• Only use money you can afford to lose completely. Memecoins can go to zero.\n• Size small: many traders risk only a small % of their total on any one high-risk play.\n• Don't put everything in one token.\n• Know your exit before you enter: where you're wrong, and where you take profit.\n• Keep some funds in SOL or stablecoins so you're never forced to sell at a bad time.\n\nA 50% loss needs a 100% gain just to get back to even. Protecting the downside matters more than chasing the upside.",
+   "try": "Add up what you have in crypto. Decide the most you'd put into any single memecoin, and write it down.",
+   "quiz": [
+    {
+     "q": "How much should go into memecoins?",
+     "options": [
+      "Your rent money",
+      "Only what you can afford to lose",
+      "Borrowed money",
+      "Everything"
+     ],
+     "answer": 1,
+     "explain": "Memecoins can go to zero."
+    },
+    {
+     "q": "After a 50% loss, what gain gets you back to even?",
+     "options": [
+      "50%",
+      "75%",
+      "100%",
+      "200%"
+     ],
+     "answer": 2,
+     "explain": "Half your stack has to double to recover."
+    },
+    {
+     "q": "Why hold some SOL or stablecoins?",
+     "options": [
+      "Avoid forced selling, pay fees",
+      "To pay admins",
+      "It's required",
+      "For airdrops only"
+     ],
+     "answer": 0,
+     "explain": "A cushion lets you follow your plan instead of panicking."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "how much invest",
+      "how much put",
+      "how much buy"
+     ],
+     "a": "We can't give personal advice (NFA). A common rule: only what you can lose completely, and only a small slice of your total on any single high-risk token."
+    },
+    {
+     "keys": [
+      "stop loss"
+     ],
+     "a": "A stop loss is a price where you exit if you're wrong. Some swap apps offer limit or stop orders. Otherwise, decide your level in advance and stick to it."
+    },
+    {
+     "keys": [
+      "diversif"
+     ],
+     "a": "Diversifying means not having everything in one token. It doesn't remove risk, but one bad token can't wipe you out."
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "title": "📉 Leverage & liquidation",
+   "keywords": [
+    "leverage",
+    "liquidat",
+    "perps",
+    "futures",
+    "margin",
+    "funding",
+    "10x",
+    "long",
+    "short"
+   ],
+   "body": "Leverage lets you trade a bigger position than your deposit using borrowed funds, usually through perpetual futures (\"perps\").\n\n• At 10x, a 1% price move = about 10% gain or loss on your margin.\n• Liquidation: if price moves against you far enough (under 10% at 10x, once fees and maintenance margin count), your position is closed and that margin is gone.\n• Funding rates: regular payments between longs and shorts that add up over time.\n\nLeverage magnifies mistakes faster than wins, and high leverage wipes out a lot of beginners. If you try it at all, learn with tiny amounts and low leverage.",
+   "try": "Open a liquidation calculator and compare the liquidation price for a 2x vs a 20x position.",
+   "quiz": [
+    {
+     "q": "At 10x, a 1% move against you costs about…",
+     "options": [
+      "0.1%",
+      "1%",
+      "10% of your margin",
+      "Nothing"
+     ],
+     "answer": 2,
+     "explain": "Leverage multiplies both gains and losses."
+    },
+    {
+     "q": "Liquidation means…",
+     "options": [
+      "You get a bonus",
+      "Position closed, margin lost",
+      "Your tokens are frozen",
+      "Taxes are due"
+     ],
+     "answer": 1,
+     "explain": "The exchange closes you out to cover the loan."
+    },
+    {
+     "q": "Funding rates are…",
+     "options": [
+      "One-time fees",
+      "Regular payments between longs and shorts",
+      "Airdrops",
+      "Gas fees"
+     ],
+     "answer": 1,
+     "explain": "They're paid periodically while your position is open."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "leverage"
+     ],
+     "a": "Leverage means trading with borrowed funds, so gains and losses are multiplied. At 10x a 1% move changes your margin by about 10%."
+    },
+    {
+     "keys": [
+      "liquidation price",
+      "liquidat"
+     ],
+     "a": "Your liquidation price is where the exchange closes your position because your margin can't cover the loss. Higher leverage puts it closer to your entry."
+    },
+    {
+     "keys": [
+      "funding"
+     ],
+     "a": "Funding rates are periodic payments between longs and shorts on perps that keep the price near spot. They can quietly eat into a position held for days."
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "title": "🧾 Crypto tax basics (general, not advice)",
+   "keywords": [
+    "tax",
+    "taxes",
+    "irs",
+    "cra",
+    "capital gain",
+    "records",
+    "report"
+   ],
+   "body": "General info only, not tax advice. Rules differ by country.\n\nIn many places, including the US (IRS) and Canada (CRA):\n• Selling crypto for cash can be taxable.\n• Swapping one token for another can ALSO be taxable. Many people miss this.\n• Spending crypto on something can count as a sale.\n• Gains are measured against what you paid (your cost basis).\n\nHabits that save headaches:\n• Keep records of every trade: date, amounts, value in your currency, fees.\n• Export your wallet and exchange history regularly.\n• Talk to a tax professional where you live.",
+   "try": "Find where your wallet or exchange lets you export transaction history, and save a copy.",
+   "quiz": [
+    {
+     "q": "In the US and Canada, swapping token A for token B can be…",
+     "options": [
+      "Never taxable",
+      "A taxable event",
+      "Tax-free under $1M",
+      "Only taxed on Sundays"
+     ],
+     "answer": 1,
+     "explain": "Both the IRS and the CRA treat crypto-to-crypto trades as disposals."
+    },
+    {
+     "q": "What's your cost basis?",
+     "options": [
+      "What you paid, incl. fees",
+      "Today's price",
+      "The all-time high",
+      "Your wallet balance"
+     ],
+     "answer": 0,
+     "explain": "Gains are measured against what you paid."
+    },
+    {
+     "q": "Best habit for taxes?",
+     "options": [
+      "Delete old trades",
+      "Keep records of every trade",
+      "Only use DEXs",
+      "Ignore it"
+     ],
+     "answer": 1,
+     "explain": "Good records make filing far easier."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "pay tax",
+      "owe tax",
+      "how much tax",
+      "tax rate"
+     ],
+     "a": "That depends on where you live and your situation, and we can't give tax advice. A local tax professional is the right person to ask."
+    },
+    {
+     "keys": [
+      "swap taxable",
+      "crypto to crypto",
+      "token for token",
+      "swap tax"
+     ],
+     "a": "In the US and Canada, swapping one crypto for another is generally treated as disposing of the first, so it can be taxable. Check your local rules."
+    },
+    {
+     "keys": [
+      "records",
+      "track trades",
+      "tax software"
+     ],
+     "a": "Keep the date, amounts, value in your currency and fees for every trade. Many people use crypto tax software that imports wallet and exchange history."
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "title": "🎓 Graduation: your DYOR checklist",
+   "keywords": [
+    "dyor",
+    "checklist",
+    "research",
+    "before buy",
+    "summary",
+    "review",
+    "graduation"
+   ],
+   "body": "Put it all together. Before any memecoin trade:\n\n1. CA: from official channels, full match.\n2. Authorities: mint and freeze revoked?\n3. Liquidity: enough for your size? LP burned or locked?\n4. Holders: top 10 without pools? Any single big wallet?\n5. Bundles/snipers: linked wallets, big first-block buys?\n6. Volume: real makers or wash trading?\n7. Socials: real community, or copy-paste paid hype?\n8. Your plan: size, take-profit targets, where you're wrong.\n\n/check <CA> covers several of these in one go. A clean check is not a guarantee. NFA, DYOR.\n\nThanks for coming to class! Review lessons anytime with /lessons 🐈",
+   "try": "Take one token and go through all 8 checklist steps, writing a one-line answer for each.",
+   "quiz": [
+    {
+     "q": "Step 1 of the checklist is…",
+     "options": [
+      "Check the chart",
+      "Verify the full CA",
+      "Ask in DMs",
+      "Buy first"
+     ],
+     "answer": 1,
+     "explain": "Everything starts with the right token."
+    },
+    {
+     "q": "Which can /check help with?",
+     "options": [
+      "Your tax return",
+      "Authorities, holders, linked wallets",
+      "Your seed phrase",
+      "Price predictions"
+     ],
+     "answer": 1,
+     "explain": "It scans several red flags at once."
+    },
+    {
+     "q": "A clean checklist means…",
+     "options": [
+      "Guaranteed profit",
+      "Fewer warning signs, still risky",
+      "Buy max",
+      "Ignore your plan"
+     ],
+     "answer": 1,
+     "explain": "Research lowers risk, it never removes it."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "checklist",
+      "check first",
+      "where start"
+     ],
+     "a": "Start with the CA from official channels, then authorities, liquidity, holders, bundles, volume, socials and your own plan. /check covers several at once."
+    },
+    {
+     "keys": [
+      "how dyor",
+      "how research",
+      "dyor mean"
+     ],
+     "a": "DYOR means checking the facts yourself (CA, authorities, liquidity, holders, wallets, volume, community) before deciding. No one else's call replaces that."
+    },
+    {
+     "keys": [
+      "repeat",
+      "review",
+      "old lesson",
+      "missed"
+     ],
+     "a": "All past lessons are listed with /lessons, and /lesson <number> reposts one."
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "title": "🧪 How to scan a contract and read the scan",
+   "keywords": [
+    "scan",
+    "scanner",
+    "rick",
+    "phanes",
+    "soul scanner",
+    "check",
+    "fresh",
+    "top 10",
+    "th",
+    "insider",
+    "dev sold",
+    "dex paid",
+    "bundle",
+    "bundles",
+    "sniper",
+    "snipers",
+    "first 20",
+    "fake holders",
+    "fake volume",
+    "airdrop",
+    "fdv",
+    "liq",
+    "liquidity",
+    "bubblemaps",
+    "solscan"
+   ],
+   "body": "Scanner bots turn a contract address into a one-screen report. Most people only look at the price. Here's how to read the rest, so you can protect yourself from scams.\n\n1️⃣ Scan: go to the 🔎 Contract Scans topic and paste the CA, or type /check <CA>. Other bots (Rick, Phanes, Soul Scanner) reply when you paste a CA in groups that added them, or in a private chat with the bot.\n2️⃣ Market: FDV/MC now vs its high, liquidity (💦/LP), volume, and the 1H change with buys 🅑 and sells Ⓢ.\n3️⃣ Holders: Top 10 %, TH = top 5, Fresh = brand-new wallets, Insider/👻 = wallets linked to the creator.\n4️⃣ Launch: 📦 bundles, 🎯 snipers, First 20. \"44% → 0.6%\" = bought 44%, holds 0.6% now.\n5️⃣ Dev: Dev Sold 🟢 = sold. Airdrop = supply sent out to other wallets.\n6️⃣ DEX Paid = a paid DexScreener profile. It's a fee, not a safety badge.\n7️⃣ Dig deeper: Solscan holders, Bubblemaps clusters, DexScreener first trades, the dev wallet.\n\n🚩 Red flags in this example: -74% in 1 hour · -91% from the high within minutes · $4.8K liquidity vs $316K volume · bundles bought 44% and snipers 45%, then left · 27% fake holders · dev airdropped 17%.\n✅ Not bad by itself: top 10 = 17% (not one huge wallet). But one okay number never cancels the red flags.\n\nBots can disagree and can be wrong. A scan is data, not a verdict.",
+   "try": "Go to 🔎 Contract Scans and paste BONK's CA: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 (a big, well-known Solana token). Find the MC, the liquidity, and which red flags tripped. Then open the Solscan link it gives you, go to Holders, and see who the top wallets are. Even big tokens can trip a flag: read why.",
+   "quiz": [
+    {
+     "q": "A scan shows \"Snipers: 30 · 45% → 0%\". What does it mean?",
+     "options": [
+      "Snipers still hold 45%",
+      "Snipers bought 45% and now hold 0%",
+      "45% of holders are snipers",
+      "The token is 45% safer"
+     ],
+     "answer": 1,
+     "explain": "The first number is what they bought, the arrow shows what they hold now. They bought big early and already sold."
+    },
+    {
+     "q": "What does \"DEX Paid 🟢\" tell you?",
+     "options": [
+      "The token is safe",
+      "The dev can't sell",
+      "Someone paid for a DexScreener profile",
+      "Liquidity is locked"
+     ],
+     "answer": 2,
+     "explain": "DEX Paid only means a DexScreener profile fee was paid. It says nothing about safety."
+    },
+    {
+     "q": "Two scanner bots disagree about whether the dev sold. What do you do?",
+     "options": [
+      "Trust the greener one",
+      "Check the dev wallet yourself on Solscan",
+      "Ignore both",
+      "Ask in DMs"
+     ],
+     "answer": 1,
+     "explain": "Bots use different methods and timing. Open the dev wallet on Solscan and look at its token transfers."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "which bot",
+      "best scanner",
+      "rick or phanes",
+      "best bot"
+     ],
+     "a": "In this group, use our bot in the 🔎 Contract Scans topic (paste the CA or /check <CA>). Rick, Phanes and Soul Scanner are popular scanner bots elsewhere. None is perfect, so compare two and check the big numbers on Solscan."
+    },
+    {
+     "keys": [
+      "paste ca",
+      "post ca",
+      "scan here",
+      "where scan",
+      "where do i scan",
+      "other token here",
+      "rick here"
+     ],
+     "a": "Scans go in the 🔎 Contract Scans topic: paste the CA there or type /check <CA>. In the main chat the bot removes other tokens' CAs and points you to the topic (no strike)."
+    },
+    {
+     "keys": [
+      "fresh",
+      "fresh wallet",
+      "fresh 1d"
+     ],
+     "a": "Fresh means activity from very new wallets (1 day or 7 days old). A lot of it can mean one person spread buys across many new wallets."
+    },
+    {
+     "keys": [
+      "bundle",
+      "bundled",
+      "bundles"
+     ],
+     "a": "A bundle is several wallets buying in the same block at launch (Phanes counts 4+ in one block). \"44% → 0.6%\" means bundles bought 44% and now hold 0.6%. More: lesson on bundles & linked wallets."
+    },
+    {
+     "keys": [
+      "insider",
+      "ghost",
+      "👻"
+     ],
+     "a": "Insiders are wallets linked to the creator: they bought in the creation transaction, got tokens from the creator, or got their first SOL from the creator."
+    },
+    {
+     "keys": [
+      "dev sold",
+      "dev green",
+      "green dot"
+     ],
+     "a": "On Phanes, Dev Sold 🟢 = the creator sold and 🔴 = didn't sell. Other bots show it differently, so read each bot's own label."
+    },
+    {
+     "keys": [
+      "dex paid",
+      "paid profile"
+     ],
+     "a": "DEX Paid = someone paid for a DexScreener token profile. It's a fee anyone can pay. It's not an audit or a safety check."
+    },
+    {
+     "keys": [
+      "fake holders",
+      "fake volume",
+      "fake"
+     ],
+     "a": "Soul Scanner estimates fake volume (wash trades) and fake holders. They're estimates, not proof. A high share is a reason to look harder."
+    },
+    {
+     "keys": [
+      "shrimp",
+      "fish",
+      "whale",
+      "emoji",
+      "🐳",
+      "🦐"
+     ],
+     "a": "Soul Scanner's First 20 map labels early buyers: 🛠️ dev, 📦 bundle, 🌱 fresh, 🦐 shrimp, 🐟 fish, 🐳 whale (small to big holders)."
+    },
+    {
+     "keys": [
+      "is it safe",
+      "safe to buy",
+      "clean scan",
+      "no red flags"
+     ],
+     "a": "A clean scan isn't a guarantee, and a scan is never advice. It just tells you where to look harder. NFA, DYOR."
+    }
+   ],
+   "steps": [
+    {
+     "title": "Step 1 · Run the scan ⌨️",
+     "text": "In the Costco Cat ($CCAT) group, scans happen in one place:\n1️⃣ Open the group and tap the 🔎 Contract Scans topic in the topic list.\n2️⃣ Tap the message box at the bottom.\n3️⃣ Paste the contract address (CA) on its own, OR type /check then a space and the CA.\n4️⃣ Tap send ➤. Our bot replies with the scan right there.\nExample: /check DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 (that's BONK)\n\n⚠️ Scans only work in 🔎 Contract Scans. Posted in the main chat, the bot removes it and points you to the topic (no strike).\nOther scanner bots (Rick, Phanes, Soul Scanner) work the same way in groups that added them, or in a private chat with the bot.",
+     "images": [
+      "img/contract_scan/01_type_the_command.png"
+     ]
+    },
+    {
+     "title": "Step 2 · Price & market rows 📊",
+     "text": "Mike's example: AnyApp $APP, a pump.fun token, scanned by Rick (photo).\n1️⃣ 💊 = launched on pump.fun. [10.7K/-74%] = FDV / 24h change.\n2️⃣ 💎 FDV 10.7K ⇨ 118K [4m] = value now, then the highest FDV and how long ago it hit.\n3️⃣ 💦 Liq 4.8K = money in the pool you'd sell into. [x2] = Rick's liquidity ratio.\n4️⃣ 📊 Vol 316K · Age 32m = 24h volume and token age.\n5️⃣ 1H -74.4% 🅑 3.4K Ⓢ 3K = last-hour price change, buys and sells.\n\nOn Phanes (2nd photo): 1️⃣ MC · 2️⃣ Vol · 3️⃣ LP = liquidity · 4️⃣ 1H change, buys 🅑 and sells Ⓢ · 5️⃣ ATH = its highest value (-91% / 4m = now 91% below a high from 4 minutes earlier).\n\n🚩 Here: it hit ~118K, then fell to ~10.7K within minutes, and $316K traded through only $4.8K of liquidity. That's a lot of churn on a thin pool.",
+     "images": [
+      "img/contract_scan/02_stats_rick.png",
+      "img/contract_scan/02b_stats_phanes.png"
+     ]
+    },
+    {
+     "title": "Step 3 · Who holds it 👥",
+     "text": "Phanes \"Security\" box (photo):\n1️⃣ Fresh 5.3% 1D | 17% 7D = activity from wallets only 1 or 7 days old. Lots of brand-new wallets can mean one person using many.\n2️⃣ Top 10 17% | 429 = the 10 biggest holders own 17%, out of 429 holders.\n3️⃣ TH 3.2|2.0|1.7… = the top 5 holders' % each (pools excluded).\n4️⃣ Insider 1 (3.5%) = wallets with a provable link to the creator (bought in the creation tx, got tokens or first funds from the creator).\n5️⃣ Dev Sold 🟢 = the creator sold. 🔴 = didn't sell.\n6️⃣ DEX Paid 🟢 = someone paid for a DexScreener profile. It's a fee, not a safety badge.\n\nRick (2nd photo): 1️⃣ 👥 TH = top 5 + [top 10 total] · 2️⃣ 🤝 Total 429 · avg 20w old (average wallet age) · 3️⃣ 👻 insiders 3.5%, 🧑‍💻 dev 0% · 4️⃣ 🌱 Fresh 1D / 7D.",
+     "images": [
+      "img/contract_scan/03_security_phanes.png",
+      "img/contract_scan/03b_holders_rick.png"
+     ]
+    },
+    {
+     "title": "Step 4 · Bundles, snipers, first buyers 📦",
+     "text": "Soul Scanner (photo):\n1️⃣ Fake $8.2K [3%] under Vol = estimated fake volume.\n2️⃣ Dex: Paid✅ Ads❌ = DexScreener listing paid, no ads. Scans: 88 = how many times people scanned it. Not a quality score.\n3️⃣ Hodls 431 · Fake 118 [27%] = holder count, and holders the bot estimates are fake.\n4️⃣ /Bundles 10 · 44% → 0.6% = 10 bundle groups bought 44% of supply and now hold 0.6%.\n5️⃣ Snipers 30 · 45% → 0% = 30 snipers bought 45%, now hold 0%.\n6️⃣ First 20 41% → 0% = the earliest buyers bought 41% and now hold ~0%.\n7️⃣ Emoji map of the first buyers: 🛠️ dev, 📦 bundle, 🌱 fresh wallet, 🦐 shrimp, 🐟 fish, 🐳 whale (small → big).\n\n🚩 Here: big early bundles and snipers already sold, and about 1 in 4 holders look fake.",
+     "images": [
+      "img/contract_scan/04_bundles_snipers_soul.png"
+     ]
+    },
+    {
+     "title": "Step 5 · The dev wallet 🛠️",
+     "text": "Soul Scanner Dev box (photo):\n1️⃣ Dev: 20 SOL · 0% = the creator wallet holds 20 SOL and 0% of the token.\n2️⃣ Bundled 29% = the dev's bundled share. Sold 0% = the dev's sold share, as Soul reports it.\n3️⃣ Airdrop 17% ⚠️ = supply the dev sent out to other wallets. 17% is a lot to hand out quietly.\n\n💡 The bots disagree here: Phanes shows Dev Sold 🟢 (sold), Soul shows Sold 0%. Bots use different methods and scan at different moments. When they disagree, check it yourself (step 7).",
+     "images": [
+      "img/contract_scan/05_dev_soul.png"
+     ]
+    },
+    {
+     "title": "Step 6 · The link row 🔗",
+     "text": "The short codes under a scan are shortcuts (photo: 1️⃣ charts & tools, 2️⃣ trading bots):\n• DS / DEX = DexScreener chart · DEF = Defined chart · GT = GeckoTerminal\n• TRO, TRT, MAE, BAN, AXI, PHO, GM… = trading bots and terminals (Trojan, Trojan Terminal, Maestro, Banana Gun, Axiom, Photon, GMGN)\n\n🛡️ You never need a trading bot to read a scan. Some of these links are referral links. Never connect your wallet or paste your seed phrase anywhere because a link said so.",
+     "images": [
+      "img/contract_scan/06_link_row.png"
+     ]
+    },
+    {
+     "title": "Step 7 · Dig deeper 🔍",
+     "text": "A scan is a starting point. Check the big claims yourself:\n1️⃣ Solscan (solscan.io/token/CA) → Holders tab. Are the top wallets real people or pools?\n2️⃣ Bubblemaps (app.bubblemaps.io) → clusters of linked bubbles = wallets that moved tokens or SOL between each other.\n3️⃣ DexScreener → Trades tab: scroll to the first trades. How much was bought in the first minute?\n4️⃣ Dev wallet: open it on Solscan. Did it send tokens to fresh wallets (airdrop)? Did it sell? Has it launched many tokens before?\n5️⃣ RugCheck (rugcheck.xyz): mint and freeze authority, LP status.\n\nOur /check gives you the Solscan, Bubblemaps and RugCheck links for any token.",
+     "images": []
+    }
+   ],
+   "red_flags_text": "🚩 Red flags in this example: -74% in 1 hour · -91% from the high within minutes · $4.8K liquidity vs $316K volume · bundles bought 44% and snipers 45%, then left · 27% fake holders · dev airdropped 17%.\n✅ Not bad by itself: top 10 = 17% (not one huge wallet). But one okay number never cancels the red flags.",
+   "images_status": "READY: 8 annotated PNGs in class/img/contract_scan/ (from Mike's Phanes, Soul Scanner and Rick screenshots, emailed 2026-11-02). class_mode.py/tg.py can post them via tg.py class steps.",
+   "example_source": "Mike's screenshots of AnyApp $APP scans (Rick, Phanes, Soul Scanner) from his other group. Numbers were snapshots at scan time.",
+   "added": "Added as Lesson 31 on Dec 3 2026 ~5:46 PM PT after Mike typed 'Add it' (5:39 PM PT). Appended at the end so Lessons 1-30 keep their numbers."
+  },
+  {
+   "n": 32,
+   "title": "🎄 Holiday scam safety",
+   "keywords": [
+    "holiday",
+    "gift card",
+    "delivery text",
+    "fake store",
+    "package",
+    "christmas"
+   ],
+   "body": "Scammers love the holidays. Three tricks to watch for:\n\n1️⃣ Gift cards. Gift cards are for gifts, only gifts. Anyone who tells you to pay with a gift card is a scammer. If someone on the phone tells you which card to buy, hang up. Before you buy a real one, check it: stickers on, PIN not showing. Looks tampered with? Pick another, and keep your receipt.\n2️⃣ Fake delivery texts. \"Your package is stuck, pay a small fee.\" Don't tap the link. Use the tracking link from your order email, or the delivery company's real website. Forward scam texts to 7726 (it spells SPAM).\n3️⃣ Fake stores. A price that's way too good, found through an ad. Search the store's name plus \"scam\" or \"complaint\". If the only ways to pay are a wire transfer, crypto, a payment app or gift cards, it's a scam. Pay by credit card when you can.\n\nA request to pay by gift card or crypto to fix a problem is always a red flag.",
+   "quiz": [
+    {
+     "q": "Someone on the phone tells you to pay a fine with gift cards. What do you do?",
+     "options": [
+      "Buy the cards",
+      "Read them the codes",
+      "Hang up: gift cards are for gifts, not payments",
+      "Ask for a smaller fine"
+     ],
+     "answer": 2,
+     "explain": "Anyone who tells you to pay with a gift card is a scammer."
+    },
+    {
+     "q": "A text says your package is stuck and asks for a small fee. What's safest?",
+     "options": [
+      "Tap the link and pay",
+      "Use the tracking link from your order email or the courier's real site",
+      "Reply with your card number",
+      "Forward it to friends"
+     ],
+     "answer": 1,
+     "explain": "Fake delivery texts use links to steal your details. Check tracking through official channels."
+    },
+    {
+     "q": "An online store only accepts wire transfers, crypto or gift cards. What does that suggest?",
+     "options": [
+      "It's a trusted store",
+      "It's a scam warning sign",
+      "It's faster checkout",
+      "It's a discount"
+     ],
+     "answer": 1,
+     "explain": "Scam stores often only take payments that can't be reversed."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "holiday scam",
+      "holiday scams",
+      "christmas scam"
+     ],
+     "a": "Watch for gift card payment demands, fake delivery texts and fake stores with deals that are too good. Don't click links in unexpected texts, and never pay a fine or fee with gift cards or crypto."
+    },
+    {
+     "keys": [
+      "delivery text",
+      "package text",
+      "parcel"
+     ],
+     "a": "Don't tap links in unexpected delivery texts. Use the tracking link from your order email or the courier's official website."
+    },
+    {
+     "keys": [
+      "gift card payment",
+      "pay gift card"
+     ],
+     "a": "Gift cards are for gifts. Anyone who tells you to pay with a gift card is a scammer."
+    }
+   ],
+   "try": "Find a delivery text in your phone. Don't click it. Check the package the safe way.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 33,
+   "title": "🛟 Fake support",
+   "keywords": [
+    "fake support",
+    "support",
+    "remote access",
+    "virus pop-up",
+    "tech support",
+    "anydesk"
+   ],
+   "body": "A pop-up says your computer has a virus, call now. Or a stranger messages you: \"Wallet support here, let me help.\" All fake.\n\nRule 1. Real tech companies don't call, text or email you about a problem with your computer. A real security warning never tells you to call a number. Close it.\nRule 2. Never give anyone remote access to your device. Scammers use it to fake a virus scan, then charge you to \"fix\" it.\nRule 3. Wallet support doesn't DM you. Real wallet support never sends direct messages, never asks for your recovery phrase, private keys or PIN, and never asks you to transfer funds. Get help from inside the official app.\nRule 4. No real bank, agency or company will tell you to move your money to protect it, or send you to a crypto ATM.\n\nUrgent? Hang up. Look up the real number yourself. Then call back.",
+   "quiz": [
+    {
+     "q": "A pop-up says your computer has a virus and gives a phone number to call. What should you do?",
+     "options": [
+      "Call the number",
+      "Close it: real warnings don't tell you to call a number",
+      "Let them remote in",
+      "Pay the fee"
+     ],
+     "answer": 1,
+     "explain": "Real security warnings don't ask you to call a number. Close the pop-up."
+    },
+    {
+     "q": "Someone offering support asks to remotely control your device. You…",
+     "options": [
+      "Allow it",
+      "Never give remote access to someone who contacted you",
+      "Allow it for 5 minutes",
+      "Share your screen only"
+     ],
+     "answer": 1,
+     "explain": "Remote access lets scammers fake problems and reach your accounts and wallets."
+    },
+    {
+     "q": "Where should you get help with your wallet?",
+     "options": [
+      "From a DM",
+      "From inside the official app or its official support page",
+      "From a phone number in a pop-up",
+      "From a stranger in comments"
+     ],
+     "answer": 1,
+     "explain": "Wallet support doesn't DM you. Use the official app or support page."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fake support",
+      "support dm",
+      "tech support"
+     ],
+     "a": "Real support doesn't DM you first, never asks for your seed phrase, and never needs remote access. Close pop-ups, hang up, and use the official support page."
+    },
+    {
+     "keys": [
+      "remote access",
+      "anydesk",
+      "teamviewer"
+     ],
+     "a": "Never give remote access to anyone who contacted you. Scammers use it to reach your accounts and wallets."
+    },
+    {
+     "keys": [
+      "virus pop-up",
+      "virus popup",
+      "pop up virus"
+     ],
+     "a": "Close it. A real security warning never tells you to call a number."
+    }
+   ],
+   "try": "Find your wallet's official support page, and bookmark it.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 34,
+   "title": "💵 Stablecoins 101: \"stable\" is not \"risk-free\"",
+   "keywords": [
+    "stablecoin",
+    "stablecoins",
+    "usdc",
+    "usdt",
+    "tether",
+    "peg",
+    "reserves"
+   ],
+   "body": "A stablecoin is a token that aims to stay worth one dollar. Most of the money in crypto trading sits in them. But \"stable\" is a goal, not a guarantee.\n\n1️⃣ Who issues it? A company holds the reserves. If you can't say who, stop.\n2️⃣ What backs it? Cash and short-term government debt, other crypto, or just a promise. Read the issuer's own reserve report.\n3️⃣ Can you redeem it? Some coins can be swapped for dollars directly, some only on exchanges.\n4️⃣ Check the price. A coin trading at 98 cents is telling you something. Stablecoins can slip below a dollar.\n\nNot every token called \"stable\" is safe. Check who is behind it and what backs it.",
+   "quiz": [
+    {
+     "q": "What is a stablecoin?",
+     "options": [
+      "A coin that can never lose value",
+      "A token that aims to stay worth one dollar",
+      "A hardware wallet",
+      "A type of NFT"
+     ],
+     "answer": 1,
+     "explain": "Stablecoins aim to hold a steady value, usually one dollar, but that is a goal, not a guarantee."
+    },
+    {
+     "q": "Which question matters most before you hold a stablecoin?",
+     "options": [
+      "What does its logo look like?",
+      "Who issues it and what backs it?",
+      "How many followers does it have?",
+      "What colour is its chart?"
+     ],
+     "answer": 1,
+     "explain": "A stablecoin is only as steady as its issuer and reserves."
+    },
+    {
+     "q": "A stablecoin is trading at 98 cents. What does that tell you?",
+     "options": [
+      "Nothing",
+      "It may be slipping from its dollar target, so look into why",
+      "It is guaranteed to rise",
+      "It is cheaper to buy, so buy more"
+     ],
+     "answer": 1,
+     "explain": "A price below a dollar is a warning sign worth understanding."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "stablecoin",
+      "stablecoins",
+      "what is stablecoin"
+     ],
+     "a": "A stablecoin is a token that aims to stay worth one dollar. Check who issues it, what backs it, and whether you can redeem it."
+    },
+    {
+     "keys": [
+      "depeg",
+      "lost peg",
+      "below a dollar"
+     ],
+     "a": "Stablecoins can slip below a dollar. Check the issuer's reserve information and official updates to understand why."
+    },
+    {
+     "keys": [
+      "reserves",
+      "backed"
+     ],
+     "a": "Read the issuer's own reserve report to see what backs the stablecoin."
+    }
+   ],
+   "try": "Pick a stablecoin you've seen and find the issuer's own reserve report. Who issues it, and what backs it?",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 35,
+   "title": "🌉 Bridges: moving between blockchains",
+   "keywords": [
+    "bridge",
+    "bridges",
+    "cross chain",
+    "cross-chain",
+    "bridged token"
+   ],
+   "body": "A bridge moves value from one blockchain to another. Often it locks your coins on the first chain and gives you a matching token on the second. That means a bridge holds a big pile of locked coins, and attackers like big piles.\n\nHow to bridge more safely:\n1️⃣ Use the project's official link, from its official channels. Bookmark it.\n2️⃣ Check which chain and which token you'll receive. A matching token isn't always the same as the original.\n3️⃣ Send a small test first, then the rest.\n4️⃣ Keep a little of the new chain's fee token, so you can pay for gas on the other side.\n5️⃣ Don't leave big amounts parked in a bridged token longer than you need to.",
+   "quiz": [
+    {
+     "q": "What does a crypto bridge do?",
+     "options": [
+      "Speeds up your wallet",
+      "Moves value from one blockchain to another",
+      "Stores your seed phrase",
+      "Lowers fees"
+     ],
+     "answer": 1,
+     "explain": "Bridges move value between blockchains, often by locking coins on one chain and issuing a matching token on another."
+    },
+    {
+     "q": "Before bridging a larger amount, a smart first step is…",
+     "options": [
+      "Send it all at once",
+      "Use the project's official link and send a small test first",
+      "Click a link from a stranger's DM",
+      "Skip checking which chain you are on"
+     ],
+     "answer": 1,
+     "explain": "Use the official link, check the destination chain, and send a small test first."
+    },
+    {
+     "q": "Why do attackers target bridges?",
+     "options": [
+      "Bridges are slow",
+      "Bridges hold big piles of locked coins",
+      "Bridges are free",
+      "Bridges have no fees"
+     ],
+     "answer": 1,
+     "explain": "The locked coins a bridge holds make it an attractive target."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bridge",
+      "bridges",
+      "bridging"
+     ],
+     "a": "Use the official link, check which chain and token you'll receive, send a small test first, and keep some of the new chain's fee token for gas."
+    },
+    {
+     "keys": [
+      "bridged token",
+      "wrapped"
+     ],
+     "a": "A bridged token is a matching token on another chain. Check which chain it's on and who issued it."
+    },
+    {
+     "keys": [
+      "bridge stuck",
+      "bridge failed"
+     ],
+     "a": "Check the transaction on both chains' explorers, and contact the bridge only through its official support page, never through a DM."
+    }
+   ],
+   "try": "Find the official website of a bridge you've heard of, starting from the project's own official channels, and bookmark it.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 36,
+   "title": "📞 A friend sends a new call link",
+   "keywords": [
+    "call link",
+    "meeting link",
+    "zoom",
+    "teams",
+    "account takeover",
+    "hijacked"
+   ],
+   "body": "Here's a pattern security researchers tracked this year: a friend's Telegram account is taken over. Then it messages you, \"Let's hop on a call,\" with a link. The link goes to a fake Zoom or Teams page.\n\nWhat to do:\n1️⃣ If a friend suddenly changes the link, or moves the call to a new app, treat it as a stranger until you check.\n2️⃣ Check with them on a different channel. Call them, or text a number you already have.\n3️⃣ Don't install anything to join a call. A real meeting opens in your browser or your normal app.\n4️⃣ Keep your wallet and seed phrase away from the computer you use for calls. Nobody needs your seed phrase to join a meeting.",
+   "quiz": [
+    {
+     "q": "A friend messages a new link to join a call. What's the safest step?",
+     "options": [
+      "Click it right away",
+      "Check with them on a different channel first",
+      "Install the app the page offers",
+      "Send your wallet address"
+     ],
+     "answer": 1,
+     "explain": "Accounts get hijacked. Confirm on a different channel before clicking."
+    },
+    {
+     "q": "A meeting page asks you to install a new app to join. What should you think?",
+     "options": [
+      "Normal",
+      "Warning sign: real meetings open in your browser or normal app",
+      "Required for security",
+      "It's an update"
+     ],
+     "answer": 1,
+     "explain": "Fake meeting pages push downloads that can install malware."
+    },
+    {
+     "q": "Why check on a different channel?",
+     "options": [
+      "It's faster",
+      "The account messaging you may be taken over",
+      "It saves data",
+      "It's required by Telegram"
+     ],
+     "answer": 1,
+     "explain": "If the account is hijacked, a different channel reaches the real person."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "call link",
+      "meeting link",
+      "zoom link"
+     ],
+     "a": "If a friend sends a new or unusual call link, check with them on a different channel before clicking, and don't install anything to join."
+    },
+    {
+     "keys": [
+      "friend hacked",
+      "account takeover",
+      "friend's account"
+     ],
+     "a": "If a friend's account sends odd links or requests, assume it may be hijacked and confirm with them another way."
+    },
+    {
+     "keys": [
+      "installed meeting app"
+     ],
+     "a": "Disconnect the device from the internet, remove the app, run a security scan, and if your wallet was on that device, move funds to a new wallet from a clean device."
+    }
+   ],
+   "try": "Think of one friend you call often. Agree that if either of you sends an unusual link, the other will check by phone first.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 37,
+   "title": "💻 Never run code a stranger sends you",
+   "keywords": [
+    "code",
+    "run code",
+    "github",
+    "repository",
+    "proof of concept",
+    "paste command",
+    "terminal"
+   ],
+   "body": "Security researchers warned about fake \"white-hat researchers\" who message a crypto project and say, \"I found a way to exploit you. Here's proof.\" The proof is a code folder. It looks real. But hidden inside is a line that fetches a web address and runs whatever comes back. Running the code was the attack.\n\nThe rule:\n1️⃣ Treat code from someone you don't know as hostile. That includes recruiters, \"researchers\" and \"tests\".\n2️⃣ If you must look at it, read it, don't run it. Use a separate, throwaway computer or a virtual machine.\n3️⃣ Never run it on the machine that holds your wallet or your keys.\n4️⃣ A website that tells you to paste a command is the same trick. Close the page.",
+   "quiz": [
+    {
+     "q": "A stranger sends you a code folder as \"proof\" of a bug. What should you do?",
+     "options": [
+      "Run it to check",
+      "Don't run it; treat it as hostile",
+      "Run it on your wallet computer",
+      "Forward it to friends"
+     ],
+     "answer": 1,
+     "explain": "Running unknown code can be the attack itself."
+    },
+    {
+     "q": "A website tells you to paste a command into your terminal to fix an error. You…",
+     "options": [
+      "Paste it",
+      "Close the page",
+      "Paste half",
+      "Ask the site for help"
+     ],
+     "answer": 1,
+     "explain": "\"Paste this command\" tricks run attacker code on your machine."
+    },
+    {
+     "q": "Where should you keep your wallet away from?",
+     "options": [
+      "Your phone case",
+      "Any machine where unknown code might run",
+      "Your bookmarks",
+      "Your email"
+     ],
+     "answer": 1,
+     "explain": "Keep wallets and keys off machines used to open unknown code or files."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "run code",
+      "sent code",
+      "github code",
+      "repository"
+     ],
+     "a": "Don't run code a stranger sends. If you must inspect it, read it on a separate throwaway device, never on the machine with your wallet."
+    },
+    {
+     "keys": [
+      "paste command",
+      "terminal command"
+     ],
+     "a": "Don't paste commands a website or stranger gives you. Close the page."
+    },
+    {
+     "keys": [
+      "ran code",
+      "executed code"
+     ],
+     "a": "Disconnect from the internet, and if your wallet or keys were on that device, move funds to a brand-new wallet from a clean device."
+    }
+   ],
+   "try": "Remember: if a stranger sends you code or a command to run, don't run it. Read it only on a separate device, if at all.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 38,
+   "title": "🔖 The bookmark someone tells you to save",
+   "keywords": [
+    "bookmark",
+    "bookmarks",
+    "bookmarklet",
+    "activate bookmark",
+    "sniper tool"
+   ],
+   "body": "Security researchers reported a fake \"sniper tool\" that told users to save an \"Activate\" bookmark. That bookmark isn't a link. It's a script. Clicked while you're on a trading site, it reads the wallet keys stored in your browser and uploads them.\n\nWhat to do:\n1️⃣ Only save bookmarks you made yourself, from a site you typed or found on an official channel.\n2️⃣ If a website, a pop-up or a stranger tells you to drag something to your bookmarks bar, don't.\n3️⃣ Keep the browser you use with your wallet separate from the one you use for random tools and downloads.\n4️⃣ If you already saved a strange bookmark, delete it, and move your funds to a new wallet from a clean device.\n\nA bookmark can be a program. Treat it like one.",
+   "quiz": [
+    {
+     "q": "A site tells you to drag an \"Activate\" button to your bookmarks bar. What should you do?",
+     "options": [
+      "Save it",
+      "Don't: it can be a script that steals wallet keys",
+      "Save it and click later",
+      "Share it"
+     ],
+     "answer": 1,
+     "explain": "Malicious bookmarks can run scripts that read wallet keys from the browser."
+    },
+    {
+     "q": "Which bookmarks are safest to use?",
+     "options": [
+      "Ones a pop-up suggested",
+      "Ones you made yourself from official sites",
+      "Ones from a DM",
+      "Ones from an ad"
+     ],
+     "answer": 1,
+     "explain": "Bookmarks you made yourself from official sources avoid hidden scripts."
+    },
+    {
+     "q": "You already saved a strange bookmark and clicked it on a trading site. Next step?",
+     "options": [
+      "Ignore it",
+      "Delete it, and move funds to a new wallet from a clean device",
+      "Click it again",
+      "Change your browser theme"
+     ],
+     "answer": 1,
+     "explain": "Treat the keys stored in that browser as exposed."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bookmark",
+      "bookmarks",
+      "bookmarklet"
+     ],
+     "a": "Only save bookmarks you made yourself. If a site or stranger tells you to save one, don't."
+    },
+    {
+     "keys": [
+      "clicked bookmark",
+      "saved strange bookmark"
+     ],
+     "a": "Delete the bookmark, and move your funds to a new wallet from a clean device."
+    },
+    {
+     "keys": [
+      "browser wallet keys"
+     ],
+     "a": "Browser wallet extensions store keys in the browser, which malicious scripts can target. Keep a separate browser for random tools."
+    }
+   ],
+   "try": "Look through your browser bookmarks and delete any you didn't create yourself.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 39,
+   "title": "🎙️ The podcast that wants to interview you",
+   "keywords": [
+    "podcast",
+    "interview",
+    "invite",
+    "remote control",
+    "screen control",
+    "scheduling"
+   ],
+   "body": "Security researchers reported a fake copy of a real crypto podcast's social account. It invited someone to an interview and booked it through a scheduling service. During the call, the host said a pop-up would ask for permission to record. It was a remote-control request. Malware was installed, and accounts were drained afterwards.\n\nWhat to do:\n1️⃣ If a show or account invites you out of the blue, check the invite on the show's own official account.\n2️⃣ Read every pop-up on a call. A recording never needs control of your screen.\n3️⃣ Stay at your desk during a call, and lock your computer if you step away.\n4️⃣ Keep wallets off the computer you use for calls with people you don't know well.",
+   "quiz": [
+    {
+     "q": "A pop-up on a call asks for permission to control your screen for \"recording\". You…",
+     "options": [
+      "Allow it",
+      "Reject it: recording never needs control of your screen",
+      "Allow it if the host is friendly",
+      "Restart and allow"
+     ],
+     "answer": 1,
+     "explain": "Remote-control requests can let someone install malware."
+    },
+    {
+     "q": "A podcast invites you out of the blue. How do you check it's real?",
+     "options": [
+      "Trust the profile photo",
+      "Check on the show's own official account",
+      "Ask the person who invited you",
+      "Check the follower count"
+     ],
+     "answer": 1,
+     "explain": "Impostor accounts copy real shows. Verify through the official account."
+    },
+    {
+     "q": "Why lock your computer if you step away during a call?",
+     "options": [
+      "To save battery",
+      "So nobody with remote access can use it while you're away",
+      "To end the call",
+      "To update apps"
+     ],
+     "answer": 1,
+     "explain": "Stepping away gives an attacker time to act on a remote-controlled computer."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "podcast",
+      "interview invite",
+      "interview"
+     ],
+     "a": "Check unexpected interview invites on the show's official account, and never grant screen-control permissions on a call."
+    },
+    {
+     "keys": [
+      "screen control",
+      "remote control pop-up"
+     ],
+     "a": "Reject requests to control your screen. Recording doesn't need it."
+    },
+    {
+     "keys": [
+      "collab",
+      "partnership invite"
+     ],
+     "a": "Unexpected collab or partnership invites can be lures. Verify through official channels before clicking or downloading anything."
+    }
+   ],
+   "try": "Next time a call app shows a permission pop-up, read exactly what it asks for before you click.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 40,
+   "title": "📲 Update the phone your wallet lives on",
+   "keywords": [
+    "update",
+    "updates",
+    "phone",
+    "outdated",
+    "software",
+    "exploit kit"
+   ],
+   "body": "Security researchers have logged reports of suspected phone exploit-kit drains. In some cases, one victim lost wallets in several different apps on one phone, and the phones involved ran outdated software.\n\nWhat to do:\n1️⃣ Turn on automatic updates for your phone's system, and install updates when they arrive.\n2️⃣ Keep your wallet apps updated too, and install them only from the official app store.\n3️⃣ If a seed phrase lived on a phone that was behind on updates, consider making a new wallet with a new seed on a different device and moving your funds there.\n4️⃣ Don't keep your only copy of a seed phrase on one phone.",
+   "quiz": [
+    {
+     "q": "Why do phone updates matter for crypto?",
+     "options": [
+      "They change the wallpaper",
+      "They fix security holes that attackers can use",
+      "They lower fees",
+      "They increase storage"
+     ],
+     "answer": 1,
+     "explain": "Outdated software can have known security holes."
+    },
+    {
+     "q": "Where should wallet apps be installed from?",
+     "options": [
+      "Any download link",
+      "The official app store, via the maker's official site",
+      "A DM",
+      "An ad"
+     ],
+     "answer": 1,
+     "explain": "Official sources reduce the risk of fake or tampered apps."
+    },
+    {
+     "q": "Where should your seed phrase backup be?",
+     "options": [
+      "Only on your phone",
+      "Written offline and kept safe, not only on one device",
+      "In a screenshot",
+      "In your email"
+     ],
+     "answer": 1,
+     "explain": "An offline backup protects you if one device is lost or compromised."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "update phone",
+      "phone update",
+      "outdated"
+     ],
+     "a": "Turn on automatic updates for your phone and wallet apps, and install updates when they arrive."
+    },
+    {
+     "keys": [
+      "phone hacked",
+      "phone drained"
+     ],
+     "a": "Move funds to a brand-new wallet with a new seed phrase from a clean, updated device."
+    },
+    {
+     "keys": [
+      "automatic updates"
+     ],
+     "a": "Automatic updates keep security fixes installed promptly."
+    }
+   ],
+   "try": "Check your phone's settings today: are automatic system updates turned on?",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 41,
+   "title": "🎭 Seeing a face on a video call isn't proof",
+   "keywords": [
+    "deepfake",
+    "video call",
+    "voice clone",
+    "impersonation",
+    "code word"
+   ],
+   "body": "Security researchers reported a case where an executive's chat account was hijacked. Then the attacker messaged and called the executive's real contacts, using deepfake video, asking for transfers and sending links. A face that looks right, and a voice that sounds right, can be made.\n\nWhat to do:\n1️⃣ If someone you know asks for money, a transfer or a new link on a call, pause.\n2️⃣ Hang up, and check with them on a different channel, using a number you already have.\n3️⃣ Agree on a simple code word with the people you move money with.\n4️⃣ Never send funds, or share keys, just because a call felt real.",
+   "quiz": [
+    {
+     "q": "Someone who looks and sounds like your boss asks for a crypto transfer on a video call. What should you do?",
+     "options": [
+      "Send it, it's clearly them",
+      "Pause, hang up, and check on a different channel",
+      "Ask them to smile",
+      "Send half"
+     ],
+     "answer": 1,
+     "explain": "Deepfakes can copy faces and voices. Verify another way."
+    },
+    {
+     "q": "What is a code word used for?",
+     "options": [
+      "Wallet login",
+      "Confirming the person is really who they appear to be",
+      "Getting discounts",
+      "Encrypting files"
+     ],
+     "answer": 1,
+     "explain": "A code word agreed in advance helps spot impostors."
+    },
+    {
+     "q": "What's the best number to call back on?",
+     "options": [
+      "The number that called you",
+      "A number you already have for that person",
+      "A number they text you",
+      "Any number in the chat"
+     ],
+     "answer": 1,
+     "explain": "Use a known number, not one the caller provides."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "deepfake",
+      "fake video",
+      "voice clone"
+     ],
+     "a": "Faces and voices on calls can be faked. Hang up and verify on a different channel using a known number, or use a code word."
+    },
+    {
+     "keys": [
+      "boss asked transfer",
+      "ceo asked"
+     ],
+     "a": "Pause and verify through a different channel before sending any transfer."
+    },
+    {
+     "keys": [
+      "code word"
+     ],
+     "a": "Agree on a simple code word in person or on a trusted call, and use it to confirm unusual requests."
+    }
+   ],
+   "try": "Agree on a simple code word with the people you move money with.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 42,
+   "title": "🧲 Wallet drainers: how they work and how to stop them",
+   "keywords": [
+    "drainer",
+    "drainers",
+    "wallet drainer",
+    "approval",
+    "approvals",
+    "revoke",
+    "permission",
+    "sign"
+   ],
+   "body": "Most people think a thief has to steal your seed phrase. Often, you sign the permission yourself.\n\nHow it works:\n• You click a link: a free mint, an \"airdrop claim\", a \"migration\".\n• The site asks you to connect your wallet, then sign something.\n• That signature can be an approval: a permission that lets a contract move your tokens. Sometimes it's unlimited, and it stays active after you close the tab.\n• On Solana, a drainer often uses one transaction that sends everything out in one shot.\n\nHow to protect yourself:\n1️⃣ Read every pop-up before you sign. If your wallet warns you, or the preview shows tokens leaving, reject.\n2️⃣ Use a burner wallet for mints and new sites. Keep your main holdings in a wallet that never connects to new sites.\n3️⃣ Review old approvals and revoke the ones you don't use.\n4️⃣ Disconnecting a site does not remove an approval.\n\nIf your seed phrase was exposed, revoking won't save you. Move everything to a brand-new wallet right away.",
+   "quiz": [
+    {
+     "q": "How does a wallet drainer usually empty a wallet?",
+     "options": [
+      "By guessing your password",
+      "By getting you to sign a transaction or approval",
+      "By calling your bank",
+      "By changing your PIN"
+     ],
+     "answer": 1,
+     "explain": "Drainers trick people into signing transactions or approvals that let them move tokens."
+    },
+    {
+     "q": "Does disconnecting a site remove an approval you gave it?",
+     "options": [
+      "Yes, always",
+      "No, approvals can stay active until revoked",
+      "Only on mobile",
+      "Only for NFTs"
+     ],
+     "answer": 1,
+     "explain": "Approvals can remain after disconnecting. Revoke the ones you don't use."
+    },
+    {
+     "q": "Your wallet preview shows tokens leaving that you didn't expect. You…",
+     "options": [
+      "Approve quickly",
+      "Reject",
+      "Approve and check later",
+      "Refresh and approve"
+     ],
+     "answer": 1,
+     "explain": "Reject unexpected transactions. Confirmed transactions can't be undone."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "drainer",
+      "drainers",
+      "wallet drainer"
+     ],
+     "a": "A drainer tricks you into signing a transaction or approval that moves your tokens. Read every pop-up, use a burner wallet for new sites, and revoke old approvals."
+    },
+    {
+     "keys": [
+      "approval",
+      "approvals",
+      "revoke"
+     ],
+     "a": "An approval lets a contract move your tokens. Review and revoke approvals you don't use, with a tool reached from an official source."
+    },
+    {
+     "keys": [
+      "drained",
+      "signed bad",
+      "approved bad"
+     ],
+     "a": "If you signed something bad, move what's left to a brand-new wallet now. If your seed phrase was exposed, revoking won't help: move to a new wallet with a new seed."
+    }
+   ],
+   "try": "Review the approvals and connected sites on your wallet, and revoke any you no longer use, using a revoke tool reached from an official source.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 43,
+   "title": "🪂 Fake airdrops: what to never click",
+   "keywords": [
+    "airdrop",
+    "airdrops",
+    "fake airdrop",
+    "claim",
+    "dusting",
+    "dust",
+    "spam token",
+    "unknown token"
+   ],
+   "body": "Random tokens showed up in your wallet? Don't touch them.\n\nThree tricks scammers use:\n1️⃣ Fake airdrops. A token lands in your wallet with a website in its name, saying \"claim your reward\". That site can be a drainer. The moment you connect and sign, your wallet can be emptied. Don't try to sell or swap it either: some are built to trap you when you interact.\n2️⃣ Address poisoning. Tiny or zero transfers from an address that starts and ends like one you use, so you copy the wrong one from your history later.\n3️⃣ Dusting. Tiny amounts sent to many wallets to track activity or bait you into clicking. Just ignore them.\n\nReal airdrops are announced on the project's official site and accounts. Not in a token name. Not in a DM.\n\nHide the junk tokens and move on.",
+   "quiz": [
+    {
+     "q": "A token you never bought appears in your wallet, with a website in its name offering a reward. You…",
+     "options": [
+      "Visit the site and claim",
+      "Leave it alone: it can be bait for a drainer",
+      "Sell it quickly",
+      "Send it to a friend"
+     ],
+     "answer": 1,
+     "explain": "Fake airdrop tokens point to drainer sites. Don't interact with them."
+    },
+    {
+     "q": "Where are real airdrops announced?",
+     "options": [
+      "In a token name",
+      "In a stranger's DM",
+      "On the project's official site and accounts",
+      "In random replies"
+     ],
+     "answer": 2,
+     "explain": "Trust only official announcements, and still be careful before connecting."
+    },
+    {
+     "q": "What is dusting?",
+     "options": [
+      "A wallet backup",
+      "Tiny amounts sent to many wallets to track or bait people",
+      "A type of staking",
+      "A fee discount"
+     ],
+     "answer": 1,
+     "explain": "Dusting sends tiny amounts to wallets to track activity or lure clicks. Ignore it."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fake airdrop",
+      "airdrop scam",
+      "claim airdrop"
+     ],
+     "a": "Don't visit sites named in unexpected tokens, and don't connect or sign to claim. Real airdrops are announced on official channels."
+    },
+    {
+     "keys": [
+      "unknown token",
+      "random token",
+      "spam token"
+     ],
+     "a": "Leave unexpected tokens alone. Don't sell, swap or click them. Hide them if your wallet allows."
+    },
+    {
+     "keys": [
+      "dusting",
+      "dust"
+     ],
+     "a": "Dusting sends tiny amounts to many wallets. Ignore it and don't interact with it."
+    }
+   ],
+   "try": "Check your wallet for tokens you didn't ask for. Don't click, sell or visit anything they point to. Hide them if your wallet allows it.",
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); adapted from existing lesson scripts"
+  },
+  {
+   "n": 44,
+   "title": "🎁 Gift card payment scams",
+   "keywords": [
+    "gift card",
+    "gift cards",
+    "pay with gift card",
+    "codes",
+    "fine",
+    "fee",
+    "prize"
+   ],
+   "body": "Someone asks you to pay with gift cards? Stop. Real companies, banks and government offices don't ask for gift card codes.\n\nHoliday shopping means more gift cards around, and scammers know it.\n\nCommon scripts:\n• \"Pay the fee (or fine, or tax) with gift cards.\"\n• \"You won a prize. Buy a gift card to cover the shipping.\"\n• \"Swap your gift card for crypto,\" from a stranger online.\n• \"Read me the numbers on the back,\" or \"send a photo of the card.\"\n\nWhy they like gift cards: once the codes are shared, the money can be spent or resold quickly, and it's hard to get back.\n\nRules:\n• Never share gift card codes or photos with anyone who asks for them.\n• Urgency, threats and \"keep this secret\" are warning signs.\n• If you already shared codes, contact the card issuer right away and keep the card and receipt.\n\nThe same rule applies to crypto: anyone who pressures you to send it fast, to fix a problem, is not who they claim to be.",
+   "try": "Ask one family member today: \"If someone ever asks you to pay with gift cards, what will you do?\" Agree on the answer: stop and call someone you trust first.",
+   "quiz": [
+    {
+     "q": "A caller says you owe a fine and must pay with gift cards. What is it?",
+     "options": [
+      "A normal payment option",
+      "A scam",
+      "A bank error",
+      "A holiday promotion"
+     ],
+     "answer": 1,
+     "explain": "Real offices and companies don't ask for payment in gift cards."
+    },
+    {
+     "q": "Why do scammers like gift card codes?",
+     "options": [
+      "Codes are easy to reverse",
+      "Codes can be spent or resold quickly and are hard to trace back",
+      "Gift cards earn interest",
+      "Codes expire in a year"
+     ],
+     "answer": 1,
+     "explain": "Once codes are shared, the value can be gone fast, with little way to get it back."
+    },
+    {
+     "q": "\"You won a prize, buy a gift card to pay shipping.\" You…",
+     "options": [
+      "Buy the card",
+      "Send half",
+      "Stop: real prizes don't ask you to pay to receive them",
+      "Ask them for a discount"
+     ],
+     "answer": 2,
+     "explain": "Paying to receive a prize is a classic scam pattern."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "gift card",
+      "pay with gift card",
+      "gift cards"
+     ],
+     "a": "If anyone asks you to pay with gift cards or to share the codes, stop. It's a scam pattern. Don't send anything, and check with someone you trust."
+    },
+    {
+     "keys": [
+      "sent gift card",
+      "gave codes",
+      "already sent codes"
+     ],
+     "a": "Contact the gift card issuer as soon as possible, keep the card and the receipt, and report it to your local fraud reporting service. Then warn family members."
+    },
+    {
+     "keys": [
+      "gift card for crypto",
+      "swap gift card"
+     ],
+     "a": "Offers from strangers to trade gift cards for crypto are risky: the crypto may never arrive, or the card may be stolen. Use established services and never a stranger in a DM."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 45,
+   "title": "📱 Fake wallet apps: check before you install",
+   "keywords": [
+    "fake app",
+    "app store",
+    "download wallet",
+    "new phone",
+    "install",
+    "play store",
+    "wallet app"
+   ],
+   "body": "New phones and new gadgets show up under a lot of trees. Setting up a wallet on a new device is exactly when a fake app can slip in.\n\nHow fakes get you:\n• Copycat apps in app stores that use a real wallet's name and icon.\n• Look-alike download pages from ads or search results.\n• A \"wallet\" link sent by a stranger or in a comment.\n\nThe big warning sign: an app asks you to TYPE IN your seed phrase when you're setting up a brand-new wallet. A new wallet creates its own seed phrase. It doesn't need an old one.\n\nHow to stay safe:\n• Start from the wallet maker's official website, and follow its link to the app store.\n• Check the developer name on the store listing, not just the icon.\n• Never install a wallet from a DM, an ad or a random search result.\n• If an app asks for your seed phrase for no clear reason, delete it.\n\nIf you typed your seed phrase into a fake app, treat it as stolen: make a new wallet on a clean device and move your funds there.",
+   "try": "Find the official website of the wallet you use, and follow its own link to the app store. Check the developer name on the listing.",
+   "quiz": [
+    {
+     "q": "A new wallet app asks you to type in a seed phrase while creating a brand-new wallet. What should you think?",
+     "options": [
+      "Normal setup",
+      "Warning sign: a new wallet creates its own seed phrase",
+      "It means the app is secure",
+      "It speeds up setup"
+     ],
+     "answer": 1,
+     "explain": "Creating a new wallet generates a new seed phrase. Being asked to enter one is a red flag."
+    },
+    {
+     "q": "Safest way to find a real wallet app?",
+     "options": [
+      "The first search result",
+      "A link in a DM",
+      "The maker's official website, then its app store link",
+      "An ad"
+     ],
+     "answer": 2,
+     "explain": "Start from the official site so you don't land on a copycat listing."
+    },
+    {
+     "q": "What should you check on an app store listing?",
+     "options": [
+      "The icon only",
+      "The developer name and that it matches the official maker",
+      "The number of screenshots",
+      "The star colour"
+     ],
+     "answer": 1,
+     "explain": "Icons and names are easy to copy. The developer name helps you spot a fake."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fake wallet app",
+      "fake app",
+      "app store"
+     ],
+     "a": "Only install wallet apps from the maker's official website link. Check the developer name, and never enter your seed phrase into an app you didn't verify."
+    },
+    {
+     "keys": [
+      "new phone",
+      "new device"
+     ],
+     "a": "On a new device, install the real wallet app from the official source, then restore it with your own seed phrase only inside that verified app. Never enter it on a website."
+    },
+    {
+     "keys": [
+      "entered seed fake app",
+      "typed seed in app"
+     ],
+     "a": "Treat the seed phrase as stolen. On a clean device, create a brand-new wallet with a new seed phrase and move your funds there."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 46,
+   "title": "🎄 Gifting crypto or an NFT safely",
+   "keywords": [
+    "gift crypto",
+    "gift nft",
+    "send gift",
+    "present",
+    "hardware wallet gift",
+    "holiday gift"
+   ],
+   "body": "Giving crypto or an NFT as a gift is a nice idea. A mistake while sending it is permanent, so slow down.\n\nIf you're sending crypto or an NFT:\n• Get the receiver's public address directly from them, not from a message someone forwarded.\n• Check the whole address, start and end, not just the first and last few characters.\n• Make sure it's the right network.\n• Send a small test amount first, confirm it arrived, then send the rest.\n\nIf you're giving a hardware wallet:\n• Buy it new from the maker's official store. Used or resold devices can be tampered with.\n• Let the person set it up and create their own seed phrase. Never set it up for them and hand over a seed phrase you saw.\n• Never include a pre-written seed phrase in the box.\n\nIf you received a surprise token or NFT you didn't expect: don't visit any website it points to. Unrequested tokens are a common way to lure people to scam sites.",
+   "try": "Before any gift transfer, save the receiver's address from a direct message with them, and compare every character before you send a small test.",
+   "quiz": [
+    {
+     "q": "Before sending crypto as a gift, the safest first step is…",
+     "options": [
+      "Send it all at once",
+      "Send a small test amount and confirm it arrived",
+      "Paste the address from a forwarded message",
+      "Ask a stranger to check it"
+     ],
+     "answer": 1,
+     "explain": "A small test confirms the address and network before the full amount goes out."
+    },
+    {
+     "q": "You give someone a hardware wallet. Who should create its seed phrase?",
+     "options": [
+      "You",
+      "The store",
+      "The person receiving it, during their own setup",
+      "A support agent"
+     ],
+     "answer": 2,
+     "explain": "The owner should be the only one who ever sees their seed phrase."
+    },
+    {
+     "q": "A surprise NFT in your wallet points to a website. You…",
+     "options": [
+      "Visit it to see what it is",
+      "Connect your wallet there",
+      "Don't visit it; it may be bait for a scam site",
+      "Sign to claim it"
+     ],
+     "answer": 2,
+     "explain": "Unrequested tokens and NFTs often point to scam sites. Leave them alone."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "gift crypto",
+      "send crypto gift",
+      "gift nft"
+     ],
+     "a": "Get the address directly from the person, check every character and the network, send a small test first, then send the rest."
+    },
+    {
+     "keys": [
+      "hardware wallet gift",
+      "gift hardware"
+     ],
+     "a": "Buy new from the maker's official store, and let the receiver set it up and create their own seed phrase. Never pass along a seed phrase you or anyone else has seen."
+    },
+    {
+     "keys": [
+      "wrong address",
+      "sent to wrong address"
+     ],
+     "a": "Blockchain transfers can't be reversed. If it went to a wrong address you don't control, it usually can't be recovered. That's why the test send matters."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 47,
+   "title": "🧬 Address poisoning: the look-alike address in your history",
+   "keywords": [
+    "address poisoning",
+    "poisoning",
+    "look alike",
+    "lookalike address",
+    "history",
+    "copy address",
+    "transaction history"
+   ],
+   "body": "Address poisoning is when a scammer sends tiny or zero-value transfers so a look-alike address shows up in your transaction history.\n\nThe look-alike is made to match the start and end of an address you really use. Later, when you copy an address from your history, you might copy the fake one by mistake.\n\nWhy it works: most people only check the first and last few characters.\n\nHow to protect yourself:\n• Don't copy addresses from your transaction history.\n• Keep trusted addresses in your wallet's address book, or copy them from the person or official source directly.\n• Check the whole address before you send, every time.\n• Send a small test amount first when sending to an address.\n• Ignore tiny or zero-value transfers you didn't expect, and don't reply to them.\n\nHoliday tip: if you're sending gifts to several people, save each person's address once, from them directly, and reuse the saved one.",
+   "try": "Open your wallet's transaction history and look for tiny or zero-value transfers from addresses you don't recognise. Don't copy any address from there.",
+   "quiz": [
+    {
+     "q": "What is address poisoning?",
+     "options": [
+      "A virus in your phone",
+      "Look-alike addresses planted in your history so you copy the wrong one",
+      "A fee on transfers",
+      "A type of staking"
+     ],
+     "answer": 1,
+     "explain": "Scammers plant look-alike addresses in your history, hoping you copy one later."
+    },
+    {
+     "q": "Why is checking only the first and last characters risky?",
+     "options": [
+      "It isn't",
+      "Look-alike addresses are made to match the start and end",
+      "The middle never changes",
+      "Wallets hide the ends"
+     ],
+     "answer": 1,
+     "explain": "Poisoned addresses copy the start and end, so a quick glance can miss the difference."
+    },
+    {
+     "q": "Safest place to copy a trusted address from?",
+     "options": [
+      "Your transaction history",
+      "A saved address book entry you added yourself, or straight from the person",
+      "A random reply",
+      "A screenshot from a stranger"
+     ],
+     "answer": 1,
+     "explain": "Saved or directly shared addresses avoid look-alikes planted in history."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "address poisoning",
+      "poisoning",
+      "look alike address"
+     ],
+     "a": "Don't copy addresses from your history. Save trusted addresses in your address book, check the whole address, and send a small test first."
+    },
+    {
+     "keys": [
+      "tiny transfer",
+      "zero transfer",
+      "small transfer unknown"
+     ],
+     "a": "An unexpected tiny or zero-value transfer can be address poisoning or spam. Ignore it, and never copy the sender's address."
+    },
+    {
+     "keys": [
+      "sent to poisoned address",
+      "sent wrong lookalike"
+     ],
+     "a": "Confirmed blockchain transfers can't be reversed. Stop sending, check your saved addresses, and report it in the group so others are warned."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 48,
+   "title": "📋 Clipboard hijackers: when a copied address changes",
+   "keywords": [
+    "clipboard",
+    "paste",
+    "copied address",
+    "malware",
+    "hijack",
+    "copy paste"
+   ],
+   "body": "You copy an address, paste it, and it's a different address. That's the clipboard hijack trick: malicious software watches what you copy and swaps a crypto address for the scammer's.\n\nIt can come from infected apps, downloads or browser extensions.\n\nHow to protect yourself:\n• After pasting an address, check the whole thing against the original, character by character.\n• Send a small test amount first.\n• Download apps and extensions only from official sources, and remove ones you don't use.\n• Keep your phone and computer updated. (That's Lesson 40.)\n• Use your wallet's address book for addresses you send to often.\n\nHoliday angle: lots of new apps and \"free\" tools get downloaded around the holidays. Every extra download is one more chance for something unwanted to get in.",
+   "try": "Next time you paste an address, pause and compare the pasted address with the original, start to finish, before you press send.",
+   "quiz": [
+    {
+     "q": "What can clipboard-hijacking malware do?",
+     "options": [
+      "Speed up your wallet",
+      "Swap a copied crypto address for the scammer's",
+      "Lower fees",
+      "Back up your seed"
+     ],
+     "answer": 1,
+     "explain": "It watches the clipboard and replaces a copied address with one the scammer controls."
+    },
+    {
+     "q": "After pasting an address, you should…",
+     "options": [
+      "Send right away",
+      "Check the whole pasted address against the original",
+      "Check only the last 2 characters",
+      "Trust the paste"
+     ],
+     "answer": 1,
+     "explain": "If malware swapped it, only a full comparison will catch it."
+    },
+    {
+     "q": "Which habit lowers the risk of clipboard malware?",
+     "options": [
+      "Installing lots of free tools",
+      "Downloading apps and extensions only from official sources",
+      "Turning off updates",
+      "Copying from DMs"
+     ],
+     "answer": 1,
+     "explain": "Untrusted downloads and extensions are a common way for malware to get in."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "clipboard",
+      "pasted address different",
+      "address changed"
+     ],
+     "a": "If a pasted address doesn't match what you copied, don't send. Check your device for unwanted apps or extensions, and compare the full address before every send."
+    },
+    {
+     "keys": [
+      "clipboard malware",
+      "clipboard hijack"
+     ],
+     "a": "Clipboard hijackers swap copied crypto addresses. Paste, compare the whole address, send a small test first, and keep your device and apps clean and updated."
+    },
+    {
+     "keys": [
+      "sent to swapped address"
+     ],
+     "a": "Confirmed transfers can't be reversed. Stop, check your device for malware, and warn others in the group."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 49,
+   "title": "👨‍👩‍👧 Holiday family safety chat: helping relatives spot scams",
+   "keywords": [
+    "family",
+    "relatives",
+    "grandma",
+    "parents",
+    "holiday dinner",
+    "help family",
+    "seniors"
+   ],
+   "body": "The holidays put families in the same room. It's a good moment for a short, friendly safety chat, especially with relatives who are newer to crypto or who get lots of calls and texts.\n\nFour things worth sharing:\n• No real company, bank, police officer or support team asks for gift cards, crypto, or your seed phrase.\n• Urgency is the trick. \"Do it now\" and \"don't tell anyone\" are warning signs.\n• A familiar voice isn't proof. Voices can be cloned, so hang up and call the person back on the number you already have.\n• If something feels off, pause and ask a family member first.\n\nAgree on a family code word. If a \"relative\" calls or messages asking for money, ask for the code word.\n\nKeep it kind. Nobody should feel embarrassed for asking. Scammers count on people feeling too shy to check.",
+   "try": "Pick a family code word today, and share it only in person or on a call you started.",
+   "quiz": [
+    {
+     "q": "A relative gets a call: \"Your grandson is in trouble, send crypto now and don't tell anyone.\" Best first step?",
+     "options": [
+      "Send it quickly",
+      "Hang up and call the grandson on his usual number",
+      "Ask the caller for details",
+      "Buy gift cards"
+     ],
+     "answer": 1,
+     "explain": "Calling back on a known number, or using a family code word, checks whether it's real."
+    },
+    {
+     "q": "Which phrase is a classic warning sign?",
+     "options": [
+      "Take your time",
+      "Do it now and don't tell anyone",
+      "Check with your family first",
+      "Read the official website"
+     ],
+     "answer": 1,
+     "explain": "Urgency and secrecy stop people from checking with someone they trust."
+    },
+    {
+     "q": "What's a family code word for?",
+     "options": [
+      "Logging into a wallet",
+      "Confirming a relative is really the one asking for money",
+      "Getting discounts",
+      "Storing a seed phrase"
+     ],
+     "answer": 1,
+     "explain": "A code word agreed in advance helps spot an impostor asking for money."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "family",
+      "relative scammed",
+      "grandma",
+      "parents"
+     ],
+     "a": "Share the basics kindly: no one legit asks for gift cards, crypto or seed phrases, urgency is a warning sign, and always check with family first. A family code word helps."
+    },
+    {
+     "keys": [
+      "voice clone",
+      "sounds like family"
+     ],
+     "a": "Voices can be cloned. Hang up and call the person back on the number you already have, or ask for your family code word."
+    },
+    {
+     "keys": [
+      "family member sent money"
+     ],
+     "a": "Contact the payment provider or gift card issuer right away, report it to local fraud authorities, and help them secure any accounts or wallets involved."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 50,
+   "title": "↩️ Recovery scams: help after a loss that isn't help",
+   "keywords": [
+    "recovery",
+    "recover funds",
+    "recovery service",
+    "hacked",
+    "lost crypto",
+    "get money back",
+    "fund recovery"
+   ],
+   "body": "After someone loses crypto to a scam, a second scam often shows up: someone offering to \"recover\" the lost funds.\n\nHow it works:\n• The person finds you in replies, DMs or comments, sometimes after you posted about the loss.\n• They claim to be a recovery expert, a hacker, or a lawyer.\n• They ask for an upfront fee, your seed phrase, or access to your wallet or device.\n• Then they disappear, or drain what's left.\n\nWarning signs:\n• They contact you first.\n• They promise they can get the funds back.\n• They want payment before doing anything.\n• They ask for your seed phrase or private key.\n\nWhat to do instead:\n• Report the loss to your local fraud reporting service and, if it applies, the platform where it happened.\n• Talk to people you trust in the open group, not in DMs.\n• Secure what's left: if your seed phrase or wallet was exposed, move funds to a brand-new wallet.\n\nNobody can reverse a confirmed blockchain transaction. Anyone promising to is not being honest with you.",
+   "try": "Remember one line: anyone who contacts you first offering to recover lost crypto is a warning sign. Share that line with someone who might need it.",
+   "quiz": [
+    {
+     "q": "Someone DMs you after a loss: \"I can recover your crypto, pay a small fee first.\" What is it?",
+     "options": [
+      "A helpful expert",
+      "A recovery scam",
+      "Official support",
+      "A refund"
+     ],
+     "answer": 1,
+     "explain": "Upfront fees and first contact are classic recovery scam signs."
+    },
+    {
+     "q": "Can a confirmed blockchain transaction be reversed by a recovery service?",
+     "options": [
+      "Yes, always",
+      "No, confirmed transactions can't be reversed",
+      "Only on weekends",
+      "If you share your seed"
+     ],
+     "answer": 1,
+     "explain": "Confirmed blockchain transactions are final. Nobody can simply undo them."
+    },
+    {
+     "q": "After a loss, where should you ask for help?",
+     "options": [
+      "In DMs with strangers",
+      "In the open group with people you trust, and through official reporting channels",
+      "On a link they send",
+      "From anyone offering recovery"
+     ],
+     "answer": 1,
+     "explain": "Open, trusted channels and official reporting are safer than strangers in DMs."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "recover",
+      "recovery",
+      "get funds back"
+     ],
+     "a": "Be very careful with anyone offering to recover lost crypto, especially if they contact you first or ask for a fee or your seed phrase. That's a common second scam."
+    },
+    {
+     "keys": [
+      "lost crypto",
+      "got scammed",
+      "drained"
+     ],
+     "a": "Secure what's left: if your seed phrase or wallet was exposed, move funds to a brand-new wallet. Report it to local fraud authorities, and ask in the open group rather than trusting DMs."
+    },
+    {
+     "keys": [
+      "recovery fee",
+      "pay to recover"
+     ],
+     "a": "Don't pay upfront fees to anyone promising to recover crypto. That's a common scam pattern."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 51,
+   "title": "🏧 Crypto ATM scams: the machine, the QR code and the rush",
+   "keywords": [
+    "atm",
+    "crypto atm",
+    "bitcoin atm",
+    "qr code atm",
+    "cash machine",
+    "deposit cash"
+   ],
+   "body": "A crypto ATM lets you put in cash and send crypto to a wallet address. Scammers use that to get money that can't easily be traced back or reversed.\n\nCommon scripts:\n• A caller pretends to be from a bank, the police, a tax office or tech support.\n• They say your account is at risk, or you owe money.\n• They tell you to withdraw cash and deposit it into a crypto ATM.\n• They send a QR code or address for \"their safe wallet.\"\n• They keep you on the phone the whole time so you don't stop to think.\n\nThe truth: real banks, police and government offices don't tell you to put cash into a crypto ATM to protect your money.\n\nWhat to do:\n• Hang up. Call the organisation back using a number from its official website or your card.\n• Never follow instructions from a caller to use a crypto ATM.\n• Tell family members, especially older relatives, about this script.\n• If it already happened, keep the receipt, contact the ATM operator, and report it to local authorities.",
+   "try": "Tell one relative: \"If anyone ever tells you to put cash in a crypto ATM, hang up and call me.\"",
+   "quiz": [
+    {
+     "q": "A caller says they're from your bank and tells you to deposit cash into a crypto ATM to \"protect\" it. What is it?",
+     "options": [
+      "Normal bank procedure",
+      "A scam",
+      "A security upgrade",
+      "A refund"
+     ],
+     "answer": 1,
+     "explain": "Real banks don't tell customers to move money into crypto ATMs."
+    },
+    {
+     "q": "Why do scammers keep victims on the phone?",
+     "options": [
+      "To be friendly",
+      "So the person doesn't stop to think or check with someone",
+      "To lower fees",
+      "To verify identity"
+     ],
+     "answer": 1,
+     "explain": "Keeping someone on the line stops them from pausing and checking."
+    },
+    {
+     "q": "Best response to a caller pushing a crypto ATM?",
+     "options": [
+      "Follow the steps",
+      "Stay on the line and go to the ATM",
+      "Hang up and call the organisation on its official number",
+      "Send a QR code"
+     ],
+     "answer": 2,
+     "explain": "Hanging up and calling back on an official number breaks the pressure."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto atm",
+      "bitcoin atm",
+      "atm"
+     ],
+     "a": "If anyone tells you to put cash into a crypto ATM to protect your money or pay a fine, hang up. Real banks, police and government offices don't ask for that."
+    },
+    {
+     "keys": [
+      "atm qr",
+      "qr code atm"
+     ],
+     "a": "A QR code or address sent by a caller for a crypto ATM points to a wallet they control. Don't use it."
+    },
+    {
+     "keys": [
+      "deposited atm scam"
+     ],
+     "a": "Keep the receipt, contact the ATM operator, and report it to local authorities as soon as possible."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 52,
+   "title": "📶 SIM swaps: protect the phone number behind your accounts",
+   "keywords": [
+    "sim swap",
+    "sim",
+    "phone number",
+    "sms code",
+    "2fa",
+    "two factor",
+    "verification code",
+    "port"
+   ],
+   "body": "A SIM swap is when someone gets your phone number moved to a SIM card or device they control. Then they receive your calls and text messages, including login codes.\n\nWhy it matters for crypto: if an exchange or email account uses text messages for login codes or password resets, whoever controls your number may be able to get in.\n\nWarning signs:\n• Your phone suddenly loses service for no clear reason.\n• You get messages about a SIM change or number transfer you didn't ask for.\n\nHow to protect yourself:\n• Ask your mobile carrier about a port-out or SIM-change lock, and set a carrier account PIN.\n• Where possible, use an authenticator app or a security key instead of text-message codes.\n• Protect your email account well, because password resets often go there.\n• Never share a verification code with anyone, even someone claiming to be support.\n• If your phone suddenly loses service, contact your carrier right away.",
+   "try": "Check one important account today: does it use text messages for login codes? If it offers an authenticator app or security key, consider switching.",
+   "quiz": [
+    {
+     "q": "What is a SIM swap?",
+     "options": [
+      "Changing phone cases",
+      "Moving your phone number to a SIM or device someone else controls",
+      "A wallet update",
+      "A type of token"
+     ],
+     "answer": 1,
+     "explain": "In a SIM swap, an attacker takes control of your phone number."
+    },
+    {
+     "q": "Your phone suddenly loses service for no reason. What should you do?",
+     "options": [
+      "Wait a few days",
+      "Contact your mobile carrier right away",
+      "Post about it",
+      "Ignore it"
+     ],
+     "answer": 1,
+     "explain": "A sudden loss of service can be a sign your number was moved."
+    },
+    {
+     "q": "Someone claiming to be support asks for the verification code just texted to you. You…",
+     "options": [
+      "Share it",
+      "Never share it",
+      "Share half",
+      "Post it"
+     ],
+     "answer": 1,
+     "explain": "Verification codes are for you only. Sharing one can give someone access to your account."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sim swap",
+      "lost service",
+      "no signal"
+     ],
+     "a": "If your phone suddenly loses service, contact your carrier right away. Then check your email and exchange accounts for changes you didn't make."
+    },
+    {
+     "keys": [
+      "verification code",
+      "sms code",
+      "2fa code"
+     ],
+     "a": "Never share a verification code. Real support won't ask for it."
+    },
+    {
+     "keys": [
+      "protect sim",
+      "port out"
+     ],
+     "a": "Ask your carrier about a SIM-change or port-out lock and a carrier PIN, and use an authenticator app or security key instead of text codes where you can."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 53,
+   "title": "🔍 Search ads and look-alike sites",
+   "keywords": [
+    "search ad",
+    "sponsored",
+    "google ad",
+    "look alike site",
+    "lookalike",
+    "fake website",
+    "url",
+    "domain"
+   ],
+   "body": "When people search for a wallet, an exchange or a token, the top result can be a paid ad. Some ads lead to look-alike sites built to steal.\n\nHow the trick works:\n• The ad uses a trusted name.\n• The site looks almost exactly like the real one.\n• The web address is slightly different: an extra letter, a swapped character, or a different ending.\n• It asks you to connect your wallet, \"verify\" it, or enter your seed phrase.\n\nHow to stay safe:\n• Type official addresses yourself, or use bookmarks you made.\n• Look closely at the full web address before connecting anything.\n• Be extra careful with \"Sponsored\" results.\n• Never enter your seed phrase on a website.\n• When in doubt, browse official pages without connecting your wallet.\n\nNew Year habit: bookmark the official sites you use, so you never have to search for them.",
+   "try": "Bookmark the official sites you use most, like costcocat.com, and use those bookmarks instead of searching.",
+   "quiz": [
+    {
+     "q": "The top search result for a wallet is marked \"Sponsored.\" What should you do?",
+     "options": [
+      "Click it, it's first",
+      "Be careful: ads can lead to look-alike sites",
+      "Trust it because it's an ad",
+      "Enter your seed phrase"
+     ],
+     "answer": 1,
+     "explain": "Sponsored results can be bought by anyone, including scammers."
+    },
+    {
+     "q": "Which is a sign of a look-alike site?",
+     "options": [
+      "It uses the real logo",
+      "The web address has a small change, like an extra letter",
+      "It loads fast",
+      "It has a search bar"
+     ],
+     "answer": 1,
+     "explain": "Look-alike sites copy the design, so the web address is what gives them away."
+    },
+    {
+     "q": "Best habit to avoid fake sites from search?",
+     "options": [
+      "Search every time",
+      "Use bookmarks you made for official sites",
+      "Click the first result",
+      "Ask in a DM"
+     ],
+     "answer": 1,
+     "explain": "Bookmarks you made yourself take search results out of the picture."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "search ad",
+      "sponsored",
+      "google ad"
+     ],
+     "a": "Sponsored results can lead to look-alike sites. Type official addresses yourself or use your own bookmarks, and check the full web address."
+    },
+    {
+     "keys": [
+      "look alike site",
+      "fake website",
+      "fake url"
+     ],
+     "a": "Check the full web address for small changes. If a site asks for your seed phrase, leave it."
+    },
+    {
+     "keys": [
+      "connected fake site"
+     ],
+     "a": "Disconnect, and if you signed anything or entered your seed phrase, move your funds to a brand-new wallet from a clean device."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  },
+  {
+   "n": 54,
+   "title": "🧹 New Year wallet check-up: approvals, bookmarks and backups",
+   "keywords": [
+    "check up",
+    "checkup",
+    "new year",
+    "approvals",
+    "revoke",
+    "bookmarks",
+    "backup",
+    "year end",
+    "clean up"
+   ],
+   "body": "New year, clean wallet. A short check-up helps you start the year with fewer loose ends.\n\n1. Approvals: review the sites and apps you've connected or approved. Revoke approvals you no longer use. Disconnecting a site doesn't always remove an approval.\n2. Bookmarks: check that your saved links go to the real official sites, and delete any bookmark you didn't create yourself.\n3. Backup: make sure your seed phrase is written down offline, somewhere safe and private. Not a screenshot, not notes, not email.\n4. Devices: update your phone, computer, wallet app and browser.\n5. Accounts: check your email and exchange security settings, and use an authenticator app or security key where you can.\n6. Wallets: remember each wallet's job. Hot for daily use, cold for long-term holding, burner for new sites.\n\nTake 15 minutes. Small habits are what keep wallets safe.",
+   "try": "Set a 15-minute timer and go through the six check-up steps. Tick each one off.",
+   "quiz": [
+    {
+     "q": "Does disconnecting a site always remove the approvals you gave it?",
+     "options": [
+      "Yes, always",
+      "No, approvals can stay active until you revoke them",
+      "Only on mobile",
+      "Only for NFTs"
+     ],
+     "answer": 1,
+     "explain": "Approvals can remain after disconnecting. Revoke the ones you don't use."
+    },
+    {
+     "q": "Where should your seed phrase backup be?",
+     "options": [
+      "A screenshot",
+      "Written down offline, kept safe and private",
+      "In email drafts",
+      "In cloud notes"
+     ],
+     "answer": 1,
+     "explain": "Offline backups are harder to steal than digital copies."
+    },
+    {
+     "q": "Which bookmark should you delete?",
+     "options": [
+      "One you made from the official site",
+      "One a stranger or pop-up told you to save",
+      "Your costcocat.com bookmark",
+      "Your wallet's official page"
+     ],
+     "answer": 1,
+     "explain": "Bookmarks you didn't create yourself can be risky."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "check up",
+      "checkup",
+      "new year"
+     ],
+     "a": "Review approvals and revoke unused ones, check bookmarks, confirm your offline seed backup, update devices, and review account security."
+    },
+    {
+     "keys": [
+      "revoke",
+      "approvals"
+     ],
+     "a": "Use a trusted revoke tool, reached from an official source, to review and remove approvals you no longer use. Beware of fake revoke sites."
+    },
+    {
+     "keys": [
+      "backup check"
+     ],
+     "a": "Your seed phrase should be written on paper or metal and stored somewhere safe and private, never as a screenshot or digital note."
+    }
+   ],
+   "added": "Dec 16 2026 holiday merge (Mike: do all suggestions, t4146u); from holiday content bank"
+  }
+ ]
+}

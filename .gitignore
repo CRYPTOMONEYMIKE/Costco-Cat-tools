@@ -1,0 +1,60 @@
+# Secrets and credentials: never commit
+.env
+.env.*
+*.env
+secrets*
+*secret*.json
+credentials*
+*token*.txt
+*.pem
+*.key
+*.p12
+*.keystore
+cookies*
+*.session
+
+# Live bot config and runtime state (use config.example.json)
+/telegram-safety-bot/config.json
+/telegram-safety-bot/mod_state.json
+/telegram-safety-bot/points.json
+class/state.json
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl
+*.log
+*.lock
+safety_tools_cache.json
+dev_sell_state.json
+engine_cache.json
+
+# Unpacked blocklist (the repo ships the .gz)
+job2a_phishing_drainer_domains.json
+
+# Python / Node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# Build output and media
+*.zip
+# ...except the reviewed store upload packages for the browser extension
+!/browser-extension/costco_cat_safety_chrome_v1.1.0.zip
+!/browser-extension/costco_cat_safety_firefox_v1.1.0.zip
+*.tar.gz
+dist/
+build/
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+
+# Backups and OS files
+*.bak
+*.bak_*
+*.orig
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+Lesson 37: Never run code a stranger sends you
+
+Crypto Class, lesson thirty-seven. Never run code a stranger sends you. In October the Security Alliance warned about fake white-hat researchers. They message a crypto project on Telegram and say, "I found a way to exploit you.
+
+Here's proof." The proof is a code folder. It looks real. It even runs a fake exploit. But hidden in a file is a web address, written as a list of numbers so nobody reads it. One line fetches that address and runs whatever comes back. That's the trick. Running the code was the attack.
+
+Here's the rule.
+
+One. Treat code from someone you don't know as hostile. That includes recruiters, "researchers" and "tests".
+
+Two. If you must look at it, read it, don't run it. Use a separate, throwaway computer or a virtual machine.
+
+Three. Never run it on the machine that holds your wallet or your keys.
+
+Four. A website that tells you to paste a command is the same trick. Close the page.
+
+Join the free Crypto Class at t dot me slash Costco pussy cat. Costco Cat, C C A T. costco cat dot com Not financial advice. Not affiliated with Costco.

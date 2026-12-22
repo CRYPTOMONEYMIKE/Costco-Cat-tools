@@ -1,0 +1,44 @@
+{
+ "key": "second_look_hold",
+ "draft_only": true,
+ "threshold_pct": 50.0,
+ "batch": "r20261119_0215",
+ "at": "2026-11-19T02:25:09-07:00",
+ "timezone_label": "Vancouver time",
+ "released": [],
+ "deferred": [],
+ "dropped": [
+  {
+   "key": "second_look_hold",
+   "action": "dropped",
+   "mint": "7qgvmEdQSp5xhAss5efBRgCgywe1PRGMgb9ZAJsBpump",
+   "symbol": "NASDUCK",
+   "chain": "solana",
+   "batch": "r20261119_0215",
+   "source_batch": "r20261118_2015",
+   "high_usd": 280813.0835486638,
+   "current_usd": 96688.0,
+   "hold_pct": 34.431444140046395,
+   "threshold_pct": 50.0,
+   "holds": false,
+   "source": "DexScreener FDV now; GeckoTerminal 5-min OHLCV high x observed supply (last ~25h) or stored high if higher",
+   "entry": {
+    "why_interesting": "NASDUCK (7qgvmE\u2026pump): SOL pair opened 4:22 PM PT Nov 18; FDV ~$198k (+622% over 6h, -29% from the ~$280.6k pool high at 5:35 PM PT) with two-sided flow (12.4k buys / 8.5k sells in 6h, 963/681 last hour), 2,610 holders per RugCheck, top holder ~9%, mint/freeze authority null, liquidity ~$33.0k (RugCheck lower).",
+    "specific_concern": "Promotion-heavy: 30 posts / 19 accounts (10 original), claims 2x-14x incl. 'PAID DEXScreener' bot posts and a burst of 18 posts / 15 accounts (fake-mcap ran on every post, none fired; '$271.7K' claim 0.97x pool high). ~4-hour-old pair. A separate copycat NASDUCK mint (4zGJRZ\u2026pump) is ~97% below its high (lead only).",
+    "missing_evidence": "Adjusted holder concentration / linked wallets, creator/linked selling, demand after the promo wave, executable sell depth.",
+    "next_checks": "Hold-gate re-check at the 2 AM PT run: FDV vs pool high (>=50% to release), buy/sell balance after promo fades, top-10 share on-chain, any post-crash call posts."
+   },
+   "at": "2026-11-19T02:25:09-07:00",
+   "timezone": "America/Dawson_Creek",
+   "timezone_label": "Vancouver time",
+   "note": "NASDUCK is at 34.4% of the $280.8K pool high (FDV $96.7K) at 2:25 AM Vancouver time, below the 50% hold threshold. Worth a Second Look draft dropped.",
+   "draft_only": true
+  }
+ ],
+ "incomplete": [],
+ "draft": null,
+ "n_released": 0,
+ "n_deferred": 0,
+ "n_dropped": 1,
+ "n_incomplete": 0
+}

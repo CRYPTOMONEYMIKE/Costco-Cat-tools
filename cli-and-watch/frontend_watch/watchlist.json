@@ -1,0 +1,89 @@
+{
+  "schema": "costco_cat.frontend_watch.watchlist.v1",
+  "notes": [
+    "Curated official DeFi/crypto front-ends (plus zoom.us as a meeting-brand reference).",
+    "domain: exact host whose DNS + TLS are checked. rdap_domain (optional): registrable domain for RDAP; default = computed registrable domain."
+  ],
+  "domains": [
+    {
+      "domain": "jup.ag",
+      "name": "Jupiter"
+    },
+    {
+      "domain": "raydium.io",
+      "name": "Raydium"
+    },
+    {
+      "domain": "phantom.app",
+      "name": "Phantom"
+    },
+    {
+      "domain": "solflare.com",
+      "name": "Solflare"
+    },
+    {
+      "domain": "pump.fun",
+      "name": "pump.fun"
+    },
+    {
+      "domain": "magiceden.io",
+      "name": "Magic Eden"
+    },
+    {
+      "domain": "tensor.trade",
+      "name": "Tensor"
+    },
+    {
+      "domain": "uniswap.org",
+      "name": "Uniswap"
+    },
+    {
+      "domain": "app.uniswap.org",
+      "name": "Uniswap app"
+    },
+    {
+      "domain": "across.to",
+      "name": "Across"
+    },
+    {
+      "domain": "app.hyperliquid.xyz",
+      "name": "Hyperliquid app"
+    },
+    {
+      "domain": "aave.com",
+      "name": "Aave"
+    },
+    {
+      "domain": "lido.fi",
+      "name": "Lido"
+    },
+    {
+      "domain": "polymarket.com",
+      "name": "Polymarket"
+    },
+    {
+      "domain": "dexscreener.com",
+      "name": "DexScreener"
+    },
+    {
+      "domain": "birdeye.so",
+      "name": "Birdeye"
+    },
+    {
+      "domain": "rugcheck.xyz",
+      "name": "RugCheck"
+    },
+    {
+      "domain": "revoke.cash",
+      "name": "Revoke.cash"
+    },
+    {
+      "domain": "costcocat.com",
+      "name": "Costco Cat"
+    },
+    {
+      "domain": "zoom.us",
+      "name": "Zoom"
+    }
+  ]
+}

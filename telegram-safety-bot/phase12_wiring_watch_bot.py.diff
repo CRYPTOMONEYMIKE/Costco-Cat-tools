@@ -1,0 +1,53 @@
+--- backup_pre/watch_bot.py	2026-12-19 23:12:23.965484815 -0700
++++ bot_source/watch_bot.py	2026-12-19 23:31:36.171796750 -0700
+@@ -77,6 +77,8 @@
+     BANNED = RF.BANNED_WORDS
+ except Exception:                                   # pragma: no cover
+     BANNED = re.compile(r"(?i)\b(scam\w*|rug|rugs|rugged|rugpull\w*|fraud\w*|paid shill\w*|avoid\w*)\b")
++# Phase 12: "/scamcheck" is a command name, not an accusation, so it alone does not trip the banned-word filter.
++BANNED = re.compile(BANNED.pattern.replace("scam\\w*", "(?!scamcheck\\b)scam\\w*"), BANNED.flags)
+ 
+ _lock = threading.RLock()
+ _started = [False]
+@@ -633,6 +635,8 @@
+          "🧬 /evm <0xAddress> [chain] - EVM Safety Check for Ethereum, Base, BSC & Arbitrum tokens\n"
+          "🔏 /presign <unsigned tx> - Before-You-Sign Check: decodes a base64/base58 Solana transaction and flags approvals, authority changes & account takeovers\n"
+          "🧭 /drain <public wallet> - Post-Drain Tracer: where funds went (1-2 hops) + what to do next\n"
++         "🕵️ /admincheck <name, @username or DM> - Fake Admin / Impersonation Check · 📨 /scamcheck <pasted message> - Message Check (0-100)\n"
++         "🔍 /sendcheck <address> [vs <address>] - Before-You-Send Address Check · 🧹 /sweeper <0xWallet> - EIP-7702 Sweeper Check · 🔐 /approvals <0xWallet> [chain] - EVM Approval Viewer\n"
+          "🥪 /sandwich <tx or wallet> - MEV / Sandwich Attack Detector\n"
+          "📄 /report <CA or $TICKER> - Safety Lab Deep Report (summary + printable HTML file)\n\n"
+          "Watched tokens also alert you if the creator or a top holder sells or moves a big chunk.\n"
+@@ -1060,7 +1064,7 @@
+             _cb_pool.submit(_run_report_dm)
+         b.log("report_cmd", where="private", user_id=uid)
+         return True
+-    if cmd in ("wrapped", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "evm", "presign", "drain"):
++    if cmd in ("wrapped", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
+         mark_dm(uid, True)
+         if not _rate_ok(uid, 20 if cmd in ("wrapped", "tx") else 5): return True
+         if cmd in ("pegs", "funding", "fees", "tx", "wrapped"):
+@@ -1079,6 +1083,13 @@
+                 rest = safety_tools.phase11bc_bound_arg(cmd, rest or "")
+             except Exception:
+                 rest = (rest or "")[:(16 * 1024 + 1) if cmd == "presign" else 401]
++        if cmd in ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
++            # Phase 12: secrets are detected on the full DM text first, then bounded (4,000 chars text / 400 chars address)
++            try:
++                import safety_tools
++                rest = safety_tools.phase12_bound_arg(cmd, rest or "")
++            except Exception:
++                rest = (rest or "")[:4001]
+         def _run_p8c_dm():
+             try:
+                 import safety_tools, features
+@@ -1153,6 +1164,9 @@
+                     b.send(safe_text(safety_tools.presign_reply(rest)), "private:/presign", chat_id=chat_id)
+                 elif cmd == "drain":
+                     b.send(safe_text(safety_tools.drain_reply(rest)), "private:/drain", chat_id=chat_id)
++                elif cmd in ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
++                    _p12_fn = getattr(safety_tools, cmd + "_reply")
++                    b.send(safety_tools.phase12_dm_text(_p12_fn(rest)), f"private:/{cmd}", chat_id=chat_id)
+                 else:
+                     b.send(safe_text(safety_tools.sandwich_reply(rest)), "private:/sandwich", chat_id=chat_id)
+             except Exception as e:

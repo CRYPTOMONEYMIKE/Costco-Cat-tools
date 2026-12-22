@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Costco Cat Safety Check</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <img src="../icons/icon48.png" alt="Costco Cat" class="logo">
+    <div>
+      <h1>Costco Cat Safety Check</h1>
+      <p class="tag">Read-only scam domain + paste checker 🐱🛡️</p>
+    </div>
+  </header>
+
+  <section id="current" class="card verdict-na" aria-live="polite">
+    <div class="label">This tab</div>
+    <div id="current-domain" class="domain">Checking…</div>
+    <div class="verdict-row"><span id="current-badge" class="pill">…</span></div>
+    <p id="current-reason" class="reason"></p>
+  </section>
+
+  <section class="card">
+    <label class="label" for="manual-input">Check any website or link</label>
+    <form id="manual-form" autocomplete="off">
+      <input id="manual-input" type="text" placeholder="e.g. costcocat.com or paste a link" spellcheck="false">
+      <button type="submit">Check</button>
+    </form>
+    <div id="manual-result" class="manual hidden" aria-live="polite">
+      <div id="manual-domain" class="domain"></div>
+      <div class="verdict-row"><span id="manual-badge" class="pill">…</span></div>
+      <p id="manual-reason" class="reason"></p>
+    </div>
+  </section>
+
+  <section class="card paste" id="paste-section">
+    <label class="label" for="paste-input">📋 Paste to Check (runs on your device only)</label>
+    <p class="small">Paste a link or meeting invite, a wallet address, two addresses with "vs" between them, EVM transaction data (0x…), or a raw Solana transaction. Nothing is sent anywhere.</p>
+    <textarea id="paste-input" rows="3" placeholder="Paste here…" spellcheck="false" autocomplete="off"></textarea>
+    <div class="paste-actions">
+      <button type="button" id="paste-check">Check paste</button>
+      <button type="button" id="paste-clear" class="secondary">Clear</button>
+    </div>
+    <div id="paste-result" class="manual hidden" aria-live="polite">
+      <div class="verdict-row"><span id="paste-badge" class="pill">…</span> <span id="paste-title" class="paste-title"></span></div>
+      <p id="paste-plain" class="reason"></p>
+      <ul id="paste-items" class="paste-items"></ul>
+      <details id="paste-details-box" class="paste-details hidden">
+        <summary>Technical details</summary>
+        <ul id="paste-details"></ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="card verify">
+    <div class="label">✅ Official Costco Cat ($CCAT) only</div>
+    <p class="small">Contract address (CA):</p>
+    <code id="ccat-ca" class="ca">EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH</code>
+    <div class="links">
+      <a href="https://costcocat.com" target="_blank" rel="noopener noreferrer">🌐 costcocat.com</a>
+      <a href="https://solscan.io/token/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH" target="_blank" rel="noopener noreferrer">🔎 $CCAT on Solscan</a>
+      <a href="https://dexscreener.com/solana/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH" target="_blank" rel="noopener noreferrer">📈 $CCAT on DexScreener</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span id="db-info"></span>
+    Badge key: <b class="k-safe">SAFE</b> = official costcocat.com or trusted allowlist · <b class="k-nl">INFO / NOT LISTED</b> = unknown, double-check · <b class="k-warn">WARN</b> = looks like a fake · <b class="k-scam">SCAM</b> = known scam.<br>
+    Checks run on your device only. Nothing is sent anywhere. Not financial advice.
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

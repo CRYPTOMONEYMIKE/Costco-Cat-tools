@@ -1,0 +1,13 @@
+Lesson 38: The bookmark someone tells you to save
+
+Crypto Class, lesson thirty-eight. The bookmark someone tells you to save. The Security Alliance reported a fake "sniper tool" this month. It told users to save an "Activate" bookmark. That bookmark isn't a link. It's a script. Clicked while you're on a trading site, it reads the wallet keys stored in your browser and uploads them. So what do you do?
+
+One. Only save bookmarks you made yourself, from a site you typed or found on an official channel.
+
+Two. If a website, a pop-up, or a stranger tells you to drag something to your bookmarks bar, don't.
+
+Three. Keep the browser you use with your wallet separate from the one you use for random tools and downloads.
+
+Four. If you already saved a strange bookmark, delete it, and move your funds to a new wallet from a clean device. A bookmark can be a program. Treat it like one.
+
+Join the free Crypto Class at t dot me slash Costco pussy cat. Costco Cat, C C A T. costco cat dot com Not financial advice. Not affiliated with Costco.

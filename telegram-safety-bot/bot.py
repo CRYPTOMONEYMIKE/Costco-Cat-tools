@@ -1,0 +1,1159 @@
+#!/usr/bin/env python3
+"""Costco Cat ($CCAT) Telegram group bot. Plain long polling, no AI calls.
+Token is read only from env TELEGRAM_BOT_TOKEN and is never printed or logged.
+
+Moderation (non-admins only):
+  instant ban : scams, poaching (other groups / invites), shilling other projects, channel forwards
+  1 warning   : disrespect, non-allowlisted links -> 2nd strike within 30 days = ban
+  ladders     : (separate from strikes, rolling 30 days, ladder.json)
+                bare wallet address: soft notice -> stronger notice -> ban
+                begging for money/tokens: firm warning -> ban
+  queue       : questions and possible FUD -> queue.jsonl (answered by the assistant via tg.py)
+"""
+import errno, json, os, re, sys, time, signal, fcntl, html, threading
+from contextlib import contextmanager
+from urllib.parse import urlparse
+import requests
+import features
+import class_mode
+import caller_lookup
+try:
+    from predict_bot import hook as predict_hook   # points-only prediction game; inert while predict_bot/config.json mode is "off"
+except Exception:
+    predict_hook = None
+try:
+    import referral              # 'Bring a Cat' referral links (off unless referral_config.json mode is on); a failure here must never stop the bot
+except Exception:
+    referral = None
+try:
+    import coin_facts            # /mycoin fact sheet (disabled by config until approved); a failure here must never stop the bot
+except Exception:
+    coin_facts = None
+try:
+    import phase9a_tools as _p9a_secrets   # Phase 9A K2 fix H1: redact seed phrases / private keys before recent.jsonl
+except Exception:
+    _p9a_secrets = None
+try:
+    import watch_bot             # #7 Costco Cat Watch Bot (Phase 3, Dec 19 2026): private DM watch alerts; a failure here must never stop the bot
+except Exception:
+    watch_bot = None
+try:
+    import importlib.util as _ilu
+    _score_spec = _ilu.spec_from_file_location("score_request_queue", "/workspace/scoring/request_queue.py")
+    score_queue = _ilu.module_from_spec(_score_spec)
+    _score_spec.loader.exec_module(score_queue)
+except Exception:
+    score_queue = None
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG_PATH = os.path.join(HERE, "config.json")
+STATE_PATH = os.path.join(HERE, "state.json")          # bot-only: offset, cooldowns, last welcome
+MOD_PATH = os.path.join(HERE, "mod_state.json")        # shared with tg.py: strikes, pending deletes, handled
+LOCK_PATH = os.path.join(HERE, ".data.lock")
+LOG_PATH = os.path.join(HERE, "actions.log")
+QUEUE_PATH = os.path.join(HERE, "queue.jsonl")
+RECENT_PATH = os.path.join(HERE, "recent.jsonl")
+LADDER_PATH = os.path.join(HERE, "ladder.json")        # wallet-address + begging offense counts (not strikes)
+TOPICS_PATH = os.path.join(HERE, "topics.json")        # learned forum topics: thread_id -> name, role -> thread_id
+
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+CFG = json.load(open(CFG_PATH))
+_env_dry = os.environ.get("DRY_RUN")
+DRY_RUN = CFG.get("dry_run", True) if _env_dry in (None, "") else _env_dry.strip().lower() not in ("0", "false", "no", "off")
+CHAT_ID = int(CFG["chat_id"])
+CA = CFG["contract_address"]
+TXT = CFG["text"]
+BOT_USER = CFG["bot_username"].lower()
+I = re.I
+SCAM_RE = [re.compile(p, I) for p in CFG["scam_patterns"]]
+POACH_RE = [re.compile(p, I) for p in CFG["poaching_patterns"]]
+DISRESPECT_RE = [re.compile(p, I) for p in CFG["disrespect_patterns"]]
+FUD_RE = [re.compile(p, I) for p in CFG["fud_patterns"]]
+SHILL_BUY_RE = re.compile(CFG["shill_buy_pattern"], I)
+FAKE_CA_CTX = re.compile(CFG["fake_ca_context"], I)
+DRAINER_KW = re.compile(CFG["drainer_url_keywords"], I)
+TICKER_OK = {t.upper() for t in CFG["ticker_ok"]}
+SOL_ADDR = re.compile(r"(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,44}(?![1-9A-HJ-NP-Za-km-z])")
+EVM_ADDR = re.compile(r"(?i)\b0x[0-9a-f]{40}\b")
+TLDS = "com|net|org|io|xyz|app|fun|me|gg|co|finance|site|online|top|live|link|ly|so|ag|cc|info|pro|vip|club|dev|ai|to|ru|cn|tk|ml|ga|cf|gq|claims?|money|exchange|dog|biz|us|uk|ca|in|tv|ws|sh|lol|wtf|cash|network|tech|space|store|shop|world|bot|trade|meme|group"
+URL_RE = re.compile(r"(?i)\b((?:https?://\S+)|(?:[a-z0-9-]+\.)+(?:" + TLDS + r")\b(?:/[^\s<>\"')\]]*)?)")
+INVITE_RE = re.compile(r"(?i)(t\.me|telegram\.me|telegram\.dog)/(\+|joinchat/)|tg://join|discord\.gg/|chat\.whatsapp\.com/")
+FILE_EXT = re.compile(r"(?i)^[\w-]+\.(png|jpe?g|gif|mp4|pdf|txt|webp|mov)$")
+SESSION = requests.Session()
+RUNNING = True
+class_mode.B = sys.modules[__name__]
+features.B = sys.modules[__name__]           # bind this module (works whether run as __main__ or imported as bot)
+CMD_SHAPE = re.compile(r"(?i)^/(check|scan|paper|mycoin|score|ascore|dev|twins|wallet|bundle|watch|unwatch|watchlist|watchwallet|unwatchwallet|watchset|watchdigest|fund|map|poison|caller|exit|fresh|launchcheck|hype|socials|trackrecord|early|walletstory|tx|pegs|funding|fees|sandwich|report|link|evm)(?:@\w+)?(?:\s+\S+){0,6}\s*$|^/(?:presign|drain|admincheck|scamcheck|sendcheck|sweeper|approvals|nftcheck|meet|repocheck|locks|hlwallet|copytrap|polycheck|airdrop|bridge)(?:@\w+)?(?:\s|$)")   # dev/twins added Dec 18 2026 (Phase 1 tools); wallet/bundle added Dec 18 2026 (Phase 2)   # /check X, /paper buy X 50, /score X, /ascore X
+
+# ---------- forum topics (Telegram Topics) ----------
+# Everything here is inert until a contract_scans topic id is known (config "topics" or learned in topics.json),
+# so the non-forum group keeps today's behavior.
+CTX = threading.local()                       # CTX.active/CTX.thread: the topic of the message being handled
+TOPIC_ROLES = ["red_flags", "second_look", "possible_mooner", "caller_receipts", "contract_scans", "crypto_class", "scam_watch", "announcements", "news", "content"]
+TOPIC_MATCH = {"red_flags": r"^\W*red flags?\W*$", "second_look": r"^\W*worth a second look\W*$", "possible_mooner": r"^\W*possible mooner\W*$", "caller_receipts": r"caller receipts?", "contract_scans": r"\bscan", "crypto_class": r"class|lesson|learn|school", "scam_watch": r"scam|red ?flag|safety|alert",
+               "announcements": r"announce|official|update", "news": r"news", "content": r"content|media|video|meme|raid"}
+SEND_METHODS = {"sendMessage", "sendPoll", "sendPhoto", "sendMediaGroup", "sendVideo", "sendDocument", "sendAnimation"}
+ROUTES = [("content:redflag", "red_flags"), ("content:second_look", "second_look"), ("content:possible_mooner", "possible_mooner"), ("content:callerreceipt", "caller_receipts"), ("class:", "crypto_class"), ("news_post", "news"), ("content:scamwatch", "scam_watch"), ("content:recap", "news"),
+          ("content:whale", "news"), ("content:launchwatch", "news"), ("content:", "content")]
+SERVICE_KEYS = ("forum_topic_created", "forum_topic_edited", "forum_topic_closed", "forum_topic_reopened",
+                "general_forum_topic_hidden", "general_forum_topic_unhidden", "write_access_allowed")
+_topics_cache = {"mtime": None, "data": None}
+
+def topics_load():
+    try:
+        _s = os.stat(TOPICS_PATH); mt = (_s.st_ino, _s.st_mtime_ns, _s.st_size)   # inode changes on each os.replace
+    except OSError:
+        return {"topics": {}, "roles": {}}
+    if _topics_cache["mtime"] != mt:
+        try:
+            d = json.load(open(TOPICS_PATH))
+        except Exception:
+            d = {}
+        d.setdefault("topics", {}); d.setdefault("roles", {})
+        _topics_cache.update(mtime=mt, data=d)
+    return _topics_cache["data"]
+
+def topic_id(role):
+    """Thread id for a role: config "topics" wins, else learned. None = General / not set."""
+    v = (CFG.get("topics") or {}).get(role)
+    if v in (None, "", 0):
+        v = topics_load()["roles"].get(role)
+    try:
+        return int(v) if v else None
+    except (TypeError, ValueError):
+        return None
+
+def forum_on():
+    return topic_id("contract_scans") is not None
+
+def msg_thread(msg):
+    """Topic thread of a message, or None for General / non-forum (reply threads in normal groups are ignored)."""
+    if msg.get("is_topic_message") and msg.get("message_thread_id"):
+        return int(msg["message_thread_id"])
+    return None
+
+def in_scans(msg):
+    t = topic_id("contract_scans")
+    return t is not None and msg_thread(msg) == t
+
+def topic_role_for(name):
+    for role in TOPIC_ROLES:
+        if re.search(TOPIC_MATCH[role], name or "", re.I):
+            return role
+    return None
+
+def learn_topic(thread_id, name=None):
+    """Record thread_id -> name; give the topic a role if its name matches loosely and the role is still free."""
+    if not thread_id:
+        return
+    tid = str(int(thread_id))
+    d0 = topics_load()
+    known = d0["topics"].get(tid) or {}
+    if known and (not name or known.get("name") == name):
+        return
+    with locked():
+        try:
+            d = json.load(open(TOPICS_PATH))
+        except Exception:
+            d = {}
+        d.setdefault("topics", {}); d.setdefault("roles", {})
+        t = d["topics"].setdefault(tid, {})
+        if name:
+            t["name"] = name[:128]
+        t.setdefault("first_seen", int(time.time()))
+        role = topic_role_for(name) if name else None
+        if role and not d["roles"].get(role) and tid not in [str(v) for v in d["roles"].values()]:
+            d["roles"][role] = int(tid)
+            t["role"] = role
+        tmp = TOPICS_PATH + ".tmp"
+        json.dump(d, open(tmp, "w"), ensure_ascii=False, indent=1)
+        os.replace(tmp, TOPICS_PATH)
+    log("topic_learned", thread_id=int(tid), name=name, role=d["topics"][tid].get("role"))
+
+def topic_link(role):
+    t = topic_id(role)
+    cid = str(CHAT_ID)
+    if not t or not cid.startswith("-100"):
+        return None
+    return f"https://t.me/c/{cid[4:]}/{t}"
+
+def route_role(why):
+    for pre, role in ROUTES:
+        if (why or "").startswith(pre):
+            return role
+    return None
+
+def apply_thread(method, why, params):
+    """Put a send into the right topic: the topic of the message being handled, else by purpose (why), else General."""
+    if method not in SEND_METHODS or params.get("chat_id") != CHAT_ID:
+        return params
+    # Research publications may never inherit a reply context or fallback destination.
+    protected_role = route_role(why)
+    if protected_role in ("red_flags", "second_look", "possible_mooner", "caller_receipts"):
+        target = topic_id(protected_role)
+        if not target or target <= 0:
+            raise ValueError("Publication blocked: missing topic id for " + protected_role)
+        other_ids = {topic_id(r) for r in TOPIC_ROLES if r != protected_role}
+        if target in other_ids:
+            raise ValueError("Publication blocked: topic id is shared with another role")
+        if "message_thread_id" in params and params["message_thread_id"] != target:
+            raise ValueError("Publication blocked: incorrect explicit research topic")
+        params["message_thread_id"] = target
+        return params
+    if "message_thread_id" in params:
+        if not params["message_thread_id"]:
+            params.pop("message_thread_id")      # explicit None = General
+        return params
+    if getattr(CTX, "active", False):
+        t = CTX.thread
+    else:
+        role = route_role(why)
+        t = topic_id(role) if role else None
+    if t:
+        params["message_thread_id"] = int(t)
+    return params
+
+def redact(s):
+    s = str(s)
+    return s.replace(TOKEN, "<TOKEN>") if TOKEN else s
+
+def log(action, **kw):
+    rec = {"ts": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "dry_run": DRY_RUN, "action": action}
+    rec.update(kw)
+    line = redact(json.dumps(rec, ensure_ascii=False))
+    with open(LOG_PATH, "a") as f:
+        f.write(line + "\n")
+    print(line, flush=True)
+
+def api(method, http_timeout=15, **params):
+    """Call the Bot API. Errors are returned as dicts with the token redacted.
+
+    http_timeout may be a number (used for connect and read) or a (connect, read) tuple.
+    Connect is capped at 10 s so a dead route fails fast instead of hanging the caller.
+    """
+    if isinstance(http_timeout, (int, float)):
+        http_timeout = (min(10, http_timeout), http_timeout)
+    try:
+        r = SESSION.post(f"https://api.telegram.org/bot{TOKEN}/{method}", json=params, timeout=http_timeout)
+        return r.json()
+    except Exception as e:  # requests errors can contain the URL, so redact
+        return {"ok": False, "description": redact(f"{type(e).__name__}: {e}")}
+
+def get_updates(offset, timeout):
+    """Long-poll getUpdates with a short HTTP timeout and exactly one retry.
+
+    poll_timeout is ~10s; HTTP read timeout is poll + 5s (~15s). A single
+    ReadTimeout retries immediately so a blip does not skip a cycle. Conflict
+    (another getUpdates already running) is not retried.
+    """
+    params = {
+        "offset": offset,
+        "timeout": timeout,
+        "allowed_updates": ["message", "edited_message", "chat_member", "poll_answer", "callback_query"],
+    }
+    http_timeout = timeout + 5
+    res = api("getUpdates", http_timeout=http_timeout, **params)
+    if res.get("ok"):
+        return res
+    desc = str(res.get("description") or "")
+    if "Conflict" in desc:
+        return res
+    return api("getUpdates", http_timeout=http_timeout, **params)
+
+def act(method, why, **params):
+    """Write-type calls: in dry-run they are only logged."""
+    apply_thread(method, why, params)
+    if DRY_RUN:
+        log("WOULD_" + method, why=why, params=_short(params))
+        return {"ok": True, "dry_run": True, "result": {"message_id": None}}
+    res = api(method, **params)
+    if not res.get("ok") and params.get("parse_mode") and "can't parse entities" in str(res.get("description") or "").lower():
+        p2 = {k: v for k, v in params.items() if k != "parse_mode"}
+        res = api(method, **p2)
+    log(method, why=why, params=_short(params), ok=res.get("ok"), error=None if res.get("ok") else res.get("description"))
+    return res
+
+def api_files(method, files, http_timeout=90, **params):
+    """Multipart Bot API call (photo uploads). files = {field: path}."""
+    data = {k: (json.dumps(v) if isinstance(v, (dict, list)) else str(v)) for k, v in params.items()}
+    handles = {}
+    try:
+        for k, pth in files.items():
+            handles[k] = (os.path.basename(pth), open(pth, "rb"))
+        r = SESSION.post(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, files=handles, timeout=http_timeout)
+        return r.json()
+    except Exception as e:
+        return {"ok": False, "description": redact(f"{type(e).__name__}: {e}")}
+    finally:
+        for _, fh in handles.values():
+            fh.close()
+
+def send_document(path, why, caption=None, thread=None, reply_to=None, chat_id=None):
+    """Wave 8D: upload one local file as a Telegram document (e.g. the printable Deep Report HTML)."""
+    if not path or not os.path.exists(path):
+        return {"ok": False, "description": "missing document file"}
+    if caption and len(caption) > 1024:
+        caption = caption[:1024]
+    target_chat = CHAT_ID if chat_id is None else chat_id
+    p = {"chat_id": target_chat}
+    if thread and target_chat == CHAT_ID:
+        p["message_thread_id"] = int(thread)
+    if reply_to:
+        p["reply_parameters"] = {"message_id": int(reply_to), "allow_sending_without_reply": True}
+    if target_chat == CHAT_ID:
+        apply_thread("sendDocument", why, p)
+    if caption:
+        p["caption"] = caption
+    if DRY_RUN:
+        log("WOULD_sendDocument", why=why, params=_short(dict(p, files=[path])))
+        return {"ok": True, "dry_run": True, "result": {"message_id": None}}
+    res = api_files("sendDocument", {"document": path}, **p)
+    log("sendDocument", why=why, params=_short(dict(p, files=[path])), ok=res.get("ok"), error=None if res.get("ok") else res.get("description"))
+    return res
+
+def send_photos(images, why, caption=None, thread=None, reply_to=None, chat_id=None):
+    """Post 1 photo (sendPhoto) or 2-10 (sendMediaGroup). images = local paths, URLs or file_ids.
+    Caption (max 1024 chars) goes on the first photo. thread: topic id; omitted = routed by why / General."""
+    images = list(images)[:10]
+    if not images:
+        return {"ok": False, "description": "no images"}
+    if caption and len(caption) > 1024:
+        return {"ok": False, "description": "caption over 1024 chars"}
+    missing = [i for i in images if not re.match(r"(?i)^https?://", i) and os.sep in i and not os.path.exists(i)]
+    if missing:
+        return {"ok": False, "description": f"missing image file(s): {missing}"}
+    target_chat = CHAT_ID if chat_id is None else chat_id
+    p = {"chat_id": target_chat}
+    if thread and target_chat == CHAT_ID:
+        p["message_thread_id"] = int(thread)
+    if reply_to:
+        p["reply_parameters"] = {"message_id": int(reply_to), "allow_sending_without_reply": True}
+    files = {}
+    def ref(i, n):
+        if os.path.exists(i):
+            files[f"p{n}"] = i; return f"attach://p{n}"
+        return i
+    if len(images) == 1:
+        method = "sendPhoto"; p["photo"] = ref(images[0], 0)
+        if caption: p["caption"] = caption
+    else:
+        method = "sendMediaGroup"
+        p["media"] = [dict({"type": "photo", "media": ref(i, n)}, **({"caption": caption} if caption and n == 0 else {}))
+                      for n, i in enumerate(images)]
+    if target_chat == CHAT_ID:
+        apply_thread(method, why, p)
+    if DRY_RUN:
+        log("WOULD_" + method, why=why, params=_short(dict(p, files=list(files.values()))))
+        return {"ok": True, "dry_run": True, "result": {"message_id": None} if method == "sendPhoto" else [{"message_id": None}]}
+    res = api_files(method, files, **p) if files else api(method, **p)
+    log(method, why=why, params=_short(dict(p, files=list(files.values()))), ok=res.get("ok"), error=None if res.get("ok") else res.get("description"))
+    return res
+
+def _short(p):
+    out = dict(p)
+    if "text" in out:
+        out["text"] = out["text"][:80] + ("…" if len(out["text"]) > 80 else "")
+    if "caption" in out:
+        out["caption"] = out["caption"][:80] + ("…" if len(out["caption"]) > 80 else "")
+    out.pop("permissions", None)
+    return out
+
+# ---------- state ----------
+def load_state():
+    try:
+        st = json.load(open(STATE_PATH))
+    except Exception:
+        st = {}
+    st.setdefault("offset", 0); st.setdefault("cooldowns", {}); st.setdefault("last_welcome", None)
+    st.pop("strikes", None)
+    old_pd = st.pop("pending_deletes", [])
+    if old_pd:
+        with mod_state() as ms:
+            ms["pending_deletes"] += old_pd
+    return st
+
+def save_state(st):
+    tmp = STATE_PATH + ".tmp"
+    json.dump(st, open(tmp, "w"))
+    os.replace(tmp, STATE_PATH)
+
+LOCK_WAIT_SECONDS = 10  # helper commands (tg.py) give up after this; the bot keeps waiting
+
+@contextmanager
+def locked(timeout=None):
+    """Shared data lock. timeout=None blocks (bot behaviour, unchanged); a number of
+    seconds polls and raises TimeoutError so a helper never hangs on a stuck lock."""
+    with open(LOCK_PATH, "a") as lf:
+        if timeout is None:
+            fcntl.flock(lf, fcntl.LOCK_EX)
+        else:
+            deadline = time.time() + timeout
+            while True:
+                try:
+                    fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except OSError as e:
+                    if e.errno not in (errno.EACCES, errno.EAGAIN):
+                        raise
+                    if time.time() >= deadline:
+                        raise TimeoutError(f"data lock busy for {timeout}s")
+                    time.sleep(0.1)
+        try:
+            yield
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
+
+@contextmanager
+def mod_state():
+    """Read-modify-write the shared moderation state under a file lock."""
+    with locked():
+        try:
+            ms = json.load(open(MOD_PATH))
+        except Exception:
+            ms = {}
+        for k, v in (("strikes", {}), ("pending_deletes", []), ("handled", []), ("bans", [])):
+            ms.setdefault(k, v)
+        yield ms
+        ms["handled"] = ms["handled"][-5000:]
+        ms["bans"] = ms["bans"][-2000:]
+        tmp = MOD_PATH + ".tmp"
+        json.dump(ms, open(tmp, "w"))
+        os.replace(tmp, MOD_PATH)
+
+def append_jsonl(path, rec, keep=None):
+    with locked():
+        with open(path, "a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        if keep:
+            lines = open(path).read().splitlines()
+            if len(lines) > keep + 50:
+                tmp = path + ".tmp"
+                open(tmp, "w").write("\n".join(lines[-keep:]) + "\n")
+                os.replace(tmp, path)
+
+def schedule_delete(message_id, after):
+    if not message_id:
+        log("would_schedule_delete", after_seconds=after); return
+    with mod_state() as ms:
+        ms["pending_deletes"].append({"message_id": message_id, "at": time.time() + after})
+
+# ---------- admins ----------
+_admins = {"ids": set(), "at": 0}
+def admin_ids():
+    if time.time() - _admins["at"] > CFG["admin_cache_seconds"]:
+        res = api("getChatAdministrators", chat_id=CHAT_ID)
+        if res.get("ok"):
+            _admins["ids"] = {m["user"]["id"] for m in res["result"]}
+            _admins["at"] = time.time()
+        else:
+            log("admin_refresh_failed", error=res.get("description"))
+    return _admins["ids"]
+
+def is_privileged(msg):
+    if msg.get("is_automatic_forward"):          # linked channel auto-forward
+        return True
+    sc = msg.get("sender_chat")
+    if sc and sc.get("id") == CHAT_ID:           # anonymous admin
+        return True
+    frm = msg.get("from") or {}
+    return frm.get("id") in admin_ids()
+
+# ---------- link helpers ----------
+def norm_url(u):
+    u = u.strip().rstrip(".,!?;:")
+    if not re.match(r"(?i)^[a-z]+://", u):
+        u = "http://" + u
+    p = urlparse(u)
+    host = (p.hostname or "").lower()
+    if host.startswith("www.") and host != "www.costcocat.com":
+        host = host[4:]
+    if host.startswith("m.") or host.startswith("mobile."):
+        host = host.split(".", 1)[1]
+    return host, p.path or "/", u
+
+def url_allowed(u):
+    host, path, full = norm_url(u)
+    hp = (host + path).lower().rstrip("/")
+    for a in CFG["allowlist"]:
+        a = a.lower().rstrip("/")
+        if "/" not in a:
+            if host == a or host.endswith("." + a):
+                return True
+        elif hp == a or hp.startswith(a + "/") or hp.startswith(a + "?"):
+            return True
+    if host in CFG["allow_if_host_and_contains_ca"] and CA.lower() in full.lower():
+        return True
+    if host in ("solscan.io", "app.bubblemaps.io", "bubblemaps.io", "rugcheck.xyz") and any(m in full for m in redflag_mints()):
+        return True                               # verify links from our own Red Flag Alert
+    return False
+
+def host_in(host, path, entries):
+    hp = (host + path).lower()
+    for e in entries:
+        e = e.lower()
+        if "/" in e:
+            if hp.startswith(e):
+                return True
+        elif host == e or host.endswith("." + e):
+            return True
+    return False
+
+def extract_urls(msg):
+    text = msg.get("text") or msg.get("caption") or ""
+    ents = (msg.get("entities") or []) + (msg.get("caption_entities") or [])
+    urls = []
+    b = text.encode("utf-16-le")                  # entity offsets are UTF-16
+    for e in ents:
+        if e["type"] == "text_link":
+            urls.append(e["url"])
+        elif e["type"] == "url":
+            urls.append(b[e["offset"]*2:(e["offset"]+e["length"])*2].decode("utf-16-le", "ignore"))
+    for m in URL_RE.findall(text):
+        if "." in m and not re.fullmatch(r"[\d.]+", m):
+            urls.append(m)
+    for row in (msg.get("reply_markup") or {}).get("inline_keyboard", []):
+        for btn in row:
+            if btn.get("url"):
+                urls.append(btn["url"])
+    return [u for u in dict.fromkeys(urls) if not FILE_EXT.match(u)]
+
+_rf_cache = {"at": 0, "mints": set()}
+def redflag_mints():
+    """Mints our own Red Flag Alert posted in the last N days (config redflag_mint_exempt_days). Members quoting
+    or asking about them are not treated as shilling another contract. Cached for 5 minutes."""
+    days = int(CFG.get("redflag_mint_exempt_days", 0) or 0)
+    if days <= 0:
+        return set()
+    if time.time() - _rf_cache["at"] > 300:
+        mints = set()
+        d = os.path.join(HERE, "redflags")
+        for i in range(days + 1):
+            p = os.path.join(d, time.strftime("%Y-%m-%d", time.localtime(time.time() - i * 86400)) + ".json")
+            try:
+                mints |= set(json.load(open(p)).get("posted_mints") or [])
+            except Exception:
+                pass
+        _rf_cache.update(at=time.time(), mints=mints)
+    if forum_on():
+        return _rf_cache["mints"]      # Topics on: a CA someone /check'ed is still a scan request (in topic) or redirect (elsewhere)
+    return _rf_cache["mints"] | features.exempt_mints(days)      # + mints looked up via /check, /paper, Launch Watch
+
+# promo context next to an address = contract shilling (instant ban); a bare address with none of this = soft notice
+SHILL_CTX = re.compile(r"(?i)\b(buy|buying|bought|ape|aping|send(ing)? it|moon\w*|gem|pump\w*|launch\w*|stealth|presale|fair ?launch|"
+                       r"next \w+|early|chart|lfg|ca|contract|token|coin|going to|ticker|mc|mcap|market ?cap|x\d+|\d+ ?x|\d+(\.\d+)? ?[km])\b"
+                       r"|\$[a-z][a-z0-9]{1,9}\b|🚀|💎|🔥")
+
+# in Contract Scans "ca"/"contract" are normal words; a fake CA there = relaunch/migration/official talk, or a "CCAT" contract
+FAKE_CA_SCANS = re.compile(r"(?i)\b(new token|v2|relaunch|migrat\w*|real one|official|correct)\b|\b(c ?cat|costco ?(pussy ?)?cat)\b.{0,40}\b(ca|contract)\b|\b(ca|contract)\b.{0,40}\b(c ?cat|costco ?(pussy ?)?cat)\b")
+# forum mode: only clear promo words next to an address count as shilling (a bare CA or "what's this CA?" is a scan request)
+SHILL_STRONG = re.compile(r"(?i)\b(buy|buying|bought|ape|aping|send(ing)? it|moon\w*|gem|gems|pump(ing|s|ed)?|stealth|presale|fair ?launch|"
+                          r"next (big|bonk|pepe|wif|doge|shib)|lfg|going to \d|x\d+|\d+ ?x)\b|🚀|💎|🔥")
+
+# begging for money / tokens (clear asks only; questions about airdrops, giveaways or price are not begging)
+_FUNDS = r"(sol|solana|eth|usdc|usdt|money|cash|crypto|tokens?|coins?|funds|gas|tips?|\$[a-z]{2,10}|\$\d+|\d+(\.\d+)?\s*(sol|usd|\$)?)"
+BEG_RE = re.compile(r"(?i)"
+    r"\bsend me (a |some |a few |a little |any |a bit of |like )?" + _FUNDS + r"\b"
+    r"|\bcan (some|any)(one|body|1)( here)?( pls| please)? (send|give|lend|spare|gift|airdrop|tip|donate)( me)? (a |some |a few |a little |any |a bit of |like )?" + _FUNDS + r"\b"
+    r"|\b(any|some)(one|body|1)( here)?( pls| please)? (spare|tip|airdrop|donate|gift|lend|fund) me\b"
+    r"|\bneed(ing)? (some |a little |a bit of )?gas money\b"
+    r"|\bi(\s|')?(really |just |badly |urgently )?need (some |a little |a bit of |a few )?(sol|money|funds|cash)\b.{0,40}\b(pls|please|anyone|someone|somebody|help|send|spare|donate|tip)\b"
+    r"|\b(pls|please|plz) (donate|send me|tip me|help me with (some )?(sol|money|gas))\b"
+    r"|\bdonate (to me|me|to my|some|sol|pls|please|here|\d)"
+    r"|\bdonations? (welcome|appreciated|pls|please)\b"
+    r"|\btip me\b|\bairdrop me\b|\bgive me (some |a few |free )?" + _FUNDS + r"\b"
+    r"|\blend me (some |a little )?" + _FUNDS + r"\b"
+    r"|\bspare (me )?(some|a little|a few|any|a bit of)( \w+)? (sol|money|change|tokens?|crypto|cash|usdc|usdt|gas)\b"
+    r"|\bi'?m (so |very |completely |totally )?broke\b.{0,40}\b(send|help|spare|give|tip|donate|pls|please|anyone|someone)\b")
+# an address plus any ask for funds = begging (but "send it" etc. stays shill context)
+ADDR_BEG_RE = re.compile(r"(?i)\b(send(?! it)\b|tip|tips|donat\w*|spare|gift|fund me|help me|help a (brother|sister|cat|fren|friend)|"
+                         r"anything helps|pls|please|plz|broke|gas money|for gas)\b")
+
+def is_begging(text, addrs):
+    t = text or ""
+    if BEG_RE.search(t):
+        return True
+    # address + a softer ask counts as begging, unless it reads like promo (then the shill instant ban applies)
+    return bool(addrs) and len(addrs) == 1 and bool(ADDR_BEG_RE.search(t)) and not SHILL_CTX.search(t)
+
+def other_addresses(text):
+    out = []
+    rf = redflag_mints()
+    for a in SOL_ADDR.findall(text):
+        if a == CA or a in rf:
+            continue
+        if re.search(r"[A-Z]", a) and re.search(r"[a-z]", a) and re.search(r"\d", a):
+            out.append(a)
+    out += [a for a in EVM_ADDR.findall(text)]
+    return out
+
+# ---------- classification ----------
+def classify(msg):
+    """Return (category, reason). category in ban | warn_link | warn_respect | None."""
+    fo = msg.get("forward_origin") or {}
+    if fo.get("type") == "channel" or (msg.get("forward_from_chat") or {}).get("type") == "channel":
+        return "ban", "forward:from_channel"
+    text = msg.get("text") or msg.get("caption") or ""
+    urls = extract_urls(msg)
+    bad = [u for u in urls if not url_allowed(u)]
+    # /link <url> (Phase 1 link check, Dec 18 2026): members paste suspicious links on purpose, so link-based
+    # moderation (warn/ban for links) is skipped and the command handler answers with the safety verdict.
+    if LINK_CMD_RE.match(text.strip()):
+        return None, None
+    # scams
+    for r in SCAM_RE:
+        if r.search(text):
+            return "ban", f"scam:phrase:{r.pattern}"[:120]
+    cmd_shaped = bool(CMD_SHAPE.match(text.strip()))       # a bare /check or /paper command is not shilling
+    addrs = [] if cmd_shaped else other_addresses(text)
+    scan_topic = bool(addrs) and in_scans(msg)
+    if addrs and (FAKE_CA_SCANS.search(text) if scan_topic else FAKE_CA_CTX.search(text)):
+        return "ban", f"scam:fake_ca:{addrs[0][:12]}"
+    for u in bad:
+        host, path, _ = norm_url(u)
+        if host_in(host, path, CFG["dex_launchpad_hosts"]):
+            continue                              # handled as shill below
+        if DRAINER_KW.search(host + path):
+            return "ban", f"scam:drainer_link:{host}{path}"[:120]
+    # our own members' referral links are removed politely, not banned as poaching
+    if referral is not None and (referral.is_own_link(text) or any(referral.is_own_link(u) for u in urls)):
+        return "ref_link", "referral_link"
+    # poaching
+    if INVITE_RE.search(text) or any(INVITE_RE.search(u) for u in urls):
+        return "ban", "poach:invite_link"
+    for u in bad:
+        host, path, _ = norm_url(u)
+        if host_in(host, path, CFG["other_group_hosts"]):
+            return "ban", f"poach:group_link:{host}{path}"[:120]
+    for r in POACH_RE:
+        if r.search(text):
+            return "ban", f"poach:phrase:{r.pattern}"[:120]
+    # shilling
+    for u in bad:
+        host, path, _ = norm_url(u)
+        if host_in(host, path, CFG["dex_launchpad_hosts"]):
+            return "ban", f"shill:dex_link:{host}{path}"[:120]
+    if not cmd_shaped and not bad and is_begging(text, addrs):
+        return "beg", "beg:" + (f"with_addr:{addrs[0][:12]}" if addrs else "ask")
+    if addrs and not bad and forum_on():            # Topics on: scans live in the Contract Scans topic
+        if SHILL_STRONG.search(text):
+            return "ban", f"shill:other_contract:{addrs[0][:12]}"
+        if in_scans(msg):
+            return "scan", f"scan:{addrs[0]}"
+        return "offtopic_addr", f"offtopic_addr:{addrs[0]}"
+    if addrs and (SHILL_CTX.search(text) or len(addrs) > 1 or bad):
+        return "ban", f"shill:other_contract:{addrs[0][:12]}"
+    if addrs:
+        return "notice_wallet", f"wallet_addr:{addrs[0][:12]}"   # bare address: soft notice, no strike
+    for m in ([] if cmd_shaped else SHILL_BUY_RE.finditer(text)):
+        if m.group(3).upper() not in TICKER_OK:
+            return "ban", f"shill:ticker:${m.group(3).upper()}"
+    # disrespect
+    for r in DISRESPECT_RE:
+        if r.search(text):
+            return "warn_respect", f"disrespect:{r.pattern}"[:120]
+    # other links
+    if bad:
+        host, path, _ = norm_url(bad[0])
+        return "warn_link", f"link:{host}{path}"[:120]
+    return None, None
+
+def queue_kind(msg):
+    text = (msg.get("text") or msg.get("caption") or "").strip()
+    if not text or text.startswith("/"):
+        return None
+    if any(r.search(text) for r in FUD_RE):
+        return "possible_fud"
+    low = text.lower()
+    first = re.sub(r"[^a-z]", "", (low.split() or [""])[0])
+    rt = msg.get("reply_to_message") or {}
+    if ("?" in text or first in CFG["question_starts"] or "@" + BOT_USER in low
+            or ((rt.get("from") or {}).get("username") or "").lower() == BOT_USER
+            or re.search(r"\badmins?\b", low)):
+        return "question"
+    return None
+
+# ---------- actions ----------
+def sender(msg):
+    frm = msg.get("from") or {}
+    sc = msg.get("sender_chat")
+    if sc:
+        return {"user_id": sc["id"], "username": sc.get("username"), "first_name": sc.get("title"), "is_chat": True}
+    return {"user_id": frm.get("id"), "username": frm.get("username"), "first_name": frm.get("first_name"), "is_chat": False}
+
+def mention_html(user_id, username, first_name):
+    if username:
+        return "@" + html.escape(username)
+    name = html.escape((first_name or "friend")[:32])
+    return f'<a href="tg://user?id={int(user_id)}">{name}</a>'
+
+def ban_user(user_id, message_id, reason, is_chat=False, who=None, snippet=None, source="bot"):
+    if message_id:
+        act("deleteMessage", reason, chat_id=CHAT_ID, message_id=int(message_id))
+    if is_chat:
+        res = act("banChatSenderChat", reason, chat_id=CHAT_ID, sender_chat_id=int(user_id))
+    else:
+        res = act("banChatMember", reason, chat_id=CHAT_ID, user_id=int(user_id), revoke_messages=True)
+    with mod_state() as ms:
+        ms["bans"].append({"user_id": user_id, "at": time.time(), "reason": reason})
+        ms["strikes"].pop(str(user_id), None)
+        if message_id:
+            ms["handled"].append(int(message_id))
+    log("BANNED", source=source, user_id=user_id, who=who, reason=reason, snippet=snippet, ok=res.get("ok"))
+    return res
+
+def warn_user(user_id, message_id, reason, username=None, first_name=None, kind="respect", is_chat=False, snippet=None, source="bot"):
+    """Delete, add a strike; 2nd strike within the window = ban. Returns 'warned' or 'banned'."""
+    now = time.time()
+    with mod_state() as ms:
+        hist = [t for t in ms["strikes"].get(str(user_id), []) if now - t < CFG["strike_window_seconds"]] + [now]
+        ms["strikes"][str(user_id)] = hist
+        if message_id:
+            ms["handled"].append(int(message_id))
+    if len(hist) >= 2:
+        ban_user(user_id, message_id, f"2nd_strike:{reason}", is_chat=is_chat, who=username or first_name, snippet=snippet, source=source)
+        return "banned"
+    if message_id:
+        act("deleteMessage", reason, chat_id=CHAT_ID, message_id=int(message_id))
+    text = TXT["warn_link" if kind == "link" else "warn_respect"].replace("{mention}", mention_html(user_id, username, first_name))
+    res = act("sendMessage", f"warning:{reason}", chat_id=CHAT_ID, text=text, parse_mode="HTML",
+              link_preview_options={"is_disabled": True})
+    schedule_delete((res.get("result") or {}).get("message_id"), CFG["warning_delete_after_seconds"])
+    log("WARNED", source=source, user_id=user_id, who=username or first_name, reason=reason, snippet=snippet, strike=1)
+    return "warned"
+
+def ladder_bump(kind, user_id, message_id=None):
+    """Record one offense on a ladder ('wallet' | 'beg'); return the count within the rolling window.
+    Kept in ladder.json, separate from disrespect strikes (never counts toward the 2-strike ban)."""
+    now = time.time(); win = CFG.get("ladder_window_seconds", 2592000)
+    with locked():
+        try:
+            ld = json.load(open(LADDER_PATH))
+        except Exception:
+            ld = {}
+        hist = [t for t in ld.setdefault(kind, {}).get(str(user_id), []) if now - t < win] + [now]
+        ld[kind][str(user_id)] = hist
+        for k in list(ld):                        # prune expired entries
+            ld[k] = {u: [t for t in ts if now - t < win] for u, ts in ld[k].items() if any(now - t < win for t in ts)}
+        tmp = LADDER_PATH + ".tmp"
+        json.dump(ld, open(tmp, "w"))
+        os.replace(tmp, LADDER_PATH)
+    if message_id:
+        with mod_state() as ms:
+            ms["handled"].append(int(message_id))
+    return len(hist)
+
+def ladder_clear(user_id):
+    with locked():
+        try:
+            ld = json.load(open(LADDER_PATH))
+        except Exception:
+            return
+        for k in ld:
+            ld[k].pop(str(user_id), None)
+        tmp = LADDER_PATH + ".tmp"
+        json.dump(ld, open(tmp, "w"))
+        os.replace(tmp, LADDER_PATH)
+
+def wallet_notice(user_id, message_id, reason, username=None, first_name=None, snippet=None, source="bot", is_chat=False):
+    """Bare wallet address ladder (30 days): 1st soft notice, 2nd stronger notice (both auto-delete), 3rd ban."""
+    n = ladder_bump("wallet", user_id, message_id)
+    if n >= 3:
+        ban_user(user_id, message_id, f"wallet_ladder_3:{reason}", is_chat=is_chat, who=username or first_name, snippet=snippet, source=source)
+        ladder_clear(user_id)
+        return "banned"
+    if message_id:
+        act("deleteMessage", reason, chat_id=CHAT_ID, message_id=int(message_id))
+    text = TXT["notice_wallet" if n == 1 else "notice_wallet_2"].replace("{mention}", mention_html(user_id, username, first_name))
+    res = act("sendMessage", f"notice{n}:{reason}", chat_id=CHAT_ID, text=text, parse_mode="HTML",
+              link_preview_options={"is_disabled": True})
+    schedule_delete((res.get("result") or {}).get("message_id"), CFG["warning_delete_after_seconds"])
+    log("WALLET_NOTICE", source=source, user_id=user_id, who=username or first_name, reason=reason, snippet=snippet, level=n)
+    return "noticed"
+
+def beg_warn(user_id, message_id, reason, username=None, first_name=None, snippet=None, source="bot", is_chat=False):
+    """Begging ladder (30 days): 1st delete + firm warning that stays posted, 2nd ban."""
+    n = ladder_bump("beg", user_id, message_id)
+    if n >= 2:
+        ban_user(user_id, message_id, f"beg_ladder_2:{reason}", is_chat=is_chat, who=username or first_name, snippet=snippet, source=source)
+        ladder_clear(user_id)
+        return "banned"
+    if message_id:
+        act("deleteMessage", reason, chat_id=CHAT_ID, message_id=int(message_id))
+    text = TXT["warn_beg"].replace("{mention}", mention_html(user_id, username, first_name))
+    act("sendMessage", f"begwarn:{reason}", chat_id=CHAT_ID, text=text, parse_mode="HTML",
+        link_preview_options={"is_disabled": True})
+    log("BEG_WARNED", source=source, user_id=user_id, who=username or first_name, reason=reason, snippet=snippet, level=n)
+    return "warned"
+
+def moderate(msg):
+    cat, reason = classify(msg)
+    if not cat:
+        return None
+    s = sender(msg)
+    snippet = (msg.get("text") or msg.get("caption") or "")[:160]
+    if cat == "scan":
+        features.handle("check", reason.split(":", 1)[1], msg, auto=True)
+        return "scan"
+    if cat == "offtopic_addr":
+        return offtopic_address(msg, reason.split(":", 1)[1], s, snippet)
+    if cat == "ref_link":
+        return referral.notice(sys.modules[__name__], msg)
+    if cat == "notice_wallet":
+        return wallet_notice(s["user_id"], msg["message_id"], reason, s["username"], s["first_name"], snippet=snippet, is_chat=s["is_chat"])
+    if cat == "beg":
+        return beg_warn(s["user_id"], msg["message_id"], reason, s["username"], s["first_name"], snippet=snippet, is_chat=s["is_chat"])
+    if cat == "ban":
+        ban_user(s["user_id"], msg["message_id"], reason, is_chat=s["is_chat"], who=s["username"] or s["first_name"], snippet=snippet)
+        return "banned"
+    return warn_user(s["user_id"], msg["message_id"], reason, s["username"], s["first_name"],
+                     kind="link" if cat == "warn_link" else "respect", is_chat=s["is_chat"], snippet=snippet)
+
+_redirect_cool = {}
+def scan_redirect(msg, reason, delete=True):
+    """Forum mode: delete a scan/CA posted outside Contract Scans and point the member there. No strike."""
+    s = sender(msg); mid = msg.get("message_id")
+    if delete and mid:
+        act("deleteMessage", reason, chat_id=CHAT_ID, message_id=int(mid))
+        with mod_state() as ms:
+            ms["handled"].append(int(mid))
+    log("SCAN_REDIRECT", user_id=s["user_id"], who=s["username"] or s["first_name"], reason=reason,
+        snippet=(msg.get("text") or msg.get("caption") or "")[:160])
+    if time.time() - _redirect_cool.get(s["user_id"], 0) < 60:
+        return "redirected"
+    _redirect_cool[s["user_id"]] = time.time()
+    link = topic_link("contract_scans")
+    text = TXT.get("scan_redirect", "{mention}, no worries 🙏 Paste the CA in 🔎 Contract Scans{link} for an instant scan. /check &lt;CA&gt; works there too; /score &lt;CA&gt; and /ascore &lt;CA&gt; work in any topic. No strike.")
+    text = text.replace("{mention}", mention_html(s["user_id"], s["username"], s["first_name"])).replace("{link}", f": {link}" if link else "")
+    res = act("sendMessage", f"scan_redirect:{reason}", chat_id=CHAT_ID, text=text, parse_mode="HTML",
+              link_preview_options={"is_disabled": True})
+    schedule_delete((res.get("result") or {}).get("message_id"), CFG["warning_delete_after_seconds"])
+    return "redirected"
+
+def offtopic_address(msg, addr, s, snippet):
+    """Forum mode, outside Contract Scans: a token CA (or anything we can't confirm is a wallet) is redirected, no strike.
+    A confirmed wallet address keeps the wallet ladder."""
+    kind = "unknown" if EVM_ADDR.fullmatch(addr) else features.account_kind(addr)
+    if kind == "wallet":
+        return wallet_notice(s["user_id"], msg["message_id"], f"wallet_addr:{addr[:12]}", s["username"], s["first_name"],
+                             snippet=snippet, is_chat=s["is_chat"])
+    return scan_redirect(msg, f"offtopic_ca:{kind}:{addr[:12]}")
+
+MAX_TG_TEXT = 4096
+
+def send(text, why, reply_to=None, thread=None, chat_id=None, reply_markup=None):
+    text = str(text or "")
+    if len(text) > MAX_TG_TEXT:
+        suffix = "\n… (trimmed for Telegram length limit)"
+        cut = text[:MAX_TG_TEXT - len(suffix)]
+        if "\n" in cut:
+            cut = cut.rsplit("\n", 1)[0]
+        text = cut + suffix
+    p = {"chat_id": int(chat_id) if chat_id is not None else CHAT_ID, "text": text, "link_preview_options": {"is_disabled": True}}
+    if thread:
+        p["message_thread_id"] = int(thread)
+    if reply_to:
+        p["reply_parameters"] = {"message_id": int(reply_to), "allow_sending_without_reply": True}
+    if reply_markup is not None:
+        p["reply_markup"] = reply_markup
+    return act("sendMessage", why, **p)
+
+SAFE_NAME = re.compile(r"(?i)(https?:|www\.|t\.me|\.com|\.io|@|airdrop|support)")
+def welcome(st, users, src_msg_id=None):
+    users = [u for u in users if not u.get("is_bot")]
+    if not users:
+        return
+    now = time.time()
+    if src_msg_id and CFG.get("delete_join_service_messages"):
+        act("deleteMessage", "join_service_message", chat_id=CHAT_ID, message_id=src_msg_id)
+    lw = st.get("last_welcome")
+    if lw and now - lw["at"] < CFG["welcome_min_gap_seconds"]:
+        log("welcome_skipped_recent", users=[u.get("id") for u in users])
+        return
+    names = []
+    for u in users[:5]:
+        n = (u.get("first_name") or "").strip()[:32]
+        names.append(n if n and not SAFE_NAME.search(n) else TXT["welcome_fallback_name"])
+    text = TXT["welcome"].replace("{names}", ", ".join(dict.fromkeys(names)))
+    if lw and lw.get("message_id"):
+        act("deleteMessage", "replace_old_welcome", chat_id=CHAT_ID, message_id=lw["message_id"])
+        with mod_state() as ms:
+            ms["pending_deletes"] = [p for p in ms["pending_deletes"] if p["message_id"] != lw["message_id"]]
+    res = send(text, "welcome")
+    mid = (res.get("result") or {}).get("message_id")
+    st["last_welcome"] = {"at": now, "message_id": mid}
+    schedule_delete(mid, CFG["welcome_delete_after_seconds"])
+
+LINK_CMD_RE = re.compile(r"(?i)^/link(?:@\w+)?(?:\s|$)")
+CMDS = {"ca": "ca", "website": "website", "socials": "socials", "nft": "nft", "rules": "rules", "start": "rules",
+        "help": "help", "commands": "help", "tools": "help", "learn": "learn"}
+LESSONS = CFG.get("lessons", {})
+LESSON_ALIASES = CFG.get("lesson_aliases", {})
+
+def lesson_reply(arg):
+    """Return (cooldown_key, text) for /learn [topic]."""
+    topic = re.sub(r"[^a-z0-9]", "", (arg or "").lower())
+    if not topic:
+        return "learn:menu", TXT["learn_menu"]
+    topic = LESSON_ALIASES.get(topic, topic)
+    if topic in LESSONS:
+        return "learn:" + topic, LESSONS[topic]
+    return "learn:unknown", TXT["learn_unknown"].replace("{topic}", topic[:20]) + "\n\n" + TXT["learn_menu"]
+
+def handle_command(st, msg):
+    text = (msg.get("text") or "").strip()
+    m = re.match(r"^/([a-zA-Z_]+)(?:@(\w+))?\b(.*)$", text, re.S)
+    if not m:
+        return False
+    cmd, target, rest = m.group(1).lower(), m.group(2), (m.group(3) or "").strip()
+    if target and target.lower() != BOT_USER:
+        return False
+    if cmd == "mycoin" and coin_facts is not None:   # "check my coin" facts (coin_facts.py): config coin_facts.mode off = ignored for everyone (returns False)
+        return coin_facts.on_command(sys.modules[__name__], msg, rest)
+    if cmd in ("score", "ascore") and score_queue is not None:  # queued research; off when scoring.score_enabled is false (returns False, no reply)
+        try:
+            handled = score_queue.on_command(sys.modules[__name__], msg, cmd, rest)
+        except Exception as e:
+            log("score_queue_error", error=redact(f"{type(e).__name__}: {e}"))
+            try:
+                send("Couldn't queue that score. Please try again shortly. Paper research, not financial advice.",
+                     f"command:/{cmd}:error", reply_to=msg["message_id"])
+            except Exception:
+                pass
+            return True
+        if handled:
+            return True
+    if cmd == "caller":                          # member caller lookup (caller_lookup.py): off/admins/public via config; Caller Receipts topic only
+        return caller_lookup.on_command(sys.modules[__name__], msg, rest)
+    if referral is not None and referral.handles(cmd):   # /mylink /myreferrals (False while mode is off = behave as unknown command)
+        try:
+            return referral.on_command(sys.modules[__name__], msg, cmd, rest)
+        except Exception as e:
+            log("referral_error", error=redact(f"{type(e).__name__}: {e}"))
+            return True
+    if predict_hook is not None and predict_hook.handles(cmd):   # /predict /markets /mypoints ... (False while mode is off = behave as unknown command)
+        try:
+            return predict_hook.on_command(sys.modules[__name__], msg, cmd, rest)
+        except Exception as e:
+            log("predict_hook_error", error=redact(f"{type(e).__name__}: {e}"))
+            return True
+    if class_mode.handles(cmd):
+        class_mode.handle(cmd, rest, msg, privileged=is_privileged(msg))   # /lessons, /lesson <n> (rate-limited inside)
+        return True
+    if watch_bot is not None and watch_bot.handles(cmd):   # #7 Watch Bot commands used in the group
+        try:
+            return watch_bot.handle_group(sys.modules[__name__], cmd, rest, msg)
+        except Exception as e:
+            log("watch_bot_error", error=redact(f"{type(e).__name__}: {e}"))
+            return True
+    if features.handles(cmd) and not (cmd == "socials" and not rest):
+        features.handle(cmd, rest, msg)          # rate limits + worker thread inside; never blocks polling
+        return True
+    if cmd not in CMDS:
+        return False
+    key = CMDS[cmd]
+    if key == "learn":
+        key, reply = lesson_reply(rest.split()[0] if rest else "")
+        if not is_privileged(msg):
+            frm = msg.get("from") or {}
+            features.award(frm.get("id"), frm.get("first_name"), frm.get("username"), "learn")
+    else:
+        reply = TXT.get(key) or TXT["rules"]
+    now = time.time()
+    if now - st["cooldowns"].get(key, 0) < CFG["command_cooldown_seconds"]:
+        log("command_cooldown", cmd=cmd, key=key)
+        return True
+    st["cooldowns"][key] = now
+    send(reply, f"command:/{cmd}" + (f":{key}" if key.startswith("learn") else ""), reply_to=msg["message_id"])
+    return True
+
+def _recent_safe_text(text):
+    """Phase 9A K2 fix H1: never persist seed phrases / private keys verbatim in recent.jsonl."""
+    text = text or ""
+    if _p9a_secrets is not None:
+        try:
+            return _p9a_secrets.redact_secrets_for_log(text)
+        except Exception:
+            pass
+    # Safe fallback if the helper module is unavailable
+    if len(text.split()) >= 12 or re.search(r"\[\s*\d{1,3}(?:\s*,\s*\d{1,3}){31,}", text):
+        return "[redacted potential secret]"
+    return text
+
+def record_recent(msg, privileged, outcome):
+    s = sender(msg)
+    rt = msg.get("reply_to_message") or {}
+    append_jsonl(RECENT_PATH, {"message_id": msg.get("message_id"), "thread_id": msg_thread(msg), "date": msg.get("date"), "edited": bool(msg.get("edit_date")),
+                               "user_id": s["user_id"], "username": s["username"], "first_name": s["first_name"],
+                               "admin": privileged, "text": _recent_safe_text(msg.get("text") or msg.get("caption") or "")[:1000],
+                               "reply_to_message_id": rt.get("message_id"), "outcome": outcome}, keep=CFG.get("recent_keep", 200))
+
+def enqueue(msg, kind):
+    s = sender(msg)
+    rt = msg.get("reply_to_message") or {}
+    raw_text = msg.get("text") or msg.get("caption") or ""
+    raw_rt = (rt.get("text") or rt.get("caption")) if rt else None
+    rec = {"chat_id": CHAT_ID, "message_id": msg["message_id"], "thread_id": msg_thread(msg), "user_id": s["user_id"], "username": s["username"],
+           "first_name": s["first_name"], "text": _recent_safe_text(raw_text)[:2000], "date": msg.get("date"),
+           "reply_to": _recent_safe_text(raw_rt)[:2000] if raw_rt else None,
+           "reply_to_from": ((rt.get("from") or {}).get("username") or (rt.get("from") or {}).get("first_name")) if rt else None,
+           "kind": kind, "queued_at": int(time.time())}
+    append_jsonl(QUEUE_PATH, rec)
+    log("queued", kind=kind, message_id=msg["message_id"], user_id=s["user_id"])
+
+_recent_joins = {}
+def process(st, upd):
+    """Learn forum topics, skip topic service messages, and handle the update with replies kept in its topic."""
+    msg = upd.get("message") or upd.get("edited_message")
+    if not msg or (msg.get("chat") or {}).get("id") != CHAT_ID:
+        return _process(st, upd)
+    tid = msg_thread(msg)
+    if msg.get("forum_topic_created"):
+        learn_topic(tid or msg.get("message_thread_id") or msg.get("message_id"), msg["forum_topic_created"].get("name"))
+    elif msg.get("forum_topic_edited") and msg["forum_topic_edited"].get("name"):
+        learn_topic(tid, msg["forum_topic_edited"]["name"])
+    elif tid:
+        rt = msg.get("reply_to_message") or {}
+        learn_topic(tid, (rt.get("forum_topic_created") or {}).get("name"))
+    if any(k in msg for k in SERVICE_KEYS):
+        log("topic_service_message", thread_id=tid, kind=[k for k in SERVICE_KEYS if k in msg][0])
+        return
+    CTX.active, CTX.thread = True, tid
+    try:
+        return _process(st, upd)
+    finally:
+        CTX.active, CTX.thread = False, None
+
+def _process(st, upd):
+    if "callback_query" in upd:
+        if watch_bot is not None:
+            try:
+                watch_bot.handle_callback(sys.modules[__name__], upd["callback_query"])
+            except Exception as e:
+                log("watch_callback_error", error=redact(f"{type(e).__name__}: {e}"))
+        return
+    if "poll_answer" in upd:
+        features.on_poll_answer(upd["poll_answer"])   # only arrives for the bot's own non-anonymous polls
+        return
+    if "chat_member" in upd:
+        cm = upd["chat_member"]
+        if cm["chat"]["id"] != CHAT_ID:
+            return
+        old, new = cm["old_chat_member"]["status"], cm["new_chat_member"]["status"]
+        if old in ("left", "kicked") and new in ("member", "restricted"):
+            u = cm["new_chat_member"]["user"]
+            if time.time() - _recent_joins.get(u["id"], 0) > 120:
+                _recent_joins[u["id"]] = time.time()
+                if referral is not None:
+                    try: referral.on_join(sys.modules[__name__], cm)
+                    except Exception as e: log("referral_error", error=redact(f"{type(e).__name__}: {e}"))
+                log("new_member", via="chat_member", user_id=u["id"])
+                welcome(st, [u])
+        return
+    msg = upd.get("message") or upd.get("edited_message")
+    if not msg:
+        return
+    chat = msg.get("chat", {})
+    if chat.get("id") != CHAT_ID:
+        if chat.get("type") == "private":
+            if watch_bot is not None and "message" in upd:   # #7 Watch Bot: /watch, /unwatch, /watchlist, /start, /help in DM
+                try:
+                    if watch_bot.handle_private(sys.modules[__name__], msg):
+                        return
+                except Exception as e:
+                    log("watch_bot_error", error=redact(f"{type(e).__name__}: {e}"))
+                    return
+            log("private_message_ignored", user_id=(msg.get("from") or {}).get("id"))
+        return
+    if time.time() - msg.get("edit_date", msg.get("date", 0)) > CFG["ignore_messages_older_than_seconds"]:
+        log("stale_update_skipped", message_id=msg.get("message_id"))
+        return
+    if msg.get("new_chat_members"):
+        fresh = [u for u in msg["new_chat_members"] if time.time() - _recent_joins.get(u["id"], 0) > 120]
+        for u in fresh:
+            _recent_joins[u["id"]] = time.time()
+        log("new_member", via="message", user_ids=[u["id"] for u in msg["new_chat_members"]])
+        if fresh:
+            welcome(st, fresh, msg["message_id"])
+        return
+    if msg.get("left_chat_member") or msg.get("pinned_message"):
+        return
+    priv = is_privileged(msg)
+    outcome = None
+    if not priv:
+        outcome = moderate(msg)
+    if not outcome and "message" in upd:
+        if handle_command(st, msg):
+            outcome = "command"
+        elif not priv:
+            cls = class_mode.on_message(msg)            # Crypto Class window: vetted FAQ answers, else open question
+            kind = "class_question" if cls == "open" else (None if cls else queue_kind(msg))
+            if cls == "answered":
+                outcome = "class:answered"
+            if kind:
+                enqueue(msg, kind)
+                outcome = "queued:" + kind
+            features.award_message(msg)
+    record_recent(msg, priv, outcome)
+
+def run_due_deletes():
+    now = time.time()
+    with mod_state() as ms:
+        due = [p for p in ms["pending_deletes"] if p["at"] <= now]
+        ms["pending_deletes"] = [p for p in ms["pending_deletes"] if p["at"] > now]
+    for p in due:
+        act("deleteMessage", "auto_delete_expired", chat_id=CHAT_ID, message_id=p["message_id"])
+
+def next_delete_in():
+    with mod_state() as ms:
+        ats = [p["at"] for p in ms["pending_deletes"]]
+    return (min(ats) - time.time()) if ats else None
+
+def stop(*_):
+    global RUNNING
+    RUNNING = False
+
+def main(max_seconds=None):
+    if not TOKEN:
+        print("TELEGRAM_BOT_TOKEN is not set", file=sys.stderr); sys.exit(2)
+    signal.signal(signal.SIGTERM, stop); signal.signal(signal.SIGINT, stop)
+    me = api("getMe")
+    if not me.get("ok"):
+        log("startup_failed", error=me.get("description")); sys.exit(1)
+    rights = api("getChatMember", chat_id=CHAT_ID, user_id=me["result"]["id"]).get("result") or {}
+    log("startup", bot=me["result"].get("username"), chat_id=CHAT_ID, admins=len(admin_ids()), status=rights.get("status"),
+        can_delete=rights.get("can_delete_messages"), can_ban=rights.get("can_restrict_members"), can_pin=rights.get("can_pin_messages"))
+    if watch_bot is not None:
+        try:
+            watch_bot.start_loop(sys.modules[__name__])   # #7 background watcher (no-op in dry-run)
+        except Exception as e:
+            log("watch_bot_error", error=redact(f"{type(e).__name__}: {e}"))
+    st = load_state()
+    started = time.time()
+    while RUNNING:
+        if max_seconds and time.time() - started > max_seconds:
+            break
+        run_due_deletes()
+        caller_lookup.tick(sys.modules[__name__])
+        timeout = CFG["poll_timeout"]
+        nd = next_delete_in()
+        if nd is not None:
+            timeout = max(1, min(timeout, int(nd) + 1))
+        if max_seconds:
+            timeout = max(1, min(timeout, int(max_seconds - (time.time() - started)) + 1))
+        res = get_updates(st["offset"], timeout)
+        if not res.get("ok"):
+            log("getUpdates_error", error=res.get("description"))
+            time.sleep(10 if "Conflict" not in str(res.get("description")) else 30)
+            continue
+        for upd in res["result"]:
+            st["offset"] = upd["update_id"] + 1
+            try:
+                process(st, upd)
+            except Exception as e:
+                log("process_error", update_id=upd.get("update_id"), error=redact(f"{type(e).__name__}: {e}"))
+        save_state(st)
+    save_state(st)
+    log("shutdown")
+
+if __name__ == "__main__":
+    main(float(sys.argv[1]) if len(sys.argv) > 1 else None)

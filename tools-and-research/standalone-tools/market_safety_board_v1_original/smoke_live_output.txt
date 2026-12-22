@@ -1,0 +1,171 @@
+======================================================================
+### /pegs   [ok=True status=red]
+💵 Stablecoin Peg Check 🔍
+🔴 Status: DE-PEG ALERT
+
+🚨 Heads up! apxUSD is at $0.9384, which is 6.16% away from $1.00. That's a real de-peg, so double-check before you swap into it. 👀
+
+── Technical details (DefiLlama live prices) ──
+• 🟢 USDT (Tether): $0.9992 · off by -0.0008 USD (-0.082%) · supply $170.00B
+• 🟢 USDC (USD Coin): $0.9998 · off by -0.0002 USD (-0.019%) · supply $69.26B
+• 🟢 USDS (Sky Dollar): $0.9999 · off by -0.0001 USD (-0.007%) · supply $4.48B
+• 🟢 DAI (Dai): $0.9999 · off by -0.0001 USD (-0.013%) · supply $3.59B
+• 🟢 FDUSD (First Digital USD): $0.9980 · off by -0.0020 USD (-0.203%) · supply $253.02M
+• 🟢 PYUSD (PayPal USD): $0.9995 · off by -0.0005 USD (-0.053%) · supply $2.52B
+• 🟢 USDe (Ethena USDe): $0.9998 · off by -0.0002 USD (-0.023%) · supply $4.76B
+• 🟢 USD1 (World Liberty Financial USD): $0.9985 · off by -0.0015 USD (-0.153%) · supply $1.98B
+• 🟢 RLUSD (Ripple USD): $0.9999 · off by -0.0001 USD (-0.013%) · supply $3.07B
+• 🟢 USDG (Global Dollar): $0.9998 · off by -0.0002 USD (-0.023%) · supply $2.58B
+• Other $100M+ USD stablecoins more than 0.5% off peg:
+   🔴 apxUSD (apxUSD): $0.9384 (-6.160%) · supply $242.64M
+• Rules: 🟢 within 0.5% of $1.00 · 🟡 0.5%–1.5% off, or price missing · 🔴 more than 1.5% off
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only public data from DefiLlama. Not financial advice, always DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /funding   [ok=True status=green]
+⚡ Funding Rate Check 📊
+🟢 Status: MAJORS CALM
+
+🧭 Quick read: BTC longs are paying, ETH longs are paying, SOL longs are paying. 💡
+Funding is a small hourly payment between traders. When longs pay shorts, more people are betting up. When shorts pay longs, more people are betting down. 🔄
+🔥 Most lopsided right now: INIT, where shorts are paying longs (-446.9% a year). Crowded trades can snap back fast. 👀
+
+── Technical details (Hyperliquid perps, 178 markets) ──
+Majors:
+• 🟢 BTC: +0.0009%/hr · +7.8%/yr · OI $2.19B · longs paying shorts
+• 🟢 ETH: +0.0012%/hr · +10.8%/yr · OI $1.16B · longs paying shorts
+• 🟢 SOL: +0.0008%/hr · +7.3%/yr · OI $275.35M · longs paying shorts
+Biggest funding rates (open interest ≥ $250.00K):
+• 🔴 INIT: -0.0510%/hr · -446.9%/yr · OI $3.93M · shorts paying longs
+• 🔴 RUNE: -0.0480%/hr · -420.1%/yr · OI $2.22M · shorts paying longs
+• 🔴 NOT: -0.0430%/hr · -376.5%/yr · OI $429.28K · shorts paying longs
+• 🔴 APE: -0.0150%/hr · -131.7%/yr · OI $884.66K · shorts paying longs
+• 🔴 GALA: -0.0144%/hr · -126.4%/yr · OI $548.00K · shorts paying longs
+• Annualized = hourly × 24 × 365. Positive = longs paying shorts; negative = shorts paying longs.
+• Levels: 🟢 under 25%/yr · 🟡 25%–100%/yr or unreadable · 🔴 100%/yr or more
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only public data from Hyperliquid. Not financial advice, always DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /funding SOL   [ok=True status=green]
+⚡ Funding Rate Check: SOL 📊
+🟢 Funding level: NORMAL
+
+📈 Traders betting SOL goes UP (longs) are paying the traders betting it goes DOWN (shorts). That means the crowd is leaning long. 🐂
+
+── Technical details (Hyperliquid perps) ──
+• 🟢 SOL: +0.0008%/hr · +7.3%/yr · OI $275.35M · longs paying shorts
+• Mark price: $59.365 · 24h volume: $94.02M · max leverage: 20
+• Annualized = hourly × 24 × 365. Positive = longs paying shorts; negative = shorts paying longs.
+• Levels: 🟢 under 25%/yr · 🟡 25%–100%/yr or unreadable · 🔴 100%/yr or more
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only public data from Hyperliquid. Not financial advice, always DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /fees 3gXwGTogQwMtWR1KtsABnuGrDBTZ49sNDGUmspwspump (pump.fun on bonding curve)   [ok=True status=green]
+💸 Creator Fee Check 🔎
+🪙 CA: 3gXwGTogQwMtWR1KtsABnuGrDBTZ49sNDGUmspwspump
+🟢 Status: STANDARD CREATOR FEES
+
+✅ Creator fees for this coin go to one wallet: the creator, C5TU…C18f. 👛
+👍 We didn't see any fee sharing or custom setup on-chain. 🔍
+
+── Technical details (Solana mainnet) ──
+• Platform: pump.fun · stage: on the bonding curve · token program: Token-2022
+• Bonding curve PDA: 8xbns4AHCm5suBJ7QTf1FLCn3VMStpGvydx3i8X3gc5Q
+• Bonding curve creator field: C5TUkUFKEJnR6XGVgw7dbGrVBEqJMPjk4WfQkg6zC18f
+• PumpSwap pool PDA (index 0, WSOL quote): 3bhyRN4y8sZeb6z1By7xdXarv9RzXd6qhLLvem9cx2e6 (not found)
+• Fee-sharing config PDA: 8Y4TRnKwfXrEaaX6uurFVz2QQCP8WqSKFGe7Z685cudD (none)
+• Fee recipient: C5TUkUFKEJnR6XGVgw7dbGrVBEqJMPjk4WfQkg6zC18f · 100.00%
+• pump creator vault: 6aZqubiYEeE5VU3QkQx6tASP2XWF5oSKRQC2jCDqdP8 · balance 0.0003 SOL
+• Redirected / custom: no
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only check of public on-chain data. We never ask for keys or wallet connects. Not financial advice, DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /fees EXiQMqzNRBMwdC68e42ErHjWoQSQzXTwjYWDMXvTpump (pump.fun graduated to PumpSwap)   [ok=True status=yellow]
+💸 Creator Fee Check 🔎
+🪙 CA: EXiQMqzNRBMwdC68e42ErHjWoQSQzXTwjYWDMXvTpump
+🟡 Status: HOLDER REWARDS COIN
+
+🎁 This is a holder rewards coin, so creator fees are set aside for holders instead of going straight to the creator's wallet. 👥
+👀 That's a different setup from normal, so read the details below. 🔍
+
+── Technical details (Solana mainnet) ──
+• Platform: pump.fun · stage: graduated to PumpSwap · token program: Token-2022
+• Bonding curve PDA: AqxpyzF4ePWLxD3Z8ovMabR44p1gcgnwWUqn95n8xSnE
+• Bonding curve creator field: BurjysKeYMKaqYLrdHZN1wRxrhmAfJPi8VZLJMJPFCvD
+• PumpSwap pool PDA (index 0, WSOL quote): Cq8CazUVaL3hdFe2BHBTDRnVvrQh8GTqPj3BVP2GPWX3
+• PumpSwap pool coin_creator: BurjysKeYMKaqYLrdHZN1wRxrhmAfJPi8VZLJMJPFCvD
+• Fee-sharing config PDA: 4FV14RshkYrKqwye51ESTRmcfQg7evudqr3Rc7xJnN2h (none)
+• Fee recipient (holder rewards vault/creator field): BurjysKeYMKaqYLrdHZN1wRxrhmAfJPi8VZLJMJPFCvD
+• pump creator vault: 5NcJyg7XxUihJKsEWKrmousnuFPScXHoRoaHw7ZL7CJN · balance 0.0007 SOL
+• pumpswap vault authority: 6VPTg28tAj5p8CkDfg3jj3ckwnpjWvi1qwFf3bkhvhm3 (not created yet)
+• pumpswap vault wsol ata: 65WVVAFb49Tnuiroh7qrrZ6ozXgqrAXed7kyYnZaKm56 · holds 0.0941 WSOL
+• Redirected / custom: yes
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only check of public on-chain data. We never ask for keys or wallet connects. Not financial advice, DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /fees 64LN752u12vdQffbL2LMys6NJM9rWArR7AjB6sQZpump (pump.fun fee sharing 99/1)   [ok=True status=yellow]
+💸 Creator Fee Check 🔎
+🪙 CA: 64LN752u12vdQffbL2LMys6NJM9rWArR7AjB6sQZpump
+🟡 Status: CUSTOM FEE SHARING
+
+🔀 This coin splits its creator fees between 2 wallets: 4K2z…zJU5 (99%), KpaM…aTja (1%). 📬
+👀 That's a custom setup, so check who those wallets are before you trust the story behind the coin. 🧐
+
+── Technical details (Solana mainnet) ──
+• Platform: pump.fun · stage: on the bonding curve · token program: Token-2022
+• Bonding curve PDA: 2bXEd41JsERUCBU2YiGExz2NXBhqTnZxUaFaf3cWzrnP
+• Bonding curve creator field: 77UGeESfG7ts8JaZKqH51VhNnSPbByht4S5bSM9UHnmm
+• PumpSwap pool PDA (index 0, WSOL quote): 3QS94cfQkSLi22Uj8ak2aKYs2rLqYbAWYrheQteWeotX (not found)
+• Fee-sharing config PDA: 77UGeESfG7ts8JaZKqH51VhNnSPbByht4S5bSM9UHnmm
+• Sharing config: active · admin 4K2zYawe1v4Xob7kouuWZ4brzwrqbgbeqiwcx1NqzJU5 · admin revoked: yes
+• Fee recipient: 4K2zYawe1v4Xob7kouuWZ4brzwrqbgbeqiwcx1NqzJU5 · 99.00%
+• Fee recipient: KpaMNaqJKVHCcr3M1cp8waQ1CdefFPuyPzVbE1waTja · 1.00%
+• pump creator vault: 4H2roSih1PmAtGTswu4emqMapFuiEudDErQF1hmZyr1g · balance 0.0007 SOL
+• Redirected / custom: yes
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only check of public on-chain data. We never ask for keys or wallet connects. Not financial advice, DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /fees EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH (not pump.fun ($CCAT))   [ok=True status=yellow]
+💸 Creator Fee Check 🔎
+🪙 CA: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH
+🟡 Status: NOT A PUMP.FUN TOKEN
+
+🤷 This token doesn't look like a pump.fun coin. We couldn't find a pump.fun bonding curve or a PumpSwap pool for it. 🧐
+So there's no pump.fun creator fee setup to show here. That doesn't make it good or bad, it just means this check doesn't apply. ℹ️
+
+── Technical details (Solana mainnet) ──
+• Token program: SPL Token
+• Bonding curve PDA DrRvzd3aZ9Wy7YiESGnLtcAXsoy7vdoa8x5FKr6exojR and PumpSwap pool PDA HJPdYkkyAPFzHp1NMCNzTkcyZZA4KeW2pWYvu4nxh4bB were not found.
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only check of public on-chain data. We never ask for keys or wallet connects. Not financial advice, DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+### /fees not-a-valid-ca (invalid CA)   [ok=False status=yellow]
+💸 Creator Fee Check 🔎
+🪙 CA: not-a-valid-ca
+🟡 Status: NOT A VALID SOLANA ADDRESS
+
+🤨 Hmm, that address has characters that aren't allowed in a Solana address. ✏️ Please paste the coin's public Solana contract address and try again.
+
+── Technical details ──
+• RPC: https://api.mainnet-beta.solana.com
+• Problem: invalid_ca
+• Checked: Dec 19, 2026 09:46 PM MST
+
+Read-only check of public on-chain data. We never ask for keys or wallet connects. Not financial advice, DYOR. 🐈
+[banned-word check: clean]
+======================================================================
+Smoke test finished. Banned-word check: clean

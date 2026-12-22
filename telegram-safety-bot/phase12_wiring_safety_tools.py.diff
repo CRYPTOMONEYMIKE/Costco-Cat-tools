@@ -1,0 +1,175 @@
+--- backup_pre/safety_tools.py	2026-12-19 23:11:58.009528719 -0700
++++ bot_source/safety_tools.py	2026-12-19 23:29:35.659961208 -0700
+@@ -2349,6 +2349,172 @@
+         return "🛡️ Couldn't trace that wallet right now. Please try again in a minute."
+ 
+ 
++# ---------------- Phase 12A (/admincheck, /scamcheck, /sendcheck) + Phase 12B (/sweeper, /approvals) ----------------
++PHASE12_CMDS = ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals")
++PHASE12_TEXT_MAX = 4000    # /scamcheck + /admincheck pasted DMs
++PHASE12_ADDR_MAX = 400     # /sendcheck, /sweeper, /approvals
++_PHASE12_ADMIN_CACHE = {"at": 0.0, "roster": None}
++_PHASE12_ADMIN_TTL = 600
++
++
++def phase12_secret_pasted(cmd, arg):
++    """True if the argument after a Phase 12 command looks like a seed phrase / private key / keypair."""
++    arg = arg or ""
++    if not arg.strip():
++        return False
++    text = "/" + cmd + " " + arg
++    try:
++        if cmd in ("sweeper", "approvals"):
++            from phase12b.safety import looks_like_secret as _b_secret
++            if _b_secret(text):
++                return True
++        else:
++            from phase12a.safety import looks_like_secret as _a_secret
++            if _a_secret(text, context=cmd):
++                return True
++    except Exception:
++        pass
++    return False
++
++
++def phase12_bound_arg(cmd, arg):
++    """Bound Phase 12 arguments (/scamcheck + /admincheck 4,000 chars; address commands 400 chars).
++    A pasted secret is NEVER truncated: it is passed through as '/<cmd> <secret>' so the Stop! guard
++    answers with zero echo."""
++    arg = arg or ""
++    limit = PHASE12_TEXT_MAX if cmd in ("admincheck", "scamcheck") else PHASE12_ADDR_MAX
++    if len(arg) <= limit:
++        return arg
++    if phase12_secret_pasted(cmd, arg):
++        return "/" + cmd + " " + arg
++    return arg[:limit + 1]
++
++
++def _phase12_body(cmd, arg):
++    a = (arg or "").strip()
++    pre = "/" + cmd
++    if a.lower().startswith(pre + " "):
++        return a[len(pre):].strip(), True
++    if a.lower() == pre:
++        return "", True
++    return a, False
++
++
++def phase12_admin_roster():
++    """Live group admin list (one cached getChatAdministrators call per 10 min) + the configured brand roster.
++    Falls back to the configured roster if the live list can't be read. Never raises."""
++    import time as _t
++    try:
++        from phase12a.admincheck import DEFAULT_ADMIN_ROSTER
++        base = list(DEFAULT_ADMIN_ROSTER)
++    except Exception:
++        base = []
++    now_ = _t.time()
++    if _PHASE12_ADMIN_CACHE["roster"] is not None and now_ - _PHASE12_ADMIN_CACHE["at"] < _PHASE12_ADMIN_TTL:
++        return _PHASE12_ADMIN_CACHE["roster"]
++    live = None
++    try:
++        import bot as _bot
++        res = _bot.api("getChatAdministrators", http_timeout=8, chat_id=_bot.CHAT_ID)
++        if isinstance(res, dict) and res.get("ok") and isinstance(res.get("result"), list):
++            live = res["result"]
++    except Exception:
++        live = None
++    if live is None:
++        return base or None
++    roster = base + [x for x in live if isinstance(x, dict)]
++    _PHASE12_ADMIN_CACHE.update(at=now_, roster=roster)
++    return roster
++
++
++def _phase12_too_long(cmd):
++    from_nfa = "Read-only safety check. Not financial advice (NFA). Not affiliated with Costco Wholesale. 🛡️🐈"
++    if cmd in ("admincheck", "scamcheck"):
++        return ("🟡 That pasted text is too long (over 4,000 characters), so I didn't check it. 🔎\n\n"
++                "💡 Paste just the DM, email or post you want checked.\n\n" + from_nfa)
++    return ("🟡 That is too long for /" + cmd + ". 🔎\n\n"
++            "💡 Send just the PUBLIC address" + (" (0x…)" if cmd in ("sweeper", "approvals") else "") +
++            ": /" + cmd + " <public address>\n\n" + from_nfa)
++
++
++def _phase12_dispatch(cmd, arg, real_admins=None):
++    body, prefixed = _phase12_body(cmd, arg)
++    limit = PHASE12_TEXT_MAX if cmd in ("admincheck", "scamcheck") else PHASE12_ADDR_MAX
++    if len(body) > limit:
++        if phase12_secret_pasted(cmd, body):
++            body = body  # keep whole so the package Stop! guard runs
++        elif cmd in ("admincheck", "scamcheck"):
++            body = body[:PHASE12_TEXT_MAX]   # package truncates with a note at 4,000 chars
++        else:
++            return _phase12_too_long(cmd)
++    text = "/" + cmd + (" " + body if body else "")
++    if cmd == "admincheck":
++        from phase12a import admincheck_reply as _f
++        if real_admins is None:
++            real_admins = phase12_admin_roster()
++        return _f(text, real_admins=real_admins)
++    if cmd == "scamcheck":
++        from phase12a import scamcheck_reply as _f
++        return _f(text)
++    if cmd == "sendcheck":
++        from phase12a import sendcheck_reply as _f
++        return _f(text)
++    if cmd == "sweeper":
++        from phase12b import sweeper_reply as _f
++        return _f(text)
++    from phase12b import approvals_reply as _f
++    return _f(text)
++
++
++def _phase12_safe(cmd, arg, real_admins=None):
++    try:
++        out = _phase12_dispatch(cmd, arg, real_admins=real_admins)
++        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /%s right now. Please try again in a minute." % cmd
++    except Exception:
++        return "🛡️ Couldn't finish /%s right now. Please try again in a minute." % cmd
++
++
++def admincheck_reply(arg="", real_admins=None):
++    """Phase 12A: /admincheck <name | @username | DM text> - Fake Admin / Impersonation Checker."""
++    return _phase12_safe("admincheck", arg, real_admins=real_admins)
++
++
++def scamcheck_reply(arg=""):
++    """Phase 12A: /scamcheck <pasted DM / email / post> - message checker."""
++    return _phase12_safe("scamcheck", arg)
++
++
++def sendcheck_reply(arg=""):
++    """Phase 12A: /sendcheck <address> [vs <address>] - Before-You-Send address check."""
++    return _phase12_safe("sendcheck", arg)
++
++
++def sweeper_reply(arg=""):
++    """Phase 12B: /sweeper <0xWallet> - EIP-7702 sweeper / delegation check."""
++    return _phase12_safe("sweeper", arg)
++
++
++def approvals_reply(arg=""):
++    """Phase 12B: /approvals <0xWallet> [chain] - EVM token & NFT approval viewer."""
++    return _phase12_safe("approvals", arg)
++
++
++def phase12_dm_text(text):
++    """DM banned-word filter for Phase 12 replies. Same rule as watch_bot.safe_text, except the command
++    name '/scamcheck' itself (which contains a banned word) is not treated as a banned word."""
++    import re as _re
++    t = str(text or "")
++    try:
++        import watch_bot as _wb
++        chk = _re.sub(r"(?i)rugcheck\.xyz/tokens/\w+", "", t).replace("RugCheck", "")
++        chk = _re.sub(r"(?i)/scamcheck\b", "/messagecheck", chk)
++        if _wb.BANNED.search(chk):
++            return _wb.safe_text("scam")  # falls back to the standard safe message
++    except Exception:
++        pass
++    return t
++
++
+ def sandwich_reply(arg):
+     import phase8c_tools
+     return phase8c_tools.sandwich_reply(arg)

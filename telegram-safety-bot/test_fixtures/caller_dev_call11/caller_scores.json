@@ -1,0 +1,51 @@
+{
+ "generated_at": "2026-12-20T01:08:21-07:00",
+ "posts_scored": 1692,
+ "callers": [
+  {
+   "handle": "Dev_Call11",
+   "n": 3,
+   "median_pct_since_post": -97.88,
+   "early_share": 0.0,
+   "late_share": 0.667,
+   "n_early": 0,
+   "n_late": 2,
+   "cohorts": [
+    "memecoin_promo_repeat_callers"
+   ],
+   "posts": [
+    {
+     "sym": "DV",
+     "mint": "BQn2Wz514RzRoMSg32wAa8YZa4xDvNSzh127SmYYpump",
+     "post_url": "https://x.com/Dev_Call11/status/2119432588448456839",
+     "post_time_utc": "2026-11-08T14:11:20.000Z",
+     "pct_since_post": -97.8835790433222,
+     "pct_below_high": -0.08076935293525045,
+     "class": "late"
+    },
+    {
+     "sym": "MELT",
+     "mint": "5PmU19opZfFbRTVHzhFdUDp5Z4RdaMxVh2uHxqbGpump",
+     "post_url": "https://x.com/Dev_Call11/status/2119447145178873947",
+     "post_time_utc": "2026-11-08T15:09:11.000Z",
+     "pct_since_post": -98.97785680846157,
+     "pct_below_high": -6.829369939167551,
+     "class": "late"
+    },
+    {
+     "sym": "NORTHKOREA",
+     "mint": "FHBRQSunWqddao9zKC6AC3q6H3mtFuCXapdbg6Bpump",
+     "post_url": "https://x.com/Dev_Call11/status/2119811761088164304",
+     "post_time_utc": "2026-11-09T15:18:02.000Z",
+     "pct_since_post": -0.15677974034512543,
+     "pct_below_high": -97.75311099017509,
+     "class": "other"
+    }
+   ]
+  }
+ ],
+ "overall_median_pct_since_post": -40.87,
+ "overall_early_share": 0.09,
+ "overall_late_share": 0.469,
+ "method": "Component 4: caller timing score from Caller Receipts history (research_work/repeat_callers.json + top_callers.json).\nPer post: pct_since_post (price now vs price at post) and distance below the pool high at post time.\n early  = price was >= +25% higher later (post came before further upside)\n late   = price was <= -50% lower later OR post made within 15% of the pool high with a later loss\n other  = neither.\nFactual measurement of post timing vs market only; says nothing about motive, payment or honesty of anyone."
+}

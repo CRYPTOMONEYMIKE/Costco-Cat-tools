@@ -1,0 +1,16 @@
+--- backup_pre/test_phase9a_tools.py	2026-12-19 23:17:32.396993640 -0700
++++ bot_source/test_phase9a_tools.py	2026-12-19 23:31:41.311789761 -0700
+@@ -604,11 +604,11 @@
+ 
+     # ---------------- M1 ----------------
+     fsrc = open(os.path.join(HERE, "features.py"), encoding="utf-8").read()
+-    check("K2 M1 /wrapped in Contract Scans outside-topic redirect tuple", ('"report", "wrapped") and _outside_scans' in fsrc or '"report", "wrapped", "evm") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain") and _outside_scans' in fsrc))
++    check("K2 M1 /wrapped in Contract Scans outside-topic redirect tuple", ('"report", "wrapped") and _outside_scans' in fsrc or '"report", "wrapped", "evm") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain") and _outside_scans' in fsrc or '"report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans' in fsrc))
+     check("K2 M1 /wrapped in arg[:400] truncation tuple", '"report", "wrapped"): arg = arg[:400]' in fsrc)
+     wsrc = open(os.path.join(HERE, "watch_bot.py"), encoding="utf-8").read()
+     i_handler = wsrc.find('if cmd in ("wrapped", "walletstory", "tx",')
+-    seg = wsrc[i_handler:i_handler + 260]   # Phase 11B/11C: tuple grew by presign/drain
++    seg = wsrc[i_handler:i_handler + 360]   # Phase 11B/11C: tuple grew by presign/drain
+     check("K2 M1 DM 20s cooldown lives in wrapped/tx handler", i_handler > 0 and '20 if cmd in ("wrapped", "tx") else 5' in seg)
+     i_wr = wsrc.find('if cmd == "weeklyreport":')
+     check("K2 M1 weeklyreport DM cooldown back to 5s", '20 if cmd in ("wrapped", "tx")' not in wsrc[i_wr:i_handler])

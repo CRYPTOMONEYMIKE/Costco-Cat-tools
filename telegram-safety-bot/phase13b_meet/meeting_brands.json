@@ -1,0 +1,611 @@
+{
+  "schema": "costco_cat.meeting_brands.v1",
+  "version": "13B.1",
+  "generated_for": [
+    "/meet",
+    "/link (lookalike_v2 BRANDS)",
+    "Browser Extension v1.1 protectedBrands"
+  ],
+  "brands": [
+    {
+      "brand": "Zoom",
+      "official": [
+        "zoom.us",
+        "zoom.com",
+        "zoomgov.com"
+      ],
+      "extra_official": [],
+      "official_parents": [],
+      "tokens": [
+        "zoomus",
+        "zoomgov",
+        "zoom"
+      ],
+      "weak": [],
+      "guard_prefix": [
+        "zookeeper",
+        "zoology",
+        "zoosk"
+      ],
+      "guard_suffix": []
+    },
+    {
+      "brand": "Microsoft Teams",
+      "official": [
+        "teams.live.com"
+      ],
+      "extra_official": [
+        "teams.microsoft.com",
+        "teams.microsoft.us",
+        "teams.cloud.microsoft"
+      ],
+      "official_parents": [
+        "microsoft.com",
+        "live.com",
+        "office.com",
+        "office365.com",
+        "microsoftonline.com",
+        "microsoft.us",
+        "cloud.microsoft",
+        "skype.com",
+        "outlook.com"
+      ],
+      "tokens": [
+        "microsoftteams",
+        "msteams",
+        "teams"
+      ],
+      "weak": [
+        "teams"
+      ],
+      "guard_prefix": [
+        "teaming",
+        "teamster",
+        "teamsters"
+      ],
+      "guard_suffix": [
+        "dreamteams",
+        "dreamteam",
+        "steamteams"
+      ]
+    },
+    {
+      "brand": "Google Meet",
+      "official": [],
+      "extra_official": [
+        "meet.google.com"
+      ],
+      "official_parents": [
+        "google.com",
+        "goo.gle",
+        "withgoogle.com"
+      ],
+      "tokens": [
+        "googlemeet",
+        "gmeet"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "Calendly",
+      "official": [
+        "calendly.com"
+      ],
+      "extra_official": [],
+      "official_parents": [],
+      "tokens": [
+        "calendly"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "Webex",
+      "official": [
+        "webex.com",
+        "webex.com.cn"
+      ],
+      "extra_official": [],
+      "official_parents": [
+        "cisco.com"
+      ],
+      "tokens": [
+        "webex"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "Riverside",
+      "official": [
+        "riverside.fm"
+      ],
+      "extra_official": [],
+      "official_parents": [],
+      "tokens": [
+        "riversidefm",
+        "riverside"
+      ],
+      "weak": [
+        "riverside"
+      ],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "Loom",
+      "official": [
+        "loom.com"
+      ],
+      "extra_official": [],
+      "official_parents": [],
+      "tokens": [
+        "loom"
+      ],
+      "weak": [
+        "loom"
+      ],
+      "guard_prefix": [
+        "loomis",
+        "loomer"
+      ],
+      "guard_suffix": [
+        "heirloom",
+        "bloom",
+        "gloom",
+        "abloom"
+      ]
+    },
+    {
+      "brand": "Telegram",
+      "official": [],
+      "extra_official": [
+        "t.me",
+        "telegram.me",
+        "telegram.org",
+        "telegram.dog"
+      ],
+      "official_parents": [],
+      "tokens": [
+        "telegram"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "Discord",
+      "official": [
+        "discord.gg",
+        "discord.com",
+        "discordapp.com",
+        "discord.media"
+      ],
+      "extra_official": [],
+      "official_parents": [],
+      "tokens": [
+        "discord"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "DocSend",
+      "official": [
+        "docsend.com"
+      ],
+      "extra_official": [],
+      "official_parents": [
+        "dropbox.com"
+      ],
+      "tokens": [
+        "docsend"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    },
+    {
+      "brand": "LinkedIn",
+      "official": [
+        "linkedin.com",
+        "lnkd.in"
+      ],
+      "extra_official": [],
+      "official_parents": [],
+      "tokens": [
+        "linkedin"
+      ],
+      "weak": [],
+      "guard_prefix": [],
+      "guard_suffix": []
+    }
+  ],
+  "meeting_words": [
+    "meeting",
+    "meetings",
+    "meet",
+    "call",
+    "calls",
+    "conference",
+    "webinar",
+    "interview",
+    "podcast",
+    "invite",
+    "invitation",
+    "join",
+    "video",
+    "session",
+    "room"
+  ],
+  "update_bait_words": [
+    "update",
+    "updates",
+    "updated",
+    "upgrade",
+    "download",
+    "downloads",
+    "install",
+    "installer",
+    "setup",
+    "sdk",
+    "plugin",
+    "plugins",
+    "extension",
+    "addon",
+    "fix",
+    "repair",
+    "patch",
+    "audio",
+    "camera",
+    "microphone",
+    "mic",
+    "driver",
+    "codec",
+    "launcher",
+    "client",
+    "verify",
+    "verification",
+    "secure",
+    "security",
+    "support",
+    "login",
+    "signin",
+    "auth",
+    "web",
+    "app",
+    "desktop",
+    "online",
+    "live",
+    "official",
+    "recording",
+    "recordings",
+    "voicemail"
+  ],
+  "strong_update_bait": [
+    "update",
+    "updates",
+    "updated",
+    "upgrade",
+    "download",
+    "downloads",
+    "install",
+    "installer",
+    "setup",
+    "sdk",
+    "plugin",
+    "plugins",
+    "extension",
+    "addon",
+    "fix",
+    "repair",
+    "patch",
+    "driver",
+    "codec",
+    "launcher",
+    "verify",
+    "verification",
+    "login",
+    "signin",
+    "support"
+  ],
+  "executable_extensions": [
+    "exe",
+    "msi",
+    "dmg",
+    "pkg",
+    "zip",
+    "rar",
+    "7z",
+    "iso",
+    "img",
+    "bat",
+    "cmd",
+    "ps1",
+    "sh",
+    "scr",
+    "vbs",
+    "vbe",
+    "js",
+    "jse",
+    "hta",
+    "jar",
+    "apk",
+    "appx",
+    "msix",
+    "deb",
+    "rpm",
+    "lnk",
+    "wsf",
+    "pif",
+    "gadget",
+    "dll"
+  ],
+  "shorteners": [
+    "bit.ly",
+    "t.co",
+    "tinyurl.com",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "buff.ly",
+    "cutt.ly",
+    "rebrand.ly",
+    "shorturl.at",
+    "rb.gy",
+    "tiny.cc",
+    "bl.ink",
+    "s.id",
+    "t.ly",
+    "v.gd",
+    "short.io",
+    "dub.sh",
+    "qrco.de",
+    "lnkiy.in",
+    "urlz.fr",
+    "clck.ru",
+    "shorte.st",
+    "adf.ly",
+    "trib.al",
+    "bitly.com",
+    "hyperurl.co",
+    "soo.gd",
+    "mcaf.ee",
+    "su.pr",
+    "tr.im",
+    "x.co",
+    "cli.gs",
+    "ity.im",
+    "q.gs",
+    "po.st",
+    "bc.vc",
+    "u.to",
+    "j.mp",
+    "buzurl.com",
+    "cutt.us",
+    "kutt.it",
+    "rotf.lol",
+    "shorturl.com",
+    "1url.com",
+    "snip.ly"
+  ],
+  "open_redirectors": {
+    "www.google.com": [
+      "/url"
+    ],
+    "google.com": [
+      "/url"
+    ],
+    "www.bing.com": [
+      "/ck/"
+    ],
+    "l.facebook.com": [],
+    "lm.facebook.com": [],
+    "l.instagram.com": [],
+    "l.messenger.com": [],
+    "out.reddit.com": [],
+    "t.umblr.com": [],
+    "slack-redir.net": [],
+    "away.vk.com": [],
+    "youtube.com": [
+      "/redirect"
+    ],
+    "www.youtube.com": [
+      "/redirect"
+    ],
+    "href.li": [],
+    "steamcommunity.com": [
+      "/linkfilter"
+    ],
+    "www.linkedin.com": [
+      "/redir/redirect"
+    ],
+    "linkedin.com": [
+      "/redir/redirect"
+    ],
+    "safelinks.protection.outlook.com": [],
+    "urldefense.com": [],
+    "urldefense.proofpoint.com": []
+  },
+  "redirect_params": [
+    "url",
+    "u",
+    "q",
+    "target",
+    "dest",
+    "destination",
+    "redirect",
+    "redirect_url",
+    "redirect_uri",
+    "redir",
+    "next",
+    "continue",
+    "return",
+    "returnurl",
+    "return_to",
+    "goto",
+    "to",
+    "out",
+    "link",
+    "r",
+    "forward",
+    "callback",
+    "checkout_url"
+  ],
+  "shared_hosting_roots": [
+    "github.io",
+    "gitlab.io",
+    "pages.dev",
+    "workers.dev",
+    "vercel.app",
+    "netlify.app",
+    "web.app",
+    "firebaseapp.com",
+    "blogspot.com",
+    "wixsite.com",
+    "weebly.com",
+    "wordpress.com",
+    "sites.google.com",
+    "glitch.me",
+    "repl.co",
+    "replit.app",
+    "onrender.com",
+    "herokuapp.com",
+    "surge.sh",
+    "azurewebsites.net",
+    "r2.dev",
+    "ipfs.io",
+    "dweb.link",
+    "cf-ipfs.com",
+    "cloudflare-ipfs.com",
+    "ipfs.dweb.link",
+    "4everland.io",
+    "s3.amazonaws.com",
+    "storage.googleapis.com",
+    "notion.site",
+    "framer.website",
+    "carrd.co",
+    "webflow.io",
+    "godaddysites.com",
+    "typedream.app",
+    "000webhostapp.com",
+    "ngrok.io",
+    "ngrok-free.app",
+    "trycloudflare.com",
+    "translate.goog",
+    "appspot.com",
+    "fly.dev",
+    "railway.app",
+    "bitbucket.io",
+    "sharepoint.com",
+    "blob.core.windows.net",
+    "dropboxusercontent.com",
+    "googleusercontent.com",
+    "duckdns.org",
+    "ddns.net",
+    "hopto.org",
+    "zapto.org",
+    "serveo.net",
+    "loca.lt",
+    "telebit.io"
+  ],
+  "risky_tlds": [
+    "app.fake",
+    "bond",
+    "buzz",
+    "cam",
+    "cfd",
+    "click",
+    "cyou",
+    "download",
+    "fit",
+    "help",
+    "icu",
+    "info",
+    "live",
+    "lol",
+    "monster",
+    "mov",
+    "online",
+    "quest",
+    "rest",
+    "sbs",
+    "site",
+    "support",
+    "top",
+    "work",
+    "xyz",
+    "zip"
+  ],
+  "multi_suffixes": [
+    "co.uk",
+    "org.uk",
+    "me.uk",
+    "ac.uk",
+    "gov.uk",
+    "com.au",
+    "net.au",
+    "org.au",
+    "co.nz",
+    "org.nz",
+    "co.jp",
+    "ne.jp",
+    "or.jp",
+    "com.br",
+    "net.br",
+    "com.mx",
+    "com.ar",
+    "com.tr",
+    "com.cn",
+    "net.cn",
+    "org.cn",
+    "co.in",
+    "net.in",
+    "org.in",
+    "co.za",
+    "org.za",
+    "com.sg",
+    "com.hk",
+    "com.tw",
+    "co.kr",
+    "co.id",
+    "com.my",
+    "com.ph",
+    "com.vn",
+    "com.ua",
+    "com.pl",
+    "co.il",
+    "com.co",
+    "webex.com.cn",
+    "com.ng",
+    "co.ke"
+  ],
+  "benign_domains": [
+    "riverside.com",
+    "riversidetheatre.com",
+    "loom.co",
+    "heirloom.com",
+    "bloom.com",
+    "jitsi.org",
+    "meet.jit.si",
+    "whereby.com",
+    "teamsnap.com",
+    "zoominfo.com",
+    "skype.com",
+    "gotomeeting.com",
+    "bluejeans.com",
+    "chime.aws"
+  ],
+  "notes": [
+    "official: host == d or host endswith '.' + d  => real site for that brand.",
+    "extra_official: same rule, for official hosts under a shared parent (meet.google.com).",
+    "official_parents: real company domains that are not meeting links (google.com, microsoft.com).",
+    "weak tokens need a typo, bait word, meeting word or other brand word to count as a lookalike.",
+    "Match tokens on the confusable skeleton (punycode decoded, NFKC/NFKD, Cyrillic/Greek map, leet)."
+  ]
+}

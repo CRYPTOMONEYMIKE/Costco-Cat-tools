@@ -1,0 +1,11 @@
+--- backup_pre/bot.py	2026-12-19 23:12:14.465500827 -0700
++++ bot_source/bot.py	2026-12-19 23:29:31.287967199 -0700
+@@ -83,7 +83,7 @@
+ RUNNING = True
+ class_mode.B = sys.modules[__name__]
+ features.B = sys.modules[__name__]           # bind this module (works whether run as __main__ or imported as bot)
+-CMD_SHAPE = re.compile(r"(?i)^/(check|scan|paper|mycoin|score|ascore|dev|twins|wallet|bundle|watch|unwatch|watchlist|watchwallet|unwatchwallet|watchset|watchdigest|fund|map|poison|caller|exit|fresh|launchcheck|hype|socials|trackrecord|early|walletstory|tx|pegs|funding|fees|sandwich|report|link|evm)(?:@\w+)?(?:\s+\S+){0,6}\s*$|^/(?:presign|drain)(?:@\w+)?(?:\s|$)")   # dev/twins added Dec 18 2026 (Phase 1 tools); wallet/bundle added Dec 18 2026 (Phase 2)   # /check X, /paper buy X 50, /score X, /ascore X
++CMD_SHAPE = re.compile(r"(?i)^/(check|scan|paper|mycoin|score|ascore|dev|twins|wallet|bundle|watch|unwatch|watchlist|watchwallet|unwatchwallet|watchset|watchdigest|fund|map|poison|caller|exit|fresh|launchcheck|hype|socials|trackrecord|early|walletstory|tx|pegs|funding|fees|sandwich|report|link|evm)(?:@\w+)?(?:\s+\S+){0,6}\s*$|^/(?:presign|drain|admincheck|scamcheck|sendcheck|sweeper|approvals)(?:@\w+)?(?:\s|$)")   # dev/twins added Dec 18 2026 (Phase 1 tools); wallet/bundle added Dec 18 2026 (Phase 2)   # /check X, /paper buy X 50, /score X, /ascore X
+ 
+ # ---------- forum topics (Telegram Topics) ----------
+ # Everything here is inert until a contract_scans topic id is known (config "topics" or learned in topics.json),

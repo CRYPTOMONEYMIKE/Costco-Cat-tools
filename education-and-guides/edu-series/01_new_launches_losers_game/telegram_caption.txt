@@ -1,0 +1,6 @@
+Real numbers from our paper testing (no real money, NFA):
+- Holding flagged new launches to 6h: mean about -67%, median -100%, 61 of 127 pools dead
+- With a take profit +30% / stop -30% exit: -41.3% per trade after costs (n=260)
+- Random new coins, same exit: -72.7% per trade (n=168)
+- Dead pools died a median 7.46 minutes in (n=101)
+Takeaway: new launches mostly go to zero, fast. If you play them, have an exit before you buy. We are not posting buy alerts from this. Costco Cat ($CCAT) is not affiliated with Costco Wholesale.

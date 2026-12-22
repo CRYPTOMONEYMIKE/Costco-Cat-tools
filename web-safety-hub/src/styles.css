@@ -1,0 +1,47 @@
+:root{--bg:#0d1117;--card:#161b22;--card2:#1f2630;--line:#30363d;--text:#e6edf3;--muted:#9da7b3;--red:#e31837;--blue:#005daa;--stop:#ff4d5e;--warn:#ffbf3c;--ok:#3fd17a;--same:#1f6f43;--diff:#8b1e2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+header{padding:18px 16px;background:linear-gradient(90deg,var(--red),#8c1024 55%,var(--blue));text-align:center}
+header h1{margin:0;font-size:1.6rem}
+header p{margin:6px 0 0;font-size:.95rem;opacity:.95}
+main{max-width:920px;margin:0 auto;padding:14px}
+.privacy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.tabs button{flex:1 1 150px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:.95rem;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--blue);border-color:#3b8fd6;font-weight:700}
+.tabs button:focus-visible,.actions button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2{margin:0 0 4px;font-size:1.2rem}
+.panel .hint{margin:0 0 10px;color:var(--muted);font-size:.93rem}
+label{display:block;font-weight:600;margin:8px 0 4px}
+textarea,input[type=text]{width:100%;background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:1rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+textarea{min-height:110px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.actions button{border:0;border-radius:8px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.actions .go{background:var(--red);color:#fff;font-weight:700}
+.actions .clear,.examples button{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.examples button{border-radius:999px;padding:5px 10px;font-size:.85rem;cursor:pointer}
+.result{margin-top:14px;border-radius:10px;padding:12px;border:2px solid var(--line);background:#0b0f14}
+.result .verdict{font-size:1.25rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.result .score{font-size:.9rem;font-weight:600;color:var(--muted)}
+.result .plain{font-size:1.05rem;margin:8px 0}
+.v-STOP{border-color:var(--stop)} .v-STOP .verdict{color:var(--stop)}
+.v-CAUTION{border-color:var(--warn)} .v-CAUTION .verdict{color:var(--warn)}
+.v-LOOKSOFFICIAL{border-color:var(--ok)} .v-LOOKSOFFICIAL .verdict{color:var(--ok)}
+.flags{margin:6px 0 0;padding-left:20px}
+.flags li{margin:3px 0}
+details.tech{margin-top:10px}
+details.tech summary{cursor:pointer;color:#79b8ff}
+details.tech pre{white-space:pre-wrap;word-break:break-all;background:var(--card);padding:8px;border-radius:6px;font-size:.85rem}
+.addr-compare{margin-top:8px}
+.addr-title{font-size:.85rem;color:var(--muted);margin-top:6px}
+.addr-line{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;font-size:1rem;background:var(--card);padding:6px;border-radius:6px}
+.seg-same{background:var(--same);color:#fff}
+.seg-diff{background:var(--diff);color:#fff;text-decoration:underline}
+.legend{font-size:.82rem;color:var(--muted);margin-top:6px}
+#secret-stop{position:sticky;top:0;z-index:10;background:#5a0010;border:3px solid var(--stop);border-radius:10px;padding:12px;margin:10px 0}
+#secret-stop strong{display:block;font-size:1.3rem;color:#fff}
+#secret-stop button{margin-top:8px;background:#fff;color:#5a0010;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer}
+footer{max-width:920px;margin:18px auto;padding:12px 16px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line)}
+@media (max-width:520px){header h1{font-size:1.3rem}.tabs button{flex:1 1 45%;font-size:.88rem}}

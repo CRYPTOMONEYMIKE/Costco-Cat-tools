@@ -1,0 +1,191 @@
+======================================================================
+### /evm base 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913   (Base USDC, explicit chain hint)
+🔎 EVM Safety Check: USDC on Base 🛡️
+🟡 Status: CAUTION
+
+🤔 Careful! USDC on Base has 1 warning sign worth reading. 🟡
+👀 What stood out:
+• 🟡 Proxy contract: the code behind it can be upgraded or changed.
+
+── Technical Details (GoPlus Security + DexScreener) ──
+• Address: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+• Chain: Base (chain id 8453, your chain hint)
+• Token: USD Coin (USDC)
+
+🍯 Honeypot & trading blocks:
+• Honeypot: No · Can't buy: No · Can't sell all: not reported
+• Trading cooldown: not reported · Transfers pausable: not reported · Blacklist: not reported · Tax changeable: not reported
+💸 Taxes: buy 0% · sell 0% · transfer not reported
+
+📜 Contract & owner:
+• Mintable: not reported · Proxy: Yes · Open source: Yes · Self-destruct: not reported
+• Hidden owner: not reported · Can take back ownership: not reported · Owner can change balances: not reported
+• Owner: 0x4fc785…f8ca44 (still active)
+
+🔒 Liquidity & holders:
+• LP locked or burned: not reported · LP holders: not reported
+• Top holder: 4.11% (0xbbbbbb…eeffcb, contract) · Holders: 13,056,281
+
+📈 Market (DexScreener):
+• DEX: alien-base / USDbC · Price: $1.00
+• Liquidity: $85,123.47 · 24h volume: $2,120.48 · Pair age: 2.3 years
+
+🚩 All flags:
+• 🟡 Proxy contract: the code behind it can be upgraded or changed.
+
+• Rules: 🔴 honeypot, can't sell, self-destruct, owner edits balances, tax 25%+ · 🟡 tax 5–25%, mintable, proxy, closed source, LP under 50% locked/burned, top holder 20%+, or any missing/failed data · 🟢 none of those and all data loaded
+• Checked: Dec 19, 2026 10:35 PM MST
+
+Read-only public data from GoPlus and DexScreener. 🛡️ Not financial advice (NFA), always DYOR. 🐈
+[banned-word check: clean] [emoji count: 19]
+======================================================================
+### /evm 0x6982508145454Ce325dDbE47a25d4ec3d2311933   (ETH PEPE, auto-detected chain)
+🔎 EVM Safety Check: PEPE on Ethereum 🛡️
+🟡 Status: CAUTION
+
+🤔 Careful! PEPE on Ethereum has 3 warning signs worth reading. 🟡
+👀 What stood out:
+• 🟡 Transfers can be paused by the owner.
+• 🟡 Blacklist function: some wallets can be blocked from trading.
+• 🟡 LP mostly unlocked: only 0.01% of liquidity is locked or burned.
+
+── Technical Details (GoPlus Security + DexScreener) ──
+• Address: 0x6982508145454Ce325dDbE47a25d4ec3d2311933
+• Chain: Ethereum (chain id 1, auto-detected from DexScreener)
+• Token: Pepe (PEPE)
+
+🍯 Honeypot & trading blocks:
+• Honeypot: No · Can't buy: No · Can't sell all: No
+• Trading cooldown: No · Transfers pausable: Yes · Blacklist: Yes · Tax changeable: No
+💸 Taxes: buy 0% · sell 0% · transfer 0%
+
+📜 Contract & owner:
+• Mintable: No · Proxy: No · Open source: Yes · Self-destruct: No
+• Hidden owner: No · Can take back ownership: No · Owner can change balances: No
+• Owner: 0x000000…000000 (burn/zero address, so ownership looks renounced)
+
+🔒 Liquidity & holders:
+• LP locked or burned: 0.01% (locked 0% · burned 0.01%) · LP holders: 87
+• Top holder: 11.92% (0xf97781…41acec) · Holders: 585,889
+
+📈 Market (DexScreener):
+• DEX: uniswap / WETH · Price: $0.00000407
+• Liquidity: $23,905,601.42 · 24h volume: $1,334,422.52 · Pair age: 3.7 years
+
+🚩 All flags:
+• 🟡 Transfers can be paused by the owner.
+• 🟡 Blacklist function: some wallets can be blocked from trading.
+• 🟡 LP mostly unlocked: only 0.01% of liquidity is locked or burned.
+
+• Rules: 🔴 honeypot, can't sell, self-destruct, owner edits balances, tax 25%+ · 🟡 tax 5–25%, mintable, proxy, closed source, LP under 50% locked/burned, top holder 20%+, or any missing/failed data · 🟢 none of those and all data loaded
+• Checked: Dec 19, 2026 10:35 PM MST
+
+Read-only public data from GoPlus and DexScreener. 🛡️ Not financial advice (NFA), always DYOR. 🐈
+[banned-word check: clean] [emoji count: 23]
+======================================================================
+### /evm bsc 0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82   (BSC Cake, explicit chain hint)
+🔎 EVM Safety Check: Cake on BNB Smart Chain 🛡️
+🟡 Status: CAUTION / PARTIAL DATA
+
+🤔 Heads up! Some of the data for Cake on BNB Smart Chain didn't load, so this check is only partial. I'm keeping it yellow, not green. 🟡
+👀 What stood out:
+• 🟡 Mintable: more tokens can be created.
+• ℹ️ GoPlus left out some security fields (buy_tax/sell_tax), so this check is partial.
+
+── Technical Details (GoPlus Security + DexScreener) ──
+• Address: 0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82
+• Chain: BNB Smart Chain (chain id 56, your chain hint)
+• Token: PancakeSwap Token (Cake)
+
+🍯 Honeypot & trading blocks:
+• Honeypot: No · Can't buy: No · Can't sell all: not reported
+• Trading cooldown: No · Transfers pausable: No · Blacklist: No · Tax changeable: No
+💸 Taxes: buy not reported · sell not reported · transfer not reported
+
+📜 Contract & owner:
+• Mintable: Yes · Proxy: No · Open source: Yes · Self-destruct: No
+• Hidden owner: No · Can take back ownership: No · Owner can change balances: No
+• Owner: 0x73feaa…c9e24e (still active)
+
+🔒 Liquidity & holders:
+• LP locked or burned: not reported · LP holders: not reported
+• Top holder: 0.98% (0xf97781…41acec) · Holders: 1,905,758
+
+📈 Market (DexScreener):
+• DEX: pancakeswap / USDT · Price: $1.43
+• Liquidity: $4,385,399.61 · 24h volume: $85,320.08 · Pair age: 3.7 years
+
+🚩 All flags:
+• 🟡 Mintable: more tokens can be created.
+
+ℹ️ Data notes:
+• GoPlus left out some security fields (buy_tax/sell_tax), so this check is partial.
+
+• Rules: 🔴 honeypot, can't sell, self-destruct, owner edits balances, tax 25%+ · 🟡 tax 5–25%, mintable, proxy, closed source, LP under 50% locked/burned, top holder 20%+, or any missing/failed data · 🟢 none of those and all data loaded
+• Checked: Dec 19, 2026 10:35 PM MST
+
+Read-only public data from GoPlus and DexScreener. 🛡️ Not financial advice (NFA), always DYOR. 🐈
+[banned-word check: clean] [emoji count: 19]
+======================================================================
+### /evm arb 0x912CE59144191C1204E64559FE8253a0e49E6548   (Arbitrum ARB, explicit chain hint)
+🔎 EVM Safety Check: ARB on Arbitrum 🛡️
+🟡 Status: CAUTION
+
+🤔 Careful! ARB on Arbitrum has 3 warning signs worth reading. 🟡
+👀 What stood out:
+• 🟡 Proxy contract: the code behind it can be upgraded or changed.
+• 🟡 LP mostly unlocked: only 0% of liquidity is locked or burned.
+• 🟡 Top holder owns 24.58% of supply (20% or more).
+
+── Technical Details (GoPlus Security + DexScreener) ──
+• Address: 0x912CE59144191C1204E64559FE8253a0e49E6548
+• Chain: Arbitrum (chain id 42161, your chain hint)
+• Token: Arbitrum (ARB)
+
+🍯 Honeypot & trading blocks:
+• Honeypot: No · Can't buy: No · Can't sell all: No
+• Trading cooldown: not reported · Transfers pausable: not reported · Blacklist: not reported · Tax changeable: not reported
+💸 Taxes: buy 0% · sell 0% · transfer 0%
+
+📜 Contract & owner:
+• Mintable: not reported · Proxy: Yes · Open source: Yes · Self-destruct: not reported
+• Hidden owner: not reported · Can take back ownership: not reported · Owner can change balances: not reported
+• Owner: not reported
+
+🔒 Liquidity & holders:
+• LP locked or burned: 0% (locked 0% · burned 0%) · LP holders: 181
+• Top holder: 24.58% (0xf3fc17…649b58, contract) · Holders: 2,404,409
+
+📈 Market (DexScreener):
+• DEX: uniswap / WETH · Price: $0.1131
+• Liquidity: $1,643,996.87 · 24h volume: $4,050,758.72 · Pair age: 3.8 years
+
+🚩 All flags:
+• 🟡 Proxy contract: the code behind it can be upgraded or changed.
+• 🟡 LP mostly unlocked: only 0% of liquidity is locked or burned.
+• 🟡 Top holder owns 24.58% of supply (20% or more).
+
+• Rules: 🔴 honeypot, can't sell, self-destruct, owner edits balances, tax 25%+ · 🟡 tax 5–25%, mintable, proxy, closed source, LP under 50% locked/burned, top holder 20%+, or any missing/failed data · 🟢 none of those and all data loaded
+• Checked: Dec 19, 2026 10:35 PM MST
+
+Read-only public data from GoPlus and DexScreener. 🛡️ Not financial advice (NFA), always DYOR. 🐈
+[banned-word check: clean] [emoji count: 23]
+======================================================================
+### /evm EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH   (Solana address (should be rejected cleanly))
+🔎 EVM Safety Check 🛡️
+🟡 Status: CHECK NOT RUN
+
+😕 That looks like a Solana address. /evm only checks EVM addresses, which start with 0x and are 42 characters long. For Solana tokens use /scan <CA>. 🙏
+
+👉 Try: /evm 0x… or /evm base 0x… (also eth, bsc, arb)
+
+Read-only public data from GoPlus and DexScreener. 🛡️ Not financial advice (NFA), always DYOR. 🐈
+[banned-word check: clean] [emoji count: 8]
+======================================================================
+### Cache check (PEPE repeat): first partial=False status=yellow · second cached=True (partial results are never cached)
+### Structured: USDC chain=Base (hint) status=yellow verdict=CAUTION partial=False sources={'dexscreener': 'ok', 'goplus': 'ok'} buy_tax=0.0% sell_tax=0.0%
+### Structured: PEPE chain=Ethereum (dexscreener) status=yellow verdict=CAUTION partial=False sources={'dexscreener': 'ok', 'goplus': 'ok'} buy_tax=0.0% sell_tax=0.0%
+### Structured: Cake chain=BNB Smart Chain (hint) status=yellow verdict=CAUTION / PARTIAL DATA partial=True sources={'dexscreener': 'ok', 'goplus': 'ok'} buy_tax=None% sell_tax=None%
+### Structured: ARB chain=Arbitrum (hint) status=yellow verdict=CAUTION partial=False sources={'dexscreener': 'ok', 'goplus': 'ok'} buy_tax=0.0% sell_tax=0.0%
+======================================================================
+Smoke test finished. Banned-word + emoji check: clean

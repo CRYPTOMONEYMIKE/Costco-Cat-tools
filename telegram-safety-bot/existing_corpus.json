@@ -1,0 +1,4628 @@
+{
+"what does your wallet app actually store? -> correct: your keys": [
+"What does your wallet app actually store? -> correct: Your keys",
+[
+"/workspace/telegram/class/k2_class_sync_2026-11-03.txt"
+]
+],
+"which one is safe to share? -> correct: public address": [
+"Which one is safe to share? -> correct: Public address",
+[
+"/workspace/telegram/class/k2_class_sync_2026-11-03.txt"
+]
+],
+"what is self-custody? -> correct: you hold your own keys": [
+"What is self-custody? -> correct: You hold your own keys",
+[
+"/workspace/telegram/class/k2_class_sync_2026-11-03.txt"
+]
+],
+"who should you give your seed phrase to? -> correct: nobody, ever": [
+"Who should you give your seed phrase to? -> correct: Nobody, ever",
+[
+"/workspace/telegram/class/k2_class_sync_2026-11-03.txt"
+]
+],
+"what's the safest way to back it up? -> correct: paper, kept private": [
+"What's the safest way to back it up? -> correct: Paper, kept private",
+[
+"/workspace/telegram/class/k2_class_sync_2026-11-03.txt"
+]
+],
+"you think your seed leaked. what now? -> correct: new wallet, move funds now": [
+"You think your seed leaked. What now? -> correct: New wallet, move funds now",
+[
+"/workspace/telegram/class/k2_class_sync_2026-11-03.txt"
+]
+],
+"a scan shows \"snipers: 30 · 45% → 0%\". what does it mean?": [
+"A scan shows \"Snipers: 30 · 45% → 0%\". What does it mean?",
+[
+"/workspace/telegram/class/draft_lesson_contract_scan.json",
+"/workspace/telegram/class/draft_lesson_contract_scan.md",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what does \"dex paid 🟢\" tell you?": [
+"What does \"DEX Paid 🟢\" tell you?",
+[
+"/workspace/telegram/class/draft_lesson_contract_scan.json",
+"/workspace/telegram/class/draft_lesson_contract_scan.md",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"two scanner bots disagree about whether the dev sold. what do you do?": [
+"Two scanner bots disagree about whether the dev sold. What do you do?",
+[
+"/workspace/telegram/class/draft_lesson_contract_scan.json",
+"/workspace/telegram/class/draft_lesson_contract_scan.md",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what does your wallet app actually store?": [
+"What does your wallet app actually store?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which one is safe to share?": [
+"Which one is safe to share?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is self-custody?": [
+"What is self-custody?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"who should you give your seed phrase to?": [
+"Who should you give your seed phrase to?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what's the safest way to back it up?": [
+"What's the safest way to back it up?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"you think your seed leaked. what now?": [
+"You think your seed leaked. What now?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"someone dms offering wallet support. what is it?": [
+"Someone DMs offering wallet support. What is it?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"best way to check if someone is really an admin?": [
+"Best way to check if someone is really an admin?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where should you ask for help?": [
+"Where should you ask for help?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what does a drainer do?": [
+"What does a drainer do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"your wallet preview shows tokens leaving that you didn't expect. you…": [
+"Your wallet preview shows tokens leaving that you didn't expect. You…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what's a burner wallet for?": [
+"What's a burner wallet for?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what pays for transactions on solana?": [
+"What pays for transactions on Solana?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"you hold memecoins but 0 sol. can you sell?": [
+"You hold memecoins but 0 SOL. Can you sell?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"the ~0.002 sol for a new token account is…": [
+"The ~0.002 SOL for a new token account is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"is a token's ticker unique?": [
+"Is a token's ticker unique?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"safest way to find a token in a swap app?": [
+"Safest way to find a token in a swap app?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"how much of the ca should you check?": [
+"How much of the CA should you check?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"who holds your coins on a cex?": [
+"Who holds your coins on a CEX?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what does an aggregator like jupiter do?": [
+"What does an aggregator like Jupiter do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where do most brand-new memecoins trade?": [
+"Where do most brand-new memecoins trade?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what sets the price on a bonding curve?": [
+"What sets the price on a bonding curve?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what happens when a token graduates?": [
+"What happens when a token graduates?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"do most launches graduate?": [
+"Do most launches graduate?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a green candle means…": [
+"A green candle means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what do the wicks show?": [
+"What do the wicks show?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why switch timeframes?": [
+"Why switch timeframes?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"market cap equals…": [
+"Market cap equals…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a $0.0001 token with 1 trillion supply has a market cap of…": [
+"A $0.0001 token with 1 trillion supply has a market cap of…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"low liquidity means…": [
+"Low liquidity means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why does burned or locked lp matter?": [
+"Why does burned or locked LP matter?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a big market cap on a tiny pool is…": [
+"A big market cap on a tiny pool is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is wash trading?": [
+"What is wash trading?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which is a fake-volume clue?": [
+"Which is a fake-volume clue?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"huge volume but price barely moves suggests…": [
+"Huge volume but price barely moves suggests…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"slippage tolerance is…": [
+"Slippage tolerance is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what causes big price impact?": [
+"What causes big price impact?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"risk of very high slippage settings?": [
+"Risk of very high slippage settings?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"in a sandwich attack the bot…": [
+"In a sandwich attack the bot…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what makes you an easier target?": [
+"What makes you an easier target?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a good defense is…": [
+"A good defense is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"mint authority lets someone…": [
+"Mint authority lets someone…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"an active freeze authority could…": [
+"An active freeze authority could…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"for a memecoin, you usually want these…": [
+"For a memecoin, you usually want these…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a honeypot is a token you…": [
+"A honeypot is a token you…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which is a classic rug setup?": [
+"Which is a classic rug setup?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"no red flags on a scan means…": [
+"No red flags on a scan means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a bundled launch hides…": [
+"A bundled launch hides…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a strong bundle clue is…": [
+"A strong bundle clue is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what do bubble maps show?": [
+"What do bubble maps show?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which top holder should you usually leave out?": [
+"Which top holder should you usually leave out?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"one wallet with a huge share means…": [
+"One wallet with a huge share means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"early high concentration is…": [
+"Early high concentration is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which tool is a solana block explorer?": [
+"Which tool is a Solana block explorer?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where do you see a pool's chart and makers?": [
+"Where do you see a pool's chart and makers?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a clean scan from any tool means…": [
+"A clean scan from any tool means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a sniper is usually…": [
+"A sniper is usually…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why do heavy snipers matter?": [
+"Why do heavy snipers matter?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where can you see the first trades?": [
+"Where can you see the first trades?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"kol stands for…": [
+"KOL stands for…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"many accounts posting the same token with the same words suggests…": [
+"Many accounts posting the same token with the same words suggests…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a post promising \"guaranteed 100x\" is…": [
+"A post promising \"guaranteed 100x\" is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"the bitcoin halving cuts…": [
+"The Bitcoin halving cuts…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"when was the latest halving?": [
+"When was the latest halving?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"narratives in crypto…": [
+"Narratives in crypto…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"fomo usually leads to…": [
+"FOMO usually leads to…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what should you do with a scary rumor?": [
+"What should you do with a scary rumor?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"revenge trading is…": [
+"Revenge trading is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"who usually profits in a pump and dump?": [
+"Who usually profits in a pump and dump?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a countdown to \"buy time\" is…": [
+"A countdown to \"buy time\" is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"best response to paid signal groups?": [
+"Best response to paid signal groups?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"best place for long-term holdings?": [
+"Best place for long-term holdings?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a burner wallet is for…": [
+"A burner wallet is for…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where should you buy a hardware wallet?": [
+"Where should you buy a hardware wallet?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"\"taking out your initial\" means…": [
+"\"Taking out your initial\" means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"when should you set profit targets?": [
+"When should you set profit targets?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why scale out in thin liquidity?": [
+"Why scale out in thin liquidity?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"how much should go into memecoins?": [
+"How much should go into memecoins?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"after a 50% loss, what gain gets you back to even?": [
+"After a 50% loss, what gain gets you back to even?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why hold some sol or stablecoins?": [
+"Why hold some SOL or stablecoins?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"at 10x, a 1% move against you costs about…": [
+"At 10x, a 1% move against you costs about…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"liquidation means…": [
+"Liquidation means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"funding rates are…": [
+"Funding rates are…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"in the us and canada, swapping token a for token b can be…": [
+"In the US and Canada, swapping token A for token B can be…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what's your cost basis?": [
+"What's your cost basis?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"best habit for taxes?": [
+"Best habit for taxes?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"step 1 of the checklist is…": [
+"Step 1 of the checklist is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which can /check help with?": [
+"Which can /check help with?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a clean checklist means…": [
+"A clean checklist means…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"someone on the phone tells you to pay a fine with gift cards. what do you do?": [
+"Someone on the phone tells you to pay a fine with gift cards. What do you do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a text says your package is stuck and asks for a small fee. what's safest?": [
+"A text says your package is stuck and asks for a small fee. What's safest?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"an online store only accepts wire transfers, crypto or gift cards. what does that suggest?": [
+"An online store only accepts wire transfers, crypto or gift cards. What does that suggest?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a pop-up says your computer has a virus and gives a phone number to call. what should you do?": [
+"A pop-up says your computer has a virus and gives a phone number to call. What should you do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"someone offering support asks to remotely control your device. you…": [
+"Someone offering support asks to remotely control your device. You…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where should you get help with your wallet?": [
+"Where should you get help with your wallet?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is a stablecoin?": [
+"What is a stablecoin?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which question matters most before you hold a stablecoin?": [
+"Which question matters most before you hold a stablecoin?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a stablecoin is trading at 98 cents. what does that tell you?": [
+"A stablecoin is trading at 98 cents. What does that tell you?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what does a crypto bridge do?": [
+"What does a crypto bridge do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"before bridging a larger amount, a smart first step is…": [
+"Before bridging a larger amount, a smart first step is…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why do attackers target bridges?": [
+"Why do attackers target bridges?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a friend messages a new link to join a call. what's the safest step?": [
+"A friend messages a new link to join a call. What's the safest step?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a meeting page asks you to install a new app to join. what should you think?": [
+"A meeting page asks you to install a new app to join. What should you think?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why check on a different channel?": [
+"Why check on a different channel?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a stranger sends you a code folder as \"proof\" of a bug. what should you do?": [
+"A stranger sends you a code folder as \"proof\" of a bug. What should you do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a website tells you to paste a command into your terminal to fix an error. you…": [
+"A website tells you to paste a command into your terminal to fix an error. You…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where should you keep your wallet away from?": [
+"Where should you keep your wallet away from?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a site tells you to drag an \"activate\" button to your bookmarks bar. what should you do?": [
+"A site tells you to drag an \"Activate\" button to your bookmarks bar. What should you do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which bookmarks are safest to use?": [
+"Which bookmarks are safest to use?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"you already saved a strange bookmark and clicked it on a trading site. next step?": [
+"You already saved a strange bookmark and clicked it on a trading site. Next step?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a pop-up on a call asks for permission to control your screen for \"recording\". you…": [
+"A pop-up on a call asks for permission to control your screen for \"recording\". You…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a podcast invites you out of the blue. how do you check it's real?": [
+"A podcast invites you out of the blue. How do you check it's real?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why lock your computer if you step away during a call?": [
+"Why lock your computer if you step away during a call?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why do phone updates matter for crypto?": [
+"Why do phone updates matter for crypto?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where should wallet apps be installed from?": [
+"Where should wallet apps be installed from?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where should your seed phrase backup be?": [
+"Where should your seed phrase backup be?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L54_new_year_wallet_checkup.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"someone who looks and sounds like your boss asks for a crypto transfer on a video call. what should you do?": [
+"Someone who looks and sounds like your boss asks for a crypto transfer on a video call. What should you do?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is a code word used for?": [
+"What is a code word used for?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what's the best number to call back on?": [
+"What's the best number to call back on?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"how does a wallet drainer usually empty a wallet?": [
+"How does a wallet drainer usually empty a wallet?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"does disconnecting a site remove an approval you gave it?": [
+"Does disconnecting a site remove an approval you gave it?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a token you never bought appears in your wallet, with a website in its name offering a reward. you…": [
+"A token you never bought appears in your wallet, with a website in its name offering a reward. You…",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"where are real airdrops announced?": [
+"Where are real airdrops announced?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is dusting?": [
+"What is dusting?",
+[
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a caller says you owe a fine and must pay with gift cards. what is it?": [
+"A caller says you owe a fine and must pay with gift cards. What is it?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L44_gift_card_payment_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why do scammers like gift card codes?": [
+"Why do scammers like gift card codes?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L44_gift_card_payment_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"\"you won a prize, buy a gift card to pay shipping.\" you…": [
+"\"You won a prize, buy a gift card to pay shipping.\" You…",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a new wallet app asks you to type in a seed phrase while creating a brand-new wallet. what should you think?": [
+"A new wallet app asks you to type in a seed phrase while creating a brand-new wallet. What should you think?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L45_fake_wallet_apps.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"safest way to find a real wallet app?": [
+"Safest way to find a real wallet app?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L45_fake_wallet_apps.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what should you check on an app store listing?": [
+"What should you check on an app store listing?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L45_fake_wallet_apps.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"before sending crypto as a gift, the safest first step is…": [
+"Before sending crypto as a gift, the safest first step is…",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"you give someone a hardware wallet. who should create its seed phrase?": [
+"You give someone a hardware wallet. Who should create its seed phrase?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L46_gifting_crypto_safely.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a surprise nft in your wallet points to a website. you…": [
+"A surprise NFT in your wallet points to a website. You…",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is address poisoning?": [
+"What is address poisoning?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L47_address_poisoning.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why is checking only the first and last characters risky?": [
+"Why is checking only the first and last characters risky?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L47_address_poisoning.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"safest place to copy a trusted address from?": [
+"Safest place to copy a trusted address from?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L47_address_poisoning.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what can clipboard-hijacking malware do?": [
+"What can clipboard-hijacking malware do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L48_clipboard_hijackers.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"after pasting an address, you should…": [
+"After pasting an address, you should…",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which habit lowers the risk of clipboard malware?": [
+"Which habit lowers the risk of clipboard malware?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L48_clipboard_hijackers.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a relative gets a call: \"your grandson is in trouble, send crypto now and don't tell anyone.\" best first step?": [
+"A relative gets a call: \"Your grandson is in trouble, send crypto now and don't tell anyone.\" Best first step?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L49_family_safety_chat.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which phrase is a classic warning sign?": [
+"Which phrase is a classic warning sign?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L49_family_safety_chat.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what's a family code word for?": [
+"What's a family code word for?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L49_family_safety_chat.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"someone dms you after a loss: \"i can recover your crypto, pay a small fee first.\" what is it?": [
+"Someone DMs you after a loss: \"I can recover your crypto, pay a small fee first.\" What is it?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L50_recovery_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"can a confirmed blockchain transaction be reversed by a recovery service?": [
+"Can a confirmed blockchain transaction be reversed by a recovery service?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L50_recovery_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"after a loss, where should you ask for help?": [
+"After a loss, where should you ask for help?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L50_recovery_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"a caller says they're from your bank and tells you to deposit cash into a crypto atm to \"protect\" it. what is it?": [
+"A caller says they're from your bank and tells you to deposit cash into a crypto ATM to \"protect\" it. What is it?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L51_crypto_atm_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"why do scammers keep victims on the phone?": [
+"Why do scammers keep victims on the phone?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L51_crypto_atm_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"best response to a caller pushing a crypto atm?": [
+"Best response to a caller pushing a crypto ATM?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L51_crypto_atm_scams.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"what is a sim swap?": [
+"What is a SIM swap?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L52_sim_swap_protection.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"your phone suddenly loses service for no reason. what should you do?": [
+"Your phone suddenly loses service for no reason. What should you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L52_sim_swap_protection.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"someone claiming to be support asks for the verification code just texted to you. you…": [
+"Someone claiming to be support asks for the verification code just texted to you. You…",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"the top search result for a wallet is marked \"sponsored.\" what should you do?": [
+"The top search result for a wallet is marked \"Sponsored.\" What should you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L53_search_ads_lookalike_sites.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"which is a sign of a look-alike site?": [
+"Which is a sign of a look-alike site?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L53_search_ads_lookalike_sites.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"best habit to avoid fake sites from search?": [
+"Best habit to avoid fake sites from search?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L53_search_ads_lookalike_sites.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"does disconnecting a site always remove the approvals you gave it?": [
+"Does disconnecting a site always remove the approvals you gave it?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L54_new_year_wallet_checkup.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week3_extra_jan4-8.md",
+"/workspace/telegram/class/lessons.json",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"which bookmark should you delete?": [
+"Which bookmark should you delete?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/L54_new_year_wallet_checkup.md",
+"/workspace/content/holiday_bank_2026-12-18/lessons/lessons_holiday_bank.json",
+"/workspace/telegram/class/lessons.json"
+]
+],
+"you load crypto onto a crypto debit card. where is that crypto usually held?": [
+"You load crypto onto a crypto debit card. Where is that crypto usually held?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L85_crypto_debit_cards_spending_limits.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"a wallet shows a big balance of \"testnet\" tokens, and someone offers to \"unlock\" them for a real crypto fee. what are those tokens?": [
+"A wallet shows a big balance of \"testnet\" tokens, and someone offers to \"unlock\" them for a real crypto fee. What are those tokens?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L86_testnet_vs_mainnet.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"after a disaster, a new social media account posts a charity's logo and a wallet address for crypto donations. what should you do?": [
+"After a disaster, a new social media account posts a charity's logo and a wallet address for crypto donations. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L87_crypto_charity_disaster_relief_scams.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"a lead trader on a copy-trading leaderboard shows huge gains from last month. what does that guarantee?": [
+"A lead trader on a copy-trading leaderboard shows huge gains from last month. What does that guarantee?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L88_copy_trading_mirror_traders.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"someone messages you saying your crypto withdrawal is frozen and you must pay a fee to release it. what should you do?": [
+"Someone messages you saying your crypto withdrawal is frozen and you must pay a fee to release it. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L89_cashing_out_crypto_to_bank.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"in a social recovery wallet, what do guardians normally do?": [
+"In a social recovery wallet, what do guardians normally do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L90_social_recovery_guardian_wallets.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"your phone with a wallet app on it is stolen. what lets you get your crypto back on a new device?": [
+"Your phone with a wallet app on it is stolen. What lets you get your crypto back on a new device?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L91_lost_or_stolen_phone_wallet.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"you buy shares of an etf that holds crypto. what do you own?": [
+"You buy shares of an ETF that holds crypto. What do you own?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L92_crypto_etfs_vs_holding_coins.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"what is a layer 2 network?": [
+"What is a layer 2 network?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L93_layer2_networks_rollups.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"in a prediction market, a share is priced at 30 cents. how is that price often described?": [
+"In a prediction market, a share is priced at 30 cents. How is that price often described?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L94_prediction_markets_event_betting.md",
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.md",
+"/workspace/telegram/class/next_wave_L85_L94/weekday_safety_quiz_L85_L94.json"
+]
+],
+"where does the crypto behind most crypto debit cards sit?": [
+"Where does the crypto behind most crypto debit cards sit?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"why can card purchases matter for your tax records?": [
+"Why can card purchases matter for your tax records?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"your crypto card is lost. what's the fastest first step?": [
+"Your crypto card is lost. What's the fastest first step?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"what is a testnet?": [
+"What is a testnet?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"someone sends you testnet tokens and says they'll be worth real money if you pay a small \"activation fee\". what should you think?": [
+"Someone sends you testnet tokens and says they'll be worth real money if you pay a small \"activation fee\". What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"which wallet is best for practising on a testnet?": [
+"Which wallet is best for practising on a testnet?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"a dm asks you to donate crypto to disaster relief and includes a wallet address. what's the safest approach?": [
+"A DM asks you to donate crypto to disaster relief and includes a wallet address. What's the safest approach?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"a \"charity\" asks you to connect your wallet to confirm a donation. what should you do?": [
+"A \"charity\" asks you to connect your wallet to confirm a donation. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"why is checking a crypto donation address extra important?": [
+"Why is checking a crypto donation address extra important?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"what does copy trading do?": [
+"What does copy trading do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"a lead trader on a copy-trading leaderboard had big gains last month. what does that tell you?": [
+"A lead trader on a copy-trading leaderboard had big gains last month. What does that tell you?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"someone in a group chat says \"copy my trades, just send crypto to my wallet.\" what should you do?": [
+"Someone in a group chat says \"Copy my trades, just send crypto to my wallet.\" What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"what does \"cashing out\" crypto mean?": [
+"What does \"cashing out\" crypto mean?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"a caller says your withdrawal is frozen and you must pay a fee to unlock it. what should you think?": [
+"A caller says your withdrawal is frozen and you must pay a fee to unlock it. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"you're using a new withdrawal method for the first time. what's a careful step?": [
+"You're using a new withdrawal method for the first time. What's a careful step?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"what is a guardian in a social recovery wallet?": [
+"What is a guardian in a social recovery wallet?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"can guardians in a social recovery wallet normally spend your funds?": [
+"Can guardians in a social recovery wallet normally spend your funds?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"someone messages you saying they're your \"wallet guardian\" and asks for your seed phrase. what should you do?": [
+"Someone messages you saying they're your \"wallet guardian\" and asks for your seed phrase. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"what lets you restore a phone wallet on a new device if the phone is lost?": [
+"What lets you restore a phone wallet on a new device if the phone is lost?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"your phone may have been stolen. what can the built-in find-my-device features do?": [
+"Your phone may have been stolen. What can the built-in find-my-device features do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"after posting about a lost phone, a stranger dms offering to recover your wallet if you share your seed phrase. what is this?": [
+"After posting about a lost phone, a stranger DMs offering to recover your wallet if you share your seed phrase. What is this?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"when you buy shares of an etf that holds crypto, what do you own?": [
+"When you buy shares of an ETF that holds crypto, what do you own?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"someone offers a special \"etf token\" and asks you to send crypto to a wallet to buy it. what should you think?": [
+"Someone offers a special \"ETF token\" and asks you to send crypto to a wallet to buy it. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"does owning a crypto etf remove the risk of the price falling?": [
+"Does owning a crypto ETF remove the risk of the price falling?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"how do funds usually get onto a layer 2 network?": [
+"How do funds usually get onto a layer 2 network?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"a site says your layer 2 funds are stuck and you must pay a fee to release them. what should you think?": [
+"A site says your layer 2 funds are stuck and you must pay a fee to release them. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"what do shares in a prediction market usually pay if the outcome happens?": [
+"What do shares in a prediction market usually pay if the outcome happens?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"why do a prediction market's resolution rules matter?": [
+"Why do a prediction market's resolution rules matter?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"a dm promotes a \"prediction market\" site and asks you to connect your wallet to deposit. what should you do?": [
+"A DM promotes a \"prediction market\" site and asks you to connect your wallet to deposit. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons_L85_L94.json"
+]
+],
+"1. where does the crypto behind most crypto debit cards sit?": [
+"1. Where does the crypto behind most crypto debit cards sit?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L85_crypto_debit_cards_spending_limits.md"
+]
+],
+"2. why can card purchases matter for your tax records?": [
+"2. Why can card purchases matter for your tax records?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L85_crypto_debit_cards_spending_limits.md"
+]
+],
+"3. your crypto card is lost. what's the fastest first step?": [
+"3. Your crypto card is lost. What's the fastest first step?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L85_crypto_debit_cards_spending_limits.md"
+]
+],
+"1. what is a layer 2 network?": [
+"1. What is a layer 2 network?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L93_layer2_networks_rollups.md"
+]
+],
+"2. how do funds usually get onto a layer 2 network?": [
+"2. How do funds usually get onto a layer 2 network?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L93_layer2_networks_rollups.md"
+]
+],
+"3. a site says your layer 2 funds are stuck and you must pay a fee to release them. what should you think?": [
+"3. A site says your layer 2 funds are stuck and you must pay a fee to release them. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L93_layer2_networks_rollups.md"
+]
+],
+"1. a dm asks you to donate crypto to disaster relief and includes a wallet address. what's the safest approach?": [
+"1. A DM asks you to donate crypto to disaster relief and includes a wallet address. What's the safest approach?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L87_crypto_charity_disaster_relief_scams.md"
+]
+],
+"2. a \"charity\" asks you to connect your wallet to confirm a donation. what should you do?": [
+"2. A \"charity\" asks you to connect your wallet to confirm a donation. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L87_crypto_charity_disaster_relief_scams.md"
+]
+],
+"3. why is checking a crypto donation address extra important?": [
+"3. Why is checking a crypto donation address extra important?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L87_crypto_charity_disaster_relief_scams.md"
+]
+],
+"1. when you buy shares of an etf that holds crypto, what do you own?": [
+"1. When you buy shares of an ETF that holds crypto, what do you own?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L92_crypto_etfs_vs_holding_coins.md"
+]
+],
+"2. someone offers a special \"etf token\" and asks you to send crypto to a wallet to buy it. what should you think?": [
+"2. Someone offers a special \"ETF token\" and asks you to send crypto to a wallet to buy it. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L92_crypto_etfs_vs_holding_coins.md"
+]
+],
+"3. does owning a crypto etf remove the risk of the price falling?": [
+"3. Does owning a crypto ETF remove the risk of the price falling?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L92_crypto_etfs_vs_holding_coins.md"
+]
+],
+"1. what is a testnet?": [
+"1. What is a testnet?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L86_testnet_vs_mainnet.md"
+]
+],
+"2. someone sends you testnet tokens and says they'll be worth real money if you pay a small \"activation fee\". what should you think?": [
+"2. Someone sends you testnet tokens and says they'll be worth real money if you pay a small \"activation fee\". What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L86_testnet_vs_mainnet.md"
+]
+],
+"3. which wallet is best for practising on a testnet?": [
+"3. Which wallet is best for practising on a testnet?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L86_testnet_vs_mainnet.md"
+]
+],
+"1. what lets you restore a phone wallet on a new device if the phone is lost?": [
+"1. What lets you restore a phone wallet on a new device if the phone is lost?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L91_lost_or_stolen_phone_wallet.md"
+]
+],
+"2. your phone may have been stolen. what can the built-in find-my-device features do?": [
+"2. Your phone may have been stolen. What can the built-in find-my-device features do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L91_lost_or_stolen_phone_wallet.md"
+]
+],
+"3. after posting about a lost phone, a stranger dms offering to recover your wallet if you share your seed phrase. what is this?": [
+"3. After posting about a lost phone, a stranger DMs offering to recover your wallet if you share your seed phrase. What is this?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L91_lost_or_stolen_phone_wallet.md"
+]
+],
+"1. what does \"cashing out\" crypto mean?": [
+"1. What does \"cashing out\" crypto mean?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L89_cashing_out_crypto_to_bank.md"
+]
+],
+"2. a caller says your withdrawal is frozen and you must pay a fee to unlock it. what should you think?": [
+"2. A caller says your withdrawal is frozen and you must pay a fee to unlock it. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L89_cashing_out_crypto_to_bank.md"
+]
+],
+"3. you're using a new withdrawal method for the first time. what's a careful step?": [
+"3. You're using a new withdrawal method for the first time. What's a careful step?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L89_cashing_out_crypto_to_bank.md"
+]
+],
+"1. what is a guardian in a social recovery wallet?": [
+"1. What is a guardian in a social recovery wallet?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L90_social_recovery_guardian_wallets.md"
+]
+],
+"2. can guardians in a social recovery wallet normally spend your funds?": [
+"2. Can guardians in a social recovery wallet normally spend your funds?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L90_social_recovery_guardian_wallets.md"
+]
+],
+"3. someone messages you saying they're your \"wallet guardian\" and asks for your seed phrase. what should you do?": [
+"3. Someone messages you saying they're your \"wallet guardian\" and asks for your seed phrase. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L90_social_recovery_guardian_wallets.md"
+]
+],
+"1. what does copy trading do?": [
+"1. What does copy trading do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L88_copy_trading_mirror_traders.md"
+]
+],
+"2. a lead trader on a copy-trading leaderboard had big gains last month. what does that tell you?": [
+"2. A lead trader on a copy-trading leaderboard had big gains last month. What does that tell you?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L88_copy_trading_mirror_traders.md"
+]
+],
+"3. someone in a group chat says \"copy my trades, just send crypto to my wallet.\" what should you do?": [
+"3. Someone in a group chat says \"Copy my trades, just send crypto to my wallet.\" What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L88_copy_trading_mirror_traders.md"
+]
+],
+"1. what do shares in a prediction market usually pay if the outcome happens?": [
+"1. What do shares in a prediction market usually pay if the outcome happens?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L94_prediction_markets_event_betting.md"
+]
+],
+"2. why do a prediction market's resolution rules matter?": [
+"2. Why do a prediction market's resolution rules matter?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L94_prediction_markets_event_betting.md"
+]
+],
+"3. a dm promotes a \"prediction market\" site and asks you to connect your wallet to deposit. what should you do?": [
+"3. A DM promotes a \"prediction market\" site and asks you to connect your wallet to deposit. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L85_L94/lessons/L94_prediction_markets_event_betting.md"
+]
+],
+"an online \"task job\" pays you small amounts at first, then says you must deposit crypto to unlock bigger tasks. what is this?": [
+"An online \"task job\" pays you small amounts at first, then says you must deposit crypto to unlock bigger tasks. What is this?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what do small early payouts in a task scam usually do?": [
+"What do small early payouts in a task scam usually do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a task group says your earnings are ready, but you must pay a fee first to withdraw. what should you do?": [
+"A task group says your earnings are ready, but you must pay a fee first to withdraw. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what is dollar-cost averaging?": [
+"What is dollar-cost averaging?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"does dollar-cost averaging guarantee a profit?": [
+"Does dollar-cost averaging guarantee a profit?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why check fees on small recurring buys?": [
+"Why check fees on small recurring buys?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"before wiping an old phone that held your wallet, what should you check first?": [
+"Before wiping an old phone that held your wallet, what should you check first?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"you find out a seed phrase was once saved as a photo on a device you sold. what should you do?": [
+"You find out a seed phrase was once saved as a photo on a device you sold. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why does encryption help before a factory reset?": [
+"Why does encryption help before a factory reset?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what does \"provably fair\" mean for a crypto casino game?": [
+"What does \"provably fair\" mean for a crypto casino game?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a casino bonus says you must bet it many times before you can withdraw. what is this called?": [
+"A casino bonus says you must bet it many times before you can withdraw. What is this called?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a crypto casino asks for a \"tax\" payment before releasing your winnings. what should you think?": [
+"A crypto casino asks for a \"tax\" payment before releasing your winnings. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"is it safe to paste your seed phrase into an ai chatbot to ask for help?": [
+"Is it safe to paste your seed phrase into an AI chatbot to ask for help?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"an ai chatbot gives you steps to fix a wallet problem. what should you do?": [
+"An AI chatbot gives you steps to fix a wallet problem. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"an \"ai trading bot\" promises automatic profits and asks you to deposit crypto. what is this likely to be?": [
+"An \"AI trading bot\" promises automatic profits and asks you to deposit crypto. What is this likely to be?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what is the key question to ask about a tokenized stock?": [
+"What is the key question to ask about a tokenized stock?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what is a \"synthetic\" stock token?": [
+"What is a \"synthetic\" stock token?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a token uses a famous company's name. does that prove it's linked to the company?": [
+"A token uses a famous company's name. Does that prove it's linked to the company?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a client emails that their payment address for your invoice has changed. what should you do?": [
+"A client emails that their payment address for your invoice has changed. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what should you share when asking someone to pay you in crypto?": [
+"What should you share when asking someone to pay you in crypto?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why keep records of crypto received as pay?": [
+"Why keep records of crypto received as pay?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"what is a dao?": [
+"What is a DAO?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"in many daos, what decides how much voting power someone has?": [
+"In many DAOs, what decides how much voting power someone has?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a link says \"vote on the new proposal\" and asks you to connect your wallet and sign. what should you do?": [
+"A link says \"Vote on the new proposal\" and asks you to connect your wallet and sign. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why can a paper seed phrase backup be risky on its own?": [
+"Why can a paper seed phrase backup be risky on its own?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why do some people stamp their seed phrase into metal?": [
+"Why do some people stamp their seed phrase into metal?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why keep a second offline backup in a different safe place?": [
+"Why keep a second offline backup in a different safe place?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"where should long-term crypto holdings and main seed phrase backups usually stay when you travel?": [
+"Where should long-term crypto holdings and main seed phrase backups usually stay when you travel?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"why avoid keeping devices with crypto in checked luggage?": [
+"Why avoid keeping devices with crypto in checked luggage?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"is it a good idea to store a seed phrase photo on a travel phone?": [
+"Is it a good idea to store a seed phrase photo on a travel phone?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.json"
+]
+],
+"a stranger messages you about easy online tasks that pay crypto. after a few small payouts, you're told to deposit crypto to unlock your earnings. what should you do?": [
+"A stranger messages you about easy online tasks that pay crypto. After a few small payouts, you're told to deposit crypto to unlock your earnings. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L95_task_scams_prepaid_tasks.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"what does dollar-cost averaging (dca) mean?": [
+"What does dollar-cost averaging (DCA) mean?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L96_dollar_cost_averaging_recurring_buys.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"you're about to sell an old phone that had your crypto wallet on it. what's a safe step before it leaves your hands?": [
+"You're about to sell an old phone that had your crypto wallet on it. What's a safe step before it leaves your hands?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L97_selling_giving_away_old_device_wallet.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"a crypto casino game is advertised as \"provably fair.\" what does that mean?": [
+"A crypto casino game is advertised as \"provably fair.\" What does that mean?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L98_crypto_casinos_gambling_apps.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"an ai chatbot offers to help with your wallet and asks you to paste your seed phrase. what should you do?": [
+"An AI chatbot offers to help with your wallet and asks you to paste your seed phrase. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L99_ai_chatbots_fake_ai_crypto_helpers.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"you buy a token that tracks the price of a company's stock. what should you check first?": [
+"You buy a token that tracks the price of a company's stock. What should you check first?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L100_tokenized_stocks_real_world_assets.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"you're waiting to be paid for freelance work in crypto. the client emails: \"my wallet changed, send the invoice payment details to this new address.\" what should you do?": [
+"You're waiting to be paid for freelance work in crypto. The client emails: \"My wallet changed, send the invoice payment details to this new address.\" What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L101_getting_paid_in_crypto_invoices.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"someone posts a \"vote on our dao proposal\" link that asks you to connect your wallet and sign. what's the safest move?": [
+"Someone posts a \"Vote on our DAO proposal\" link that asks you to connect your wallet and sign. What's the safest move?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L102_daos_governance_tokens_voting.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"your seed phrase is written on paper. which risk should you plan for?": [
+"Your seed phrase is written on paper. Which risk should you plan for?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L103_paper_seed_backup_fire_water_damage.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"you're packing for a trip. what's a safer choice for your main seed phrase backup?": [
+"You're packing for a trip. What's a safer choice for your main seed phrase backup?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L104_crypto_travel_packing_devices_backups.md",
+"/workspace/telegram/class/next_wave_L95_L104/lessons_L95_L104.md",
+"/workspace/telegram/class/next_wave_L95_L104/weekday_safety_quiz_L95_L104.json"
+]
+],
+"1. what is the key question to ask about a tokenized stock?": [
+"1. What is the key question to ask about a tokenized stock?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L100_tokenized_stocks_real_world_assets.md"
+]
+],
+"2. what is a \"synthetic\" stock token?": [
+"2. What is a \"synthetic\" stock token?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L100_tokenized_stocks_real_world_assets.md"
+]
+],
+"3. a token uses a famous company's name. does that prove it's linked to the company?": [
+"3. A token uses a famous company's name. Does that prove it's linked to the company?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L100_tokenized_stocks_real_world_assets.md"
+]
+],
+"1. a client emails that their payment address for your invoice has changed. what should you do?": [
+"1. A client emails that their payment address for your invoice has changed. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L101_getting_paid_in_crypto_invoices.md"
+]
+],
+"2. what should you share when asking someone to pay you in crypto?": [
+"2. What should you share when asking someone to pay you in crypto?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L101_getting_paid_in_crypto_invoices.md"
+]
+],
+"3. why keep records of crypto received as pay?": [
+"3. Why keep records of crypto received as pay?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L101_getting_paid_in_crypto_invoices.md"
+]
+],
+"1. what is a dao?": [
+"1. What is a DAO?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L102_daos_governance_tokens_voting.md"
+]
+],
+"2. in many daos, what decides how much voting power someone has?": [
+"2. In many DAOs, what decides how much voting power someone has?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L102_daos_governance_tokens_voting.md"
+]
+],
+"3. a link says \"vote on the new proposal\" and asks you to connect your wallet and sign. what should you do?": [
+"3. A link says \"Vote on the new proposal\" and asks you to connect your wallet and sign. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L102_daos_governance_tokens_voting.md"
+]
+],
+"1. why can a paper seed phrase backup be risky on its own?": [
+"1. Why can a paper seed phrase backup be risky on its own?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L103_paper_seed_backup_fire_water_damage.md"
+]
+],
+"2. why do some people stamp their seed phrase into metal?": [
+"2. Why do some people stamp their seed phrase into metal?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L103_paper_seed_backup_fire_water_damage.md"
+]
+],
+"3. why keep a second offline backup in a different safe place?": [
+"3. Why keep a second offline backup in a different safe place?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L103_paper_seed_backup_fire_water_damage.md"
+]
+],
+"1. before wiping an old phone that held your wallet, what should you check first?": [
+"1. Before wiping an old phone that held your wallet, what should you check first?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L97_selling_giving_away_old_device_wallet.md"
+]
+],
+"2. you find out a seed phrase was once saved as a photo on a device you sold. what should you do?": [
+"2. You find out a seed phrase was once saved as a photo on a device you sold. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L97_selling_giving_away_old_device_wallet.md"
+]
+],
+"3. why does encryption help before a factory reset?": [
+"3. Why does encryption help before a factory reset?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L97_selling_giving_away_old_device_wallet.md"
+]
+],
+"1. what is dollar-cost averaging?": [
+"1. What is dollar-cost averaging?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L96_dollar_cost_averaging_recurring_buys.md"
+]
+],
+"2. does dollar-cost averaging guarantee a profit?": [
+"2. Does dollar-cost averaging guarantee a profit?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L96_dollar_cost_averaging_recurring_buys.md"
+]
+],
+"3. why check fees on small recurring buys?": [
+"3. Why check fees on small recurring buys?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L96_dollar_cost_averaging_recurring_buys.md"
+]
+],
+"1. what does \"provably fair\" mean for a crypto casino game?": [
+"1. What does \"provably fair\" mean for a crypto casino game?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L98_crypto_casinos_gambling_apps.md"
+]
+],
+"2. a casino bonus says you must bet it many times before you can withdraw. what is this called?": [
+"2. A casino bonus says you must bet it many times before you can withdraw. What is this called?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L98_crypto_casinos_gambling_apps.md"
+]
+],
+"3. a crypto casino asks for a \"tax\" payment before releasing your winnings. what should you think?": [
+"3. A crypto casino asks for a \"tax\" payment before releasing your winnings. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L98_crypto_casinos_gambling_apps.md"
+]
+],
+"1. an online \"task job\" pays you small amounts at first, then says you must deposit crypto to unlock bigger tasks. what is this?": [
+"1. An online \"task job\" pays you small amounts at first, then says you must deposit crypto to unlock bigger tasks. What is this?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L95_task_scams_prepaid_tasks.md"
+]
+],
+"2. what do small early payouts in a task scam usually do?": [
+"2. What do small early payouts in a task scam usually do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L95_task_scams_prepaid_tasks.md"
+]
+],
+"3. a task group says your earnings are ready, but you must pay a fee first to withdraw. what should you do?": [
+"3. A task group says your earnings are ready, but you must pay a fee first to withdraw. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L95_task_scams_prepaid_tasks.md"
+]
+],
+"1. is it safe to paste your seed phrase into an ai chatbot to ask for help?": [
+"1. Is it safe to paste your seed phrase into an AI chatbot to ask for help?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L99_ai_chatbots_fake_ai_crypto_helpers.md"
+]
+],
+"2. an ai chatbot gives you steps to fix a wallet problem. what should you do?": [
+"2. An AI chatbot gives you steps to fix a wallet problem. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L99_ai_chatbots_fake_ai_crypto_helpers.md"
+]
+],
+"3. an \"ai trading bot\" promises automatic profits and asks you to deposit crypto. what is this likely to be?": [
+"3. An \"AI trading bot\" promises automatic profits and asks you to deposit crypto. What is this likely to be?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L99_ai_chatbots_fake_ai_crypto_helpers.md"
+]
+],
+"1. where should long-term crypto holdings and main seed phrase backups usually stay when you travel?": [
+"1. Where should long-term crypto holdings and main seed phrase backups usually stay when you travel?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L104_crypto_travel_packing_devices_backups.md"
+]
+],
+"2. why avoid keeping devices with crypto in checked luggage?": [
+"2. Why avoid keeping devices with crypto in checked luggage?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L104_crypto_travel_packing_devices_backups.md"
+]
+],
+"3. is it a good idea to store a seed phrase photo on a travel phone?": [
+"3. Is it a good idea to store a seed phrase photo on a travel phone?",
+[
+"/workspace/telegram/class/next_wave_L95_L104/lessons/L104_crypto_travel_packing_devices_backups.md"
+]
+],
+"your new hardware wallet arrives with a seed phrase already printed on a card. what do you do?": [
+"Your new hardware wallet arrives with a seed phrase already printed on a card. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"safest place to buy a hardware wallet?": [
+"Safest place to buy a hardware wallet?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a parcel arrives with a \"replacement device\" you never asked for. what's the safe move?": [
+"A parcel arrives with a \"replacement device\" you never asked for. What's the safe move?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a \"verify\" bot page asks for your phone number and the code telegram just sent you. what is happening?": [
+"A \"verify\" bot page asks for your phone number and the code Telegram just sent you. What is happening?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a \"captcha\" tells you to paste a command into your computer's run box. what should you do?": [
+"A \"captcha\" tells you to paste a command into your computer's Run box. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"what does a real group verification need?": [
+"What does a real group verification need?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a recruiter asks you to download and run a coding test on your main computer. biggest risk?": [
+"A recruiter asks you to download and run a coding test on your main computer. Biggest risk?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"you're a developer and must review a stranger's project. where?": [
+"You're a developer and must review a stranger's project. Where?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"does a real employer need your seed phrase?": [
+"Does a real employer need your seed phrase?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"why is a screenshot of your seed phrase risky?": [
+"Why is a screenshot of your seed phrase risky?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"you find an old photo of your seed phrase. what's the safest fix?": [
+"You find an old photo of your seed phrase. What's the safest fix?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"best way to back up a seed phrase?": [
+"Best way to back up a seed phrase?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a pop-up says your wallet needs an update and asks for your seed phrase. what is it?": [
+"A pop-up says your wallet needs an update and asks for your seed phrase. What is it?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"why can an extension you've had for years become risky?": [
+"Why can an extension you've had for years become risky?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a simple way to cut extension risk?": [
+"A simple way to cut extension risk?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a text says you owe crypto tax and must pay in crypto today or be arrested. what is it?": [
+"A text says you owe crypto tax and must pay in crypto today or be arrested. What is it?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a \"tax office\" email asks you to verify holdings by sending your seed phrase. what do you do?": [
+"A \"tax office\" email asks you to verify holdings by sending your seed phrase. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"safest way to check a tax notice?": [
+"Safest way to check a tax notice?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"what can a permanent delegate do?": [
+"What can a permanent delegate do?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a token lets you buy but blocks selling. which extension could be involved?": [
+"A token lets you buy but blocks selling. Which extension could be involved?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"is every token with extensions a scam?": [
+"Is every token with extensions a scam?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"what does 2-of-3 multisig mean?": [
+"What does 2-of-3 multisig mean?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"why is multisig safer than one key?": [
+"Why is multisig safer than one key?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a project says it has a multisig, but it's 1-of-1. what does that mean?": [
+"A project says it has a multisig, but it's 1-of-1. What does that mean?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"an online friend you've never met shows you big gains on a crypto platform. what's the safe move?": [
+"An online friend you've never met shows you big gains on a crypto platform. What's the safe move?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"a platform says you must pay a fee before you can withdraw. what does that usually mean?": [
+"A platform says you must pay a fee before you can withdraw. What does that usually mean?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"the person asks you to keep your investing secret from family. why?": [
+"The person asks you to keep your investing secret from family. Why?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"should your seed phrase go in your will?": [
+"Should your seed phrase go in your will?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"what belongs on your inheritance list?": [
+"What belongs on your inheritance list?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"how often should you review your plan?": [
+"How often should you review your plan?",
+[
+"/workspace/telegram/class/next_wave_L55_L64/lessons_L55_L64.json"
+]
+],
+"you add an optional passphrase to your seed phrase. what does it do?": [
+"You add an optional passphrase to your seed phrase. What does it do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L75_seed_passphrase_25th_word.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"you place a sell limit order above the current price. what happens if the price never reaches your limit?": [
+"You place a sell limit order above the current price. What happens if the price never reaches your limit?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L76_market_orders_limit_orders_order_book.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"someone sends you a screenshot saying they paid you in crypto. what's a better way to check?": [
+"Someone sends you a screenshot saying they paid you in crypto. What's a better way to check?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L77_reading_transaction_on_block_explorer.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"a project says a large share of its tokens unlock for early investors next month. why is that worth knowing?": [
+"A project says a large share of its tokens unlock for early investors next month. Why is that worth knowing?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L78_token_unlocks_vesting.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"you borrow crypto and lock up other crypto as collateral. the collateral's price suddenly drops a lot. what can happen?": [
+"You borrow crypto and lock up other crypto as collateral. The collateral's price suddenly drops a lot. What can happen?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L79_crypto_lending_borrowing.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"you add two tokens to a liquidity pool. their prices then move far apart. what can happen to your share?": [
+"You add two tokens to a liquidity pool. Their prices then move far apart. What can happen to your share?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L80_liquidity_pools_impermanent_loss.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"an email says \"your nft sold, click to claim your payment\" and links to a site asking you to connect your wallet. what should you do?": [
+"An email says \"Your NFT sold, click to claim your payment\" and links to a site asking you to connect your wallet. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L81_nft_offers_listings_marketplace.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"why is keeping all your crypto on an exchange different from holding it in your own wallet?": [
+"Why is keeping all your crypto on an exchange different from holding it in your own wallet?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L82_exchange_custody_platform_failure.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"a reply under a project's post says \"presale live! send sol to this wallet for a guaranteed allocation.\" what should you do?": [
+"A reply under a project's post says \"Presale live! Send SOL to this wallet for a guaranteed allocation.\" What should you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L83_presales_whitelist_allocations.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"a stranger sends you a qr code and says \"scan this to connect your wallet and verify.\" what should you do?": [
+"A stranger sends you a QR code and says \"Scan this to connect your wallet and verify.\" What should you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L84_qr_code_wallet_requests.md",
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.md",
+"/workspace/telegram/class/next_wave_L75_L84/weekday_safety_quiz_L75_L84.json"
+]
+],
+"what does a passphrase (\"25th word\") do?": [
+"What does a passphrase (\"25th word\") do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"you open your wallet with your seed phrase and a passphrase that has one wrong letter. what happens?": [
+"You open your wallet with your seed phrase and a passphrase that has one wrong letter. What happens?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"where should a passphrase be stored?": [
+"Where should a passphrase be stored?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what is a market order?": [
+"What is a market order?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"you place a buy limit order at a price below the current price. what is true?": [
+"You place a buy limit order at a price below the current price. What is true?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what is the spread?": [
+"What is the spread?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"which part of a transaction page best shows what actually moved?": [
+"Which part of a transaction page best shows what actually moved?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"an explorer page asks you to enter your seed phrase to view a transaction. what do you do?": [
+"An explorer page asks you to enter your seed phrase to view a transaction. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"a transaction shows the result \"failed\". what does that mean?": [
+"A transaction shows the result \"Failed\". What does that mean?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what is a token unlock?": [
+"What is a token unlock?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what is a cliff in a vesting schedule?": [
+"What is a cliff in a vesting schedule?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"a token has a circulating supply much smaller than its total supply. what does that suggest?": [
+"A token has a circulating supply much smaller than its total supply. What does that suggest?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"in crypto borrowing, what is collateral?": [
+"In crypto borrowing, what is collateral?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what can happen if a borrower's collateral value falls too far?": [
+"What can happen if a borrower's collateral value falls too far?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"which is a risk for someone who lends crypto on a platform?": [
+"Which is a risk for someone who lends crypto on a platform?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what are lp tokens?": [
+"What are LP tokens?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what is impermanent loss?": [
+"What is impermanent loss?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"why should you keep your lp tokens safe?": [
+"Why should you keep your LP tokens safe?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"you get a big offer on your nft. when you accept, your wallet asks you to sign something that shows your nft leaving for nothing. what do you do?": [
+"You get a big offer on your NFT. When you accept, your wallet asks you to sign something that shows your NFT leaving for nothing. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"why can a look-alike nft collection be a problem?": [
+"Why can a look-alike NFT collection be a problem?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"an offer on your nft is paid in a token with almost no value. what should you check?": [
+"An offer on your NFT is paid in a token with almost no value. What should you check?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"when crypto is kept on an exchange, who holds it?": [
+"When crypto is kept on an exchange, who holds it?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"which is a warning sign worth noticing at an exchange?": [
+"Which is a warning sign worth noticing at an exchange?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"what does a proof of reserves report show?": [
+"What does a proof of reserves report show?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"a dm says \"send sol to this address to join our presale.\" what is the safest response?": [
+"A DM says \"Send SOL to this address to join our presale.\" What is the safest response?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"where should you check whether a project really has a presale?": [
+"Where should you check whether a project really has a presale?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"does paying early in a presale make a token safer?": [
+"Does paying early in a presale make a token safer?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"why can't you trust a qr code just by looking at it?": [
+"Why can't you trust a QR code just by looking at it?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"you scan a qr code and your wallet asks to connect to a site you didn't open. what should you do?": [
+"You scan a QR code and your wallet asks to connect to a site you didn't open. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"a sticker qr code is placed over a payment qr code. what should you check?": [
+"A sticker QR code is placed over a payment QR code. What should you check?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons_L75_L84.json"
+]
+],
+"1. which part of a transaction page best shows what actually moved?": [
+"1. Which part of a transaction page best shows what actually moved?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L77_reading_transaction_on_block_explorer.md"
+]
+],
+"2. an explorer page asks you to enter your seed phrase to view a transaction. what do you do?": [
+"2. An explorer page asks you to enter your seed phrase to view a transaction. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L77_reading_transaction_on_block_explorer.md"
+]
+],
+"3. a transaction shows the result \"failed\". what does that mean?": [
+"3. A transaction shows the result \"Failed\". What does that mean?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L77_reading_transaction_on_block_explorer.md"
+]
+],
+"1. what is a market order?": [
+"1. What is a market order?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L76_market_orders_limit_orders_order_book.md"
+]
+],
+"2. you place a buy limit order at a price below the current price. what is true?": [
+"2. You place a buy limit order at a price below the current price. What is true?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L76_market_orders_limit_orders_order_book.md"
+]
+],
+"3. what is the spread?": [
+"3. What is the spread?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L76_market_orders_limit_orders_order_book.md"
+]
+],
+"1. why can't you trust a qr code just by looking at it?": [
+"1. Why can't you trust a QR code just by looking at it?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L84_qr_code_wallet_requests.md"
+]
+],
+"2. you scan a qr code and your wallet asks to connect to a site you didn't open. what should you do?": [
+"2. You scan a QR code and your wallet asks to connect to a site you didn't open. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L84_qr_code_wallet_requests.md"
+]
+],
+"3. a sticker qr code is placed over a payment qr code. what should you check?": [
+"3. A sticker QR code is placed over a payment QR code. What should you check?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L84_qr_code_wallet_requests.md"
+]
+],
+"1. what is a token unlock?": [
+"1. What is a token unlock?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L78_token_unlocks_vesting.md"
+]
+],
+"2. what is a cliff in a vesting schedule?": [
+"2. What is a cliff in a vesting schedule?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L78_token_unlocks_vesting.md"
+]
+],
+"3. a token has a circulating supply much smaller than its total supply. what does that suggest?": [
+"3. A token has a circulating supply much smaller than its total supply. What does that suggest?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L78_token_unlocks_vesting.md"
+]
+],
+"1. you get a big offer on your nft. when you accept, your wallet asks you to sign something that shows your nft leaving for nothing. what do you do?": [
+"1. You get a big offer on your NFT. When you accept, your wallet asks you to sign something that shows your NFT leaving for nothing. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L81_nft_offers_listings_marketplace.md"
+]
+],
+"2. why can a look-alike nft collection be a problem?": [
+"2. Why can a look-alike NFT collection be a problem?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L81_nft_offers_listings_marketplace.md"
+]
+],
+"3. an offer on your nft is paid in a token with almost no value. what should you check?": [
+"3. An offer on your NFT is paid in a token with almost no value. What should you check?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L81_nft_offers_listings_marketplace.md"
+]
+],
+"1. in crypto borrowing, what is collateral?": [
+"1. In crypto borrowing, what is collateral?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L79_crypto_lending_borrowing.md"
+]
+],
+"2. what can happen if a borrower's collateral value falls too far?": [
+"2. What can happen if a borrower's collateral value falls too far?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L79_crypto_lending_borrowing.md"
+]
+],
+"3. which is a risk for someone who lends crypto on a platform?": [
+"3. Which is a risk for someone who lends crypto on a platform?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L79_crypto_lending_borrowing.md"
+]
+],
+"1. what are lp tokens?": [
+"1. What are LP tokens?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L80_liquidity_pools_impermanent_loss.md"
+]
+],
+"2. what is impermanent loss?": [
+"2. What is impermanent loss?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L80_liquidity_pools_impermanent_loss.md"
+]
+],
+"3. why should you keep your lp tokens safe?": [
+"3. Why should you keep your LP tokens safe?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L80_liquidity_pools_impermanent_loss.md"
+]
+],
+"1. what does a passphrase (\"25th word\") do?": [
+"1. What does a passphrase (\"25th word\") do?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L75_seed_passphrase_25th_word.md"
+]
+],
+"2. you open your wallet with your seed phrase and a passphrase that has one wrong letter. what happens?": [
+"2. You open your wallet with your seed phrase and a passphrase that has one wrong letter. What happens?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L75_seed_passphrase_25th_word.md"
+]
+],
+"3. where should a passphrase be stored?": [
+"3. Where should a passphrase be stored?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L75_seed_passphrase_25th_word.md"
+]
+],
+"1. when crypto is kept on an exchange, who holds it?": [
+"1. When crypto is kept on an exchange, who holds it?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L82_exchange_custody_platform_failure.md"
+]
+],
+"2. which is a warning sign worth noticing at an exchange?": [
+"2. Which is a warning sign worth noticing at an exchange?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L82_exchange_custody_platform_failure.md"
+]
+],
+"3. what does a proof of reserves report show?": [
+"3. What does a proof of reserves report show?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L82_exchange_custody_platform_failure.md"
+]
+],
+"1. a dm says \"send sol to this address to join our presale.\" what is the safest response?": [
+"1. A DM says \"Send SOL to this address to join our presale.\" What is the safest response?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L83_presales_whitelist_allocations.md"
+]
+],
+"2. where should you check whether a project really has a presale?": [
+"2. Where should you check whether a project really has a presale?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L83_presales_whitelist_allocations.md"
+]
+],
+"3. does paying early in a presale make a token safer?": [
+"3. Does paying early in a presale make a token safer?",
+[
+"/workspace/telegram/class/next_wave_L75_L84/lessons/L83_presales_whitelist_allocations.md"
+]
+],
+"your wallet asks you to sign a request, but all you see is a string of random letters and numbers. what should you do?": [
+"Your wallet asks you to sign a request, but all you see is a string of random letters and numbers. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L65_blind_signing.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"a post says you won a crypto giveaway, but you must pay a small \"release fee\" first. what is this?": [
+"A post says you won a crypto giveaway, but you must pay a small \"release fee\" first. What is this?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L66_giveaway_scams.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"you're sending crypto to an exchange. the exchange's deposit page says it accepts a specific network. what should you pick on the withdrawal side?": [
+"You're sending crypto to an exchange. The exchange's deposit page says it accepts a specific network. What should you pick on the withdrawal side?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L67_wrong_network_missing_memo.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"an email says it's from your exchange, but it doesn't show the anti-phishing code you set. what should you think?": [
+"An email says it's from your exchange, but it doesn't show the anti-phishing code you set. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L68_exchange_account_security.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"late at night your phone buzzes with \"approve this login?\" but you're not logging in. what's the safe move?": [
+"Late at night your phone buzzes with \"Approve this login?\" but you're not logging in. What's the safe move?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L69_signin_approvals.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"a dm offers \"guaranteed 3% daily returns, no risk\" if you send crypto to their staking address. what should you think?": [
+"A DM offers \"guaranteed 3% daily returns, no risk\" if you send crypto to their staking address. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L70_staking_yield_promises.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"a chat shares a \"free premium\" cracked trading tool to download. why is that risky for crypto users?": [
+"A chat shares a \"free premium\" cracked trading tool to download. Why is that risky for crypto users?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L71_infostealer_malware.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"you're at a cafe and a \"wi-fi login\" page asks you to install an update before connecting. what should you do?": [
+"You're at a cafe and a \"Wi-Fi login\" page asks you to install an update before connecting. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L72_public_wifi_shared_computers.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"a p2p buyer sends a screenshot showing they paid and asks you to release the crypto now. what should you do?": [
+"A P2P buyer sends a screenshot showing they paid and asks you to release the crypto now. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L73_p2p_otc_trades.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"which habit best protects your physical safety as a crypto holder?": [
+"Which habit best protects your physical safety as a crypto holder?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L74_privacy_physical_safety.md",
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.md",
+"/workspace/telegram/class/next_wave_L65_L74/weekday_safety_quiz_L65_L74.json"
+]
+],
+"what is blind signing?": [
+"What is blind signing?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"your hardware wallet screen says \"blind signing required\" for a request from a new site. what's the safe move?": [
+"Your hardware wallet screen says \"Blind signing required\" for a request from a new site. What's the safe move?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"a stranger in dms sends you a \"message to sign\" to verify your wallet. what do you do?": [
+"A stranger in DMs sends you a \"message to sign\" to verify your wallet. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"a livestream says \"send 1 sol and get 2 sol back.\" what is it?": [
+"A livestream says \"Send 1 SOL and get 2 SOL back.\" What is it?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"\"you won a prize! just pay a small verification fee to receive it.\" what do you do?": [
+"\"You won a prize! Just pay a small verification fee to receive it.\" What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"the giveaway video shows a famous person's face. does that prove it's real?": [
+"The giveaway video shows a famous person's face. Does that prove it's real?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"before withdrawing crypto to an exchange, what should you check?": [
+"Before withdrawing crypto to an exchange, what should you check?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"a deposit page shows a memo or destination tag. what should you do?": [
+"A deposit page shows a memo or destination tag. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"why send a small test amount first?": [
+"Why send a small test amount first?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"what does a withdrawal address allowlist do?": [
+"What does a withdrawal address allowlist do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"what is an exchange anti-phishing code?": [
+"What is an exchange anti-phishing code?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"which two-factor method is generally harder to steal than text-message codes?": [
+"Which two-factor method is generally harder to steal than text-message codes?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"your phone shows a login approval prompt, but you didn't try to log in. what do you do?": [
+"Your phone shows a login approval prompt, but you didn't try to log in. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"\"support\" messages you: \"tap approve to secure your account.\" what is likely happening?": [
+"\"Support\" messages you: \"Tap approve to secure your account.\" What is likely happening?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"after an unexpected login prompt, what's a good next step?": [
+"After an unexpected login prompt, what's a good next step?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"are staking rewards guaranteed?": [
+"Are staking rewards guaranteed?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"a site promises \"guaranteed 5% per day, no risk\" if you connect your wallet and sign. what is it likely to be?": [
+"A site promises \"guaranteed 5% per day, no risk\" if you connect your wallet and sign. What is it likely to be?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"what is an unstaking period?": [
+"What is an unstaking period?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"what does an info stealer do?": [
+"What does an info stealer do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"which download is a common way to get a stealer?": [
+"Which download is a common way to get a stealer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"your crypto computer ran a cracked program and you suspect malware. what should you do?": [
+"Your crypto computer ran a cracked program and you suspect malware. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"why be careful with public wi-fi for crypto?": [
+"Why be careful with public Wi-Fi for crypto?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"a wi-fi login page asks you to install a \"security update\" to connect. what do you do?": [
+"A Wi-Fi login page asks you to install a \"security update\" to connect. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"should you open your wallet on a library or hotel computer?": [
+"Should you open your wallet on a library or hotel computer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"in a p2p trade, when should you release the crypto?": [
+"In a P2P trade, when should you release the crypto?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"someone in chat offers to be your \"middleman\" and hold the crypto. what's safer?": [
+"Someone in chat offers to be your \"middleman\" and hold the crypto. What's safer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"why do chargebacks matter in p2p trades?": [
+"Why do chargebacks matter in P2P trades?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"why avoid posting screenshots of big crypto balances?": [
+"Why avoid posting screenshots of big crypto balances?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"what should you do with hardware wallet packaging before throwing it out?": [
+"What should you do with hardware wallet packaging before throwing it out?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"a stranger online asks how much crypto you hold. what's the safe answer?": [
+"A stranger online asks how much crypto you hold. What's the safe answer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons_L65_L74.json"
+]
+],
+"1. why avoid posting screenshots of big crypto balances?": [
+"1. Why avoid posting screenshots of big crypto balances?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L74_privacy_physical_safety.md"
+]
+],
+"2. what should you do with hardware wallet packaging before throwing it out?": [
+"2. What should you do with hardware wallet packaging before throwing it out?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L74_privacy_physical_safety.md"
+]
+],
+"3. a stranger online asks how much crypto you hold. what's the safe answer?": [
+"3. A stranger online asks how much crypto you hold. What's the safe answer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L74_privacy_physical_safety.md"
+]
+],
+"1. why be careful with public wi-fi for crypto?": [
+"1. Why be careful with public Wi-Fi for crypto?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L72_public_wifi_shared_computers.md"
+]
+],
+"2. a wi-fi login page asks you to install a \"security update\" to connect. what do you do?": [
+"2. A Wi-Fi login page asks you to install a \"security update\" to connect. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L72_public_wifi_shared_computers.md"
+]
+],
+"3. should you open your wallet on a library or hotel computer?": [
+"3. Should you open your wallet on a library or hotel computer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L72_public_wifi_shared_computers.md"
+]
+],
+"1. what does an info stealer do?": [
+"1. What does an info stealer do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L71_infostealer_malware.md"
+]
+],
+"2. which download is a common way to get a stealer?": [
+"2. Which download is a common way to get a stealer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L71_infostealer_malware.md"
+]
+],
+"3. your crypto computer ran a cracked program and you suspect malware. what should you do?": [
+"3. Your crypto computer ran a cracked program and you suspect malware. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L71_infostealer_malware.md"
+]
+],
+"1. a livestream says \"send 1 sol and get 2 sol back.\" what is it?": [
+"1. A livestream says \"Send 1 SOL and get 2 SOL back.\" What is it?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L66_giveaway_scams.md"
+]
+],
+"2. \"you won a prize! just pay a small verification fee to receive it.\" what do you do?": [
+"2. \"You won a prize! Just pay a small verification fee to receive it.\" What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L66_giveaway_scams.md"
+]
+],
+"3. the giveaway video shows a famous person's face. does that prove it's real?": [
+"3. The giveaway video shows a famous person's face. Does that prove it's real?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L66_giveaway_scams.md"
+]
+],
+"1. are staking rewards guaranteed?": [
+"1. Are staking rewards guaranteed?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L70_staking_yield_promises.md"
+]
+],
+"2. a site promises \"guaranteed 5% per day, no risk\" if you connect your wallet and sign. what is it likely to be?": [
+"2. A site promises \"guaranteed 5% per day, no risk\" if you connect your wallet and sign. What is it likely to be?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L70_staking_yield_promises.md"
+]
+],
+"3. what is an unstaking period?": [
+"3. What is an unstaking period?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L70_staking_yield_promises.md"
+]
+],
+"1. what is blind signing?": [
+"1. What is blind signing?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L65_blind_signing.md"
+]
+],
+"2. your hardware wallet screen says \"blind signing required\" for a request from a new site. what's the safe move?": [
+"2. Your hardware wallet screen says \"Blind signing required\" for a request from a new site. What's the safe move?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L65_blind_signing.md"
+]
+],
+"3. a stranger in dms sends you a \"message to sign\" to verify your wallet. what do you do?": [
+"3. A stranger in DMs sends you a \"message to sign\" to verify your wallet. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L65_blind_signing.md"
+]
+],
+"1. in a p2p trade, when should you release the crypto?": [
+"1. In a P2P trade, when should you release the crypto?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L73_p2p_otc_trades.md"
+]
+],
+"2. someone in chat offers to be your \"middleman\" and hold the crypto. what's safer?": [
+"2. Someone in chat offers to be your \"middleman\" and hold the crypto. What's safer?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L73_p2p_otc_trades.md"
+]
+],
+"3. why do chargebacks matter in p2p trades?": [
+"3. Why do chargebacks matter in P2P trades?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L73_p2p_otc_trades.md"
+]
+],
+"1. your phone shows a login approval prompt, but you didn't try to log in. what do you do?": [
+"1. Your phone shows a login approval prompt, but you didn't try to log in. What do you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L69_signin_approvals.md"
+]
+],
+"2. \"support\" messages you: \"tap approve to secure your account.\" what is likely happening?": [
+"2. \"Support\" messages you: \"Tap approve to secure your account.\" What is likely happening?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L69_signin_approvals.md"
+]
+],
+"3. after an unexpected login prompt, what's a good next step?": [
+"3. After an unexpected login prompt, what's a good next step?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L69_signin_approvals.md"
+]
+],
+"1. what does a withdrawal address allowlist do?": [
+"1. What does a withdrawal address allowlist do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L68_exchange_account_security.md"
+]
+],
+"2. what is an exchange anti-phishing code?": [
+"2. What is an exchange anti-phishing code?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L68_exchange_account_security.md"
+]
+],
+"3. which two-factor method is generally harder to steal than text-message codes?": [
+"3. Which two-factor method is generally harder to steal than text-message codes?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L68_exchange_account_security.md"
+]
+],
+"1. before withdrawing crypto to an exchange, what should you check?": [
+"1. Before withdrawing crypto to an exchange, what should you check?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L67_wrong_network_missing_memo.md"
+]
+],
+"2. a deposit page shows a memo or destination tag. what should you do?": [
+"2. A deposit page shows a memo or destination tag. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L67_wrong_network_missing_memo.md"
+]
+],
+"3. why send a small test amount first?": [
+"3. Why send a small test amount first?",
+[
+"/workspace/telegram/class/next_wave_L65_L74/lessons/L67_wrong_network_missing_memo.md"
+]
+],
+"a crypto index or basket product holds a mix of several coins. if most of those coins fall in price, what usually happens to the basket?": [
+"A crypto index or basket product holds a mix of several coins. If most of those coins fall in price, what usually happens to the basket?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L105_crypto_index_basket_products.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"what is the lightning network?": [
+"What is the Lightning Network?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L106_lightning_network_bitcoin_payments.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"why should you use a bitcoin wallet that supports inscriptions when handling them?": [
+"Why should you use a Bitcoin wallet that supports inscriptions when handling them?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L107_bitcoin_ordinals_inscriptions.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"you use a wallet that you open by signing in with your email. why does protecting that email account matter?": [
+"You use a wallet that you open by signing in with your email. Why does protecting that email account matter?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L108_email_social_login_wallets.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"a telegram trading bot created a wallet for you. in many such bots, who holds that wallet's private key?": [
+"A Telegram trading bot created a wallet for you. In many such bots, who holds that wallet's private key?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L109_telegram_trading_bots_custodial.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"an email says a token you hold will be delisted and tells you to move it to a wallet address in the email. what should you do?": [
+"An email says a token you hold will be delisted and tells you to move it to a wallet address in the email. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L110_exchange_token_delistings.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"you deposit sol into a liquid staking service. what do you usually get back?": [
+"You deposit SOL into a liquid staking service. What do you usually get back?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L111_liquid_staking_tokens.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"you buy a crypto option and it expires worthless. what happens to the premium you paid for it?": [
+"You buy a crypto option and it expires worthless. What happens to the premium you paid for it?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L112_crypto_options_calls_puts.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"a caller says they're from your bank and tells you to move your savings into crypto to keep it safe. what should you do?": [
+"A caller says they're from your bank and tells you to move your savings into crypto to keep it safe. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L113_buying_crypto_bank_checks_holds.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"what does rebalancing a crypto portfolio mean?": [
+"What does rebalancing a crypto portfolio mean?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L114_portfolio_rebalancing.md",
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.md",
+"/workspace/telegram/class/next_wave_L105_L114/weekday_safety_quiz_L105_L114.json"
+]
+],
+"what does a crypto index or basket product hold?": [
+"What does a crypto index or basket product hold?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"does holding a basket of coins remove price risk?": [
+"Does holding a basket of coins remove price risk?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"someone asks you to send crypto to a wallet to \"join\" their crypto index, promising steady high returns. what should you think?": [
+"Someone asks you to send crypto to a wallet to \"join\" their crypto index, promising steady high returns. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what is the lightning network designed for?": [
+"What is the Lightning Network designed for?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"a lightning invoice has passed its expiry time. what should happen?": [
+"A Lightning invoice has passed its expiry time. What should happen?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"before paying a lightning invoice, what should you check?": [
+"Before paying a Lightning invoice, what should you check?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what is a satoshi?": [
+"What is a satoshi?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"why check that a bitcoin wallet supports inscriptions before using it for them?": [
+"Why check that a Bitcoin wallet supports inscriptions before using it for them?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"a mint site for a popular inscription collection is linked in a dm from a stranger. what should you do?": [
+"A mint site for a popular inscription collection is linked in a DM from a stranger. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"with a wallet that signs in using your email, what can your email account become?": [
+"With a wallet that signs in using your email, what can your email account become?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what does mpc mean for some seedless wallets?": [
+"What does MPC mean for some seedless wallets?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"before keeping much in a social login wallet, what should you find out?": [
+"Before keeping much in a social login wallet, what should you find out?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"in many telegram trading bots, who holds the private key of the wallet created inside the bot?": [
+"In many Telegram trading bots, who holds the private key of the wallet created inside the bot?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"a telegram bot asks you to paste your seed phrase to \"import\" your wallet. what should you do?": [
+"A Telegram bot asks you to paste your seed phrase to \"import\" your wallet. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what's a sensible way to use a trading bot wallet?": [
+"What's a sensible way to use a trading bot wallet?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what does it mean when an exchange delists a token?": [
+"What does it mean when an exchange delists a token?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"your exchange announces it will delist a token you hold. where should you check the deadlines?": [
+"Your exchange announces it will delist a token you hold. Where should you check the deadlines?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"an email says your token will be delisted and you must move it to a wallet address in the email. what should you do?": [
+"An email says your token will be delisted and you must move it to a wallet address in the email. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what do you usually receive when you deposit a coin into a liquid staking service?": [
+"What do you usually receive when you deposit a coin into a liquid staking service?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"can a liquid staking token trade below the value of the staked coin on the open market?": [
+"Can a liquid staking token trade below the value of the staked coin on the open market?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"before depositing into a liquid staking service, what should you understand?": [
+"Before depositing into a liquid staking service, what should you understand?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what does a call option give the buyer?": [
+"What does a call option give the buyer?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"an option buyer holds an option that expires worthless. what happens to the premium they paid?": [
+"An option buyer holds an option that expires worthless. What happens to the premium they paid?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what does the seller of an option take on?": [
+"What does the seller of an option take on?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"why might a bank hold or review a payment to a crypto platform?": [
+"Why might a bank hold or review a payment to a crypto platform?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"your bank asks questions about a payment you're making to an exchange. what should you do?": [
+"Your bank asks questions about a payment you're making to an exchange. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"a caller says they're from your bank and tells you to move your money into crypto to protect it. what should you do?": [
+"A caller says they're from your bank and tells you to move your money into crypto to protect it. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"what does rebalancing a portfolio mean?": [
+"What does rebalancing a portfolio mean?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"does rebalancing guarantee a profit?": [
+"Does rebalancing guarantee a profit?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"why can frequent rebalancing add costs?": [
+"Why can frequent rebalancing add costs?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons_L105_L114.json"
+]
+],
+"1. what does rebalancing a portfolio mean?": [
+"1. What does rebalancing a portfolio mean?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L114_portfolio_rebalancing.md"
+]
+],
+"2. does rebalancing guarantee a profit?": [
+"2. Does rebalancing guarantee a profit?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L114_portfolio_rebalancing.md"
+]
+],
+"3. why can frequent rebalancing add costs?": [
+"3. Why can frequent rebalancing add costs?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L114_portfolio_rebalancing.md"
+]
+],
+"1. what does it mean when an exchange delists a token?": [
+"1. What does it mean when an exchange delists a token?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L110_exchange_token_delistings.md"
+]
+],
+"2. your exchange announces it will delist a token you hold. where should you check the deadlines?": [
+"2. Your exchange announces it will delist a token you hold. Where should you check the deadlines?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L110_exchange_token_delistings.md"
+]
+],
+"3. an email says your token will be delisted and you must move it to a wallet address in the email. what should you do?": [
+"3. An email says your token will be delisted and you must move it to a wallet address in the email. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L110_exchange_token_delistings.md"
+]
+],
+"1. what is a satoshi?": [
+"1. What is a satoshi?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L107_bitcoin_ordinals_inscriptions.md"
+]
+],
+"2. why check that a bitcoin wallet supports inscriptions before using it for them?": [
+"2. Why check that a Bitcoin wallet supports inscriptions before using it for them?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L107_bitcoin_ordinals_inscriptions.md"
+]
+],
+"3. a mint site for a popular inscription collection is linked in a dm from a stranger. what should you do?": [
+"3. A mint site for a popular inscription collection is linked in a DM from a stranger. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L107_bitcoin_ordinals_inscriptions.md"
+]
+],
+"1. why might a bank hold or review a payment to a crypto platform?": [
+"1. Why might a bank hold or review a payment to a crypto platform?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L113_buying_crypto_bank_checks_holds.md"
+]
+],
+"2. your bank asks questions about a payment you're making to an exchange. what should you do?": [
+"2. Your bank asks questions about a payment you're making to an exchange. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L113_buying_crypto_bank_checks_holds.md"
+]
+],
+"3. a caller says they're from your bank and tells you to move your money into crypto to protect it. what should you do?": [
+"3. A caller says they're from your bank and tells you to move your money into crypto to protect it. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L113_buying_crypto_bank_checks_holds.md"
+]
+],
+"1. what does a crypto index or basket product hold?": [
+"1. What does a crypto index or basket product hold?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L105_crypto_index_basket_products.md"
+]
+],
+"2. does holding a basket of coins remove price risk?": [
+"2. Does holding a basket of coins remove price risk?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L105_crypto_index_basket_products.md"
+]
+],
+"3. someone asks you to send crypto to a wallet to \"join\" their crypto index, promising steady high returns. what should you think?": [
+"3. Someone asks you to send crypto to a wallet to \"join\" their crypto index, promising steady high returns. What should you think?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L105_crypto_index_basket_products.md"
+]
+],
+"1. what do you usually receive when you deposit a coin into a liquid staking service?": [
+"1. What do you usually receive when you deposit a coin into a liquid staking service?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L111_liquid_staking_tokens.md"
+]
+],
+"2. can a liquid staking token trade below the value of the staked coin on the open market?": [
+"2. Can a liquid staking token trade below the value of the staked coin on the open market?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L111_liquid_staking_tokens.md"
+]
+],
+"3. before depositing into a liquid staking service, what should you understand?": [
+"3. Before depositing into a liquid staking service, what should you understand?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L111_liquid_staking_tokens.md"
+]
+],
+"1. what does a call option give the buyer?": [
+"1. What does a call option give the buyer?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L112_crypto_options_calls_puts.md"
+]
+],
+"2. an option buyer holds an option that expires worthless. what happens to the premium they paid?": [
+"2. An option buyer holds an option that expires worthless. What happens to the premium they paid?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L112_crypto_options_calls_puts.md"
+]
+],
+"3. what does the seller of an option take on?": [
+"3. What does the seller of an option take on?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L112_crypto_options_calls_puts.md"
+]
+],
+"1. what is the lightning network designed for?": [
+"1. What is the Lightning Network designed for?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L106_lightning_network_bitcoin_payments.md"
+]
+],
+"2. a lightning invoice has passed its expiry time. what should happen?": [
+"2. A Lightning invoice has passed its expiry time. What should happen?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L106_lightning_network_bitcoin_payments.md"
+]
+],
+"3. before paying a lightning invoice, what should you check?": [
+"3. Before paying a Lightning invoice, what should you check?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L106_lightning_network_bitcoin_payments.md"
+]
+],
+"1. with a wallet that signs in using your email, what can your email account become?": [
+"1. With a wallet that signs in using your email, what can your email account become?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L108_email_social_login_wallets.md"
+]
+],
+"2. what does mpc mean for some seedless wallets?": [
+"2. What does MPC mean for some seedless wallets?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L108_email_social_login_wallets.md"
+]
+],
+"3. before keeping much in a social login wallet, what should you find out?": [
+"3. Before keeping much in a social login wallet, what should you find out?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L108_email_social_login_wallets.md"
+]
+],
+"1. in many telegram trading bots, who holds the private key of the wallet created inside the bot?": [
+"1. In many Telegram trading bots, who holds the private key of the wallet created inside the bot?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L109_telegram_trading_bots_custodial.md"
+]
+],
+"2. a telegram bot asks you to paste your seed phrase to \"import\" your wallet. what should you do?": [
+"2. A Telegram bot asks you to paste your seed phrase to \"import\" your wallet. What should you do?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L109_telegram_trading_bots_custodial.md"
+]
+],
+"3. what's a sensible way to use a trading bot wallet?": [
+"3. What's a sensible way to use a trading bot wallet?",
+[
+"/workspace/telegram/class/next_wave_L105_L114/lessons/L109_telegram_trading_bots_custodial.md"
+]
+],
+"string ≤300 chars (telegram poll limit)": [
+"string ≤300 chars (Telegram poll limit)",
+[
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json"
+]
+],
+"a website shows a padlock icon and \"https\" in the address bar. what does that prove?": [
+"A website shows a padlock icon and \"https\" in the address bar. What does that prove?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"an x account with a paid blue checkmark dms you about a crypto \"opportunity.\" what does the checkmark prove?": [
+"An X account with a paid blue checkmark DMs you about a crypto \"opportunity.\" What does the checkmark prove?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a stranger shares a shortened link (like bit.ly) to a \"claim page.\" why be careful?": [
+"A stranger shares a shortened link (like bit.ly) to a \"claim page.\" Why be careful?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a site address is spelled \"phantorn\" instead of \"phantom.\" what is this trick called?": [
+"A site address is spelled \"phantorn\" instead of \"phantom.\" What is this trick called?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a telegram user named \"costco_cat_admiin\" messages you. what should you notice?": [
+"A Telegram user named \"Costco_Cat_Admiin\" messages you. What should you notice?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a contract address is posted in the comments under a project's post. is it safe to use?": [
+"A contract address is posted in the comments under a project's post. Is it safe to use?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"you connect a trading bot to your exchange with an api key. which permission should stay off?": [
+"You connect a trading bot to your exchange with an API key. Which permission should stay off?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"why do many careful crypto users keep a separate email address for their exchange accounts?": [
+"Why do many careful crypto users keep a separate email address for their exchange accounts?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"you turn on an authenticator app for two-factor login. what should you do with the backup codes?": [
+"You turn on an authenticator app for two-factor login. What should you do with the backup codes?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"what can adding a pin or port-out lock with your mobile carrier help protect against?": [
+"What can adding a PIN or port-out lock with your mobile carrier help protect against?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"why test restoring your wallet from its seed phrase backup on a spare setup before you rely on it?": [
+"Why test restoring your wallet from its seed phrase backup on a spare setup before you rely on it?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"is it safe to keep your seed phrase in a cloud notes app or email draft?": [
+"Is it safe to keep your seed phrase in a cloud notes app or email draft?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"you're on a video call sharing your screen and need to open your wallet backup. what should you do?": [
+"You're on a video call sharing your screen and need to open your wallet backup. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a friend suggests picking your own 12 words for a seed phrase so they're easy to remember. is that a good idea?": [
+"A friend suggests picking your own 12 words for a seed phrase so they're easy to remember. Is that a good idea?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"some wallets let you add an extra passphrase on top of the seed phrase. what happens if you forget it?": [
+"Some wallets let you add an extra passphrase on top of the seed phrase. What happens if you forget it?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a new token's website shows an \"audited\" badge. what should you do?": [
+"A new token's website shows an \"Audited\" badge. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"on solana, a token's program is \"upgradeable.\" what does that mean?": [
+"On Solana, a token's program is \"upgradeable.\" What does that mean?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a token's metadata is \"mutable.\" what does that allow?": [
+"A token's metadata is \"mutable.\" What does that allow?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a token's chat says: \"we're migrating. send your tokens to this new address to swap.\" what should you do?": [
+"A token's chat says: \"We're migrating. Send your tokens to this new address to swap.\" What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a site says \"connect your wallet and sign to vote for your favorite coin.\" what's the risk?": [
+"A site says \"Connect your wallet and sign to vote for your favorite coin.\" What's the risk?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a collector site asks you to \"sign to list\" an nft, but the request looks unusual. what should you do?": [
+"A collector site asks you to \"sign to list\" an NFT, but the request looks unusual. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"you connected your wallet to a site on a borrowed laptop. what should you do before leaving?": [
+"You connected your wallet to a site on a borrowed laptop. What should you do before leaving?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"what is a watch-only wallet useful for?": [
+"What is a watch-only wallet useful for?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"is your crypto wallet activity private, like a bank account?": [
+"Is your crypto wallet activity private, like a bank account?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a friend says they sent you crypto, but your wallet doesn't show it yet. what should you check?": [
+"A friend says they sent you crypto, but your wallet doesn't show it yet. What should you check?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a platform promises \"20% per month, guaranteed, no risk.\" what should you think?": [
+"A platform promises \"20% per month, guaranteed, no risk.\" What should you think?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a new online contact offers to \"trade your crypto for you\" and asks you to send funds to their wallet. what should you do?": [
+"A new online contact offers to \"trade your crypto for you\" and asks you to send funds to their wallet. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a crypto \"club\" pays you mainly for recruiting new members, who must also pay to join. what is this a sign of?": [
+"A crypto \"club\" pays you mainly for recruiting new members, who must also pay to join. What is this a sign of?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"an online job asks you to receive crypto in your wallet and forward it to other wallets for a commission. what's the risk?": [
+"An online job asks you to receive crypto in your wallet and forward it to other wallets for a commission. What's the risk?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a buyer pays you too much for an item and asks you to refund the extra in crypto. what should you check first?": [
+"A buyer pays you too much for an item and asks you to refund the extra in crypto. What should you check first?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a caller says they're police and you must move your crypto to a \"safe government wallet.\" what should you do?": [
+"A caller says they're police and you must move your crypto to a \"safe government wallet.\" What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a poster or email shows a qr code to \"claim your crypto reward.\" what's a safe habit?": [
+"A poster or email shows a QR code to \"claim your crypto reward.\" What's a safe habit?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"you find a usb drive labeled \"crypto wallet backup\" in a public place. what should you do?": [
+"You find a USB drive labeled \"Crypto wallet backup\" in a public place. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"an email attachment says \"enable macros to view your crypto statement.\" what should you do?": [
+"An email attachment says \"Enable macros to view your crypto statement.\" What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a browser extension asks for permission to \"read and change all your data on all websites.\" what should you do?": [
+"A browser extension asks for permission to \"read and change all your data on all websites.\" What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"you're traveling and your phone is low. what's safer than plugging into a public usb charging port?": [
+"You're traveling and your phone is low. What's safer than plugging into a public USB charging port?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"why check your exchange account's login or device history now and then?": [
+"Why check your exchange account's login or device history now and then?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"after a suspicious login, you find a new rule in your email that forwards messages to an unknown address. what does that suggest?": [
+"After a suspicious login, you find a new rule in your email that forwards messages to an unknown address. What does that suggest?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"why is reusing the same password for your email and your exchange risky?": [
+"Why is reusing the same password for your email and your exchange risky?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"someone posts a screenshot showing huge crypto profits. does that prove they made them?": [
+"Someone posts a screenshot showing huge crypto profits. Does that prove they made them?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a token's telegram group shows 50,000 members, but chat is quiet. what could explain that?": [
+"A token's Telegram group shows 50,000 members, but chat is quiet. What could explain that?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a small token announces a \"partnership\" with a famous company. how can you check?": [
+"A small token announces a \"partnership\" with a famous company. How can you check?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a new project posts an exciting roadmap. what is a roadmap?": [
+"A new project posts an exciting roadmap. What is a roadmap?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"when confirming a transaction on a hardware wallet, where should you check the details?": [
+"When confirming a transaction on a hardware wallet, where should you check the details?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a site asks your wallet to sign a request right after you connect, before you did anything. what should you do?": [
+"A site asks your wallet to sign a request right after you connect, before you did anything. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a portfolio tracker says it only needs your public address to show your balance. is sharing a public address the same as sharing your seed phrase?": [
+"A portfolio tracker says it only needs your public address to show your balance. Is sharing a public address the same as sharing your seed phrase?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a search result lists a phone number for \"wallet support.\" why be careful calling it?": [
+"A search result lists a phone number for \"wallet support.\" Why be careful calling it?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a site says you're eligible for an airdrop, but you must \"validate\" your wallet by typing your seed phrase. what should you do?": [
+"A site says you're eligible for an airdrop, but you must \"validate\" your wallet by typing your seed phrase. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a crypto app has millions of downloads. does that mean it's safe?": [
+"A crypto app has millions of downloads. Does that mean it's safe?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a link in a livestream chat says \"official claim page here.\" should you use it?": [
+"A link in a livestream chat says \"Official claim page here.\" Should you use it?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a project's announcement channel suddenly posts a \"limited mint\" link that asks you to connect your wallet. what should you consider?": [
+"A project's announcement channel suddenly posts a \"limited mint\" link that asks you to connect your wallet. What should you consider?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a web address looks exactly right, but one letter is actually a look-alike character from another alphabet. what is this called?": [
+"A web address looks exactly right, but one letter is actually a look-alike character from another alphabet. What is this called?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"does a stop-loss order guarantee you sell at exactly your chosen price?": [
+"Does a stop-loss order guarantee you sell at exactly your chosen price?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"an exchange suddenly pauses withdrawals and asks for more personal documents. what is a general lesson here?": [
+"An exchange suddenly pauses withdrawals and asks for more personal documents. What is a general lesson here?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"an email says \"your wallet is locked. click here to unlock within 24 hours.\" what should you do?": [
+"An email says \"Your wallet is locked. Click here to unlock within 24 hours.\" What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a link says you must \"verify your identity\" and asks you to upload your id and type your seed phrase. what should you do?": [
+"A link says you must \"verify your identity\" and asks you to upload your ID and type your seed phrase. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a website asks to \"allow notifications\" and later sends pop-ups about crypto rewards. what's the risk?": [
+"A website asks to \"Allow notifications\" and later sends pop-ups about crypto rewards. What's the risk?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a calendar invite from a stranger appears with a crypto \"event\" link. what should you do?": [
+"A calendar invite from a stranger appears with a crypto \"event\" link. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"a \"crypto survey\" offers a reward and asks you to connect your wallet at the end. what should you do?": [
+"A \"crypto survey\" offers a reward and asks you to connect your wallet at the end. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"what is a limit order?": [
+"What is a limit order?",
+[
+"/workspace/telegram/quiz_bank_2027_q1/QUIZ_BANK_Q1_2027.md",
+"/workspace/telegram/quiz_bank_2027_q1/quizzes_q1_2027.json"
+]
+],
+"someone dms you first: \"hi, i'm a costco cat admin. verify your wallet to claim your reward.\" what do you do?": [
+"Someone DMs you first: \"Hi, I'm a Costco Cat admin. Verify your wallet to claim your reward.\" What do you do?",
+[
+"/workspace/telegram/growth_plan_2026-12-09/samples/01_cat_safety_quiz_poll.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a \"support agent\" says they need your 12-word seed phrase to fix your wallet. what should you do?": [
+"A \"support agent\" says they need your 12-word seed phrase to fix your wallet. What should you do?",
+[
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a token has a huge market cap but only a tiny liquidity pool. what does that usually mean?": [
+"A token has a huge market cap but only a tiny liquidity pool. What does that usually mean?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_03.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a chart shows huge volume but the price barely moves. what is a possible explanation?": [
+"A chart shows huge volume but the price barely moves. What is a possible explanation?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_04.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"which setup is a classic rug-pull warning sign?": [
+"Which setup is a classic rug-pull warning sign?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_05.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"many fresh wallets all bought in the very first block, funded from one source. what is this called?": [
+"Many fresh wallets all bought in the very first block, funded from one source. What is this called?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_06.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"which free tool is a solana block explorer where you can look up wallets and transactions?": [
+"Which free tool is a Solana block explorer where you can look up wallets and transactions?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_07.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"the top 10 wallets hold most of a token's supply. what is the risk?": [
+"The top 10 wallets hold most of a token's supply. What is the risk?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_08.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"an influencer posts a coin with \"100x guaranteed, not financial advice\" and a referral link. what should you assume?": [
+"An influencer posts a coin with \"100x guaranteed, not financial advice\" and a referral link. What should you assume?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_09.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a coin is up a lot today and everyone is posting about it. what is the safest move?": [
+"A coin is up a lot today and everyone is posting about it. What is the safest move?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_10.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a caller says you owe a fine and must pay it with gift cards. what should you do?": [
+"A caller says you owe a fine and must pay it with gift cards. What should you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week1_dec18-25.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a 'relative' calls asking for crypto urgently. what helps you check it's really them?": [
+"A 'relative' calls asking for crypto urgently. What helps you check it's really them?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week1_dec18-25.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"several tokens use the ccat ticker. how do you find the real one?": [
+"Several tokens use the CCAT ticker. How do you find the real one?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_11.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a site asks you to connect your wallet and \"approve\" something to claim a free airdrop. what do you do?": [
+"A site asks you to connect your wallet and \"approve\" something to claim a free airdrop. What do you do?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_12.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a token still has an active mint authority. what can the owner do?": [
+"A token still has an active mint authority. What can the owner do?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_13.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a honeypot token is one where you can...": [
+"A honeypot token is one where you can...",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_14.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a scan shows no red flags on a new token. what does that mean?": [
+"A scan shows no red flags on a new token. What does that mean?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_15.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"you post a wallet problem in a group and \"helpers\" dm you offering to fix it. what's the safest response?": [
+"You post a wallet problem in a group and \"helpers\" DM you offering to fix it. What's the safest response?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_16.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"what does high slippage on a swap mean?": [
+"What does high slippage on a swap mean?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_17.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"what is the point of paper trading with play money?": [
+"What is the point of paper trading with play money?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_18.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a new coin copies a famous brand's name and logo and says it's \"official\". what should you check first?": [
+"A new coin copies a famous brand's name and logo and says it's \"official\". What should you check first?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_19.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"what is a smart way to use hot and cold wallets?": [
+"What is a smart way to use hot and cold wallets?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/ALL_QUIZZES_03_to_20.txt",
+"/workspace/telegram/growth_rollout_2026-12-12/01_safety_quiz/quiz_20.txt",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"someone gives you a hardware wallet as a gift, and a seed phrase is already written on a card inside the box. what do you do?": [
+"Someone gives you a hardware wallet as a gift, and a seed phrase is already written on a card inside the box. What do you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week1_dec18-25.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"an nft you never asked for shows up in your wallet with a website link. what do you do?": [
+"An NFT you never asked for shows up in your wallet with a website link. What do you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week1_dec18-25.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a holiday 'offer' says: 'claim in the next 10 minutes or lose it, and don't tell anyone.' what's the warning sign?": [
+"A holiday 'offer' says: 'Claim in the next 10 minutes or lose it, and don't tell anyone.' What's the warning sign?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week1_dec18-25.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a wallet app asks you to type in a seed phrase while creating a brand-new wallet. what is that?": [
+"A wallet app asks you to type in a seed phrase while creating a brand-new wallet. What is that?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week2_dec28-jan1.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"you're sending crypto as a gift. what is the safest first step?": [
+"You're sending crypto as a gift. What is the safest first step?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week2_dec28-jan1.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"why is checking only the first and last characters of an address risky?": [
+"Why is checking only the first and last characters of an address risky?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week2_dec28-jan1.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"you paste a wallet address and it looks different from what you copied. what do you do?": [
+"You paste a wallet address and it looks different from what you copied. What do you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week2_dec28-jan1.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"after a loss, a stranger dms: 'i can recover your crypto, pay a fee first.' what is it?": [
+"After a loss, a stranger DMs: 'I can recover your crypto, pay a fee first.' What is it?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week2_dec28-jan1.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a caller claiming to be your bank says to put cash in a crypto atm to 'protect' it. you…": [
+"A caller claiming to be your bank says to put cash in a crypto ATM to 'protect' it. You…",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week3_extra_jan4-8.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"your phone suddenly loses service for no clear reason. what should you do?": [
+"Your phone suddenly loses service for no clear reason. What should you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week3_extra_jan4-8.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"the top search result for a wallet is marked 'sponsored'. what should you do?": [
+"The top search result for a wallet is marked 'Sponsored'. What should you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week3_extra_jan4-8.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"'support' asks for the verification code just texted to you. what do you do?": [
+"'Support' asks for the verification code just texted to you. What do you do?",
+[
+"/workspace/content/holiday_bank_2026-12-18/lessons/quizzes_week3_extra_jan4-8.md",
+"/workspace/telegram/safety_quiz/bank.json"
+]
+],
+"a link goes to \"phantom-wallet.com.secure-login-check.xyz\". which part decides which website actually opens?": [
+"A link goes to \"phantom-wallet.com.secure-login-check.xyz\". Which part decides which website actually opens?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a link reads \"https://www.coinbase.com@account-review.top/login\". where does it actually take you?": [
+"A link reads \"https://www.coinbase.com@account-review.top/login\". Where does it actually take you?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you get a text: \"hi mom, it's me, i broke my phone and this is my new number. can you send crypto to help?\" what should you do first?": [
+"You get a text: \"Hi Mom, it's me, I broke my phone and this is my new number. Can you send crypto to help?\" What should you do first?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a friend's account messages you asking to borrow crypto urgently. what is a safe way to check?": [
+"A friend's account messages you asking to borrow crypto urgently. What is a safe way to check?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an nft site asks you to sign \"approve all\" (set approval for all) for a whole collection. what does that allow?": [
+"An NFT site asks you to sign \"Approve all\" (set approval for all) for a whole collection. What does that allow?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a search ad offers a \"free approval revoke tool.\" after you connect, it asks you to sign a request you can't read. what should you do?": [
+"A search ad offers a \"free approval revoke tool.\" After you connect, it asks you to sign a request you can't read. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an email says your hardware wallet needs an update and links to a download for its desktop app. what's safer?": [
+"An email says your hardware wallet needs an update and links to a download for its desktop app. What's safer?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an email attachment called \"wallet_statement.html\" opens a page asking you to sign in to your exchange. what should you do?": [
+"An email attachment called \"wallet_statement.html\" opens a page asking you to sign in to your exchange. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an email includes a password-protected zip file and the password in the message, saying it holds a crypto refund form. why be suspicious?": [
+"An email includes a password-protected ZIP file and the password in the message, saying it holds a crypto refund form. Why be suspicious?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a website offers a \"faster\" version of a crypto wallet as a direct download file for your android phone. what's the risk?": [
+"A website offers a \"faster\" version of a crypto wallet as a direct download file for your Android phone. What's the risk?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"why is keeping a crypto wallet on a rooted or jailbroken phone riskier?": [
+"Why is keeping a crypto wallet on a rooted or jailbroken phone riskier?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"why keep the recovery email and phone number on your exchange account up to date and well protected?": [
+"Why keep the recovery email and phone number on your exchange account up to date and well protected?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"is saving your seed phrase in an online password manager the same as keeping it offline?": [
+"Is saving your seed phrase in an online password manager the same as keeping it offline?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an ai chatbot gives you a link to \"the official wallet site\" and setup steps. should you trust it?": [
+"An AI chatbot gives you a link to \"the official wallet site\" and setup steps. Should you trust it?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"in telegram's devices settings you see a session from a device and city you don't recognize. what should you do?": [
+"In Telegram's Devices settings you see a session from a device and city you don't recognize. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a website offers to \"generate a secure seed phrase for you.\" should you use it?": [
+"A website offers to \"generate a secure seed phrase for you.\" Should you use it?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"your seed phrase is in english and you want it in your own language. is it safe to paste it into an online translation tool?": [
+"Your seed phrase is in English and you want it in your own language. Is it safe to paste it into an online translation tool?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"someone suggests cutting your 12-word seed phrase into three pieces kept in different places. what's a drawback?": [
+"Someone suggests cutting your 12-word seed phrase into three pieces kept in different places. What's a drawback?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a new app asks you to paste your wallet's private key or seed phrase to \"import\" it for a reward. what should you do?": [
+"A new app asks you to paste your wallet's private key or seed phrase to \"import\" it for a reward. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"your exchange emails that your deposit address has changed. how should you check before sending funds?": [
+"Your exchange emails that your deposit address has changed. How should you check before sending funds?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"on a site that looks like your wallet's help page, a chat window opens and an \"agent\" asks you to verify your wallet. what should you check?": [
+"On a site that looks like your wallet's help page, a chat window opens and an \"agent\" asks you to verify your wallet. What should you check?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a token's page says \"ownership renounced.\" what does that claim mean?": [
+"A token's page says \"ownership renounced.\" What does that claim mean?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an online job pays small amounts for liking videos, then asks you to deposit crypto to \"unlock\" bigger tasks. what's happening?": [
+"An online job pays small amounts for liking videos, then asks you to deposit crypto to \"unlock\" bigger tasks. What's happening?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a crypto app downloaded from a link asks for \"accessibility\" access on your android phone. why be careful?": [
+"A crypto app downloaded from a link asks for \"Accessibility\" access on your Android phone. Why be careful?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an email shows your exchange's name, but when you hit reply, the reply goes to an unrelated address. what does that suggest?": [
+"An email shows your exchange's name, but when you hit reply, the reply goes to an unrelated address. What does that suggest?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a block explorer marks a token's or program's source code as \"verified.\" what does that mean?": [
+"A block explorer marks a token's or program's source code as \"verified.\" What does that mean?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a token is listed on a well-known exchange. does that mean it's safe?": [
+"A token is listed on a well-known exchange. Does that mean it's safe?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a crypto project says its code is \"open source.\" does that prove it's safe?": [
+"A crypto project says its code is \"open source.\" Does that prove it's safe?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"why be careful with a browser's autofill for passwords on unfamiliar sites?": [
+"Why be careful with a browser's autofill for passwords on unfamiliar sites?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you share a family cloud account, and your phone backs up photos there. why does that matter for a seed phrase?": [
+"You share a family cloud account, and your phone backs up photos there. Why does that matter for a seed phrase?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"does the order of the words in a seed phrase matter?": [
+"Does the order of the words in a seed phrase matter?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"why avoid using real, easy-to-find facts as answers to security questions on crypto accounts?": [
+"Why avoid using real, easy-to-find facts as answers to security questions on crypto accounts?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you learn a website you used had a data breach that leaked passwords. what should you do?": [
+"You learn a website you used had a data breach that leaked passwords. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a web address shows as \"xn--...\" in the address bar. what could that mean?": [
+"A web address shows as \"xn--...\" in the address bar. What could that mean?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a site asks you to sign a \"permit\" message instead of sending a transaction. can that still be risky?": [
+"A site asks you to sign a \"permit\" message instead of sending a transaction. Can that still be risky?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"your voicemail can be reached by phone with a pin. why does that matter for crypto accounts?": [
+"Your voicemail can be reached by phone with a PIN. Why does that matter for crypto accounts?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"what does the pin on a hardware wallet protect against?": [
+"What does the PIN on a hardware wallet protect against?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"why set a pin, password or biometric lock on your phone's wallet app?": [
+"Why set a PIN, password or biometric lock on your phone's wallet app?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"when you stake sol with a validator, what is the validator's commission?": [
+"When you stake SOL with a validator, what is the validator's commission?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an exchange runs a trading competition with a big prize for the highest returns. what's a risk to keep in mind?": [
+"An exchange runs a trading competition with a big prize for the highest returns. What's a risk to keep in mind?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you get a password reset email you didn't request. what should you do?": [
+"You get a password reset email you didn't request. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you save addresses in your wallet's address book with labels. can you always trust a saved entry?": [
+"You save addresses in your wallet's address book with labels. Can you always trust a saved entry?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a transaction's memo field contains a message telling you to visit a website to claim funds. what should you do?": [
+"A transaction's memo field contains a message telling you to visit a website to claim funds. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a crypto site's web address was registered only a few days ago. what does that suggest?": [
+"A crypto site's web address was registered only a few days ago. What does that suggest?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you search for an exchange and find an app with its name and logo from an unfamiliar developer. what should you do?": [
+"You search for an exchange and find an app with its name and logo from an unfamiliar developer. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"on solana, a transaction preview mentions a \"nonce\" or shows a transfer that could happen later. why does that matter?": [
+"On Solana, a transaction preview mentions a \"nonce\" or shows a transfer that could happen later. Why does that matter?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you are setting up your wallet on a new phone. where should you enter your seed phrase?": [
+"You are setting up your wallet on a new phone. Where should you enter your seed phrase?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"before selling or giving away a phone or computer that had a wallet on it, what should you do?": [
+"Before selling or giving away a phone or computer that had a wallet on it, what should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a \"free mint\" nft page asks you to approve a transaction that your wallet shows moving tokens out. what should you do?": [
+"A \"free mint\" NFT page asks you to approve a transaction that your wallet shows moving tokens out. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you're checking your crypto portfolio on your laptop in a busy cafe. what's a simple privacy habit?": [
+"You're checking your crypto portfolio on your laptop in a busy cafe. What's a simple privacy habit?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a project says an airdrop is based on a snapshot taken on a certain date. what does a snapshot mean?": [
+"A project says an airdrop is based on a snapshot taken on a certain date. What does a snapshot mean?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a website that looks like a browser's extension store offers a wallet extension. why be careful?": [
+"A website that looks like a browser's extension store offers a wallet extension. Why be careful?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"a transaction fails on the blockchain. do you usually still pay the network fee?": [
+"A transaction fails on the blockchain. Do you usually still pay the network fee?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"why turn on two-factor login for the email account linked to your crypto exchange?": [
+"Why turn on two-factor login for the email account linked to your crypto exchange?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you saved your exchange password in the browser on a shared family computer. what's the risk?": [
+"You saved your exchange password in the browser on a shared family computer. What's the risk?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"an email says you're owed a crypto refund and asks you to connect your wallet to receive it. what should you do?": [
+"An email says you're owed a crypto refund and asks you to connect your wallet to receive it. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"on a computer, how can you see where a link in an email leads before clicking it?": [
+"On a computer, how can you see where a link in an email leads before clicking it?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"should you post your wallet address publicly on your social media profile?": [
+"Should you post your wallet address publicly on your social media profile?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"your exchange emails \"new login from a new device\" when you weren't logging in. what should you do?": [
+"Your exchange emails \"new login from a new device\" when you weren't logging in. What should you do?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"you moved your funds to a new wallet because the old seed phrase may have leaked. what about the old backup?": [
+"You moved your funds to a new wallet because the old seed phrase may have leaked. What about the old backup?",
+[
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.json",
+"/workspace/telegram/quiz_bank_2027_q2/quizzes_Q61_Q120.md"
+]
+],
+"which one should we run a red flag safety teardown on next?": [
+"Which one should we run a Red Flag safety teardown on next?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/06_growth_tweaks_dec13/OPEN_LOOP_POLL_READY.txt"
+]
+],
+"what easter egg vibe do you want hidden in the next costco cat nfts?": [
+"What Easter egg vibe do you want hidden in the next Costco Cat NFTs?",
+[
+"/workspace/telegram/growth_rollout_2026-12-12/06_growth_tweaks_dec13/OPEN_LOOP_POLL_READY.txt"
+]
+],
+"crypto class quiz: before holding a 'wrapped' coin, what should you check?": [
+"Crypto Class quiz: Before holding a 'wrapped' coin, what should you check?",
+[
+"/workspace/content/backlog_2027-01-21_27/posts/cpc_jan26_quiz_wrapped.txt"
+]
+],
+"crypto class quiz: what does a 'timelock' on a big transfer do?": [
+"Crypto Class quiz: What does a 'timelock' on a big transfer do?",
+[
+"/workspace/content/backlog_2027-01-21_27/posts/cpc_jan24_quiz_timelock.txt"
+]
+],
+"crypto class quiz: what is a built-in mint cap in a smart contract for?": [
+"Crypto Class quiz: What is a built-in mint cap in a smart contract for?",
+[
+"/workspace/content/backlog_2027-01-21_27/posts/cpc_jan25_quiz_cap.txt"
+]
+],
+"crypto class quiz: which setup is safest for a project's treasury wallet?": [
+"Crypto Class quiz: Which setup is safest for a project's treasury wallet?",
+[
+"/workspace/content/backlog_2027-01-21_27/posts/cpc_jan21_quiz_wallet.txt"
+]
+],
+"crypto class quiz: which question is on the dyor checklist?": [
+"Crypto Class quiz: Which question is on the DYOR checklist?",
+[
+"/workspace/content/backlog_2026-12-31_jan06/posts/cpc_jan06_quiz_l30.txt"
+]
+],
+"crypto class quiz: which free tool shows links between a token's top holders?": [
+"Crypto Class quiz: Which free tool shows links between a token's top holders?",
+[
+"/workspace/content/backlog_2026-12-31_jan06/posts/cpc_jan02_quiz_l19.txt"
+]
+],
+"crypto class quiz: on a centralized exchange (cex), who holds your coins?": [
+"Crypto Class quiz: On a centralized exchange (CEX), who holds your coins?",
+[
+"/workspace/content/backlog_2027-01-07_13/posts/cpc_jan13_quiz_l07.txt"
+]
+],
+"crypto class quiz: which of these is unique to one token?": [
+"Crypto Class quiz: Which of these is unique to one token?",
+[
+"/workspace/content/backlog_2027-01-07_13/posts/cpc_jan07_quiz_l06.txt"
+]
+],
+"crypto class quiz: which of these should you never share with anyone?": [
+"Crypto Class quiz: Which of these should you never share with anyone?",
+[
+"/workspace/content/backlog_2027-01-14_20/posts/cpc_jan18_quiz_seed.txt"
+]
+],
+"crypto class quiz: which question matters most before you hold a stablecoin?": [
+"Crypto Class quiz: Which question matters most before you hold a stablecoin?",
+[
+"/workspace/content/backlog_2027-01-14_20/posts/cpc_jan14_quiz_stable.txt"
+]
+],
+"crypto class quiz: what does your wallet app actually store?": [
+"Crypto Class quiz: What does your wallet app actually store?",
+[
+"/workspace/content/backlog_2026-12-24_30/posts/cpc_dec26_quiz_l1.txt"
+]
+],
+"crypto class quiz: what does a wallet drainer do?": [
+"Crypto Class quiz: What does a wallet drainer do?",
+[
+"/workspace/content/backlog_2026-12-24_30/posts/cpc_dec27_quiz_l4.txt"
+]
+],
+"crypto class quiz: who should you give your seed phrase to?": [
+"Crypto Class quiz: Who should you give your seed phrase to?",
+[
+"/workspace/content/backlog_2026-12-24_30/posts/cpc_dec28_quiz_l2.txt"
+]
+]
+}

@@ -1,0 +1,46 @@
+
+
+Lots of coins on Solana call themselves CCAT. Most of them are not Costco Cat. 😅 This page shows you the one real contract address and a free way to check any CCAT coin before you buy. 🐱
+✅ The ONLY official Costco Cat ($CCAT) contract address is:
+
+EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH
+📌 Copy it from this page or from /ca in the Costco Cat Telegram group.🚫 Never copy a contract address from a DM, a reply, or a random post.🔍 Check it letter by letter. Copycats change just one or two characters.
+
+👯 Found a coin called CCAT?
+
+Open the Costco Cat Telegram group: t.me/costcopussycatGo to the 🔎 Contract Scans topic.Type /twins $CCAT (or paste the contract address after /twins).The official Costco Cat is always pinned at the top 📌. Every other CCAT coin is listed under it and marked NOT official.
+
+🕵️ Want to know who made a coin?
+
+Type /dev followed by the contract address in 🔎 Contract Scans. It shows who created the coin and how their earlier coins did.
+🔗 Got a link and not sure it's safe?
+
+Type /link followed by the link, in any topic. It checks for fake lookalike websites and phishing before you connect a wallet.
+🧰 More free tools in our Telegram bot
+
+All of these run in @CostcopussycatCCAT_bot inside the Costco Cat Telegram group (use 🔎 Contract Scans unless noted). Watch Bot works best in a private chat with the bot. 🤖
+👯 /twins $CCAT (or a contract address): lists every coin using the same name or ticker. The official Costco Cat is always pinned at the top 📌🧪 /check <CA>: the full safety scan of a coin, including hidden Token-2022 traps and a short dev summary🕵️ /dev <CA>: shows who made a coin and how their earlier coins did🔗 /link <url>: checks a website for fake lookalike pages and phishing before you connect anything👛 /wallet <public address>: a read-only check of a Solana wallet (SOL balance, empty token accounts, leftover approvals, spam tokens)📦 /bundle <CA>: shows if early wallets grabbed a big chunk of a coin at launch, and if they still hold it📬 /watch <CA>: Watch Bot. Get a private DM if a coin's liquidity suddenly drops, its price swings hard, or its mint or freeze authority changes. /unwatch and /watchlist manage your list🧰 /tools: lists all the free tools in one place
+
+🛡️ Simple safety rules
+
+🔒 These tools are read-only. They only look at public blockchain info.🚫 Never connect your wallet to use them. They never ask you to.🙅 Never share your seed phrase or private key with anyone, anywhere. Nobody from Costco Cat will ever ask for it.🐱 Real teams never DM you first.✅ A clean check is not a guarantee. Always double-check.
+
+Costco Cat ($CCAT) is a community meme coin and is not affiliated with Costco Wholesale. Not financial advice. DYOR. 🐾
+
+
+🔧 Technical details (for people who want more)
+
+Official token facts
+
+Name: Costco Pussy CatTicker: CCATChain: SolanaOfficial contract address: EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJHToken program: Classic SPL Token (not Token-2022)Launchpad: Meteora / EmberCurve bonding curveCreated: 2026-09-21Official chart: embercurve.fun/t/EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH
+
+Why search engines can't be trusted to show the real one
+
+On Dec 18, 2026 we searched "CCAT" on Jupiter (20 results), DexScreener (30 pairs) and GeckoTerminal (20 pools). None of the three searches returned the official Costco Cat. By the evening, combining all three sources found 27 other coins using the CCAT ticker or a "Costco Cat" style name. That's why our checker always pins the official contract address itself instead of trusting search ranking.
+How /twins builds the list
+
+Works out what you searched: a ticker, a name, or a contract address (a contract address is looked up to get its ticker and name).Searches Jupiter (lite-api.jup.ag/tokens/v2/search), DexScreener (latest/dex/search) and GeckoTerminal (search/pools) and merges the results by contract address.Keeps coins whose ticker matches exactly, or whose name matches.Sorts them oldest first, with age, liquidity, full contract address, and warning flags (tiny liquidity, under 1 day old).For any CCAT / $CCAT / "Costco Cat" search, or a search for the official contract address or any CCAT lookalike's contract address, puts the official Costco Cat contract address at the very top with the "OFFICIAL Costco Cat" badge.
+
+Related guides
+
+Which CCAT Is Costco Cat? How to Verify the Real ContractMint and Freeze Authority Check: Costco Cat ($CCAT)What Is a Wallet Drainer? Costco Cat ($CCAT) SafetyHow to Check a Website Before Connecting: Costco Cat ($CCAT)

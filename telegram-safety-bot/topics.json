@@ -1,0 +1,66 @@
+{
+ "topics": {
+  "2168": {
+   "name": "🔎 Contract Scans",
+   "first_seen": 1793665992,
+   "role": "contract_scans"
+  },
+  "2169": {
+   "name": "🎓 Crypto Class",
+   "first_seen": 1793665993,
+   "role": "crypto_class"
+  },
+  "2170": {
+   "name": "🚨 Scam Watch",
+   "first_seen": 1793665994,
+   "role": "scam_watch"
+  },
+  "2171": {
+   "name": "📣 Announcements",
+   "first_seen": 1793665995,
+   "role": "announcements"
+  },
+  "2172": {
+   "name": "📰 News",
+   "first_seen": 1793665996,
+   "role": "news"
+  },
+  "2173": {
+   "name": "🎬 Content",
+   "first_seen": 1793665997,
+   "role": "content"
+  },
+  "2690": {
+   "name": "Red Flags",
+   "role": "red_flags",
+   "first_seen": 1794027971
+  },
+  "2691": {
+   "name": "Possible Mooner",
+   "role": "possible_mooner",
+   "first_seen": 1794027971
+  },
+  "2793": {
+   "name": "Worth a Second Look",
+   "role": "second_look",
+   "first_seen": 1794108962
+  },
+  "2980": {
+   "name": "🧾 Caller Receipts",
+   "role": "caller_receipts",
+   "first_seen": 1794239310
+  }
+ },
+ "roles": {
+  "contract_scans": 2168,
+  "crypto_class": 2169,
+  "scam_watch": 2170,
+  "announcements": 2171,
+  "news": 2172,
+  "content": 2173,
+  "red_flags": 2690,
+  "possible_mooner": 2691,
+  "second_look": 2793,
+  "caller_receipts": 2980
+ }
+}

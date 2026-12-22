@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Costco Cat Safety Escape Room: practice spotting fake airdrops, copycat coins, wallet drainers and hidden token traps, then earn a shareable Safety Certificate.">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Costco Cat Safety Escape Room 🐱🛡️</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/ccat_mascot.jpg" alt="Costco Cat mascot" class="brand-img"><span>Costco Cat <strong>Safety Escape Room</strong></span></div>
+    <div class="hud" aria-live="polite">
+      <span class="pill">Room <span id="progress-num">1</span>/6</span>
+      <span class="pill score">Score <span id="score-num">0</span>/6</span>
+    </div>
+  </header>
+  <div class="progress"><div id="progress-bar"></div></div>
+
+  <main>
+    <!-- START -->
+    <section id="screen-start" class="card">
+      <h1>Can you escape 6 crypto traps? 🐱🔐</h1>
+      <p class="lead">Welcome! You'll walk through <strong>6 rooms</strong>. Each room shows a tricky situation that real people run into with crypto.</p>
+      <ol class="steps">
+        <li>Read the message, website or scan in the room.</li>
+        <li>Pick what you would do.</li>
+        <li>See right away if it was the safe move, explained in simple words, with a deeper breakdown if you want it.</li>
+        <li>Finish all 6 rooms and make your own <strong>Safety Certificate</strong> to share.</li>
+      </ol>
+      <p class="note">🛡️ This game never asks you to connect a wallet, and never asks for a seed phrase. It works without any outside services.</p>
+      <button id="start-btn" class="btn primary" type="button">Start the Escape Room ➜</button>
+    </section>
+
+    <!-- ROOM -->
+    <section id="screen-room" class="card" hidden>
+      <h2 class="room-title"><span id="room-emoji"></span> <span id="room-title"></span></h2>
+      <p id="room-scene" class="scene"></p>
+      <pre id="room-mock" class="mock"></pre>
+      <p id="room-question" class="question"></p>
+      <div id="choices" class="choices"></div>
+      <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+      <button id="next-btn" class="btn primary" type="button" hidden>Next room ➜</button>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="card" hidden>
+      <h2>🏁 You escaped!</h2>
+      <p class="final-score">Your score: <strong id="final-score">0 / 6</strong></p>
+      <p class="final-rank" id="final-rank"></p>
+      <p id="final-msg"></p>
+      <ul id="recap" class="recap"></ul>
+
+      <div class="cert-box">
+        <h3>🎓 Make your Safety Certificate</h3>
+        <label for="cert-name">Your name or handle (shown on the certificate)</label>
+        <div class="cert-row">
+          <input id="cert-name" type="text" maxlength="24" placeholder="@yourhandle" autocomplete="off">
+          <button id="make-cert-btn" class="btn primary" type="button">Create certificate</button>
+        </div>
+        <p id="cert-status" class="note" aria-live="polite"></p>
+        <canvas id="cert-canvas" hidden aria-label="Your Costco Cat Safety Certificate"></canvas>
+        <button id="download-btn" class="btn" type="button" hidden>⬇️ Download PNG</button>
+      </div>
+
+      <div class="cta">
+        <h3>🧰 Try our free Telegram tools</h3>
+        <p>Use them in <strong>@CostcopussycatCCAT_bot</strong>, in the 🔎 Contract Scans topic. Watch Bot works best in a private chat with the bot.</p>
+        <ul id="tools-list" class="tools"></ul>
+      </div>
+
+      <button id="again-btn" class="btn" type="button">🔁 Play again</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Official $CCAT contract address:</strong> <code>EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH</code></p>
+    <p>costcocat.com · Not financial advice. Not affiliated with Costco Wholesale.</p>
+  </footer>
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="assets/mascot_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

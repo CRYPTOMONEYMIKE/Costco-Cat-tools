@@ -1,0 +1,13 @@
+--- backup_pre/test_phase7ab_tools.py	2026-12-19 23:37:37.487309292 -0700
++++ bot_source/test_phase7ab_tools.py	2026-12-19 23:34:06.727592782 -0700
+@@ -49,7 +49,9 @@
+ 
+ 
+ def clean(txt):
+-    return not bool(BANNED.search(str(txt or "")))
++    # Phase 12: "/scamcheck" is a command name, not an accusation
++    import re as _re
++    return not bool(BANNED.search(_re.sub(r"(?i)/?scamcheck\b", "messagecheck", str(txt or ""))))
+ 
+ 
+ # ==============================================================================

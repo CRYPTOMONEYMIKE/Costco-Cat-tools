@@ -1,0 +1,78 @@
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:262: SyntaxWarning: invalid escape sequence '\/'
+  self.check("/api/bundle?ca=" + q("<script>alert(1)<\/script>"), 400)
+test_no_banned_words_in_files (__main__.TestBannedWordsAndUI.test_no_banned_words_in_files) ... /workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/test_safety_lab.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/server.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/README.md' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/static/index.html' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/static/styles.css' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/static/app.js' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/sample_outputs/test_results.txt' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/sample_outputs/live_api_samples.json' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(f, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_scrub_works (__main__.TestBannedWordsAndUI.test_scrub_works) ... ok
+test_share_links_served (__main__.TestBannedWordsAndUI.test_share_links_served) ... ok
+test_ui_features (__main__.TestBannedWordsAndUI.test_ui_features) ... /workspace/costco_cat_tools/safety_lab/test_safety_lab.py:310: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/static/index.html' mode='r' encoding='utf-8'>
+  html = open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/costco_cat_tools/safety_lab/test_safety_lab.py:311: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/static/app.js' mode='r' encoding='utf-8'>
+  js = open(os.path.join(HERE, "static", "app.js"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cache_hit (__main__.TestCache.test_cache_hit) ... ok
+test_cache_ttl_expiry (__main__.TestCache.test_cache_ttl_expiry) ... ok
+test_errors_not_cached (__main__.TestCache.test_errors_not_cached) ... ok
+test_bundle (__main__.TestEndpointsMocked.test_bundle) ... ok
+test_dev (__main__.TestEndpointsMocked.test_dev) ... ok
+test_dev_ticker_resolves (__main__.TestEndpointsMocked.test_dev_ticker_resolves) ... ok
+test_link (__main__.TestEndpointsMocked.test_link) ... ok
+test_twins_other_ticker (__main__.TestEndpointsMocked.test_twins_other_ticker) ... ok
+test_twins_pins_official (__main__.TestEndpointsMocked.test_twins_pins_official) ... ok
+test_wallet (__main__.TestEndpointsMocked.test_wallet) ... ok
+test_cors_headers (__main__.TestHealthAndStatic.test_cors_headers) ... ok
+test_health (__main__.TestHealthAndStatic.test_health) ... ok
+test_static_pages (__main__.TestHealthAndStatic.test_static_pages) ... ok
+test_static_traversal_blocked (__main__.TestHealthAndStatic.test_static_traversal_blocked) ... ok
+test_unknown_api (__main__.TestHealthAndStatic.test_unknown_api) ... ok
+test_write_methods_rejected (__main__.TestHealthAndStatic.test_write_methods_rejected) ... ok
+test_live_bundle (__main__.TestLiveReadOnly.test_live_bundle) ... /workspace/telegram/safety_tools.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/data/engine_cache.json' mode='r' encoding='UTF-8'>
+  try: return json.load(open(CACHE_PATH))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/telegram/safety_tools.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/costco_cat_tools/safety_lab/data/engine_cache.json.tmp' mode='w' encoding='UTF-8'>
+  tmp = CACHE_PATH + ".tmp"; json.dump(c, open(tmp, "w")); os.replace(tmp, CACHE_PATH)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_live_dev (__main__.TestLiveReadOnly.test_live_dev) ... ok
+test_live_health (__main__.TestLiveReadOnly.test_live_health) ... ok
+test_live_link (__main__.TestLiveReadOnly.test_live_link) ... ok
+test_live_twins (__main__.TestLiveReadOnly.test_live_twins) ... ok
+test_live_wallet (__main__.TestLiveReadOnly.test_live_wallet) ... ok
+test_bucket_refill (__main__.TestRateLimit.test_bucket_refill) ... ok
+test_health_not_limited (__main__.TestRateLimit.test_health_not_limited) ... ok
+test_rate_limit_enforced (__main__.TestRateLimit.test_rate_limit_enforced) ... ok
+test_bad_addresses (__main__.TestValidation.test_bad_addresses) ... ok
+test_bad_links (__main__.TestValidation.test_bad_links) ... ok
+test_control_chars (__main__.TestValidation.test_control_chars) ... ok
+test_missing (__main__.TestValidation.test_missing) ... ok
+test_seed_phrase_refused_and_not_echoed (__main__.TestValidation.test_seed_phrase_refused_and_not_echoed) ... ok
+test_unknown_ticker (__main__.TestValidation.test_unknown_ticker) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 6.718s
+
+OK

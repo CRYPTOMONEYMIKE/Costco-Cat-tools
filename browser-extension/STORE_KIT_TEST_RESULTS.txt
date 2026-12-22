@@ -1,0 +1,105 @@
+PASS costco_cat_safety_chrome_v1.1.0.zip exists
+PASS costco_cat_safety_firefox_v1.1.0.zip exists
+PASS chrome: manifest.json at zip root
+PASS chrome: no junk / dev / test files
+PASS chrome: manifest parses, MV3, version 1.1.0
+PASS chrome: permissions exactly tabs + activeTab
+PASS chrome: no host permissions / all_urls / scripting / content scripts
+PASS chrome: lib/checker.js identical to reviewed source
+PASS chrome: popup/popup.html identical to reviewed source
+PASS chrome: popup/popup.js identical to reviewed source
+PASS chrome: popup/popup.css identical to reviewed source
+PASS chrome: data/rules.json identical to reviewed source
+PASS chrome: data/phishing_hashes.bin identical to reviewed source
+PASS chrome: data/path_hashes.bin identical to reviewed source
+PASS chrome: background/service_worker.js identical to reviewed source
+PASS firefox: manifest.json at zip root
+PASS firefox: no junk / dev / test files
+PASS firefox: manifest parses, MV3, version 1.1.0
+PASS firefox: permissions exactly tabs + activeTab
+PASS firefox: no host permissions / all_urls / scripting / content scripts
+PASS firefox: lib/checker.js identical to reviewed source
+PASS firefox: popup/popup.html identical to reviewed source
+PASS firefox: popup/popup.js identical to reviewed source
+PASS firefox: popup/popup.css identical to reviewed source
+PASS firefox: data/rules.json identical to reviewed source
+PASS firefox: data/phishing_hashes.bin identical to reviewed source
+PASS firefox: data/path_hashes.bin identical to reviewed source
+PASS firefox: unused background/service_worker.js NOT shipped (v1.0.3 polish)
+PASS chrome: manifest byte-identical to source manifest
+PASS chrome: background service_worker module
+PASS chrome: no Firefox-only keys
+PASS firefox: gecko id + strict_min_version 109.0
+PASS firefox: data_collection_permissions required none
+PASS firefox: background.scripts classic bundle, no service_worker key
+PASS firefox: background bundle has no import/export and maps chrome to browser
+PASS chrome and firefox share identical lib/checker.js
+PASS chrome and firefox share identical popup/popup.html
+PASS chrome and firefox share identical popup/popup.js
+PASS chrome and firefox share identical popup/popup.css
+PASS chrome and firefox share identical data/rules.json
+PASS chrome and firefox share identical data/phishing_hashes.bin
+PASS chrome and firefox share identical data/path_hashes.bin
+PASS rules: metmask.com not in allowlist
+PASS rules: metacask.com not in allowlist
+PASS rules: opensea.ru not in allowlist
+PASS rules: localhost not in allowlist
+PASS rules: 127.0.0.1 not in allowlist
+PASS rules: t.me not in allowlist
+PASS rules: discord.gg not in allowlist
+PASS rules: sites.google.com is a shared hosting root
+PASS rules: docs.google.com is a shared hosting root
+PASS rules: drive.google.com is a shared hosting root
+PASS rules: t.me is a shared hosting root
+PASS rules: discord.gg is a shared hosting root
+PASS rules: script.google.com is a shared hosting root
+PASS rules: colab.research.google.com is a shared hosting root
+PASS chrome extracted zip: unit tests 50/50
+PASS firefox extracted zip: 49/50 unit tests, only failure is the Chrome-only service_worker manifest assertion
+PASS firefox extracted zip: all non-Chrome-manifest tests + Firefox manifest compat test pass
+PASS firefox: background bundle updates badges on tab switch and navigation
+PASS chrome: background harness badges correct for all 16 v1.0.2 cases
+PASS firefox: background harness badges correct for all 16 v1.0.2 cases
+PASS firefox: addons-linter reports 0 errors
+PASS chrome: popup footer counts entries in the bundled .bin files
+PASS chrome: bundled domain count 495508 and page count 5931
+PASS firefox: popup footer counts entries in the bundled .bin files
+PASS firefox: bundled domain count 495508 and page count 5931
+PASS chrome: background harness badges correct for all 17 v1.0.3 cases
+PASS chrome: no v1.0.3 lookalike case is a false SAFE
+PASS firefox: background harness badges correct for all 17 v1.0.3 cases
+PASS firefox: no v1.0.3 lookalike case is a false SAFE
+PASS chrome: v1.1.0 lib/paste_checker.js shipped and identical to chrome_build
+PASS chrome: v1.1.0 lib/bip39_words.js shipped and identical to chrome_build
+PASS chrome: popup has the Paste to Check box
+PASS chrome: lib/paste_checker.js makes no remote network calls
+PASS chrome: popup/popup.js makes no remote network calls
+PASS chrome: lib/checker.js makes no remote network calls
+PASS chrome: adversarial_v110 all pass
+      (chrome: ADVERSARIAL v1.1.0 chrome: 192/192 passed)
+PASS firefox: v1.1.0 lib/paste_checker.js shipped and identical to chrome_build
+PASS firefox: v1.1.0 lib/bip39_words.js shipped and identical to chrome_build
+PASS firefox: popup has the Paste to Check box
+PASS firefox: lib/paste_checker.js makes no remote network calls
+PASS firefox: popup/popup.js makes no remote network calls
+PASS firefox: lib/checker.js makes no remote network calls
+PASS firefox: adversarial_v110 all pass
+      (firefox: ADVERSARIAL v1.1.0 firefox: 192/192 passed)
+PASS firefox_manifest_compat.test.mjs has no ./helpers.mjs import
+PASS firefox_manifest_compat standalone from store kit folder: 2/2 pass
+PASS firefox_manifest_compat standalone from extracted firefox zip: 2/2 pass
+PASS no stale v1.0.1 / v1.0.2 zips or archive_v1.0.1 in the store kit
+PASS listing: summary present and <= 132 chars
+PASS listing contains 'Single purpose'
+PASS listing contains '**tabs**'
+PASS listing contains '**activeTab**'
+PASS listing contains 'remote code'
+PASS listing contains 'costcocat.com/extension-privacy'
+PASS listing contains 'v1.1.0'
+PASS PRIVACY_POLICY.md: says no data collection / no tracking / no wallet access
+PASS privacy_policy.html: says no data collection / no tracking / no wallet access
+PASS screenshot screenshot_1_scam_warning_1280x800.png is 1280x800
+PASS screenshot screenshot_2_safe_costcocat_1280x800.png is 1280x800
+PASS screenshot screenshot_3_not_listed_readonly_1280x800.png is 1280x800
+
+STORE KIT: 101/101 checks passed

@@ -1,0 +1,289 @@
+{
+  "metadata": {
+    "builtAt": "2026-12-20T04:54:17Z",
+    "hashAlgorithm": "SHA-256-64BE",
+    "totalDomainsIndexed": 495508,
+    "totalPathsIndexed": 5931,
+    "sources": [
+      "MetaMask eth-phishing-detect",
+      "ScamSniffer Public Domain Blacklist",
+      "Polkadot.js Phishing List",
+      "Phantom Blocklist (Wayback snapshot)"
+    ],
+    "officialCcatMint": "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH"
+  },
+  "allowlist": [
+    "app.uniswap.org",
+    "arbiscan.io",
+    "backpack.app",
+    "basescan.org",
+    "binance.com",
+    "birdeye.so",
+    "brave.com",
+    "bscscan.com",
+    "chromewebstore.google.com",
+    "cloudflare.com",
+    "coinbase.com",
+    "coingecko.com",
+    "coinmarketcap.com",
+    "costcocat.com",
+    "dexscreener.com",
+    "discord.com",
+    "etherscan.io",
+    "explorer.solana.com",
+    "github.com",
+    "google.com",
+    "gopluslabs.io",
+    "hyperliquid.xyz",
+    "jup.ag",
+    "jupiter.ag",
+    "kraken.com",
+    "ledger.com",
+    "magiceden.io",
+    "metamask.io",
+    "meteora.ag",
+    "myetherwallet.com",
+    "opensea.io",
+    "orca.so",
+    "phantom.app",
+    "phantom.com",
+    "polygonscan.com",
+    "pump.fun",
+    "raydium.io",
+    "reddit.com",
+    "revoke.cash",
+    "rugcheck.xyz",
+    "solana.com",
+    "solana.fm",
+    "solflare.com",
+    "solscan.io",
+    "telegram.org",
+    "tensor.trade",
+    "trezor.io",
+    "twitter.com",
+    "uniswap.org",
+    "walletconnect.com",
+    "walletconnect.org",
+    "web.telegram.org",
+    "wikipedia.org",
+    "x.com",
+    "youtube.com"
+  ],
+  "sharedHostingRoots": [
+    "4everland.app",
+    "azurewebsites.net",
+    "bitbucket.io",
+    "blogspot.com",
+    "carrd.co",
+    "cf-ipfs.com",
+    "cloudflare-ipfs.com",
+    "cloudfront.net",
+    "colab.research.google.com",
+    "discord.gg",
+    "docs.google.com",
+    "drive.google.com",
+    "dweb.link",
+    "firebaseapp.com",
+    "fleek.co",
+    "fly.dev",
+    "forms.gle",
+    "framer.website",
+    "gitbook.io",
+    "github.io",
+    "gitlab.io",
+    "glitch.me",
+    "godaddysites.com",
+    "herokuapp.com",
+    "ic0.app",
+    "icp0.io",
+    "ipfs.dweb.link",
+    "ipfs.io",
+    "linktr.ee",
+    "myshopify.com",
+    "netlify.app",
+    "nftstorage.link",
+    "ngrok-free.app",
+    "ngrok.io",
+    "notion.site",
+    "onrender.com",
+    "pages.dev",
+    "r2.dev",
+    "railway.app",
+    "repl.co",
+    "replit.app",
+    "s3.amazonaws.com",
+    "script.google.com",
+    "sites.google.com",
+    "squarespace.com",
+    "storage.googleapis.com",
+    "surge.sh",
+    "t.me",
+    "typedream.app",
+    "vercel.app",
+    "web.app",
+    "webflow.io",
+    "weebly.com",
+    "wixsite.com",
+    "wordpress.com",
+    "workers.dev"
+  ],
+  "protectedBrands": [
+    {
+      "brand": "Costco Cat",
+      "officialDomains": [
+        "costcocat.com"
+      ],
+      "tokens": [
+        "costcocat",
+        "costcopussycat",
+        "ccat"
+      ],
+      "strictSubstring": [
+        "costcocat",
+        "costcopussycat"
+      ],
+      "maxEditDistance": 2
+    },
+    {
+      "brand": "Phantom Wallet",
+      "officialDomains": [
+        "phantom.app",
+        "phantom.com"
+      ],
+      "tokens": [
+        "phantom"
+      ],
+      "strictSubstring": [
+        "phantomwallet",
+        "phantom-app",
+        "phantomapp"
+      ],
+      "maxEditDistance": 1
+    },
+    {
+      "brand": "Jupiter Exchange",
+      "officialDomains": [
+        "jup.ag",
+        "jupiter.ag"
+      ],
+      "tokens": [
+        "jupiter",
+        "jup"
+      ],
+      "strictSubstring": [
+        "jup-ag",
+        "jupiter-ag",
+        "jupag",
+        "jupiterswap",
+        "jup-airdrop"
+      ],
+      "maxEditDistance": 1
+    },
+    {
+      "brand": "Raydium",
+      "officialDomains": [
+        "raydium.io"
+      ],
+      "tokens": [
+        "raydium"
+      ],
+      "strictSubstring": [
+        "raydium"
+      ],
+      "maxEditDistance": 2
+    },
+    {
+      "brand": "DexScreener",
+      "officialDomains": [
+        "dexscreener.com"
+      ],
+      "tokens": [
+        "dexscreener"
+      ],
+      "strictSubstring": [
+        "dexscreener"
+      ],
+      "maxEditDistance": 2
+    },
+    {
+      "brand": "pump.fun",
+      "officialDomains": [
+        "pump.fun"
+      ],
+      "tokens": [
+        "pumpfun"
+      ],
+      "strictSubstring": [
+        "pumpfun",
+        "pump-fun"
+      ],
+      "maxEditDistance": 1
+    },
+    {
+      "brand": "MetaMask",
+      "officialDomains": [
+        "metamask.io"
+      ],
+      "tokens": [
+        "metamask"
+      ],
+      "strictSubstring": [
+        "metamask"
+      ],
+      "maxEditDistance": 2
+    },
+    {
+      "brand": "Solflare",
+      "officialDomains": [
+        "solflare.com"
+      ],
+      "tokens": [
+        "solflare"
+      ],
+      "strictSubstring": [
+        "solflare"
+      ],
+      "maxEditDistance": 2
+    },
+    {
+      "brand": "Solscan",
+      "officialDomains": [
+        "solscan.io"
+      ],
+      "tokens": [
+        "solscan"
+      ],
+      "strictSubstring": [
+        "solscan"
+      ],
+      "maxEditDistance": 2
+    },
+    {
+      "brand": "OpenSea",
+      "officialDomains": [
+        "opensea.io",
+        "opensea.com"
+      ],
+      "tokens": [
+        "opensea"
+      ],
+      "strictSubstring": [
+        "opensea"
+      ],
+      "maxEditDistance": 1
+    },
+    {
+      "brand": "Uniswap",
+      "officialDomains": [
+        "uniswap.org"
+      ],
+      "tokens": [
+        "uniswap"
+      ],
+      "strictSubstring": [
+        "uniswap"
+      ],
+      "maxEditDistance": 2
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+--- backup_pre/features.py	2026-12-19 23:12:11.557505742 -0700
++++ bot_source/features.py	2026-12-19 23:29:31.287967199 -0700
+@@ -586,8 +586,8 @@
+     return "\n".join(lines)
+ 
+ # ---------------- bot command entry ----------------
+-NET_CMDS = {"check", "scan", "paper", "leaderboard", "watchlog", "dev", "twins", "link", "wallet", "bundle", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain"}   # Phase 7: fund/map/poison; 7C: exit/fresh/launchcheck; 9A: wrapped; 10A: evm; 11B/11C: presign/drain
+-TOOL_CMDS = {"dev", "twins", "link", "wallet", "bundle", "scan", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain"}
++NET_CMDS = {"check", "scan", "paper", "leaderboard", "watchlog", "dev", "twins", "link", "wallet", "bundle", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"}   # Phase 12: admincheck/scamcheck/sendcheck/sweeper/approvals; Phase 7: fund/map/poison; 7C: exit/fresh/launchcheck; 9A: wrapped; 10A: evm; 11B/11C: presign/drain
++TOOL_CMDS = {"dev", "twins", "link", "wallet", "bundle", "scan", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"}
+ _tool_cool = {}
+ 
+ def _tool_rate(cmd, uid):
+@@ -629,6 +629,12 @@
+     elif cmd == "drain":
+         text = (f"No worries 🙏 /drain works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                 ". Example: /drain <public wallet address>. Only ever use a PUBLIC address, never your seed phrase. No strike.")
++    elif cmd in ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
++        _p12_ex = {"admincheck": "<name, @username or pasted DM>", "scamcheck": "<paste the DM, email or post>",
++                   "sendcheck": "<address> (or <address 1> vs <address 2>)", "sweeper": "<0x public wallet>",
++                   "approvals": "<0x public wallet>"}[cmd]
++        text = (f"No worries 🙏 /{cmd} works in 🔎 Contract Scans" + (f": {link}" if link else "") +
++                f". Example: /{cmd} {_p12_ex}. Only ever paste PUBLIC info, never a private key or seed phrase. No strike.")
+     elif cmd in ("tx", "sandwich"):
+         text = (f"No worries 🙏 /{cmd} works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                 f". Example: /{cmd} <Solana tx signature>. No strike.")
+@@ -710,6 +716,16 @@
+             txt = safety_tools.presign_reply(arg)
+         elif cmd == "drain":
+             txt = safety_tools.drain_reply(arg)
++        elif cmd == "admincheck":
++            txt = safety_tools.admincheck_reply(arg)
++        elif cmd == "scamcheck":
++            txt = safety_tools.scamcheck_reply(arg)
++        elif cmd == "sendcheck":
++            txt = safety_tools.sendcheck_reply(arg)
++        elif cmd == "sweeper":
++            txt = safety_tools.sweeper_reply(arg)
++        elif cmd == "approvals":
++            txt = safety_tools.approvals_reply(arg)
+         elif cmd == "sandwich":
+             txt = safety_tools.sandwich_reply(arg)
+         elif cmd == "report":
+@@ -927,7 +943,7 @@
+         b.send(points_text(uid, frm.get("first_name"), frm.get("username")), "command:/points", reply_to=mid); return
+     if cmd in TOOL_CMDS:
+         arg = rest.strip()
+-        if cmd in ("dev", "twins", "bundle", "wallet", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain") and _outside_scans(b, msg):
++        if cmd in ("dev", "twins", "bundle", "wallet", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals") and _outside_scans(b, msg):
+             first = arg.split()[0] if arg else ""
+             if not (first and is_ccat(first)):
+                 tool_redirect(b, msg, cmd); return
+@@ -949,6 +965,14 @@
+                 arg = safety_tools.phase11bc_bound_arg(cmd, arg)
+             except Exception:
+                 arg = arg[:(16 * 1024 + 1) if cmd == "presign" else 401]
++        if cmd in ("admincheck", "scamcheck", "sendcheck", "sweeper", "approvals"):
++            # Phase 12: secrets are detected on the full text first, then text commands are bounded to 4,000 chars
++            # and address commands to 400 chars
++            try:
++                import safety_tools
++                arg = safety_tools.phase12_bound_arg(cmd, arg)
++            except Exception:
++                arg = arg[:4001]
+         job = lambda: _run_tool(cmd, arg, mid)
+         submit(job, cmd)
+         return

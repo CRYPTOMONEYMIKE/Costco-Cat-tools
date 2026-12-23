@@ -1,5 +1,6 @@
-// Popup UI. Talks only to the extension's own service worker; never touches the page.
-import { BADGE } from "../lib/checker.js";
+// Popup UI v2.0.9. Talks only to the extension's own service worker; never touches page keys/wallets.
+import { BADGE, loadDatabase } from "../lib/checker.js";
+import { pasteCheck } from "../lib/paste_checker.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,7 +23,6 @@ function render(prefix, card, result) {
   const v = (result && result.verdict) || "NA";
   $(prefix + "-domain").textContent = result && result.host ? result.host : "—";
   const pill = $(prefix + "-badge");
-  // Unknown verdict strings fall back to the neutral style, never green.
   const known = Object.prototype.hasOwnProperty.call(TITLES, v) ? v : "NA";
   pill.textContent = TITLES[known];
   pill.className = "pill pill-" + known.toLowerCase();
@@ -37,7 +37,65 @@ async function loadCurrent() {
     return;
   }
   render("current", $("current"), resp.result);
+  const hs = $("hijack-status");
+  if (resp.hijack && resp.hijack.watched) {
+    hs.classList.remove("hidden");
+    if (resp.hijack.status === "HIJACK_SUSPECTED") {
+      hs.textContent = "🚨 Front-End Hijack Alert on " + resp.hijack.siteName + "!";
+      hs.style.color = "#d93025";
+    } else if (resp.hijack.status === "WARN") {
+      hs.textContent = "⚠️ Front-End Guard (" + resp.hijack.siteName + "): Warning";
+      hs.style.color = "#b7791f";
+    } else {
+      hs.textContent = "🛡️ Front-End Guard (" + resp.hijack.siteName + "): Clean";
+      hs.style.color = "#1e8e3e";
+    }
+  } else {
+    hs.classList.add("hidden");
+  }
 }
+
+async function loadFirewallStatus() {
+  const resp = await send({ type: "getFirewallStatus" });
+  if (!resp.ok) return;
+  const toggle = $("fw-toggle");
+  if (toggle) toggle.checked = Boolean(resp.firewallEnabled);
+  const fwSummary = $("fw-summary");
+  if (fwSummary) {
+    const stateLabel = resp.firewallEnabled ? "Active" : "Paused";
+    fwSummary.textContent = "";
+    fwSummary.append(document.createTextNode(stateLabel + " · Blocked: "));
+    const span = document.createElement("span");
+    span.id = "fw-blocked";
+    span.textContent = String(resp.blockedCount || 0);
+    fwSummary.append(span);
+  } else {
+    const blockedEl = $("fw-blocked");
+    if (blockedEl) blockedEl.textContent = String(resp.blockedCount || 0);
+  }
+  const ts = $("threat-status");
+  if (ts && resp.threat) {
+    const srcLabel = resp.threat.source === "remote" ? "Daily Sync" : "Bundled Offline";
+    ts.textContent = resp.threat.verified
+      ? `Threat list: Ed25519 verified (${srcLabel} v${resp.threat.version})`
+      : "Threat list: Local rules active";
+  }
+}
+
+$("fw-toggle").addEventListener("change", async (e) => {
+  await send({ type: "toggleFirewall", enabled: Boolean(e.target.checked) });
+  void loadFirewallStatus();
+});
+
+$("threat-refresh").addEventListener("click", async () => {
+  const btn = $("threat-refresh");
+  btn.disabled = true;
+  btn.textContent = "…";
+  await send({ type: "refreshThreatList" });
+  await loadFirewallStatus();
+  btn.textContent = "Sync";
+  btn.disabled = false;
+});
 
 $("manual-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -53,36 +111,23 @@ $("manual-form").addEventListener("submit", async (e) => {
   render("manual", box, resp.result);
 });
 
-// v1.0.3: count the entries actually bundled (8 bytes per entry) so the footer always
-// matches the shipped list; fall back to metadata only if a file cannot be read.
-async function bundledCount(file, fallback) {
-  try {
-    const buf = await (await fetch(chrome.runtime.getURL(file))).arrayBuffer();
-    if (buf.byteLength % 8 === 0) return buf.byteLength / 8;
-  } catch { /* fall back */ }
-  return fallback || 0;
-}
-
 async function showDbInfo() {
   try {
     const r = await fetch(chrome.runtime.getURL("data/rules.json"));
     const rules = await r.json();
     const meta = rules.metadata || {};
-    const n = await bundledCount("data/phishing_hashes.bin", meta.totalDomainsIndexed);
-    const p = await bundledCount("data/path_hashes.bin", meta.totalPathsIndexed);
-    if (n) $("db-info").textContent = "Local list: " + n.toLocaleString() + " scam domains + " + (p || 0).toLocaleString() + " scam pages. ";
+    const n = Number(meta.totalDomainsIndexed) || 0;
+    const p = Number(meta.totalPathsIndexed) || 0;
+    if (n) $("db-info").textContent = "Local list: " + n.toLocaleString() + " scam domains + " + p.toLocaleString() + " scam pages. ";
   } catch { /* optional */ }
 }
 
 void BADGE;
 loadCurrent();
+loadFirewallStatus();
 showDbInfo();
 
-// ---- v1.1.0 Paste to Check: runs fully inside the popup, offline. The pasted text is never sent,
-// stored or logged. If it looks like a seed phrase / private key, the box is cleared right away.
-import { pasteCheck } from "../lib/paste_checker.js";
-import { loadDatabase } from "../lib/checker.js";
-
+// ---- v1.1.0 Paste to Check (preserved) ----
 let pasteDbPromise = null;
 function getPasteDb() {
   if (!pasteDbPromise) {
@@ -143,7 +188,7 @@ async function runPasteCheck() {
   } catch {
     result = { level: "INFO", title: "Could not check", plain: "Something went wrong while checking. Nothing was sent anywhere.", details: [], items: [] };
   }
-  if (result.kind === "secret") input.value = ""; // never keep a pasted secret in the box
+  if (result.kind === "secret") input.value = "";
   renderPaste(result);
 }
 

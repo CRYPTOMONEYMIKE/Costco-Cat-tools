@@ -1,37 +1,32 @@
-# Privacy Policy: Costco Cat Safety Check (Read-Only) Browser Extension
+# Privacy Policy — Costco Cat Safety Check & Pre-Sign Firewall (v2.0.9)
 
-Last updated: December 19, 2026
-Planned page: https://costcocat.com/extension-privacy
+Effective Date: December 20, 2026
+Publisher: Costco Cat ($CCAT) — https://costcocat.com
+Privacy Page URL: https://costcocat.com/extension-privacy
 
-## The short version
-Costco Cat Safety Check does not collect, store, sell, or share any of your data. It checks websites on your own device and sends nothing anywhere. 🐱🛡️
+## Plain-English Summary
+We do **not** collect, store, sell, or share your personal data, wallet addresses, balances, private keys, seed phrases, or browsing history. Almost everything runs 100% locally inside your browser.
 
-## What the extension looks at
-- The web address (URL) of the tab you are viewing, or a link you paste into the popup's check box.
-- It uses that address only to compare it with a scam list that is saved inside the extension on your device.
+## What Runs Locally On Your Device
+- **Pre-Sign Firewall & Hijacked Front-End Guard (`https://*/*` content scripts):** Content scripts run on `https://*/*` tabs (including iframes) strictly on your device to intercept wallet signing prompts before you sign and to inspect 20 watched DeFi sites for unexpected script/iframe/seed-phrase injections. **Nothing inspected by these content scripts is ever logged or sent to any server.**
+- **Scam Domain & Paste Checker:** Checks URLs and pasted text locally against the bundled 495,508-domain / 5,931-page hash index and local lookalike rules.
+- **Local Preferences (`chrome.storage.local`):** Stores only your local Firewall ON/OFF toggle, local blocked-request counter, and the verified signed threat list cache on your own device.
 
-## What the extension does NOT do
-1. **No data collection.** We do not collect personal information, wallet addresses, or account details.
-2. **No tracking or telemetry.** There are no analytics, cookies, or tracking pixels.
-3. **No browsing history uploaded.** The sites you visit are never sent to us or to anyone else. Nothing is uploaded.
-4. **No wallet access.** The extension never connects to your wallet, never asks for a seed phrase or private key, and never signs anything.
-5. **No page access.** It never reads or changes the content of the pages you visit.
-6. **No remote code.** Everything the extension runs is included in the package you install.
-7. **No outside network calls.** The only files it loads are its own bundled list files, from inside the extension package.
+## Minimal Read-Only Network Requests (Zero Tracking)
+1. **Once-Daily Signed Threat List:** Fetches a static signed JSON file from `https://raw.githubusercontent.com/CRYPTOMONEYMIKE/Costco-Cat-tools/main/threat-list/daily_threat_list.json` using `credentials: "omit"` and `referrerPolicy: "no-referrer"`, verified locally via WebCrypto Ed25519 + anti-rollback checks. Works 100% offline via the bundled signed fallback.
+2. **Inline DexScreener & Pump.fun Token Badges:** Only when you visit a token page on `dexscreener.com` or `pump.fun`, queries public read-only token metadata endpoints (`api.dexscreener.com` and `api.rugcheck.xyz`) for the **public token contract address** (never your wallet address), using `credentials: "omit"` and `referrerPolicy: "no-referrer"`.
 
-## Permissions we use
-- **tabs**: to read the web address of your current tab so it can be checked locally.
-- **activeTab**: to check the tab you are on when you click the extension icon.
+## What This Extension NEVER Does
+- Never reads, logs, stores, or transmits your wallet address, balances, seed phrase, or private keys.
+- Never modifies transactions, injects ads, or tracks your browsing.
+- Zero analytics, zero cookies, zero telemetry, zero remote code execution.
 
-We do not ask for access to all websites, and we do not ask for any other permissions.
-
-## Local storage
-The extension does not save your browsing history or any personal data. It keeps its bundled scam list inside its own package.
-
-## Changes to this policy
-If this policy ever changes, we will update this page and the "Last updated" date. Any future version that collected data would say so clearly before you install it.
+## Permissions Justification (Chrome MV3 & Firefox AMO)
+- `tabs` & `activeTab`: Read the active tab URL locally to show the SAFE / NOT LISTED / WARN / SCAM toolbar badge.
+- `storage`: Persist your local Firewall toggle, local blocked counter, and verified threat-list cache on your device.
+- `alarms`: Schedule the once-daily Ed25519 threat-list check.
+- `content_scripts` on `https://*/*`: Required so the local Pre-Sign Firewall and DeFi Hijack Guard can protect wallet signing prompts on any dApp you visit (zero data leaves your device).
+- Scoped `host_permissions`: Strictly limited to `raw.githubusercontent.com/CRYPTOMONEYMIKE/Costco-Cat-tools/*`, `api.dexscreener.com/*`, and `api.rugcheck.xyz/*` (no `<all_urls>`).
 
 ## Contact
-Questions? Visit https://costcocat.com
-
-Not affiliated with Costco. Not financial advice.
+Questions? Reach us via https://costcocat.com.

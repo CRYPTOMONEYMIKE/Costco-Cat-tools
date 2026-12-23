@@ -1,0 +1,25 @@
+{
+  "algorithm": "Ed25519",
+  "keyId": "ccat-threat-2026-v1",
+  "payload": {
+    "schema": "costco_cat.daily_threat_list.v1",
+    "version": 2026122001,
+    "generatedAt": "2026-12-20T18:00:00Z",
+    "extraPhishingDomains": [
+      "claim-costcocat-airdrop.xyz",
+      "jup-airdrop-claim.app",
+      "raydium-bonus-swap.com",
+      "phantom-wallet-sync.xyz",
+      "uniswap-v4-airdrop.net"
+    ],
+    "drainerAddressesEvm": [
+      "0x0000db5c8b030ae20308ac975898e09741e70000",
+      "0x000037bb05b2cef17c6469f4bcdb198826ce0000",
+      "0xdeadbeef0000000000000000000000000000d4a1"
+    ],
+    "drainerAddressesSolana": [
+      "Drain11111111111111111111111111111111111111"
+    ]
+  },
+  "signature": "idczEpg3fk9wJukQebI7xijxL+447zLPXu4x33FdqOMr46RZj/ax1dks3hndddbzRTcRll9Ldw7hTQawDeigDQ=="
+}

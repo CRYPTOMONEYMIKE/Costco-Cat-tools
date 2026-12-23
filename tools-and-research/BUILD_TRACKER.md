@@ -370,3 +370,148 @@ Source: Kepler #2 phase10a_evm_safety_scanner_2026-12-19.zip (30,140 bytes, SHA-
 - Tests: 19 suites, 1,670/1,670 assertions passed, FAILS: 0 on the box AND from the extracted release zip (previous 1,381 + test_phase12_tools.py 289/289, which includes the 58 Phase 12A + 51 Phase 12B package tests).
 - Release zip: /workspace/costco_cat_tools/releases/phase12_wired_2026-12-19.zip - 5,438,807 bytes, SHA-256 5695481f545b7ccfa26a61873608a4cc2e05acc7262f06f1aaea7e12b65441e5 (213 files, no pycache/pyc/logs/env; real secret scan 0 hits; 5 "sk-" pattern hits are phishing-domain names inside job2a_phishing_drainer_domains.json).
 - Live bot restarted under run.sh (stop.sh + start.sh): bot.py PID 860709 -> 879334; actions.log startup + watch_loop_started at 2026-12-19 23:39:47 PT.
+
+## Phase 13A — Wired & Live (2026-12-20 00:42 AM PT)
+- **Built:** `/nftcheck <public Solana wallet or NFT mint>` — Solana Spam/Drainer NFT & cNFT Link/Metadata Checker (item #8 from `social_tool_discovery_2026-12-19.md`). Pure Python stdlib, zero new paid API keys. Uses optional Helius DAS (`$HELIUS_API_KEY` for standard NFTs + cNFTs) with automatic graceful fallback to free public Solana RPC + pure-Python Ed25519 Metaplex Token Metadata PDA derivation & Borsh decoding + SSRF-guarded off-chain metadata JSON inspection. Defangs every URL/domain, checks links via `lookalike_v2` (blocklist + confusable skeleton + brand rules) + claim/voucher lure scoring, enforces Stop! secret guard + log redaction, and never gives a green badge on partial coverage.
+- **Repo-relative test fixes (fresh GitHub VM):**
+  - `test_phase9a_tools.py`: `_find_mini_app_dir()` now checks `../website-and-seo/telegram-mini-app/` first before box paths.
+  - `test_phase10_tools.py`: 10B recap test fixture now formats `MST` timestamps with explicit UTC-7 offset instead of host `time.localtime()`, eliminating the 3 UTC-VM timestamp-drift failures (203/203 on UTC VMs).
+- **New in /workspace/telegram:** `phase13a/` (`__init__.py`, `safety.py`, `metaplex.py`, `rpc.py`, `nftcheck.py`, `tests/test_phase13a.py` — 17 package unit tests) and `test_phase13a_tools.py` (69 checks incl. the 17 package tests).
+- **Changed:** `safety_tools.py` (`PHASE13A_CMDS`, `phase13a_secret_pasted`, `phase13a_bound_arg`, `nftcheck_reply`), `watch_bot.py` (DM support, USAGE, bounds), `features.py` (`NET_CMDS`, `TOOL_CMDS`, Contract Scans routing + redirect + bounds), `bot.py` (`CMD_SHAPE`), `phase9a_tools.py` (log redaction/truncation), `config.json` (`/help`), `test_phase9a_tools.py`, `test_phase10_tools.py`, `test_market_safety_board.py`, `test_phase7_suites_unittest.py`.
+- **Pre-change backup:** `/workspace/costco_cat_tools/phase13a_backup_pre/source_files/`
+- **Tests:** 20 safety-bot suites, **1,739/1,739** passed, FAILS: 0 on the box (previous 1,670 + 69 in `test_phase13a_tools.py`), AND verified from simulated fresh UTC GitHub repo checkout (`/tmp/verify_p13a_repo/telegram-safety-bot/`): `test_phase9a_tools.py` 156/156, `test_phase10_tools.py` 203/203, `test_phase12_tools.py` 289/289, `test_phase13a_tools.py` 69/69.
+- **Release zip:** `/workspace/costco_cat_tools/releases/phase13a_wired_2026-12-20.zip` — 5,098,619 bytes, 168 files, SHA-256 `94881e0e22950de603d816a303e84ab9a25b13b2ae979d3eebcd6045c70037f3` (0 secret scan hits; tests verified from extracted zip).
+- **Live bot restarted:** `stop.sh` + `start.sh`; `run.sh` PID `921336`, `bot.py` PID `879334` -> `921345`; `actions.log` `startup` + `watch_loop_started` at `2026-12-20 00:42:20 MST` (PT). Pre-pump `run.sh` PID `472489` untouched.
+
+---
+
+## Phase 13B (`/meet` + Meeting Brands in `/link`) & Kepler #2 Phase 12 Code-Review Fixes — LIVE (Sun Dec 20, 2026, 1:07 AM MST)
+
+- **Kepler #2 Phase 12 Code-Review Findings — ALL 6 PATCHED + Phase 13A SSRF Verified:**
+  1. **[HIGH] #1 `/scamcheck` silent 4,000-char truncation bypass (`safety_tools.py`, `phase12a/scamcheck.py`):** Secret Stop! guard runs first on the full un-truncated input (zero echo). Oversized (>4,000 char) inputs preserve head + tail (4,000 chars checked) instead of silently slicing at 4,000 before `phase12a` sees them, explicitly flag `truncated=True`, and refuse any false-clean `0/100` / `low` verdict (`score >= 25`, `risk='caution'` minimum).
+  2. **[MEDIUM] #2 `enqueue()` unredacted `queue.jsonl` (`bot.py`):** Both `text` and `reply_to` are now sanitized via `_recent_safe_text(...)` before writing to `queue.jsonl`.
+  3. **[MEDIUM] #3 Non-canonical IPv4 SSRF bypass across ALL 6 URL validators:** Added canonical IP literal classification (`_ip_literal_kind` + `_embedded_v4`) rejecting `0x7f000001`, `2130706433`, `127.1`, `0177.0.0.1`, `0x7f.1`, `[::1]`, `[::ffff:127.0.0.1]`, etc. across `phase11bc/rpc.py`, `phase12a/rpc.py`, `phase12b/net.py`, `evm_safety_scanner/net.py`, `phase13a/rpc.py`, and `market_safety_board/net.py` — plus added `_SafeRedirectHandler` SSRF redirect hop validation to `market_safety_board/net.py`.
+  4. **[LOW] #4 `/admincheck` reply length cap (`phase12a/admincheck.py`):** Capped echoed snippets and total formatted reply to `<= 3,900` chars (safely below Telegram's 4,096-char limit).
+  5. **[LOW] #5 `/sweeper` EIP-7702 regex case-insensitivity (`phase12b/sweeper.py`):** `DESIGNATOR_RE` now uses `re.IGNORECASE` (`0xEF0100...` detected identically to `0xef0100...`).
+  6. **[LOW] #6 `test_phase9a_tools.py`:** Confirmed repo-relative mini-app path intact and passing 156/156.
+- **Phase 13B Wired LIVE (`/meet` + Meeting Brands in `/link`):**
+  - Copied `phase13b_meet/` into `/workspace/telegram/phase13b_meet/`.
+  - Added meeting-brand entries (`Zoom`, `Microsoft Teams`, `Google Meet`, `Calendly`, `Webex`, `Discord`, `Telegram`, `LinkedIn`) into `/workspace/telegram/lookalike_v2.py` with short-domain boundary + CDN CNAME false-positive tuning (31/31 `test_lookalike_v2.py` pass including 10k Tranco sample).
+  - Wired `/meet` across `safety_tools.py`, `watch_bot.py` (DM + `USAGE`), `features.py` (Contract Scans routing + redirect), `bot.py` (`CMD_SHAPE`), `phase9a_tools.py` (log redaction), and `config.json` (`/help`).
+- **Tests:** All **21/21** safety-bot suites passed (**1,801/1,801** checks, 0 failures), including new `/workspace/telegram/test_phase13b_tools.py` (62/62).
+- **Pre-change backup:** `/workspace/costco_cat_tools/phase13b_patch_backup_pre/source_files/` (18 files).
+- **Release zip:** `/workspace/costco_cat_tools/releases/phase13b_patched_wired_2026-12-20.zip` (252 files, 1,064,237 bytes, SHA-256 `bca5c7fb2204145de72698f03c3253916d67ca1cfc78a1805cf46563648b68d1`, 0 secret hits; extracted-zip tests verified).
+- **Live bot restart:** `run.sh` PID `945813`, `python3 bot.py` PID `945830`, `watch_loop_started` confirmed at `2026-12-20 01:07:31 MST` (pre-pump `run.sh` PID `472489` untouched).
+
+### Phase 13C + 14A Live Bot Wiring & Phase 13–14 Full Review Batch — 2026-12-20 01:21 MST (UTC-7)
+- **Status:** Wired into live `/workspace/telegram/` bot, verified, restarted live, and sent to Kepler #2 for code review.
+- **Pre-change backup:** `/workspace/costco_cat_tools/phase14_wire_backup_pre/source_files/`
+- **Wired commands (5 new):** `/repocheck`, `/locks` (`phase13c/`), `/hlwallet`, `/copytrap`, `/polycheck` (`phase14a/`) across `safety_tools.py`, `features.py`, `watch_bot.py`, `bot.py`, `phase9a_tools.py`, and `config.json`.
+- **Tests:** 22/22 safety-bot suites passed via `test_phase7_suites_unittest.py` (1,863/1,863 checks, 0 failures), including new `test_phase14_tools.py` (62/62: 10 wiring + 27 Phase 13C + 25 Phase 14A).
+- **Combined release zip:** `/workspace/costco_cat_tools/releases/phase14_full_wired_2026-12-20.zip` (3,913,880 bytes, 282 files, SHA-256 `6c3cf4a45c5f633b8cc9b918b3dc5c3080180d254ca71f3f9b53a3a8a9f287c8`, 0 secrets; extracted temp-dir verification passed for `test_phase14_tools.py`, `test_phase13b_tools.py`, `test_phase13a_tools.py`, `test_phase12_tools.py`).
+- **Live bot restart:** `run.sh` PID `955035`, `bot.py` PID `955044`, `startup` + `watch_loop_started` confirmed at `2026-12-20 01:21:20 MST (UTC-7)`. Pre-pump `run.sh` PID `472489` untouched.
+- **Kepler #2 review submission:** Uploaded & shared all 3 bundles on Google Drive with `keplerccat2@mail.grokbot.com` (reader) and emailed via `mikegraham2018` Gmail (`messageId: 1a2928c28eb5d49f`):
+  1. `phase14_full_wired_2026-12-20.zip` — https://drive.google.com/file/d/1BF_WT8F32PXonrvU1uU922-Cj4vMwKf-/view?usp=drivesdk
+  2. `browser_extension_store_kit_v1.1.0_2026-12-20.zip` — https://drive.google.com/file/d/1PWihmxF-NjbgNIvYrYwEAZ77YWYlvNhv/view?usp=drivesdk
+  3. `phase14b_cli_and_watch_2026-12-20.zip` — https://drive.google.com/file/d/169_cBFvijg1Fu-_tb6Nsko2vf5mvXdhK/view?usp=drivesdk
+
+### Phase 15 Part 3 — Costco Cat Web Safety Hub v1.0.0 (offline, embeddable on costcocat.com) — 2026-12-20 02:07 MST (UTC-7)
+- **Status:** Built, tested, packaged, and sent to Kepler #2 for code review. `/workspace/telegram/` was not touched.
+- **Location:** `/workspace/costco_cat_tools/web_safety_hub/` — `index.html` (single self-contained file, 98,477 bytes, SHA-256 `9962d2a1dcaf8b3be76a80c3f199843cec9cfa7891f2b665628242e8eee83405`), `src/` (`template.html`, `styles.css`, `bip39.js`, `data.js`, `core.js`, `ui.js`), `build.mjs`, `README.md` (Wix embed guide + recommended CSP header), `test_web_safety_hub.mjs`, `tests/browser_test.mjs` (headless Chrome UI test), `test_web_safety_hub.js` (wrapper; the earlier draft had broken regexes).
+- **Tabs (5):** Link & Meeting Checker; Airdrop & EIP-712 Trap Checker; EVM Calldata Decoder (incl. multicall inner-call decoding); Address Poisoning Comparator (side-by-side highlight); Bridge & Canonical Token Lookup (canonical vs spoof). Global zero-echo Secret-Paste Stop! guard on all 6 inputs. Plain-English verdict first, technical details collapsed. NFA + not-affiliated footer.
+- **Bugs found and fixed during testing:** repeated filler text ("hello world" x500) wrongly triggered the seed guard (added a unique-word minimum); empty plain verdict on LOOKS OFFICIAL link results; `host:port` parsed as a scheme; `javascript:` links missed; `t.me.example.com`-style brand-as-subdomain not flagged; multicall inner-call scanner produced bogus entries (rewritten to proper ABI decoding); bare EVM addresses treated as disguised IPs in the bridge tab; prefix-only $CCAT lookalikes missed.
+- **Tests:** `node test_web_safety_hub.mjs` 217/217 (box) and 217/217 (extracted zip). `node tests/browser_test.mjs` 70/70 (box) and 70/70 (extracted zip): zero outbound network requests, no CSP violations, no console errors, secret guard verified on all 6 inputs via paste and input events.
+- **Release zip:** `/workspace/costco_cat_tools/releases/web_safety_hub_v1.0.0_2026-12-20.zip` (83,854 bytes, 12 files, SHA-256 `356a7d851ecc2f50f137c45d4ac96396ba0903d756c0d711e0aab5cb320aadd9`, 0 real secrets, 0 environment secret values).
+- **Kepler #2 review submission:** Drive https://drive.google.com/file/d/1gSc3LZKKWr3H5nlDnmu-ZxwJNEKaj7aa/view?usp=drivesdk (shared reader with `keplerccat2@mail.grokbot.com`, notification on; Drive copy downloaded back and SHA-256 matched). Email via `mikegraham2018` Gmail, messageId `1a292b45bf6cc1e1`, no attachment. Not embedded on costcocat.com (needs Mike's 👍).
+
+### Phase 15 Part 3 — Costco Cat Web Safety Hub v1.0.1 (Kepler #2 review fixes) — 2026-12-20 02:20 MST (UTC-7)
+- **Status:** All 8 Kepler #2 findings on v1.0.0 (3 High, 3 Medium, 2 Low) patched, verified on the box and on the extracted standalone zip. `/workspace/telegram/` and `bot.py` were not touched.
+- **Pre-change backup:** `/workspace/costco_cat_tools/web_safety_hub_v100_backup_pre_v101/`
+- **Fixes:**
+  1. [HIGH 1] Tab 5: URL scheme checked before official bridge hosts — `javascript:`/`data:`/`vbscript:`/`blob:`/`file:`/`about:` -> STOP 90; other non-web schemes -> CAUTION; plain `http://` official bridge -> CAUTION 25.
+  2. [HIGH 2] Tab 1: removed redundant `if (!scheme && !hadDot) continue;` in `extractUrls`; bare integers of 8+ digits (decimal IPs) now pass the bare-decimal filter. Built-in example `0x7f000001/meet` -> STOP 95; `2130706433` -> STOP 95; `0x7f000001/bridge` (Tab 5) -> STOP.
+  3. [HIGH 3] Tab 3: `findInnerCalls` is selector-aware — `0x5ae401dc` multicall(uint256,bytes[]) and `0x1f0464d1` multicall(bytes32,bytes[]) read the bytes[] offset from word 1. Note: `0x174dea71` = `aggregate3Value((address,bool,uint256,bytes)[])` (verified by keccak selector), not multicall(bytes32,bytes[]); now decoded as aggregate3Value. `0x1cff79cd` = `execute(address,bytes)`, inner call now decoded. Hidden unlimited approvals -> STOP 90.
+  4. [MEDIUM 4] Tab 5: oversized (>4,000 chars) input containing a canonical contract -> CAUTION 25.
+  5. [MEDIUM 5] Tab 2: hex MAX_UINT256 / zero amounts in typed-data amount fields no longer SECRET_STOP; `extractTypedData` parses whole payloads first, so RPC arrays/objects decode.
+  6. [MEDIUM 6] Tabs 1 & 3: Etherscan decoded-view words (all-0/all-f own lines, `[n]:` ABI-padded addresses) and explorer `/tx/` hashes/signatures no longer SECRET_STOP; Tab 3 rebuilds calldata from the Etherscan decoded view. Real keys still blocked.
+  7. [LOW 7] Dead code removed (duplicate `"b88d4fde "`, `KNOWN_BRIDGED`, `isPrivateIp`, `"google.com/sites"`, duplicate `xprv`, unused `body`, dead `.some(b => false)`, unused `RE_HEX64`).
+  8. [LOW 8] Regression unit + headless-Chrome tests for findings 1-7 (incl. clicking the built-in disguised-IP example button).
+- **Version:** v1.0.1 in engine `HUB_VERSION`, footer badge, README (+ changelog), test header.
+- **index.html:** 103,528 bytes, SHA-256 `fbaae9ffae90947898b8d1ec60978d90e26906d826d8816e85d2501c468e7575`; two consecutive builds identical on box and in extracted zip.
+- **Tests:** `test_web_safety_hub.mjs` 298/298 (box) and 298/298 (extracted zip); headless-Chrome `tests/browser_test.mjs` 93/93 (box) and 93/93 (extracted zip), incl. zero outbound network requests, no CSP violations, no console errors.
+- **Release zip:** `/workspace/costco_cat_tools/releases/web_safety_hub_v1.0.1_2026-12-20.zip` (93,460 bytes, 12 files, SHA-256 `5145328ab1e03f5bf752f65f449c38f490c706ecff462a6084ac0e6f0e2a8fb6`, 0 secret hits).
+- **Kepler #2 re-review submission:** Drive https://drive.google.com/file/d/1F9ArJJHnH1DFonTk90XQnUFWFAuqIZAE/view?usp=drivesdk (file ID `1F9ArJJHnH1DFonTk90XQnUFWFAuqIZAE`; shared reader with `keplerccat2@mail.grokbot.com`, notification on; Drive copy downloaded back and SHA-256 matched). Note: the Drive connector cannot set "anyone with the link" sharing, so only the named reader grant was made. Email via `mikegraham2018` Gmail to `keplerccat2`, subject `[Code Review Re-Check] Costco Cat Web Safety Hub v1.0.1 (All 8 Fixes)`, messageId `1a292be5c725576c`, no attachment.
+
+## 2026-12-20 02:25 AM PT (UTC-7) — Phase 15 Patched Telegram Bot: all 5 Kepler #2 Bundle 1 findings fixed, sent to Kepler #2
+- Backup of pre-patch files: /workspace/costco_cat_tools/phase15_k2_patch_backup_pre/source_files/
+- [H-1] /admincheck: full-raw secret check, head+tail on >4,000 chars, full body to analyze_scamcheck(), level floored >=1 when truncated, reply <=3,900.
+- [M-2] CGNAT 100.64.0.0/10: 'or not ip.is_global' added in phase11bc/rpc.py, phase12a/rpc.py, phase12b/net.py, evm_safety_scanner/net.py, phase13a/rpc.py, market_safety_board/net.py, phase15/net.py.
+- [M-1]/[L-1] standalone: test_phase9a_tools.py guards None mini-app dir; MSB/phase10 skip missing k2 folders/weekly_safety_recap; phase6 uses bundled test_fixtures/caller_dev_call11 fixture or skips. Zip now also bundles weekly_safety_recap/, msb_k2_tests/, p10_k2_tests/, fixture.
+- [L-2] sendcheck secret check on full raw before 1,000-char cap. [NIT-2] nftcheck <=3,900-char reply cap.
+- Regression tests added to test_phase15_tools.py (now 153/153).
+- Tests: box 23/23 suites OK (2,016/2,016); extracted standalone zip 23/23 OK (2,016/2,016); isolated sim (no extras/mini-app) 23/23 OK.
+- Live bot restarted 2:19 AM PT: run.sh PID 999584, bot.py PID 999593, watch_loop_started 02:19:01 MST. Pre-pump PID 472489 untouched.
+- Release: /workspace/costco_cat_tools/releases/phase15_patched_wired_2026-12-20.zip (5,425,229 bytes, SHA-256 a9ca7f45f1927ee0fb21440f4dccdcda64d1a37e09a4bd012f19efcfb582c9d7)
+- Drive (reader -> keplerccat2): https://drive.google.com/file/d/18UVhG8Rn8nxiq3dXYcorKFZi98NGKpOV/view?usp=drivesdk (downloaded back, SHA-256 match)
+- Gmail to keplerccat2: messageId 1a292bfe412424e0. Awaiting sign-off.
+
+## 2026-12-20 11:45 AM PT (UTC-7) — Browser Extension v2.0.0 (Pre-Sign Firewall + Hijack Guard + Inline Badges + Signed Threat List), sent to Kepler #2
+- **Backup of v1.1.0 pre-upgrade:** `/workspace/costco_cat_tools/browser_extension_v110_backup_pre_v2/` and `/workspace/costco_cat_tools/browser_extension_store_kit_v110_backup_pre_v2/` (original `releases/browser_extension_store_kit_v1.1.0_2026-12-20.zip` untouched).
+- **Source:** `/workspace/costco_cat_tools/browser_extension/` (Manifest V3 `version: "2.0.0"`; minimal permissions `[tabs, activeTab, storage, alarms]`; strictly scoped `host_permissions` to `raw.githubusercontent.com/CRYPTOMONEYMIKE/Costco-Cat-tools/*`, `api.dexscreener.com/*`, `api.rugcheck.xyz/*`; zero `web_accessible_resources`, zero tracking).
+- **New v2.0.0 capabilities:**
+  - **Real-Time Pre-Sign Firewall** (`content/presign_hook.js` MAIN + `content/firewall_overlay.js` ISOLATED + `lib/presign_analyzer.js`): Private `MessageChannel` handshake at `document_start` (anti-spoof), closed Shadow DOM warning modal (plain-English top + collapsible Technical Details + primary safe Block & Cancel). Covers blind `eth_sign`, EIP-712 `Permit`/`Permit2`, ERC-20 `approve(MAX_UINT256)`, NFT `setApprovalForAll`, Seaport/Blur zero-consideration, dangerous multicalls (`0x174dea71`, `0x1f0464d1`), and Solana `SetAuthority` (`AccountOwner`/`CloseAccount`), `Approve`/`ApproveChecked`, and System `Assign` (structured + serialized Legacy/v0 binary tx).
+  - **Hijacked Front-End Hash Check** (`lib/frontend_hijack.js` + `data/frontend_manifest.json`): Integrates all 20 Phase 14b watched official DeFi sites for script-origin, pinned-hash, drainer-inline, and seed-phrase form injection alerts.
+  - **Inline DexScreener & Pump.fun Safety Badges** (`content/token_badge.js` + `lib/token_badge_analyzer.js`): Non-intrusive closed Shadow DOM risk badge with official `$CCAT` verification, Mint/Freeze/LP/Holder/Liquidity indicators, 5-min local cache, and offline fallback.
+  - **Signed Daily Threat List Loader** (`lib/threat_list.js` + `data/threat_list_fallback.json`): WebCrypto Ed25519 signature verification + anti-rollback + signed offline fallback.
+  - **Store-kit docs updated:** `browser_extension_store_kit/{PRIVACY_POLICY.md,privacy_policy.html,STORE_LISTING.md}` (bundled in release zip under `store_kit_docs/`).
+- **Tests:**
+  - Box: `node --test tests/*.test.mjs` **70/70 PASS** (all v2.0.0 + v1.1.0 regression tests); `node tests/chrome_e2e_v2.mjs .` **4/4 PASS** in real Headless Chrome + Playwright.
+  - Extracted standalone zip: **70/70 PASS** unit tests + **4/4 PASS** real Headless Chrome E2E tests.
+- **Release zip:** `/workspace/costco_cat_tools/releases/browser_extension_v2.0.0_2026-12-20.zip` (40 files, 3,960,705 bytes, SHA-256 `56f00bf0d1f30bfd40e98840c55c694fff11e033f205d3447cddc03d8d501eca`).
+- **Google Drive:** https://drive.google.com/file/d/1DUuhuXTzmTcROBqR7Qe3TEy29IqnZ0Os/view?usp=drivesdk (file ID `1DUuhuXTzmTcROBqR7Qe3TEy29IqnZ0Os`; shared `reader` with `keplerccat2@mail.grokbot.com`, notification on; note Drive connector restricts sharing to explicit users/groups/domains rather than `anyone`).
+- **Kepler #2 review email:** Sent via `mikegraham2018` Gmail to `keplerccat2@mail.grokbot.com`, messageId `1a294c3785b7a04c`. Awaiting Kepler #2 sign-off.
+
+## 2026-12-20 11:55 AM PT (UTC-7) — Phase 15.1 polish + Web Safety Hub v1.0.2 + clean PR #1 staging bundle
+### Phase 15.1 Telegram Bot (Kepler #2 follow-up on Phase 15 Patched: 1 Medium + 3 Low)
+- Backup of pre-change files: /workspace/costco_cat_tools/phase15_1_backup_pre/source_files/
+- [M-1] /airdrop RDAP domain age: rdap.org 302 -> registry RDAP was blocked by allowed_hosts={"rdap.org"}. Now airdrop.py loads the IANA RDAP bootstrap (https://data.iana.org/rdap/dns.json, HTTPS, allowed_hosts data.iana.org, cached 24 h) and queries the authoritative registry RDAP server directly; if that fails it falls back to rdap.org, whose redirect hops may land ONLY on hosts published in the IANA bootstrap (built-in fallback list/suffixes if the bootstrap is unreachable). net.py: fetch_json + _SafeRedirectHandler gained optional redirect_allowed_hosts / redirect_host_suffixes (default = unchanged behaviour). Every hop still HTTPS-only, no credentials, IP-literal + DNS SSRF checks (private, loopback, link-local, CGNAT, non-canonical, metadata) — verified by tests.
+  Live: google.com 10,688 d, costcocat.com 84 d, pump.fun 1,188 d, tensor.trade 1,641 d, phantom.app 2,220 d. (.ag/.io have no RDAP service -> None, expected.)
+- [L-1] Unofficial/unverified hosts defanged in /airdrop and /bridge replies (host lines + echoed flags), e.g. claim-jupiter-s2[.]xyz; official hosts unchanged. New phase15/safety.py defang_host().
+- [L-2] _extract_hosts stops at ? and #: https://jup.ag?ref=123 and https://jup.ag#claim -> LOOKS OFFICIAL.
+- [L-3] "jupiter" added to BRIDGE_KEYWORDS; /bridge jupiter -> official Jupiter Bridge domains; jupiter-bridge.xyz -> STOP.
+- Regression tests added to test_phase15_tools.py (153 -> 189).
+- Tests: box 23/23 suites, 2,052/2,052 checks; extracted release zip 23/23 suites, 2,052/2,052.
+- Live bot restarted 11:36 AM PT: run.sh PID 1189948, bot.py PID 1189957; startup + watch_loop_started 11:36:56 MST; no errors since. Pre-pump PID 472489 untouched.
+- Release: /workspace/costco_cat_tools/releases/phase15_1_patched_wired_2026-12-20.zip (5,428,905 bytes, 289 files, SHA-256 4b4eaeb1f7d89d1ac3662054d9bcaca8aad697c28b3d4ac0c5dc665a1a8ae3e7)
+- Drive (reader -> keplerccat2): https://drive.google.com/file/d/1wDDGhy2TrGj522W2Woc2wpYcftG9TZbd/view?usp=drivesdk (downloaded back, SHA-256 match)
+
+### Web Safety Hub v1.0.2 (4 optional Kepler #2 notes on v1.0.1)
+- Backup: /workspace/costco_cat_tools/web_safety_hub_v101_backup_pre_v102/
+- (a) Tab 5: blob: added to raw-text dangerous-scheme regex -> blob:https://portalbridge.com/<uuid> STOP 90.
+- (b) Tab 1: bare decimal integers > 4,294,967,295 (uint32 max) no longer treated as disguised IPs (e.g. phone 6045551234); 2130706433 / 4294967295 still STOP 95. Note: 8-9 digit prose numbers within uint32 (e.g. "order 12345678") are still flagged.
+- (c) Tab 2: BIP-39 window now counts UNIQUE BIP-39 words (>= 8 of 12, >= 16 of 24) -> standard EIP-712 Permit JSON with "EIP712Domain": [] decodes as STOP instead of SECRET_STOP; real seeds still caught.
+- (d) Secret guard: EVM /tx/ 64-hex exemption requires a known EVM explorer host (etherscan.io, basescan.org, arbiscan.io, polygonscan.com, bscscan.com, ...); etherscan-evil.com/tx/<key> -> SECRET_STOP.
+- Tests: unit 331/331, headless Chrome 93/93 (box and extracted zip); build reproducible.
+- Release: /workspace/costco_cat_tools/releases/web_safety_hub_v1.0.2_2026-12-20.zip (95,946 bytes, 12 files, SHA-256 987fbc992896a2dda8d0ecca0c14a9c9f3ae54355dfa2b6c290d96bbc0f0a1ed); index.html SHA-256 f2aa529bcff5ff8b2ca136c24d2d15c5d51ac78c0879f635415d167fe922c4fc
+- Drive (reader -> keplerccat2): https://drive.google.com/file/d/1lTvm2DCX_ztC-f0KOiIdk6890w9vi808/view?usp=drivesdk (downloaded back, SHA-256 match)
+- Note: Drive connector cannot grant anyone-with-link; both files shared as reader with keplerccat2 (same as previous releases).
+
+### Clean PR #1 staging bundle
+- Source: persistent store /cursor/stores/store-931ab987-8017-46a7-8b51-dd0554ef95f5/github-transfer/costco_cat_github_bundle_2026-12-19.tar.gz (SHA-256 5d1dc998..., Phase 12-era).
+- New: /workspace/pr1_staging_work/pr1_staging_clean_2026-12-20/costco_cat_github_staging/ and tarball /workspace/pr1_staging_work/pr1_staging_clean_2026-12-20.tar.gz (31,816,182 bytes, 2,945 files, SHA-256 c75c47e17d628827c353d9cc209ba3fe549df7f7d443298a86b052de15a8672b); copy in the store github-transfer folder.
+- Contents: telegram-safety-bot refreshed to Phase 15.1; browser-extension = Store Kit v1.1.0 incl. store zips (.gitignore exception added); new web-safety-hub/ (v1.0.2) and cli-and-watch/ (Phase 14B); config.example.json regenerated from live config with chat_id 0; no config.json shipped.
+- Test runner test_phase7_suites_unittest.py auto-creates config.json from config.example.json and unpacks the blocklist .gz, so a fresh checkout passes out of the box. Phase 9A mini-app fixture path fixed by the refreshed test file (website-and-seo/telegram-mini-app).
+- "doxxed" copy replaced with "publicly named" across drafts (faq.txt, browser_seo_tasks.md, SEO guides, blog drafts, blog_posts.txt). Remaining matches are functional only: banned-word filter lists/regexes, threat-regex in config.example.json, test assertions, blocklist domain names, token symbol "DOXXED" in research data.
+- Tests inside extracted tarball: bot 23/23 suites 2,052/2,052 (fresh, no config.json); predict_bot 47/47; phase11bc 24/24; phase12a OK; phase12b 51/51; phase13b/13c/14a OK; extension store kit 100/100, unit 50/50, firefox compat 2/2, adversarial 192/192 x2; hub 331/331 + 93/93; CLI 52/52; front-end watch 26/26.
+- Secret scan: 0 tokens/keys/private keys; no config.json, .env, logs, jsonl, db, pycache in tarball.
+- Gmail to keplerccat2 (Phase 15.1 + Hub v1.0.2 review request): messageId 1a294cf1a6718a68, sent ~11:57 AM PT. Awaiting sign-off.
+
+## 2026-12-20 ~3:20 PM PT (UTC-7): Phase 15.2 [B1-1] + Web Safety Hub v1.0.3 [B2-1] (Kepler #2 12:36 PM PT correction)
+- Backups: /workspace/kep344_backup_pre_20261220/
+- bridge.py: header built first, then body + NFA appended (live + PR staging). test_phase15_tools.py 189 -> 229.
+- web_safety_hub src/core.js:169: bare numeric host judged by resolved value (octal if leading 0), 0..4294967295. Unit 331 -> 373, browser 93/93.
+- Bot suite 23/23, 2,092/2,092 (fresh PR tree without config.json, live copy, extracted zip).
+- Live bot restarted 3:08 PM PT: run.sh PID 1309379, bot.py PID 1309388, healthy.
+- Releases: phase15_2_patched_wired_2026-12-20.zip (bb62a633...e7848), web_safety_hub_v1.0.3_2026-12-20.zip (be3d6f5b...da44), pr1_staging_phase15_2_hub_v1.0.3_2026-12-20.tar.gz (65dfbc24...769b). Drive IDs 15rW60QMIVnGR0VnZF6OAvuMCZxB82FX6, 1Zl3IQx4XmpFD2g6xuuW1fki8duKUlYCk, 1kaeByUrXeRdVIseQzPJ2BmfedNeBfVjA (reader -> keplerccat2, Drive copies verified).
+- PR #1: local follow-up commit 38224a1008b824bfa25853ade6d541cd04592596 in /tmp/k344_pr; patch at releases/0001-Phase-15.2-Web-Safety-Hub-v1.0.3-fix-Kepler-2-Medium.patch. NOT pushed (no GitHub push credentials on box). Remote head still aa6093b.
+- K2 re-check email NOT sent (held until PR push). Draft: /workspace/kep344/k2_recheck_email_draft.txt

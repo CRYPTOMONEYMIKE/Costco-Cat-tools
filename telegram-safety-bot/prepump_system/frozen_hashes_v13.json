@@ -1,0 +1,7 @@
+{
+ "registered_at": "2026-11-10T17:47:33-07:00",
+ "note": "sha256 of v13_config.json at pre-registration. A change = a new version (v13-2) evaluated side by side; `python3 v13.py status` fails if it changes.",
+ "files": {
+  "v13_config.json": "caba8dc0ee97106f4716b072326349c47745becb1e1a6d2d6d6c9b48bf5edee3"
+ }
+}

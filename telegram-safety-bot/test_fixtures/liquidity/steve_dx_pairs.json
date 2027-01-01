@@ -1,0 +1,73 @@
+[
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/8j1kh1iyratkbtvgdlhs6anknmhzfj7ym6mveqppayzv",
+  "pairAddress": "8j1kh1iYRaTkbTvgdLhs6aNKnMhzFj7Ym6MveqpPAYZv",
+  "baseToken": {
+   "address": "5JHHcudrqibzuc4S9tGgthmfLNoRof4E3KWWGQsrpump",
+   "name": "Steve",
+   "symbol": "Steve"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.000001245",
+  "priceUsd": "0.0001052",
+  "txns": {
+   "m5": {
+    "buys": 6,
+    "sells": 5
+   },
+   "h1": {
+    "buys": 84,
+    "sells": 77
+   },
+   "h6": {
+    "buys": 788,
+    "sells": 570
+   },
+   "h24": {
+    "buys": 3346,
+    "sells": 2617
+   }
+  },
+  "volume": {
+   "h24": 295969.36,
+   "h6": 56802.11,
+   "h1": 5157.48,
+   "m5": 435.95
+  },
+  "priceChange": {
+   "m5": 0.41,
+   "h1": 14.2,
+   "h6": -20.53,
+   "h24": 125
+  },
+  "liquidity": {
+   "usd": 24979.23,
+   "base": 126282561,
+   "quote": 138.3516
+  },
+  "fdv": 102124,
+  "marketCap": 102124,
+  "pairCreatedAt": 1794212712000,
+  "info": {
+   "imageUrl": "https://cdn.dexscreener.com/cms/images/dfd7FfZaoWyQ3DYP?width=800&height=800&quality=95&format=auto",
+   "header": "https://cdn.dexscreener.com/cms/images/AiSW6wluEvOGhqLw?width=1500&height=500&quality=95&format=auto",
+   "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5JHHcudrqibzuc4S9tGgthmfLNoRof4E3KWWGQsrpump?timestamp=1794324000000",
+   "websites": [],
+   "socials": [
+    {
+     "url": "https://x.com/SteveTheFishy",
+     "type": "twitter"
+    }
+   ]
+  },
+  "boosts": {
+   "active": 10
+  }
+ }
+]

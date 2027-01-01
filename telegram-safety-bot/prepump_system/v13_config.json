@@ -1,0 +1,37 @@
+{
+ "version": "v13-1",
+ "registered_at": "2026-11-10T17:45:00-07:00",
+ "note": "PRE-REGISTERED before any v13 result was computed. PRIVATE, PAPER-ONLY. Separate from config.json (prepump-v1), rugwarn_config.json and rugfilter_config.json, which stay frozen. A change here = new version evaluated side by side. Hash recorded in frozen_hashes_v13.json (checked by `python3 v13.py status`).",
+ "stream": {
+  "enabled": true,
+  "ws_url": "wss://mainnet.helius-rpc.com/",
+  "commitment": "confirmed",
+  "targets": {"max_coins": 20, "track_window_h": 3, "min_pool_age_min": 0, "sources": ["prepump_watch_flag", "mooner_candidate"], "note": "flagged coins only; window = the first 3h after the flag (that is where the drains were seen: 59 of 68 emptied between two polls)"},
+  "subscribe": "quote_vault_only",
+  "events": {"drop_pct": 30, "drain_pct": 80, "ref_window_min": 15, "min_ref_quote_sol": 3.0, "min_ref_quote_stable_usd": 400.0},
+  "credits": {"daily_cap": 5000, "note": "Helius standard WebSocket is included on the free plan; metered 2 credits per 0.1 MB streamed + 1 per connection. dataSlice (8 bytes) keeps each notification tiny. At the daily cap the stream pauses and the free public-RPC poll takes over."},
+  "poll_fallback": {"interval_s": 30, "batch_max": 100, "use_when": "websocket cannot connect 3 times in a row, a 401/403/429 on connect, or the daily credit cap is reached", "retry_ws_after_s": 600},
+  "timing": {"old_method": "prices table (DexScreener poll, 5 min for the first 6h then 15 min)", "old_detect_pct": 80, "wait_min_before_scoring": 45}
+ },
+ "mooner": {
+  "momentum_only_feeds_possible_mooner": false,
+  "decision_due": "2026-11-14 (Nov 14 report)",
+  "arms": {"current": "every prepump_watch flag (as before)", "filtered": "flag AND rugfilter rf1_strict passed (all three of LP locked/burned, creator <5%, bot-share <20% known and passed) - HARD requirement", "filtered_lenient": "flag AND rf1_lenient (F3 may be unknown); reported for comparison"},
+  "classify_wait_h": 3,
+  "horizons_h": [6, 24]
+ },
+ "early_callers": {"min_early_calls_positive": 10, "early_definition": "post classified `early` by caller_timing (price later >= +25%) - unchanged from prepump-v1 `caller.early_min_pct`"},
+ "alerts": {
+  "quiet_hours_pt": [0, 6], "max_age_min_after_quiet": 90, "live": false, "approved_by_mike_at": null,
+  "late_party": {"min_gain_pct": 100, "min_liq_usd": 5000, "max_flag_age_min": 60, "max_per_day": 3, "min_gap_min": 30, "triggers": ["collector_first_sight_up100", "first_sight_up100"], "require_liquidity_data": true},
+  "takeprofit": {"multiples": [3], "min_liq_usd": 5000, "max_nudge_age_min": 60, "max_per_day": 3, "min_gap_min": 30},
+  "weekly_scorecard": {"day": "Sunday"},
+  "group_links": ["costcocat.com", "t.me/costcopussycat"],
+  "never_group_alert": ["liquidity_drop_warning", "dump_risk_trigger", "rugwarn", "caller_cluster", "prepump_flag"]
+ },
+ "coin_facts": {"per_user_daily": 3, "per_user_gap_s": 90, "global_daily_cap": 150, "cache_min": 10, "timeout_s": 45},
+ "backup_sources": {
+  "shyft_rpc": {"enabled": true, "order": "after Helius, before public RPC"},
+  "bitquery": {"enabled": true, "daily_calls_cap": 50, "note": "free tier is limited; used only as a liquidity/holder cross-check backup for check-my-coin and on RugCheck outage"}
+ }
+}

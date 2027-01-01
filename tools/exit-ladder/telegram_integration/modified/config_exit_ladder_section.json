@@ -1,0 +1,7 @@
+{
+  "exit_ladder": {
+    "mode": "public",
+    "user_cooldown_seconds": 10,
+    "_note": "Exit Ladder (/exitladder, alias /ladder, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See exit_ladder_tg.py."
+  }
+}

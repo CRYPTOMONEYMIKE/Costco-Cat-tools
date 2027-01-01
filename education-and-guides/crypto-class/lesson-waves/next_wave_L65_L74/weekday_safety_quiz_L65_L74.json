@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L65-weekday",
+  "lesson": 65,
+  "topic": "BLIND SIGNING",
+  "q": "Your wallet asks you to sign a request, but all you see is a string of random letters and numbers. What should you do?",
+  "options": [
+   "Sign it, it's probably fine",
+   "Reject it until you understand what it does",
+   "Sign it and check later",
+   "Send your seed phrase instead"
+  ],
+  "answer": 1,
+  "explain": "If you can't read what you're approving, you can't know if it gives away your tokens. Reject it until you understand it."
+ },
+ {
+  "id": "L66-weekday",
+  "lesson": 66,
+  "topic": "GIVEAWAY SCAMS",
+  "q": "A post says you won a crypto giveaway, but you must pay a small \"release fee\" first. What is this?",
+  "options": [
+   "Normal for big prizes",
+   "A scam: real prizes don't ask winners to pay",
+   "A tax you must pay",
+   "A network fee"
+  ],
+  "answer": 1,
+  "explain": "Real giveaways don't ask winners to pay a fee to receive a prize. Don't send anything."
+ },
+ {
+  "id": "L67-weekday",
+  "lesson": 67,
+  "topic": "WRONG NETWORK",
+  "q": "You're sending crypto to an exchange. The exchange's deposit page says it accepts a specific network. What should you pick on the withdrawal side?",
+  "options": [
+   "The cheapest network",
+   "The same network the deposit page accepts",
+   "Any network, they all work",
+   "A random one"
+  ],
+  "answer": 1,
+  "explain": "Both sides must use the same network. A mismatch can leave the deposit missing, and it may be hard or impossible to get back."
+ },
+ {
+  "id": "L68-weekday",
+  "lesson": 68,
+  "topic": "EXCHANGE SECURITY",
+  "q": "An email says it's from your exchange, but it doesn't show the anti-phishing code you set. What should you think?",
+  "options": [
+   "It's real, codes don't matter",
+   "Treat it as fake and don't click its links",
+   "Reply with your password to check",
+   "Forward it to friends"
+  ],
+  "answer": 1,
+  "explain": "Your exchange puts your anti-phishing code in its real emails. If it's missing, treat the email as fake."
+ },
+ {
+  "id": "L69-weekday",
+  "lesson": 69,
+  "topic": "LOGIN APPROVALS",
+  "q": "Late at night your phone buzzes with \"Approve this login?\" but you're not logging in. What's the safe move?",
+  "options": [
+   "Tap Approve to stop the buzzing",
+   "Tap Deny, then change the password and check login activity",
+   "Turn off your phone",
+   "Approve if it happens again"
+  ],
+  "answer": 1,
+  "explain": "Only approve logins you started yourself. An unexpected prompt may mean someone else has your password."
+ },
+ {
+  "id": "L70-weekday",
+  "lesson": 70,
+  "topic": "STAKING PROMISES",
+  "q": "A DM offers \"guaranteed 3% daily returns, no risk\" if you send crypto to their staking address. What should you think?",
+  "options": [
+   "Great deal, send it",
+   "Warning sign of a scam: real returns aren't guaranteed",
+   "Only send a little",
+   "Ask for a higher rate"
+  ],
+  "answer": 1,
+  "explain": "Guaranteed high returns with no risk are a classic scam warning sign. Don't send crypto or sign to 'activate' it."
+ },
+ {
+  "id": "L71-weekday",
+  "lesson": 71,
+  "topic": "INFO STEALERS",
+  "q": "A chat shares a \"free premium\" cracked trading tool to download. Why is that risky for crypto users?",
+  "options": [
+   "It uses too much disk space",
+   "Cracked and unofficial downloads often hide malware that steals wallets and passwords",
+   "It slows the internet",
+   "It's only risky on phones"
+  ],
+  "answer": 1,
+  "explain": "Cracked software and unknown downloads are common ways info stealers spread. Get software only from official sources."
+ },
+ {
+  "id": "L72-weekday",
+  "lesson": 72,
+  "topic": "PUBLIC WI-FI",
+  "q": "You're at a cafe and a \"Wi-Fi login\" page asks you to install an update before connecting. What should you do?",
+  "options": [
+   "Install it to get online",
+   "Don't install it, and use mobile data for anything crypto",
+   "Enter your wallet password",
+   "Share it with friends"
+  ],
+  "answer": 1,
+  "explain": "Wi-Fi login pages shouldn't need you to install software. Treat it as a warning sign."
+ },
+ {
+  "id": "L73-weekday",
+  "lesson": 73,
+  "topic": "P2P TRADES",
+  "q": "A P2P buyer sends a screenshot showing they paid and asks you to release the crypto now. What should you do?",
+  "options": [
+   "Release it, the screenshot is proof",
+   "Check your own account and release only after the money has arrived and settled",
+   "Release half",
+   "Ask them for another screenshot"
+  ],
+  "answer": 1,
+  "explain": "Screenshots can be faked or payments reversed. Release only after the money has settled in your own account."
+ },
+ {
+  "id": "L74-weekday",
+  "lesson": 74,
+  "topic": "CRYPTO PRIVACY",
+  "q": "Which habit best protects your physical safety as a crypto holder?",
+  "options": [
+   "Posting balance screenshots",
+   "Keeping your holdings private and crypto packaging out of sight",
+   "Telling new online friends how much you hold",
+   "Leaving hardware wallet boxes by the door"
+  ],
+  "answer": 1,
+  "explain": "Keeping your holdings private makes you less of a target for theft."
+ }
+]

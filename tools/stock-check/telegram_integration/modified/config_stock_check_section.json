@@ -1,0 +1,7 @@
+{
+  "stock_check": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Tokenized Stock Check (/stock, alias /stockcheck, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See stock_check_tg.py."
+  }
+}

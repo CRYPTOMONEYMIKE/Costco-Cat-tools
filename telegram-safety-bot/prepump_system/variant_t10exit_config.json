@@ -1,0 +1,89 @@
+{
+  "version": "t10exit-v1",
+  "registered_at": "2026-11-15T22:32:00-07:00",
+  "approved_by_mike_at": "2026-11-15T22:25:00-07:00",
+  "approval_note": "Mike approved (Nov 15 2026, 10:25 PM Pacific) the paper-only suggestions from the weekly review: (1) side-by-side flags with top-10 holder concentration <= 18.6%, next to unfiltered flags on the same entries; (2) 30-minute time exit as the new default paper exit, with the old exit-v1 tp30_s30 kept as a comparison and not deleted; (3) partial take-profit: sell 50% at 2x, remainder exits at the 30-minute mark or the -30% stop if it applies first, on both filtered and unfiltered; (4) fixed tiny equal size until a filtered group shows positive EV across >=100 trades; (5) keep caller_vs_random (cvr-v1) ingest+ensure on existing prepump scripts; (6) warn in the daily review if collector launch capture falls below about 15,000 unique mints/day. Nothing posts or trades.",
+  "paper_only": true,
+  "note": "PAPER-ONLY side-by-side pack. NEW file, separate from every frozen config (config.json prepump-v1, rugwarn-v1, rugfilter-v1, callercluster-v1, exit_v1_config.json exit-v1 / exit-v1b, v13, exitsim-v1.2, variant_t10rf_config.json t10rf-v1), none of which is modified. Nothing here posts, alerts, connects a wallet or trades. Do not tune on results: a change = t10exit-v2 side by side, never an edit. Official evidence is FORWARD only (t0 strictly after registered_at).",
+  "universe": "Exactly the existing exit_v1 entries: every prepump_watch flag (frozen prepump-v1 rule) and every seeded matched random control. Same +60 min (S60) entry price and t0, same 3% each-way cost assumption, same $100 flat notional. New exits are simulated on the stored poll path. The previous default exit-v1 tp30_s30 is NOT re-simulated: this pack reads the existing exit_v1 outcome rows so the old exit stays a byte-for-byte comparison.",
+  "filter": {
+    "name": "low_top10_only",
+    "field": "enrich.top10_ex_pool at stage S60 (RugCheck top-10 holders' % of supply, excluding the pool/bonding-curve account; the same field used by t10rf-v1 part A)",
+    "max_top10_ex_pool_pct": 18.6,
+    "pass_if": "value is known AND value <= 18.6",
+    "unknown": "not passed (same convention as t10rf-v1 / rugfilter-v1)",
+    "not_stacked": "This filter is top-10 concentration alone. It is not stacked with rugfilter-v1 rf1_strict; that combination remains the separate t10rf-v1 track in section 0b."
+  },
+  "cutoff_rationale": "18.6% is the already-frozen t10rf-v1 part A cutoff (midpoint of the Nov 11 medians). The Nov 15 weekly review found this split had become statistically significant on later data (tp30 28% vs 16%, p=0.011). This pack reuses that frozen cutoff; it is not re-tuned tonight.",
+  "default_rule": {
+    "name": "t30m",
+    "version": "t10exit-v1",
+    "kind": "time",
+    "hours": 0.5,
+    "tolerance_min": 15,
+    "stop": null,
+    "role": "default",
+    "desc": "NEW default paper exit, applied to every exit_v1 entry (flags and matched controls) and scored on both the unfiltered and the low-top-10 filtered groups: exit the whole position at the first poll at or after 30 minutes from the +60 min entry (at most 15 minutes late). A vanished pair (GONE) before that mark is dead and valued at 0. A pool with liquidity under $1,000 at the 30-minute poll is also valued at 0. No +30% take-profit and no -30% hard stop on this default (this matches the exitsim T30m_time_exit that lost the least in the Nov 15 weekly review). Once the 30-minute exit fills, later 1h/6h/24h/7d checkpoints copy the same realized return."
+  },
+  "old_default_rule": {
+    "name": "exit-v1",
+    "version": "exit-v1",
+    "role": "comparison",
+    "source": "Existing exit_v1 outcome rows for tp30_s30 (sell all at +30% or -30% stop). Not deleted, not edited, not re-simulated.",
+    "desc": "Previous default paper exit, kept as a comparison variant on the same entries."
+  },
+  "partial_rule": {
+    "name": "half2x_t30m",
+    "version": "t10exit-v1",
+    "kind": "partial_then_time",
+    "mult": 2.0,
+    "sell_frac_at_2x": 0.5,
+    "hours": 0.5,
+    "tolerance_min": 15,
+    "stop": 0.3,
+    "confirm_polls": 1,
+    "min_liq_for_2x": 1000,
+    "role": "partial_take_profit",
+    "desc": "Paper partial take-profit, scored on both filtered and unfiltered flags (and on matched controls): sell 50% at the first poll that shows 2x the entry price with liquidity at least $1,000; the remainder exits at the first poll at or after 30 minutes (at most 15 minutes late). A -30% hard stop applies to the full position until the 2x sale and to the remainder after. Conservative same-poll order: dead/GONE first, then the stop, then the 2x sale, then the 30-minute time exit. If the 30-minute poll is also the 2x print, half fills as 2x and half as the time exit at the same price. A vanished pair or liquidity under $1,000 on a closing poll is valued at 0."
+  },
+  "dead_liq_usd": 1000,
+  "haircut_each_way": 0.03,
+  "stress_haircut_each_way": 0.1,
+  "haircut_note": "Same 3% each-way Solana cost assumption as exit-v1 and exitsim-v1.2 (entry fills at price*(1+h), each sell leg at price*(1-h)). 10% stress is also reported. This is a cost assumption, not a measured slippage distribution.",
+  "stake_per_trade": 100,
+  "sizing": {
+    "mode": "fixed_equal_notional",
+    "usd_per_trade": 100,
+    "compounding": false,
+    "min_trades_positive_ev": 100,
+    "resize_metric": "Default t30m net EV after the 3% each-way cost assumption, on FORWARD filtered flags (top-10 ex-pool <= 18.6%) at the 6-hour checkpoint (which copies the realized 30-minute exit).",
+    "rule": "Every paper trade uses one fixed equal notional of $100, with no compounding and no size variation. Sizing stays fixed until a filtered group shows positive expected value after costs across at least 100 trades (forward rows only). This module never auto-resizes; a size change needs Mike's approval after that gate."
+  },
+  "horizons_h": [
+    1,
+    6,
+    24,
+    168
+  ],
+  "horizon_labels": {
+    "1": "1h",
+    "6": "6h",
+    "24": "24h",
+    "168": "7d"
+  },
+  "wait_after_horizon_s": 900,
+  "coverage_slack_frac": 0.1,
+  "sample_labels": {
+    "forward": "t0_unix strictly after registered_at. ONLY these rows are evidence for t10exit-v1.",
+    "replay": "t0_unix at or before registered_at. Exploratory only, not counted as forward evidence."
+  },
+  "launch_pace": {
+    "floor_unique_mints_per_pt_day": 15000,
+    "count": "unique mints in the collector pools table, first discovered_ts, bucketed by Pacific date",
+    "today_pace": "today's unique-mint count divided by hours elapsed since midnight Pacific, times 24. Not projected until at least 1 hour has elapsed.",
+    "warn_if": "today's projected pace is below the floor, or any of the last two completed Pacific days is below the floor. The warning is written into the daily scorecard (section 1) and the Sunday weekly review. Reporting only; no trading rule changes."
+  },
+  "primary_metric": "t30m (new default) net EV per trade after 3% each way, at the 6h checkpoint (realized 30-minute exit), forward rows: filtered flags vs all flags vs matched random controls (and controls passing the same filter).",
+  "min_closed_for_result": 50,
+  "min_closed_directional": 30
+}

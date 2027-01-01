@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L125-weekday",
+  "lesson": 125,
+  "topic": "OUTAGES AND WALLET CONNECTIONS",
+  "q": "During a network problem, your wallet app shows your balance as zero. What is the best first step?",
+  "options": [
+   "Check your address on a block explorer and official status pages",
+   "Enter your seed phrase on a repair site",
+   "Send your coins somewhere else right away",
+   "Post your wallet details in a group chat"
+  ],
+  "answer": 0,
+  "explain": "Wallet apps can show wrong or missing balances when their connection fails. A block explorer shows what the blockchain records, and official status pages explain outages."
+ },
+ {
+  "id": "L126-weekday",
+  "lesson": 126,
+  "topic": "NFT OWNERSHIP AND RIGHTS",
+  "q": "You buy an NFT of a drawing. What does owning it usually give you?",
+  "options": [
+   "Automatic copyright to the drawing",
+   "A record on the blockchain that your wallet holds that token; rights to the art depend on the terms",
+   "The right to stop anyone from viewing it",
+   "A share of the creator's future sales"
+  ],
+  "answer": 1,
+  "explain": "An NFT records that a wallet holds a token. Copyright and commercial rights usually depend on the creator's terms or licence."
+ },
+ {
+  "id": "L127-weekday",
+  "lesson": 127,
+  "topic": "SIDECHAINS",
+  "q": "How does a sidechain usually connect to the blockchain it runs next to?",
+  "options": [
+   "Through a new seed phrase",
+   "Through an email account",
+   "Through a bridge",
+   "Through a hardware wallet PIN"
+  ],
+  "answer": 2,
+  "explain": "Sidechains are usually connected to another blockchain through a bridge, which locks or holds coins on one side and provides a matching token on the other."
+ },
+ {
+  "id": "L128-weekday",
+  "lesson": 128,
+  "topic": "SCALABILITY TRADE-OFFS",
+  "q": "Is a blockchain that advertises itself as the fastest and cheapest automatically the safest?",
+  "options": [
+   "Yes, speed means security",
+   "Yes, if fees are zero",
+   "Yes, if it has many followers",
+   "No, fast or cheap is not the same as safest; look at how it is secured"
+  ],
+  "answer": 3,
+  "explain": "Scaling often involves trade-offs between speed, cost, security and decentralization. Look at how a network is secured and who can verify it."
+ },
+ {
+  "id": "L129-weekday",
+  "lesson": 129,
+  "topic": "BITCOIN SUPPLY LIMIT",
+  "q": "Why does the amount of new bitcoin created slow down over time?",
+  "options": [
+   "About every four years the block reward is cut in half",
+   "Exchanges stop selling it",
+   "Holders vote to pause it",
+   "Miners run out of computers"
+  ],
+  "answer": 0,
+  "explain": "The block reward is cut in half about every four years, so new bitcoin is created more slowly and the total approaches the fixed limit."
+ },
+ {
+  "id": "L130-weekday",
+  "lesson": 130,
+  "topic": "CRYPTO GAMES AND IN-GAME TOKENS",
+  "q": "Where should you download a crypto game or its launcher?",
+  "options": [
+   "From a link in a DM",
+   "From the official website or an official app store",
+   "From any ad that offers free tokens",
+   "From a file shared in a comment"
+  ],
+  "answer": 1,
+  "explain": "Downloads from DMs, ads or unknown sites can hide malware. Use the official website or an official app store."
+ },
+ {
+  "id": "L131-weekday",
+  "lesson": 131,
+  "topic": "AVERAGING DOWN",
+  "q": "You buy more of a coin after its price falls, lowering your average purchase price. What is the risk?",
+  "options": [
+   "There is no risk",
+   "The coin is guaranteed to recover",
+   "You now have more money in that coin, so if it keeps falling the loss is bigger",
+   "Your wallet becomes less secure"
+  ],
+  "answer": 2,
+  "explain": "Averaging down lowers your average price, but it puts more money into the same coin. If the price keeps falling, the loss in money is bigger."
+ },
+ {
+  "id": "L132-weekday",
+  "lesson": 132,
+  "topic": "TRADING JOURNALS",
+  "q": "What is the main benefit of keeping a trading journal?",
+  "options": [
+   "It predicts the next price move",
+   "It removes all trading risk",
+   "It lowers network fees",
+   "It helps you review your decisions and notice habits over time"
+  ],
+  "answer": 3,
+  "explain": "A journal records your trades and reasons, so you can compare plans with actions and spot patterns like buying because of hype."
+ },
+ {
+  "id": "L133-weekday",
+  "lesson": 133,
+  "topic": "SOULBOUND TOKENS",
+  "q": "What is special about a soulbound token?",
+  "options": [
+   "It is designed to stay in the wallet it was issued to and usually can't be transferred",
+   "It can be copied to any wallet",
+   "It earns interest",
+   "It replaces your seed phrase"
+  ],
+  "answer": 0,
+  "explain": "Soulbound tokens are designed so they can't be transferred after they are issued, so they usually stay in the wallet they were issued to."
+ },
+ {
+  "id": "L134-weekday",
+  "lesson": 134,
+  "topic": "PRIVACY COINS",
+  "q": "What is a privacy coin designed to do?",
+  "options": [
+   "Guarantee a steady price",
+   "Hide transaction details such as the sender, receiver or amount",
+   "Make transactions free",
+   "Protect your seed phrase"
+  ],
+  "answer": 1,
+  "explain": "Privacy coins are designed to hide transaction details such as the sender, receiver or amount. Some exchanges and countries restrict them."
+ }
+]

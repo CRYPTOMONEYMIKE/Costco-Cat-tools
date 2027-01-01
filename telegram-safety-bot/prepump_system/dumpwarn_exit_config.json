@@ -1,0 +1,36 @@
+{
+  "version": "dumpwarn-exit-v1",
+  "registered_at": "2026-11-29T23:35:00-07:00",
+  "approved_by_mike_at": "2026-11-29T23:23:00-07:00",
+  "approval_note": "Mike approved Nov 29 2026, 11:23 PM Pacific ('Do all') a paper-only dump-warning exit from the weekly pre-pump review. New config file; no frozen config is modified.",
+  "paper_only": true,
+  "note": "PAPER-ONLY exit variant, evaluated on the existing exit_v1 entries (prepump-v1 flags and matched random controls). Hold the position and exit at the first top-holder dump warning from live wallet balance checks (rugwarn-v1 signal topholder_dump_rpc) after entry. If no such warning fires, exit at the first poll at or after 6 hours (20 min late at most). A vanished pair or liquidity under $1,000 is dead and valued at 0. Same 3% each-way cost assumption and $100 flat notional as exit-v1 / t10exit-v1. Official evidence is FORWARD only (t0 strictly after registered_at). Replay of earlier entries is stored and labelled exploratory. Nothing here posts, alerts, connects a wallet or trades. Do not tune on results: a change = dumpwarn-exit-v2 side by side, never an edit of this file after the frozen hash is registered.",
+  "universe": "Exactly the existing exit_v1 entries: every prepump_watch flag and every seeded matched random control. Same +60 min (S60) entry price and t0. Warnings are read from the append-only rugwarn ledger (type=warning, signal=topholder_dump_rpc, t_warn_unix strictly after t0). Only the live RPC wallet-balance signal is used, not RugCheck-refresh topholder_dump_rc.",
+  "rule": {
+    "name": "dumpwarn_t6h",
+    "version": "dumpwarn-exit-v1",
+    "kind": "dump_warning_or_time",
+    "signal": "topholder_dump_rpc",
+    "hours": 6,
+    "tolerance_min": 20,
+    "stop": null,
+    "role": "dump_warning_exit",
+    "desc": "Exit the whole position at the first price poll at or after the first topholder_dump_rpc warning after entry (at most 20 minutes late). If no warning has fired, exit at the first poll at or after 6 hours (at most 20 minutes late). Dead/GONE on any earlier poll closes the trade at 0. Conservative same-poll order: dead/GONE first, then the dump-warning fill, then the 6-hour time exit."
+  },
+  "dead_liq_usd": 1000,
+  "haircut_each_way": 0.03,
+  "stress_haircut_each_way": 0.1,
+  "haircut_note": "Same 3% each-way Solana cost assumption as exit-v1 and t10exit-v1 (entry fills at price*(1+h), each sell leg at price*(1-h)). 10% stress is also reported. This is a cost assumption, not a measured slippage distribution.",
+  "stake_per_trade": 100,
+  "horizons_h": [1, 6, 24, 168],
+  "horizon_labels": {"1": "1h", "6": "6h", "24": "24h", "168": "7d"},
+  "wait_after_horizon_s": 900,
+  "coverage_slack_frac": 0.1,
+  "sample_labels": {
+    "forward": "t0_unix strictly after registered_at. ONLY these rows are evidence for dumpwarn-exit-v1.",
+    "replay": "t0_unix at or before registered_at. Exploratory only, not counted as forward evidence."
+  },
+  "primary_metric": "dumpwarn_t6h net EV per trade after 3% each way, at the 6-hour checkpoint (realized dump-warning or 6h exit), forward rows: flags vs matched random controls, reported next to t30m on the same universe.",
+  "min_closed_for_result": 50,
+  "min_closed_directional": 30
+}

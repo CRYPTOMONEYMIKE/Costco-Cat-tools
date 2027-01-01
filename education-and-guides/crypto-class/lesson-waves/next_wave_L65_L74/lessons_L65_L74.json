@@ -1,0 +1,792 @@
+{
+ "meta": {
+  "note": "Draft next wave L65-L74, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 65,
+   "title": "✍️ Blind signing: if you can't read it, don't approve it",
+   "keywords": [
+    "blind signing",
+    "blind sign",
+    "clear signing",
+    "hardware wallet screen",
+    "signature request",
+    "sign message",
+    "can't read",
+    "transaction preview",
+    "approve"
+   ],
+   "body": "\"Blind signing\" is when you approve something in your wallet without being able to read what it actually does.\n\nIt happens on a computer wallet when a pop-up shows a vague request, like \"Sign message\" with a string of letters and numbers. It also happens on some hardware wallets when the device screen can't decode the request and just shows a hash or \"Blind signing required\".\n\nThe problem: a signature can be harmless, like proving you own an address. Or it can give permission to move your tokens. If you can't read it, you can't tell which one it is.\n\nHow to stay safe:\n• Slow down on every approval. Read the wallet's preview: what leaves, what comes in, what permissions are given.\n• If the request is unreadable, or your device says \"blind signing\", reject it unless you fully understand why it's needed.\n• If a site or app asks you to turn ON blind signing in your hardware wallet settings, stop and check with the app's official help pages yourself first.\n• Use a burner wallet for new sites, so a bad signature can't reach your main holdings.\n• Never sign a \"message\" a stranger, DM or support person sends you.\n\nA real app can explain what you're signing in plain words. A request you can't read is a reason to say no.",
+   "try": "Next time your wallet asks you to sign, read the whole pop-up before tapping. Can you explain in one sentence what it does? If not, reject.",
+   "quiz": [
+    {
+     "q": "What is blind signing?",
+     "options": [
+      "Signing with your eyes closed",
+      "Approving a request you can't read or understand",
+      "Signing with a hardware wallet button",
+      "A type of chart pattern"
+     ],
+     "answer": 1,
+     "explain": "Blind signing means approving something without being able to see what it does, so you can't tell if it's safe."
+    },
+    {
+     "q": "Your hardware wallet screen says \"Blind signing required\" for a request from a new site. What's the safe move?",
+     "options": [
+      "Approve it quickly",
+      "Reject it unless you fully understand why it's needed",
+      "Turn blind signing on permanently",
+      "Share your seed to check"
+     ],
+     "answer": 1,
+     "explain": "If you can't read what you're approving, reject it until you understand it."
+    },
+    {
+     "q": "A stranger in DMs sends you a \"message to sign\" to verify your wallet. What do you do?",
+     "options": [
+      "Sign it, it's just a message",
+      "Don't sign: never sign requests from strangers",
+      "Sign it with a burner only if they insist",
+      "Post your seed instead"
+     ],
+     "answer": 1,
+     "explain": "A signature can give permissions. Never sign requests that strangers or support people send you."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "blind signing",
+      "blind sign"
+     ],
+     "a": "Blind signing means approving a request you can't read. If your wallet or device can't show what the request does, reject it unless you fully understand why it's needed."
+    },
+    {
+     "keys": [
+      "sign message",
+      "signature"
+     ],
+     "a": "A signature can be harmless or it can give permission to move tokens. Read the preview, and never sign requests from strangers or DMs."
+    },
+    {
+     "keys": [
+      "hardware wallet screen",
+      "clear signing"
+     ],
+     "a": "Check what your hardware wallet shows on its own screen. If it only shows a hash or says blind signing is required, stop and find out what the request does before approving."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 66,
+   "title": "🎁 \"Send crypto, get double back\": giveaway scams",
+   "keywords": [
+    "giveaway",
+    "double back",
+    "send 1 get 2",
+    "livestream giveaway",
+    "celebrity giveaway",
+    "verification fee",
+    "fake giveaway",
+    "prize",
+    "winner"
+   ],
+   "body": "A common scam promises to double whatever crypto you send. It often shows up as a \"giveaway\" from a famous person, a big company, or a project you follow.\n\nHow it usually looks:\n• A livestream, video or post says: \"Send 1 SOL, get 2 SOL back.\" Sometimes a fake countdown or a fake \"amount raised\" bar makes it feel urgent.\n• The video may use a real person's face or voice, edited or AI-generated, and comments may be filled with bots saying \"I got paid!\"\n• A post or DM says \"You won!\" and asks for a small \"fee\", \"tax\" or \"verification\" payment to release the prize.\n\nThe rules:\n• Nobody legit asks you to send crypto to get more crypto back. Sending first is the scam.\n• Real giveaways don't ask winners to pay a fee to receive a prize.\n• A familiar face or voice on video is not proof. Check the official account or website yourself, by typing the address or using a bookmark.\n• Ignore countdowns and \"limited time\" pressure.\n\nIf you already sent crypto, stop there. Don't send more to \"unlock\" it, and be careful of anyone who offers to recover it for a fee.",
+   "try": "Think of the last giveaway you saw online. Did it ask you to send anything first, or pay a fee to claim? If yes, that's a red flag.",
+   "quiz": [
+    {
+     "q": "A livestream says \"Send 1 SOL and get 2 SOL back.\" What is it?",
+     "options": [
+      "A real promotion",
+      "A giveaway scam",
+      "A staking reward",
+      "An exchange bonus"
+     ],
+     "answer": 1,
+     "explain": "Nobody legit asks you to send crypto to get more back. Sending first is the scam."
+    },
+    {
+     "q": "\"You won a prize! Just pay a small verification fee to receive it.\" What do you do?",
+     "options": [
+      "Pay the fee",
+      "Don't pay: real prizes don't need a fee to be released",
+      "Pay half",
+      "Send your seed phrase"
+     ],
+     "answer": 1,
+     "explain": "Real giveaways don't ask winners to pay to receive a prize."
+    },
+    {
+     "q": "The giveaway video shows a famous person's face. Does that prove it's real?",
+     "options": [
+      "Yes, always",
+      "No: faces and voices can be edited or AI-generated",
+      "Yes, if comments say it paid",
+      "Yes, if there's a countdown"
+     ],
+     "answer": 1,
+     "explain": "Video can be faked. Check the official account or site yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "giveaway",
+      "double back",
+      "send 1 get 2"
+     ],
+     "a": "A giveaway that asks you to send crypto to get more back is a scam. Nobody legit doubles what you send."
+    },
+    {
+     "keys": [
+      "prize fee",
+      "verification fee",
+      "claim fee"
+     ],
+     "a": "Real prizes don't ask winners to pay a fee, tax or verification payment to receive them."
+    },
+    {
+     "keys": [
+      "celebrity giveaway",
+      "livestream giveaway"
+     ],
+     "a": "A famous face or voice on a video isn't proof. Check the official account or website yourself."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 67,
+   "title": "🧭 Wrong network, missing memo: deposits that don't arrive",
+   "keywords": [
+    "wrong network",
+    "network mismatch",
+    "deposit network",
+    "memo",
+    "destination tag",
+    "missing memo",
+    "exchange deposit",
+    "withdrawal network",
+    "didn't arrive"
+   ],
+   "body": "Crypto can move on more than one blockchain. Many tokens exist on several networks, and exchanges let you pick which network to use when you deposit or withdraw.\n\nTwo common ways a transfer goes missing:\n• Wrong network: you withdraw on one network, but the receiving address or deposit page expects a different one. The funds may not show up, and getting them back can be hard or impossible.\n• Missing memo or tag: some exchanges and some coins need an extra code, often called a memo, destination tag or comment, to know which account a deposit belongs to. If you leave it out, the deposit can sit uncredited.\n\nHow to stay safe:\n• Before sending, check the deposit page of the place you're sending TO. It shows the network it accepts, and whether a memo or tag is needed.\n• Pick the SAME network on both sides: the withdrawal side and the deposit side.\n• Copy the memo or tag exactly if one is shown. Don't guess it.\n• Send a small test amount first, and wait until it arrives before sending the rest.\n• Save the transaction ID, so support can look it up if something goes wrong.\n\nIf a deposit doesn't arrive, contact the support of the exchange you sent TO, through its official app or site. Never trust a \"support\" account that DMs you.",
+   "try": "Open an exchange deposit page (or its help page) and look at the network choices. Notice whether it shows a memo or tag field for any coin.",
+   "quiz": [
+    {
+     "q": "Before withdrawing crypto to an exchange, what should you check?",
+     "options": [
+      "The coin's logo",
+      "Which network the receiving deposit page accepts",
+      "The price chart",
+      "The app's rating"
+     ],
+     "answer": 1,
+     "explain": "The sending and receiving sides must use the same network, or the deposit may not arrive."
+    },
+    {
+     "q": "A deposit page shows a memo or destination tag. What should you do?",
+     "options": [
+      "Ignore it",
+      "Copy it exactly into the withdrawal",
+      "Make up your own",
+      "Put your name there"
+     ],
+     "answer": 1,
+     "explain": "Some exchanges use the memo or tag to know which account the deposit belongs to."
+    },
+    {
+     "q": "Why send a small test amount first?",
+     "options": [
+      "To lower fees",
+      "To confirm the network, address and memo are right before sending the rest",
+      "To get a bonus",
+      "It's required by law"
+     ],
+     "answer": 1,
+     "explain": "A test amount shows the transfer arrives before you risk the full amount."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "wrong network",
+      "network mismatch",
+      "deposit network"
+     ],
+     "a": "Check which network the receiving deposit page accepts, and pick the same network when you withdraw. Send a small test first."
+    },
+    {
+     "keys": [
+      "memo",
+      "destination tag",
+      "missing memo"
+     ],
+     "a": "Some exchanges and coins need a memo or destination tag so the deposit reaches the right account. Copy it exactly if the deposit page shows one."
+    },
+    {
+     "keys": [
+      "deposit not arrived",
+      "didn't arrive"
+     ],
+     "a": "Keep the transaction ID and contact the support of the exchange you sent to, through its official app or site. Never trust support that DMs you first."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 68,
+   "title": "🔐 Lock down your exchange account: 2FA app, withdrawal allowlist, anti-phishing code",
+   "keywords": [
+    "exchange security",
+    "withdrawal allowlist",
+    "address whitelist",
+    "anti-phishing code",
+    "authenticator app",
+    "2fa app",
+    "login alerts",
+    "new device alert",
+    "passkey",
+    "exchange account"
+   ],
+   "body": "If you keep crypto on an exchange, the exchange holds it for you. That makes your exchange login worth protecting with more than just a password.\n\nSecurity settings many exchanges offer:\n• An authenticator app or security key for two-factor login. These are harder to steal than codes sent by text message.\n• A withdrawal address allowlist (sometimes called a whitelist). Withdrawals can only go to addresses you saved ahead of time, and adding a new address can have a waiting period.\n• An anti-phishing code: a secret word or phrase you choose, which the exchange then puts in its real emails. If an email claiming to be from the exchange doesn't show your code, treat it as fake.\n• Login and withdrawal alerts, so you hear about a new device or a withdrawal right away.\n• Passkeys, on exchanges that support them: a login tied to your device instead of a password.\n\nHow to set it up:\n1. Turn on an authenticator app or security key, and store the backup codes offline.\n2. Turn on the withdrawal allowlist, and add only your own addresses.\n3. Set an anti-phishing code, and check for it in emails.\n4. Turn on login and withdrawal alerts.\n5. Use a strong, unique password, kept in a password manager.\n\nNo setting makes an account impossible to hack, but each one makes it harder.",
+   "try": "Log into your exchange through its official app or a bookmark, and open the security settings. Which of these are turned on: authenticator app, withdrawal allowlist, anti-phishing code, alerts?",
+   "quiz": [
+    {
+     "q": "What does a withdrawal address allowlist do?",
+     "options": [
+      "Raises your withdrawal limit",
+      "Lets withdrawals go only to addresses you saved ahead of time",
+      "Hides your balance",
+      "Lowers fees"
+     ],
+     "answer": 1,
+     "explain": "With an allowlist, a thief who gets into your account can't easily withdraw to a new address."
+    },
+    {
+     "q": "What is an exchange anti-phishing code?",
+     "options": [
+      "A code you send to support",
+      "A secret word you choose that the exchange puts in its real emails",
+      "Your seed phrase",
+      "A discount code"
+     ],
+     "answer": 1,
+     "explain": "If an email claiming to be from the exchange doesn't show your code, treat it as fake."
+    },
+    {
+     "q": "Which two-factor method is generally harder to steal than text-message codes?",
+     "options": [
+      "No 2FA",
+      "An authenticator app or security key",
+      "Your birthday as a PIN",
+      "Email only"
+     ],
+     "answer": 1,
+     "explain": "Text codes can be exposed by SIM swaps. An authenticator app or security key is harder to steal."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "allowlist",
+      "whitelist",
+      "withdrawal address"
+     ],
+     "a": "A withdrawal allowlist means withdrawals can only go to addresses you saved ahead of time. Adding a new one may have a waiting period."
+    },
+    {
+     "keys": [
+      "anti-phishing code",
+      "anti phishing"
+     ],
+     "a": "An anti-phishing code is a secret word you choose. The exchange puts it in its real emails, so an email without it is a warning sign."
+    },
+    {
+     "keys": [
+      "exchange 2fa",
+      "authenticator",
+      "security key"
+     ],
+     "a": "Use an authenticator app or security key for exchange logins where you can, and keep the backup codes offline."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 69,
+   "title": "🪪 Sign-in approvals: never approve a login you didn't start",
+   "keywords": [
+    "sign in approval",
+    "login approval",
+    "approve login",
+    "push notification",
+    "mfa fatigue",
+    "number matching",
+    "account takeover",
+    "new login",
+    "didn't request"
+   ],
+   "body": "Some accounts protect logins with an approval prompt: your phone or authenticator app asks \"Was this you?\" and you tap Approve or Deny. It's handy, but scammers try to abuse it.\n\nHow the trick works:\n• Someone who has your password tries to log in.\n• Your phone gets an approval prompt, sometimes again and again, at odd hours.\n• They may message you pretending to be support: \"Tap approve to stop the alerts\" or \"approve to secure your account.\"\n• If you approve, they get in.\n\nSome apps show a number on the login screen and ask you to pick the same number on your phone. That makes it harder to approve by mistake, because you must be looking at the real login.\n\nThe rules:\n• Only approve a login you started yourself, just now.\n• If a prompt appears and you didn't try to log in, tap Deny.\n• Nobody from support needs you to approve a login for them.\n• After an unexpected prompt, change that account's password, check recent login activity, and remove devices you don't recognize.\n• Use a unique password for each account, so one leak doesn't open the rest.",
+   "try": "Check the security settings of your email and exchange accounts. Do they use approval prompts, codes, or a security key? Turn on login alerts if they're offered.",
+   "quiz": [
+    {
+     "q": "Your phone shows a login approval prompt, but you didn't try to log in. What do you do?",
+     "options": [
+      "Approve it to make it stop",
+      "Tap Deny",
+      "Approve it if it asks again",
+      "Send your password to support"
+     ],
+     "answer": 1,
+     "explain": "Only approve a login you started yourself. An unexpected prompt can mean someone else has your password."
+    },
+    {
+     "q": "\"Support\" messages you: \"Tap approve to secure your account.\" What is likely happening?",
+     "options": [
+      "Real help",
+      "Someone is trying to get you to approve their login",
+      "A routine update",
+      "A network check"
+     ],
+     "answer": 1,
+     "explain": "Nobody from support needs you to approve a login for them."
+    },
+    {
+     "q": "After an unexpected login prompt, what's a good next step?",
+     "options": [
+      "Ignore it forever",
+      "Change the password and check recent login activity",
+      "Share the account",
+      "Turn off 2FA"
+     ],
+     "answer": 1,
+     "explain": "Changing the password and reviewing login activity helps lock out whoever tried."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "login approval",
+      "approve login",
+      "was this you"
+     ],
+     "a": "Only approve a login you started yourself, just now. If a prompt appears and you didn't try to log in, tap Deny."
+    },
+    {
+     "keys": [
+      "repeated prompts",
+      "approval spam"
+     ],
+     "a": "Repeated unexpected approval prompts can mean someone has your password. Deny them, change the password, and check recent login activity."
+    },
+    {
+     "keys": [
+      "number matching"
+     ],
+     "a": "Some apps show a number on the login screen and ask you to pick it on your phone. Only match a number from a login you started."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 70,
+   "title": "🏦 Staking and yield promises: locked funds, lock-ups and \"guaranteed\" returns",
+   "keywords": [
+    "staking",
+    "stake",
+    "yield",
+    "apy",
+    "apr",
+    "guaranteed returns",
+    "lock up",
+    "unstake",
+    "liquid staking",
+    "earn",
+    "rewards",
+    "passive income"
+   ],
+   "body": "Staking usually means locking up crypto to help run a network, or putting it into an app, in return for rewards. \"Yield\" and \"earn\" products promise returns too. Some are legitimate. But the words can hide real risks, and scammers use them a lot.\n\nWhat to understand before staking or depositing:\n• Rewards aren't guaranteed. Rates change, and the token's price can fall more than the rewards earn.\n• Lock-ups and unstaking periods: some staking makes you wait days before you can withdraw. You can't sell during that time.\n• Smart contract risk: funds held by an app depend on that app's code and security.\n• Slashing: on some networks, a validator that misbehaves can lose part of the staked funds.\n• Custody: if you stake through an exchange or app, someone else may hold the keys.\n\nWarning signs of a scam:\n• \"Guaranteed\" or fixed high returns with \"no risk.\"\n• A site or DM asks you to send crypto to an address, or connect your wallet and sign, to \"activate staking.\"\n• Pressure to deposit more, or a fee to \"unlock\" your rewards.\n• A look-alike site copying a well-known staking service.\n\nHow to stay safe:\n• Start from the official website or your wallet's own staking feature, reached from a bookmark.\n• Read the lock-up, unstaking time and fees before you deposit.\n• Be suspicious of anyone who promises guaranteed returns.\n• Try a small amount first, and make sure you can withdraw before adding more.",
+   "try": "If your wallet has a staking option, open it and read the details. Does it mention an unstaking period, fees or risks?",
+   "quiz": [
+    {
+     "q": "Are staking rewards guaranteed?",
+     "options": [
+      "Yes, always",
+      "No: rates change and the token's price can fall",
+      "Yes, if the rate is high",
+      "Only on weekends"
+     ],
+     "answer": 1,
+     "explain": "Rewards aren't guaranteed, and price drops can outweigh what you earn."
+    },
+    {
+     "q": "A site promises \"guaranteed 5% per day, no risk\" if you connect your wallet and sign. What is it likely to be?",
+     "options": [
+      "A safe investment",
+      "A warning sign of a scam",
+      "A bank account",
+      "A network upgrade"
+     ],
+     "answer": 1,
+     "explain": "Guaranteed high returns with no risk are a classic warning sign."
+    },
+    {
+     "q": "What is an unstaking period?",
+     "options": [
+      "A fee discount",
+      "A waiting time before staked funds can be withdrawn",
+      "A type of wallet",
+      "A chart pattern"
+     ],
+     "answer": 1,
+     "explain": "Some staking makes you wait before you can withdraw, so you can't sell during that time."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "staking",
+      "stake"
+     ],
+     "a": "Staking can earn rewards, but rewards aren't guaranteed. Check lock-ups, unstaking time, fees and who holds the keys, and start from official sources."
+    },
+    {
+     "keys": [
+      "guaranteed returns",
+      "fixed returns",
+      "no risk"
+     ],
+     "a": "Guaranteed or fixed high returns with no risk are a warning sign of a scam."
+    },
+    {
+     "keys": [
+      "unstake",
+      "lock up",
+      "lockup"
+     ],
+     "a": "Some staking has a lock-up or unstaking period, so you may have to wait before you can withdraw or sell."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 71,
+   "title": "🛡️ Crypto-stealing malware: cracked software, fake game mods and info stealers",
+   "keywords": [
+    "infostealer",
+    "info stealer",
+    "stealer malware",
+    "cracked software",
+    "pirated software",
+    "game mod",
+    "cheat",
+    "free download",
+    "keygen",
+    "session cookie",
+    "malware"
+   ],
+   "body": "Some malware is built to quietly steal from your computer: saved passwords, browser data, wallet files and login sessions. These programs are often called info stealers.\n\nCommon ways they get in:\n• Cracked, pirated or \"free premium\" software, key generators and activators.\n• Fake game mods, cheats or \"unlock\" tools.\n• \"Free\" trading bots, sniper tools or portfolio apps shared as downloads in chats.\n• Attachments or download links sent by strangers.\n\nWhy it's dangerous for crypto:\n• A stealer can copy wallet files or saved seed phrases and passwords.\n• It can steal login sessions, which can let someone use an account that's already logged in, even with two-factor login turned on.\n• It may run quietly, so you don't notice right away.\n\nHow to stay safe:\n• Download software only from official sites or official app stores.\n• Don't use cracked software, keygens or unknown mods and cheats.\n• Keep a separate computer or device for crypto if you can, and don't download random files onto it.\n• Keep your system and browser updated, and use reputable security software.\n• Log out of important accounts on devices you don't fully trust.\n\nIf you think your computer is infected: from a clean device, change important passwords and log out of other sessions. If wallet files or a seed phrase were on the infected computer, treat that wallet as exposed and move funds to a new wallet made on a clean device.",
+   "try": "Look at the apps on the computer you use for crypto. Did any come from unofficial download sites, cracks or chat attachments? If yes, plan to remove them.",
+   "quiz": [
+    {
+     "q": "What does an info stealer do?",
+     "options": [
+      "Speeds up your computer",
+      "Quietly steals passwords, wallet files and login sessions",
+      "Blocks ads",
+      "Updates your wallet"
+     ],
+     "answer": 1,
+     "explain": "Info stealers are built to copy passwords, wallet data and sessions from infected computers."
+    },
+    {
+     "q": "Which download is a common way to get a stealer?",
+     "options": [
+      "An official app store update",
+      "A cracked \"free premium\" program or unknown game cheat",
+      "A bank statement PDF from your bank",
+      "A photo from family"
+     ],
+     "answer": 1,
+     "explain": "Cracked software, keygens, fake mods and cheats are common ways stealers spread."
+    },
+    {
+     "q": "Your crypto computer ran a cracked program and you suspect malware. What should you do?",
+     "options": [
+      "Keep using it as normal",
+      "From a clean device, change passwords and move funds from wallets that were on it to a new wallet",
+      "Post your seed for help",
+      "Just restart"
+     ],
+     "answer": 1,
+     "explain": "Treat wallets on an infected computer as exposed and move funds to a new wallet made on a clean device."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "infostealer",
+      "info stealer",
+      "stealer"
+     ],
+     "a": "Info stealers are malware that quietly copies passwords, wallet files and login sessions. They often hide in cracked software, fake mods, cheats and unknown downloads."
+    },
+    {
+     "keys": [
+      "cracked software",
+      "pirated",
+      "keygen"
+     ],
+     "a": "Cracked or pirated software is a common way stealers spread. Download only from official sites or official app stores."
+    },
+    {
+     "keys": [
+      "infected computer",
+      "malware wallet"
+     ],
+     "a": "If your crypto computer may be infected, use a clean device to change passwords and log out other sessions, and move funds from exposed wallets to a new wallet made on a clean device."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 72,
+   "title": "📶 Public Wi-Fi, fake hotspots and shared computers",
+   "keywords": [
+    "public wifi",
+    "public wi-fi",
+    "fake hotspot",
+    "evil twin",
+    "shared computer",
+    "library computer",
+    "hotel wifi",
+    "captive portal",
+    "log out",
+    "vpn"
+   ],
+   "body": "Public Wi-Fi and shared computers are fine for many things, but they're a weak place to manage crypto.\n\nWhat can go wrong:\n• Fake hotspots: someone sets up a Wi-Fi network with a name like the cafe's or airport's real one. If you join it, your traffic goes through their equipment.\n• Fake Wi-Fi login pages: a \"connect to Wi-Fi\" page asks you to install something, update your browser, or enter a password.\n• Shared computers: the next person may see saved passwords, open sessions, or browser history. Some shared machines have malware or keyloggers.\n\nHow to stay safe:\n• Don't open your wallet, type your seed phrase, or log into exchanges on a shared or public computer.\n• Check the exact network name with the staff before joining, and be wary of networks with no password in places that should have one.\n• Never install anything a Wi-Fi login page asks for.\n• Use your phone's mobile data for crypto when you can.\n• If you must use public Wi-Fi, a trusted VPN adds protection, but it doesn't make fake sites or bad downloads safe.\n• On any shared device, log out, and don't let the browser save your passwords.\n\nYour home network matters too: keep your router's software updated and change its default admin password.",
+   "try": "Look at the Wi-Fi networks near you next time you're out. Notice how easy it would be for two networks to have almost the same name.",
+   "quiz": [
+    {
+     "q": "Why be careful with public Wi-Fi for crypto?",
+     "options": [
+      "It's slower",
+      "Fake hotspots and login pages can trick you, and it's harder to trust the network",
+      "It costs money",
+      "It changes your wallet"
+     ],
+     "answer": 1,
+     "explain": "Fake hotspots and fake login pages are risks on public Wi-Fi. Use mobile data for crypto when you can."
+    },
+    {
+     "q": "A Wi-Fi login page asks you to install a \"security update\" to connect. What do you do?",
+     "options": [
+      "Install it",
+      "Don't install it: Wi-Fi login pages shouldn't need you to install software",
+      "Install it later",
+      "Enter your seed phrase"
+     ],
+     "answer": 1,
+     "explain": "A Wi-Fi page asking you to install something is a warning sign."
+    },
+    {
+     "q": "Should you open your wallet on a library or hotel computer?",
+     "options": [
+      "Yes, it's convenient",
+      "No: shared computers can expose sessions and passwords or have malware",
+      "Only for small amounts",
+      "Yes, if you use private browsing"
+     ],
+     "answer": 1,
+     "explain": "Avoid wallets, seed phrases and exchange logins on shared or public computers."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "public wifi",
+      "public wi-fi",
+      "hotspot"
+     ],
+     "a": "Be careful on public Wi-Fi. Check the exact network name with staff, never install anything a Wi-Fi page asks for, and use mobile data for crypto when you can."
+    },
+    {
+     "keys": [
+      "shared computer",
+      "library computer",
+      "hotel computer"
+     ],
+     "a": "Don't open your wallet, type your seed phrase or log into exchanges on shared or public computers."
+    },
+    {
+     "keys": [
+      "vpn"
+     ],
+     "a": "A trusted VPN adds protection on public Wi-Fi, but it doesn't make fake sites or bad downloads safe."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 73,
+   "title": "🤝 P2P and OTC trades: fake escrow, fake payment screenshots and chargebacks",
+   "keywords": [
+    "p2p",
+    "peer to peer",
+    "otc",
+    "escrow",
+    "fake escrow",
+    "payment screenshot",
+    "chargeback",
+    "middleman",
+    "meet up trade",
+    "cash trade"
+   ],
+   "body": "Sometimes people trade crypto directly with another person, called peer-to-peer (P2P), or through a broker for bigger trades, called OTC. These trades can work, but they have their own scams.\n\nCommon tricks:\n• Fake escrow or middleman: someone offers to \"hold the crypto safely\" until payment arrives. The middleman may be the scammer, or working with them.\n• Fake payment proof: a buyer sends a screenshot of a payment that was never made, or was later reversed, and pushes you to release the crypto.\n• Chargebacks and reversals: some payment methods can be reversed after you send the crypto.\n• Impersonation: the person you're chatting with isn't who they claim, or a copied profile pretends to be a trusted trader.\n• Pressure: \"release now, the payment is coming\" or \"only today.\"\n\nHow to stay safe:\n• Use the escrow built into a reputable P2P platform, not a middleman someone suggests in chat.\n• Release crypto only after the money has actually arrived and settled in your own account or wallet. Check the account itself, not a screenshot.\n• Keep the chat and payment inside the platform, so there's a record if there's a dispute.\n• Prefer payment methods that are hard to reverse, and know the rules of the ones you use.\n• If you meet in person, choose a safe public place, bring someone if you can, and don't show large amounts of cash or crypto.\n\nSlow down. A real buyer won't mind you checking.",
+   "try": "If you ever use a P2P platform, open its help pages and read how its escrow and dispute process work before your first trade.",
+   "quiz": [
+    {
+     "q": "In a P2P trade, when should you release the crypto?",
+     "options": [
+      "When the buyer sends a screenshot",
+      "Only after the money has actually arrived and settled in your own account",
+      "When the buyer asks nicely",
+      "Right away to save time"
+     ],
+     "answer": 1,
+     "explain": "Screenshots can be faked. Check your own account and release only after payment has settled."
+    },
+    {
+     "q": "Someone in chat offers to be your \"middleman\" and hold the crypto. What's safer?",
+     "options": [
+      "Use their middleman",
+      "Use the escrow built into a reputable P2P platform",
+      "Send to the buyer directly first",
+      "Share your seed"
+     ],
+     "answer": 1,
+     "explain": "A suggested middleman may be the scammer. Use the platform's own escrow."
+    },
+    {
+     "q": "Why do chargebacks matter in P2P trades?",
+     "options": [
+      "They lower fees",
+      "Some payments can be reversed after you send the crypto",
+      "They speed up trades",
+      "They don't matter"
+     ],
+     "answer": 1,
+     "explain": "If a payment is reversed after you released the crypto, you can lose both."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "p2p",
+      "peer to peer",
+      "otc"
+     ],
+     "a": "In P2P or OTC trades, use the platform's own escrow, keep chat and payment on the platform, and release crypto only after payment has settled in your own account."
+    },
+    {
+     "keys": [
+      "payment screenshot",
+      "fake payment"
+     ],
+     "a": "A payment screenshot isn't proof. Check your own bank or wallet before releasing crypto."
+    },
+    {
+     "keys": [
+      "escrow",
+      "middleman"
+     ],
+     "a": "Be wary of a middleman suggested in chat. Use the escrow built into a reputable platform."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 74,
+   "title": "🏠 Keep it quiet: privacy and physical safety for crypto holders",
+   "keywords": [
+    "physical safety",
+    "privacy",
+    "keep it quiet",
+    "don't brag",
+    "wrench attack",
+    "home security",
+    "mail theft",
+    "delivery",
+    "flex",
+    "posting holdings",
+    "travel"
+   ],
+   "body": "Most crypto safety is online, but privacy in the real world matters too. If people know you hold crypto, or where you keep it, that can make you a target for theft.\n\nThings that can reveal more than you think:\n• Posting screenshots of big balances, gains or wallet apps.\n• Crypto stickers, merch or hardware wallet boxes left in view, or thrown in the trash with labels on.\n• Packages from hardware wallet makers or exchanges delivered to your door, or left outside.\n• Telling strangers, new online friends or group chats how much you hold.\n• Public wallet addresses linked to your real name, which can show your balance to anyone.\n\nHow to stay safer:\n• Keep your holdings private. You don't need to prove anything to anyone.\n• Store hardware wallets and seed phrase backups out of sight, in a secure place.\n• Remove labels and shred packaging that shows crypto brands before throwing it out.\n• Track deliveries of crypto devices and bring them in promptly.\n• Be careful who you tell about travel plans or large holdings.\n• If anyone pressures or threatens you about crypto, your safety comes first. Get to safety and contact local police.\n\nQuiet is a security feature.",
+   "try": "Look around your home and social media. Is there anything that shows you own crypto or where you keep it, like packaging, stickers or balance screenshots?",
+   "quiz": [
+    {
+     "q": "Why avoid posting screenshots of big crypto balances?",
+     "options": [
+      "It uses data",
+      "It can show others you hold crypto and make you a target",
+      "It lowers the price",
+      "It's against the law"
+     ],
+     "answer": 1,
+     "explain": "Showing off holdings can attract thieves. Keeping it private is safer."
+    },
+    {
+     "q": "What should you do with hardware wallet packaging before throwing it out?",
+     "options": [
+      "Nothing",
+      "Remove labels and shred packaging that shows crypto brands",
+      "Post a photo of it",
+      "Leave it by the door"
+     ],
+     "answer": 1,
+     "explain": "Packaging can reveal that crypto devices are in your home."
+    },
+    {
+     "q": "A stranger online asks how much crypto you hold. What's the safe answer?",
+     "options": [
+      "Tell them exactly",
+      "Keep it private",
+      "Send a screenshot",
+      "Tell them where it's stored"
+     ],
+     "answer": 1,
+     "explain": "You don't need to share how much you hold or where it's kept."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "physical safety",
+      "privacy",
+      "keep it quiet"
+     ],
+     "a": "Keep your holdings private. Don't post balances, leave crypto packaging in view, or tell strangers how much you hold."
+    },
+    {
+     "keys": [
+      "packaging",
+      "delivery",
+      "hardware wallet box"
+     ],
+     "a": "Remove labels and shred packaging that shows crypto brands, and bring in deliveries of crypto devices promptly."
+    },
+    {
+     "keys": [
+      "threatened",
+      "pressure crypto"
+     ],
+     "a": "If anyone pressures or threatens you about crypto, your safety comes first. Get to safety and contact local police."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L65-L74 (Mike: keep adding goal jobs, t4165u). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

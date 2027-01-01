@@ -1,0 +1,101 @@
+{
+  "kind": "token",
+  "slug": "astra-97qhs2",
+  "ticker": "ASTRA",
+  "ca": "97QHs2…pump",
+  "title": "$ASTRA token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $ASTRA (97QHs2…pump): 13 logged posts from 12 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-12T00:28:20Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 13,
+  "callers_count": 12,
+  "post_crash_claims": 7,
+  "callers": [
+    {
+      "handle": "WAVE_CALLS12",
+      "posted_at": "2026-12-11T22:30:06Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sol_Kinetix",
+      "posted_at": "2026-12-11T22:30:51Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SOLANACHAD009",
+      "posted_at": "2026-12-11T22:30:58Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Solkinetix",
+      "posted_at": "2026-12-11T22:31:45Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "VantageAlpha_TH",
+      "posted_at": "2026-12-11T22:32:19Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "sol_lord111",
+      "posted_at": "2026-12-11T22:32:30Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "crypto_war05",
+      "posted_at": "2026-12-11T22:32:45Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MEMECHAD004",
+      "posted_at": "2026-12-11T22:33:11Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 12,
+      "window_start": "2026-12-11T22:30:06Z",
+      "notes": "12 accounts posted inside 15 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $ASTRA?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (97QHs2…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $ASTRA."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $ASTRA",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

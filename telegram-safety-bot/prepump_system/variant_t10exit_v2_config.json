@@ -1,0 +1,58 @@
+{
+ "version": "t10exit-v2",
+ "registered_at": "2026-12-12T14:49:03-07:00",
+ "approved_by_mike_at": "2026-12-12T14:44:00-07:00",
+ "approval_note": "Mike approved (Dec 12 2026, message t3908u 'Do all suggestions') applying the three paper-only upgrades from RETEST_LIVE_2026-12-10.md: (1) new exit half at +30%, -15% stop, rest at 30 min as a PARALLEL paper variant (main baseline unchanged); (2) top-10 <= 18.6% lane tracked side by side; (3) dead-pool / glitch tagging fixed. Nothing posts, alerts, connects a wallet or trades.",
+ "paper_only": true,
+ "note": "PAPER-ONLY side-by-side pack. NEW files only; frozen configs (prepump-v1, exit-v1, t10exit-v1, t10rf-v1, ...) are not modified and the t10exit-v1 ledger is only READ. Do not tune on results: a change = t10exit-v3 side by side, never an edit. Official evidence is FORWARD only (t0 strictly after registered_at); older rows are 'replay' (exploratory).",
+ "universe": "Exactly the existing exit_v1 entries (prepump-v1 flags and matched random controls): same +60 min entry price and t0, same 3% each-way cost, same $100 flat notional. One outcome row per entry (6h checkpoint copies the realized 30-minute exit), no data duplication: lane, top-10 and pool tags ride on the outcome row.",
+ "filter": {
+  "name": "low_top10_only",
+  "max_top10_ex_pool_pct": 18.6,
+  "pass_if": "value is known AND value <= 18.6",
+  "unknown": "not passed",
+  "source": "same field and cutoff as t10exit-v1 (enrich.top10_ex_pool at S60)"
+ },
+ "rule": {
+  "name": "half30_s15_t30m",
+  "kind": "partial_stop_time",
+  "tp_mult": 1.3,
+  "sell_frac_at_tp": 0.5,
+  "stop": 0.15,
+  "hours": 0.5,
+  "tolerance_min": 15,
+  "min_liq_for_tp": 1000,
+  "desc": "Sell 50% at the first poll whose price is >= 1.30x the entry price (raw price, liquidity >= $1,000); stop the whole position (or the remaining half after the TP) at the first poll <= 0.85x entry; the remainder exits at the first poll at or after 30 minutes (at most 15 minutes late). Same-poll order: dead/GONE first, then stop, then TP, then time exit. GONE or liquidity under $1,000 on a closing poll is valued at 0. Mirrors 'R1' of RETEST_LIVE_2026-12-10.md, but on poll prices (coarser than the 1-minute candles used in that retest)."
+ },
+ "baseline": {
+  "source": "t10exit-v1 ledger (read-only)",
+  "rules": [
+   "t30m",
+   "half2x_t30m"
+  ],
+  "note": "Compared on the SAME entries (paired) at the 6h checkpoint. The main strategy and its outputs are unchanged."
+ },
+ "dead_pool_tagging": {
+  "module": "deadpool.py",
+  "min_liq_usd": 1000,
+  "artifact_x": 50,
+  "win_x": 2,
+  "excluded_from_wins": [
+   "glitch_zero_liq",
+   "unknown_liq"
+  ],
+  "note": "Entries whose pool had < $1,000 liquidity at entry are tagged glitch_zero_liq and are excluded from headline P&L and from dead counts (reported separately); peaks only count on prints with real liquidity."
+ },
+ "dead_liq_usd": 1000,
+ "haircut_each_way": 0.03,
+ "stress_haircut_each_way": 0.1,
+ "stake_per_trade": 100,
+ "horizons_h": [
+  6
+ ],
+ "wait_after_horizon_s": 900,
+ "replay_days": 7,
+ "min_closed_for_result": 50,
+ "min_closed_directional": 30,
+ "recheck_after_candle_resolved_entries": 200
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costco Cat X CA History &amp; Receipt Vault</title>
+<meta name="description" content="Costco Cat X CA History: see the contract addresses an X account posted and how those tokens turned out. Read-only research aid. NFA.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141824;--line:#2a3142;--text:#f4f1ea;--muted:#9aa3b5;--red:#e31837;--gold:#f5c518;--ok:#7ddea0;--danger:#ff8a80}
+*{box-sizing:border-box}body,html{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Segoe UI,system-ui,sans-serif}
+.page{width:min(920px,100%);margin:0 auto;padding:20px 16px 48px}
+.hero h1{margin:8px 0 12px;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15}.eyebrow{margin:0;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.footer,.help,.lede,.notes,.status{color:var(--muted)}
+.banner,.error,.finding,.panel,.stop{border:1px solid var(--line);border-radius:16px}
+.banner{margin:18px 0;padding:14px 16px;background:#2a1608;border-color:#8a5a12;color:#ffe7a3;font-weight:700}
+.stop{margin:0 0 18px;padding:16px;background:#4a0d14;border-color:#ff4d5a;color:#fff;font-size:1.05rem;font-weight:800}
+.panel{background:var(--panel);padding:18px;margin-top:16px}
+.lookup{display:grid;gap:12px}label{font-weight:700}
+input[type=text],textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0f1320;color:var(--text);padding:12px 14px;font-size:1rem}
+textarea{min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.primary,.secondary,.demo{min-height:44px;border:1px solid var(--line);padding:10px 14px;cursor:pointer;border-radius:999px;background:#0f1320;color:var(--text)}
+.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.secondary{background:transparent}
+.demo{border-radius:14px;text-align:left;flex:1 1 220px}
+.results{margin-top:18px;display:grid;gap:12px}
+.counts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.counts li{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0f1320}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--gold);font-size:.82rem}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem}
+.v-alive{color:var(--ok)}.v-dead{color:var(--muted)}.v-rugged{color:var(--danger)}.v-unknown{color:var(--gold)}
+.error{margin-top:16px;padding:12px 14px;background:#3a1218;color:#ffd5d8}
+.footer{margin-top:22px;font-size:.92rem}
+.gate-grid{display:grid;gap:16px}.gate-grid h2{margin:0 0 8px}
+.locked{border-style:dashed}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem}
+@media (min-width:800px){.gate-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.page{padding:16px 12px 40px}.panel{padding:14px}.actions button,.demo,.primary{width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">Costco Cat crypto safety</p>
+<h1>🐱 X CA History &amp; Receipt Vault 🧾</h1>
+<p class="lede">Type an X handle, or paste an account's posts. We find every contract address (CA) in them and check how each token turned out on DexScreener and RugCheck.</p>
+</header>
+<div class="banner" role="note">Read-only. Never asks for your seed phrase or a transaction. Never paste a seed phrase or private key here.</div>
+
+<main>
+<section class="panel">
+<h2>Free · CA History lookup</h2>
+<form class="lookup" id="lookup-form">
+<label for="handle-input">X handle</label>
+<input id="handle-input" type="text" autocomplete="off" spellcheck="false" placeholder="@handle or x.com/handle">
+<label for="posts-input">Or paste posts / CA list (one post per block, separate posts with a blank line)</label>
+<textarea id="posts-input" spellcheck="false" placeholder="Paste posts here. Links like pump.fun/... or dexscreener.com/... also work."></textarea>
+<div class="actions">
+<button class="primary" type="submit">Check CA history</button>
+<button class="secondary" type="button" id="clear-btn">Clear</button>
+</div>
+</form>
+<div class="actions" aria-label="Demo presets" style="margin-top:12px">
+<button class="demo" type="button" data-demo="mixed">FICTIONAL DEMO · Mixed outcomes</button>
+<button class="demo" type="button" data-demo="clean">FICTIONAL DEMO · Mostly alive tokens</button>
+</div>
+<p class="status" id="status" role="status"></p>
+<div class="stop" id="stop" hidden>STOP. That looks like a seed phrase or private key. This site never needs those. Clear it, and never paste a seed phrase or private key on any website.</div>
+<div class="error" id="error" hidden></div>
+</section>
+
+<section class="results" id="results" hidden>
+<div class="panel">
+<h2 id="results-title">CA History</h2>
+<ul class="counts" id="counts"></ul>
+<div style="overflow-x:auto"><table id="token-table"><thead><tr><th>Token</th><th>Chain</th><th>Market cap</th><th>Liquidity</th><th>RugCheck</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
+<p class="notes help">Outcome guide: alive = trading with liquidity · dead = very low liquidity or market cap · rugged = liquidity gone or RugCheck rug flag · unknown = no data. A DexScreener link can point to a pool instead of the token, so double-check on the chart.</p>
+</div>
+<div class="panel" id="posts-panel" hidden>
+<h3>Posts with a CA</h3>
+<div style="overflow-x:auto"><table id="posts-table"><thead><tr><th>Post</th><th>Date</th><th>CAs found</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<section class="panel locked" id="holder-section">
+<h2>🔒 Holder tools · Deleted-Receipt Vault, username changes &amp; serial-promoter summary</h2>
+<div id="gate">
+<p class="help">These tools are for verified $CCAT token holders and Costco Cat NFT holders. Choose a wallet sign-in or a holder access code from the private holders group.</p>
+<div class="banner" role="note">Never asks for your seed phrase or a transaction — 0 SOL. Never enter a seed phrase or private key.</div>
+<div class="gate-grid">
+<section class="panel">
+<h2>Easy Path · 1-click wallet sign-in</h2>
+<p class="help">Connect Phantom or Solflare and sign a free message. We check $CCAT balance or a Costco Cat NFT. No SOL is spent.</p>
+<div class="actions"><button class="primary" type="button" id="phantom-btn">Sign in with Phantom</button><button class="secondary" type="button" id="solflare-btn">Sign in with Solflare</button></div>
+</section>
+<section class="panel">
+<h2>Super-Safe Path · no wallet connect</h2>
+<p class="help">Enter the rotating holder access code from the private Costco Cat Telegram holders group.</p>
+<form class="lookup" id="code-form"><label for="holder-code">Holder access code</label><input id="holder-code" type="text" autocomplete="off" spellcheck="false" name="holder-code"><button class="primary" type="submit">Unlock with access code</button></form>
+</section>
+</div>
+<p class="error" id="gate-error" hidden></p>
+<p class="help" id="gate-note"></p>
+</div>
+<div id="holder-tools" hidden>
+<p><span class="pill">Unlocked for holders</span> <button class="secondary" type="button" id="lock-btn">Lock again</button></p>
+<div id="holder-results"><p class="help">Run a handle lookup above to see its deleted receipts, username-change history and serial-promoter summary.</p></div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<p>NFA · Research aid only. This is not financial advice, not an accusation, and not a guarantee that an account or token is safe. Deleted posts can only be caught if they were archived before deletion.</p>
+<p>Costco Cat will never ask for your seed phrase or private key. Not affiliated with Costco Wholesale.</p>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

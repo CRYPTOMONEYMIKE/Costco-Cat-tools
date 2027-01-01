@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Costco Cat Nonce Guard">
+  <rect width="64" height="64" rx="14" fill="#1a1410"/>
+  <path d="M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z" fill="#e8a54b"/>
+  <path d="M32 14 L46 21 V34 C46 42.5 40 48.5 32 52 C24 48.5 18 42.5 18 34 V21 Z" fill="#2a211b"/>
+  <circle cx="26" cy="30" r="2.2" fill="#f4e8d4"/>
+  <circle cx="38" cy="30" r="2.2" fill="#f4e8d4"/>
+  <path d="M24 38 C28 42 36 42 40 38" fill="none" stroke="#f4e8d4" stroke-width="2" stroke-linecap="round"/>
+</svg>

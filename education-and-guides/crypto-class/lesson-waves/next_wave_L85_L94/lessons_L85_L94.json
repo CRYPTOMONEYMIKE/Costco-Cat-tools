@@ -1,0 +1,785 @@
+{
+ "meta": {
+  "note": "Draft next wave L85-L94, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 85,
+   "title": "💳 Crypto debit cards: spending limits, fees and who holds the crypto",
+   "keywords": [
+    "crypto card",
+    "crypto debit card",
+    "spending crypto",
+    "card limit",
+    "card fees",
+    "lost card",
+    "freeze card",
+    "prepaid crypto card",
+    "card cashback"
+   ],
+   "body": "A crypto debit card lets you pay for everyday things, like groceries or gas, using crypto held with a card provider. At the checkout the provider sells some of your crypto and pays the shop in regular money, like Canadian dollars.\n\nWhat to understand first:\n• It's usually a prepaid or debit card, not a credit card. You spend what's loaded.\n• The crypto sits with the card provider, not in your own wallet. If the provider has problems, your card balance can be affected. (Lesson 82 covers custody risk.)\n• Each purchase sells crypto. Selling can count as a disposal for tax records, so keep your statements. (Lesson 29 covers tax basics.)\n\nFees and limits to check before you sign up:\n• Conversion fees or a spread when crypto is sold.\n• Monthly, ATM or foreign-currency fees.\n• Daily and monthly spending or withdrawal limits.\n• Whether rewards like cashback are paid in a token whose value can change.\n\nSafer habits:\n• Only load what you plan to spend soon. Treat it like cash in your pocket, not savings.\n• Turn on purchase alerts, and set spending or ATM limits low if the app allows it.\n• Learn where the freeze or lock button is, so a lost card can be stopped fast.\n• Use the provider's official app and support pages. \"Card support\" that DMs you first, or asks for your seed phrase or codes, is not support.\n\nA crypto card can be convenient. Just know whose hands the crypto is in, and what each swipe costs.",
+   "try": "If you use a crypto card, or are thinking about one, open the provider's official fee and limits page and write down the conversion fee, any monthly fee, and the daily spending limit.",
+   "quiz": [
+    {
+     "q": "Where does the crypto behind most crypto debit cards sit?",
+     "options": [
+      "In your own wallet, with only you holding the keys",
+      "On the shop's computer",
+      "In your bank account as cash",
+      "With the card provider"
+     ],
+     "answer": 3,
+     "explain": "The crypto usually sits with the card provider, which sells some of it when you pay. If the provider has problems, your card balance can be affected."
+    },
+    {
+     "q": "Why can card purchases matter for your tax records?",
+     "options": [
+      "Cards are always tax-free",
+      "Cards automatically file your taxes",
+      "Each purchase sells some crypto, and selling can count as a disposal",
+      "Only ATM withdrawals count"
+     ],
+     "answer": 2,
+     "explain": "Paying with a crypto card usually means selling crypto. Keep your statements and check the rules where you live."
+    },
+    {
+     "q": "Your crypto card is lost. What's the fastest first step?",
+     "options": [
+      "Wait and see if it turns up",
+      "Post about it in a group chat",
+      "Send your seed phrase to support",
+      "Freeze or lock the card in the provider's official app"
+     ],
+     "answer": 3,
+     "explain": "Freezing or locking the card in the official app stops new spending quickly. Know where that button is before you need it."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto card",
+      "crypto debit card"
+     ],
+     "a": "A crypto debit card lets you pay with crypto held by a card provider. At checkout the provider sells some crypto and pays the shop in regular money. The crypto usually sits with the provider, not in your own wallet."
+    },
+    {
+     "keys": [
+      "card fees",
+      "card limit",
+      "spending limit"
+     ],
+     "a": "Check conversion fees or spreads, monthly, ATM and foreign-currency fees, and daily or monthly spending limits on the provider's official fee page before you sign up."
+    },
+    {
+     "keys": [
+      "lost card",
+      "freeze card",
+      "card stolen"
+     ],
+     "a": "Freeze or lock the card in the provider's official app, then contact support through the app or official website. Real support never asks for your seed phrase."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 86,
+   "title": "🧪 Testnet vs mainnet: practice networks and fake \"testnet value\" tricks",
+   "keywords": [
+    "testnet",
+    "mainnet",
+    "test network",
+    "practice network",
+    "test tokens",
+    "fake testnet",
+    "devnet",
+    "network switch",
+    "testnet airdrop"
+   ],
+   "body": "Blockchains often have more than one network. The mainnet is the real network, where real tokens with real value move. A testnet (on Solana, often called devnet) is a practice network for developers. It looks and works a lot like the real thing, but its tokens are play money, handed out free by tools called faucets.\n\nWhy this matters:\n• A testnet balance can look big and official in a wallet, but it can't be sold, withdrawn or spent for real goods.\n• Scammers use that confusion. They may send \"test\" tokens, or show a screen with a large testnet balance, and then say the tokens will be worth real money soon, or can be \"unlocked\" or \"converted\" if you pay a fee.\n• A common trick: \"Send a small amount of real crypto to activate your testnet reward.\" Real crypto sent to a stranger is gone.\n• Another: a site asks you to switch your wallet to a network you've never heard of, or to add a custom network, before you \"claim\".\n\nHow to tell them apart:\n• Check which network your wallet is set to. Many wallets show a label like Devnet or Testnet.\n• Look up a transaction or token on a block explorer and check the network it shows.\n• Real value doesn't need an activation fee, an unlock fee or a conversion fee paid to someone else.\n\nSafer habits:\n• Practising on a testnet is a fine way to learn. Just never pay real money to unlock test tokens.\n• Use a separate practice wallet on testnets, never your main wallet's seed phrase.\n• If someone says test tokens are about to become valuable, treat it as a warning sign.",
+   "try": "Open your wallet's settings and find where the network is shown. See if your wallet can switch to a test network, and notice how it's labelled. Don't send anything.",
+   "quiz": [
+    {
+     "q": "What is a testnet?",
+     "options": [
+      "A faster version of the real network",
+      "A practice network where tokens are play money with no real value",
+      "A bank account for testing cards",
+      "A type of hardware wallet"
+     ],
+     "answer": 1,
+     "explain": "A testnet is a practice network for developers. Its tokens look real in a wallet but have no real value."
+    },
+    {
+     "q": "Someone sends you testnet tokens and says they'll be worth real money if you pay a small \"activation fee\". What should you think?",
+     "options": [
+      "It's a warning sign: real value doesn't need an activation fee paid to someone else",
+      "It's a normal step",
+      "Pay quickly before it expires",
+      "Ask them for their wallet password"
+     ],
+     "answer": 0,
+     "explain": "Testnet tokens are play money. Asking for a real fee to \"activate\" or \"unlock\" them is a common scam pattern."
+    },
+    {
+     "q": "Which wallet is best for practising on a testnet?",
+     "options": [
+      "Your main wallet",
+      "A separate practice wallet",
+      "A wallet holding your savings",
+      "A friend's wallet"
+     ],
+     "answer": 1,
+     "explain": "Use a separate practice wallet on testnets, and never enter your main wallet's seed phrase there."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "testnet",
+      "mainnet",
+      "devnet"
+     ],
+     "a": "The mainnet is the real network where real tokens move. A testnet (devnet on Solana) is a practice network whose tokens are play money with no real value."
+    },
+    {
+     "keys": [
+      "test tokens",
+      "fake testnet",
+      "testnet reward"
+     ],
+     "a": "Testnet tokens can't be sold or spent for real goods. If someone says they will become valuable once you pay a fee, treat it as a warning sign."
+    },
+    {
+     "keys": [
+      "network switch",
+      "custom network"
+     ],
+     "a": "Check which network your wallet is set to before you approve anything. Be careful if a site asks you to switch to an unfamiliar network or add a custom one."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 87,
+   "title": "🎗️ Crypto charity and disaster-relief scams: give through doors you opened yourself",
+   "keywords": [
+    "charity scam",
+    "donation scam",
+    "disaster relief",
+    "fake charity",
+    "donate crypto",
+    "relief fund",
+    "fundraiser scam",
+    "donation address",
+    "giving safely"
+   ],
+   "body": "Giving to charity is generous. Scammers know that, and they move fast when people want to help: after a natural disaster, a war, an emergency, or a sad story that spreads online. Crypto makes it easy to send money anywhere, and just as easy to send it to the wrong place, because crypto payments can't be reversed.\n\nHow fake crypto charity appeals often work:\n• A new account or website appears with a trusted charity's name and logo, plus a wallet address to \"donate crypto\".\n• A DM, email or social post asks for urgent help and gives a wallet address.\n• A fundraiser copies photos and stories from real victims or real organisations.\n• Pressure: \"Donate in the next hour\" or \"crypto only, no questions\".\n• Sometimes the \"charity\" later asks for a fee, your seed phrase, or a wallet connection to \"confirm\" the donation.\n\nHow to give safely:\n• Choose the charity yourself. Go to its official website by typing the address or using your own bookmark, not a link someone sent.\n• Check whether the charity really accepts crypto, and copy the donation address from its own official page.\n• Look the organisation up with your local charity regulator's public list, where one exists.\n• Be wary of brand-new accounts, copied logos, and appeals that arrive out of the blue.\n• Never share your seed phrase, and never connect your wallet, to make a donation. A donation is just a transfer to an address.\n• Send a small test first if you're unsure about the address.\n\nReal charities don't rush you, and they won't ask for your keys. Take a moment to check, then give with confidence.",
+   "try": "Pick a charity you know and find its official website yourself. See whether it lists a way to donate crypto, and note where that information appears.",
+   "quiz": [
+    {
+     "q": "A DM asks you to donate crypto to disaster relief and includes a wallet address. What's the safest approach?",
+     "options": [
+      "Send to the address quickly",
+      "Reply with your seed phrase",
+      "Find the charity's official website yourself and use only a donation address listed there",
+      "Forward the DM to friends"
+     ],
+     "answer": 2,
+     "explain": "Appeals that arrive out of the blue can be fake. Choose the charity yourself and use details from its own official page."
+    },
+    {
+     "q": "A \"charity\" asks you to connect your wallet to confirm a donation. What should you do?",
+     "options": [
+      "Connect it",
+      "Don't connect: a donation is just a transfer to an address",
+      "Share your seed phrase to confirm",
+      "Connect with your main wallet only"
+     ],
+     "answer": 1,
+     "explain": "Donating crypto only needs a transfer to an address. A wallet connection or seed phrase request is a warning sign."
+    },
+    {
+     "q": "Why is checking a crypto donation address extra important?",
+     "options": [
+      "Crypto payments can't be reversed if they go to the wrong place",
+      "Crypto donations are slower",
+      "Addresses change every minute",
+      "Only banks can receive donations"
+     ],
+     "answer": 0,
+     "explain": "Once a crypto payment is confirmed it can't be reversed, so check the address comes from the charity's official page."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "charity scam",
+      "fake charity",
+      "donation scam"
+     ],
+     "a": "Fake appeals copy real charity names and logos and share their own wallet address. Choose the charity yourself, go to its official website, and use only donation details listed there."
+    },
+    {
+     "keys": [
+      "disaster relief",
+      "relief fund",
+      "fundraiser scam"
+     ],
+     "a": "After disasters and emergencies, fake relief appeals spread quickly. Be wary of urgent requests, brand-new accounts and appeals that arrive out of the blue."
+    },
+    {
+     "keys": [
+      "donate crypto",
+      "donation address"
+     ],
+     "a": "Check the charity really accepts crypto, copy the donation address from its official page, and send a small test first if unsure. Never share your seed phrase or connect your wallet to donate."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 88,
+   "title": "🪞 Copy trading: when your account follows someone else's trades",
+   "keywords": [
+    "copy trading",
+    "copy trade",
+    "mirror trading",
+    "lead trader",
+    "copy trader",
+    "follow trader",
+    "profit share",
+    "past performance",
+    "trading signals group"
+   ],
+   "body": "Copy trading is a feature on some exchanges and apps. You pick another trader, sometimes called a lead trader, and your account automatically opens and closes similar trades when they do.\n\nWhat to understand:\n• You're copying decisions, not skill you can see. A lead trader's past results don't promise future results.\n• Leaderboards often rank traders by recent gains. A trader can look great after a few lucky, risky trades.\n• Some copied trades use leverage, which can multiply losses as well as gains. (Lesson 28 covers leverage.)\n• Some platforms take a share of your profits, or charge fees, for copy trading.\n• If the lead trader makes a big mistake, or stops trading, your copied positions can lose too.\n\nScam versions:\n• \"Copy my trades\" offers in DMs or groups that ask you to send crypto to their wallet. Once it's in someone else's wallet, they control it.\n• Fake copy-trading apps or sites that show growing profits but won't let you withdraw.\n• Screenshots of profits, which are easy to fake.\n\nSafer habits:\n• Use only copy-trading features inside an exchange or app you already trust, reached from its official site or app store listing.\n• Read how copying works there: position size, leverage, stop settings, fees and profit share.\n• Start small, set a maximum amount, and check positions regularly.\n• Never send crypto to a person to trade for you, and never share your seed phrase or give withdrawal permission to a trading bot.\n\nCopying a trader means copying their risks too.",
+   "try": "If an exchange you use offers copy trading, open its help page and read how copied trades are sized, whether leverage is used, and what fees or profit share apply. Don't start copying anything.",
+   "quiz": [
+    {
+     "q": "What does copy trading do?",
+     "options": [
+      "Automatically opens and closes similar trades in your account when a chosen trader does",
+      "Copies your wallet backup",
+      "Duplicates your seed phrase",
+      "Copies chart screenshots"
+     ],
+     "answer": 0,
+     "explain": "Copy trading mirrors a chosen lead trader's trades in your account. Their decisions become your positions."
+    },
+    {
+     "q": "A lead trader on a copy-trading leaderboard had big gains last month. What does that tell you?",
+     "options": [
+      "They will keep winning",
+      "Past results don't promise future results",
+      "Copying them is risk-free",
+      "They can't use leverage"
+     ],
+     "answer": 1,
+     "explain": "Leaderboards often rank by recent gains, which can come from a few lucky, risky trades. Past results don't promise future results."
+    },
+    {
+     "q": "Someone in a group chat says \"Copy my trades, just send crypto to my wallet.\" What should you do?",
+     "options": [
+      "Send a small amount to try",
+      "Send your seed phrase instead",
+      "Decline: once crypto is in someone else's wallet, they control it",
+      "Share the offer with friends"
+     ],
+     "answer": 2,
+     "explain": "Sending crypto to a person to trade for you means giving up control. Real copy trading happens inside a platform you trust, with funds staying in your own account."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "copy trading",
+      "copy trade",
+      "mirror trading"
+     ],
+     "a": "Copy trading automatically opens and closes similar trades in your account when a chosen lead trader does. You copy their risks too, and past results don't promise future results."
+    },
+    {
+     "keys": [
+      "lead trader",
+      "leaderboard"
+     ],
+     "a": "Leaderboards often rank traders by recent gains, which can come from a few lucky, risky trades. Check how they trade, including leverage, fees and profit share."
+    },
+    {
+     "keys": [
+      "copy my trades",
+      "send crypto to trade"
+     ],
+     "a": "Offers that ask you to send crypto to someone's wallet so they can trade for you mean giving up control. Use only copy-trading features inside a platform you trust, and never share your seed phrase."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 89,
+   "title": "🏦 Cashing out: turning crypto into money in your bank account",
+   "keywords": [
+    "cash out",
+    "cashing out",
+    "off-ramp",
+    "sell crypto for cash",
+    "withdraw to bank",
+    "bank withdrawal",
+    "sell crypto",
+    "fiat withdrawal",
+    "withdrawal fee"
+   ],
+   "body": "Cashing out means selling crypto and moving the money to your bank account or another regular payment method. The service that does this is sometimes called an off-ramp. It's the reverse of buying crypto.\n\nHow it usually works on an exchange:\n• Sell the crypto for your local currency, like Canadian dollars.\n• Choose a withdrawal method to your bank, such as a bank transfer.\n• Wait for the exchange to process it and for the bank to receive it.\n\nWhat to check before you cash out:\n• Which withdrawal methods are available where you live, and any minimums.\n• Fees: trading fees, withdrawal fees, and the spread between buy and sell prices.\n• Timing: bank withdrawals can take time, and some platforms hold new deposits or first withdrawals for checks.\n• Whether your identity verification is complete, since many regulated platforms need it before withdrawals.\n• Your records: keep the date, amounts and fees for your tax records. (Lesson 29 covers tax basics.)\n\nScam warning signs:\n• Someone offers to buy your crypto privately at a great price, then sends a fake payment or reverses it. (Lesson 73 covers P2P trades.)\n• \"Withdrawal support\" that DMs you, or a caller who says your funds are frozen and you must pay a fee or move crypto to unlock them.\n• Sites that ask for your seed phrase to \"process\" a withdrawal.\n\nSafer habits:\n• Cash out through a platform you already use and trust, using its official app or website.\n• Send a small test withdrawal first if it's a new method or bank account.\n• Make sure the bank account is in your own name.\n• Never pay a fee to unlock a withdrawal because a stranger told you to.\n\nKnowing how to get money out safely matters just as much as knowing how to put it in.",
+   "try": "Open the withdrawal or cash-out page of an exchange you use and read which methods, fees and minimums it lists for your local currency. Don't withdraw anything.",
+   "quiz": [
+    {
+     "q": "What does \"cashing out\" crypto mean?",
+     "options": [
+      "Selling crypto and moving the money to a bank account or regular payment method",
+      "Buying more crypto",
+      "Moving crypto to a hardware wallet",
+      "Staking crypto for rewards"
+     ],
+     "answer": 0,
+     "explain": "Cashing out means selling crypto for regular money and withdrawing it, for example to your bank."
+    },
+    {
+     "q": "A caller says your withdrawal is frozen and you must pay a fee to unlock it. What should you think?",
+     "options": [
+      "It's a warning sign: contact the platform only through its official app or website",
+      "Pay quickly",
+      "Give them your seed phrase",
+      "Move your crypto to the wallet they suggest"
+     ],
+     "answer": 0,
+     "explain": "Requests to pay a fee or move crypto to unlock funds are a common scam. Check through the platform's official app or website yourself."
+    },
+    {
+     "q": "You're using a new withdrawal method for the first time. What's a careful step?",
+     "options": [
+      "Withdraw everything at once",
+      "Share your login with support",
+      "Use a stranger's bank account",
+      "Send a small test withdrawal first"
+     ],
+     "answer": 3,
+     "explain": "A small test withdrawal first helps confirm the method and bank details work before moving a larger amount."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "cash out",
+      "cashing out",
+      "off-ramp"
+     ],
+     "a": "Cashing out means selling crypto for regular money and withdrawing it to your bank. Check the available methods, fees, minimums and timing on the platform's official pages."
+    },
+    {
+     "keys": [
+      "withdraw to bank",
+      "bank withdrawal"
+     ],
+     "a": "Sell the crypto for your local currency, choose a bank withdrawal method, and wait for processing. Use a bank account in your own name, and send a small test withdrawal first if the method is new."
+    },
+    {
+     "keys": [
+      "withdrawal frozen",
+      "unlock fee"
+     ],
+     "a": "If someone says your withdrawal is frozen and asks for a fee, your seed phrase, or a transfer to unlock it, that's a warning sign. Check through the platform's official app or website."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 90,
+   "title": "🛟 Social recovery wallets: trusted helpers who can restore access, not spend your funds",
+   "keywords": [
+    "social recovery",
+    "guardian",
+    "guardians",
+    "recovery contact",
+    "smart wallet recovery",
+    "recover wallet access",
+    "wallet guardian",
+    "account recovery"
+   ],
+   "body": "Some newer wallets, often called smart wallets, offer social recovery. Instead of relying only on a seed phrase, you choose trusted people or devices, called guardians, who can help you get back into the wallet if you lose access.\n\nHow it usually works:\n• You pick guardians ahead of time, such as family members, friends, or another device you own.\n• If you lose access, you start a recovery. A set number of guardians, for example two out of three, must approve it.\n• After approval, and often a waiting period, you can set a new way to sign in to the same wallet.\n• Guardians approve a recovery. They don't normally get to spend your funds.\n\nWhy people like it: forgetting or losing a seed phrase doesn't have to mean losing the wallet forever.\n\nRisks to understand:\n• If guardians lose their own access, or can't be reached, recovery may fail.\n• If enough guardians are tricked or work together, they could approve a recovery for someone else. Choose people you trust, who don't all share the same risks.\n• Scammers may pose as a \"guardian\" or \"recovery helper\" and ask for your seed phrase or codes. A real guardian never needs those.\n• Recovery rules differ between wallets. Read the wallet's official help pages.\n\nSafer habits:\n• Set up guardians before you need them, and tell them what their role is.\n• Keep any backup the wallet gives you, stored offline.\n• Review your guardian list now and then, and replace anyone who lost access.\n• Practise the recovery steps with a small amount first, if the wallet allows it.\n\nGuardians are helpers for getting back in, not people who hold your money.",
+   "try": "Check the official help pages of a wallet you use to see whether it offers social recovery or recovery contacts. Just read; you don't need to set anything up.",
+   "quiz": [
+    {
+     "q": "What is a guardian in a social recovery wallet?",
+     "options": [
+      "A bank employee who holds your money",
+      "A government office",
+      "A trusted person or device you choose ahead of time to help approve getting back into your wallet",
+      "A trading bot"
+     ],
+     "answer": 2,
+     "explain": "Guardians are trusted people or devices you pick in advance. Enough of them can approve a recovery if you lose access."
+    },
+    {
+     "q": "Can guardians in a social recovery wallet normally spend your funds?",
+     "options": [
+      "Yes, any time",
+      "No: they approve a recovery, but don't normally get to spend your funds",
+      "Only on weekends",
+      "Only if they know your seed phrase"
+     ],
+     "answer": 1,
+     "explain": "Guardians approve recovery of access. They don't normally get to spend your funds."
+    },
+    {
+     "q": "Someone messages you saying they're your \"wallet guardian\" and asks for your seed phrase. What should you do?",
+     "options": [
+      "Send it so they can help",
+      "Don't send it: a real guardian never needs your seed phrase",
+      "Send half the words",
+      "Ask them to call you"
+     ],
+     "answer": 1,
+     "explain": "No real guardian or recovery helper needs your seed phrase. Requests for it are a warning sign."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "social recovery",
+      "guardian wallet"
+     ],
+     "a": "Social recovery lets you choose trusted people or devices, called guardians, ahead of time. If you lose access, a set number of guardians can approve a recovery so you can sign in to the same wallet again."
+    },
+    {
+     "keys": [
+      "guardian",
+      "guardians",
+      "recovery contact"
+     ],
+     "a": "Guardians approve a recovery. They don't normally get to spend your funds, and they never need your seed phrase. Choose people you trust who don't all share the same risks."
+    },
+    {
+     "keys": [
+      "recover wallet access",
+      "lost access wallet"
+     ],
+     "a": "Recovery rules differ between wallets. Read the wallet's official help pages, set up guardians before you need them, and keep any backup the wallet gives you offline."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 91,
+   "title": "📱 If your phone is lost or stolen: protecting the wallet on it",
+   "keywords": [
+    "lost phone",
+    "stolen phone",
+    "phone stolen",
+    "remote wipe",
+    "find my phone",
+    "wallet on phone",
+    "phone lock",
+    "new phone restore",
+    "screen lock"
+   ],
+   "body": "Many people keep a crypto wallet app on their phone. If that phone is lost or stolen, what happens to the crypto depends on how well the phone and wallet were protected beforehand, and on whether you have your seed phrase backup.\n\nBefore anything happens:\n• Use a strong screen lock, not a simple pattern or short PIN, and turn on fingerprint or face unlock if you like.\n• Set a separate PIN, password or biometric lock inside the wallet app, if it offers one.\n• Keep your seed phrase backed up offline, somewhere safe and separate from the phone. It's what lets you restore the wallet on a new device.\n• Turn on your phone's built-in find, lock and erase features, and know how to use them from another device.\n\nIf your phone goes missing:\n1. Try to locate it with the find-my-device feature.\n2. If it may be stolen, lock it remotely, and erase it if you don't expect to get it back.\n3. On a new device, restore your wallet from your seed phrase, using the official wallet app.\n4. If you think someone could get into the old phone, consider moving your funds to a new wallet with a new seed phrase, from a safe device.\n5. Change passwords for your email and exchange accounts, and check them for unfamiliar logins, since the phone may have had access to them.\n\nWatch out afterwards: scammers sometimes contact people who posted about a lost phone, offering to \"recover\" it or the wallet. Real help never needs your seed phrase.\n\nA lost phone is stressful. A good screen lock and an offline seed phrase backup make it much less scary.",
+   "try": "Check that your phone has a strong screen lock, and find your phone's built-in find, lock and erase settings. Make sure you know where your offline seed phrase backup is, without taking a photo of it.",
+   "quiz": [
+    {
+     "q": "What lets you restore a phone wallet on a new device if the phone is lost?",
+     "options": [
+      "The phone's screen lock",
+      "The wallet's logo",
+      "Your email password",
+      "Your offline seed phrase backup"
+     ],
+     "answer": 3,
+     "explain": "Your seed phrase backup lets you restore the wallet on a new device. Keep it offline and separate from the phone."
+    },
+    {
+     "q": "Your phone may have been stolen. What can the built-in find-my-device features do?",
+     "options": [
+      "Help locate, lock or erase the phone remotely",
+      "Reverse blockchain transactions",
+      "Change your seed phrase",
+      "Recover stolen crypto automatically"
+     ],
+     "answer": 0,
+     "explain": "Find-my-device features can help locate, lock or erase a missing phone. Turn them on before you need them."
+    },
+    {
+     "q": "After posting about a lost phone, a stranger DMs offering to recover your wallet if you share your seed phrase. What is this?",
+     "options": [
+      "Helpful support",
+      "A normal recovery step",
+      "A warning sign of a scam: real help never needs your seed phrase",
+      "Your phone company"
+     ],
+     "answer": 2,
+     "explain": "Scammers target people after a loss. Nobody legitimate needs your seed phrase to help."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "lost phone",
+      "stolen phone",
+      "phone stolen"
+     ],
+     "a": "Try to locate the phone, lock it remotely, and erase it if it may be stolen. Then restore your wallet on a new device from your offline seed phrase using the official wallet app."
+    },
+    {
+     "keys": [
+      "remote wipe",
+      "find my phone"
+     ],
+     "a": "Turn on your phone's built-in find, lock and erase features before you need them, and know how to use them from another device."
+    },
+    {
+     "keys": [
+      "new phone restore",
+      "restore wallet"
+     ],
+     "a": "Restore your wallet with your seed phrase in the official wallet app. If someone could get into the old phone, consider moving funds to a new wallet with a new seed phrase from a safe device."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 92,
+   "title": "📊 Crypto ETFs: owning a fund share is not the same as holding the coins",
+   "keywords": [
+    "crypto etf",
+    "etf",
+    "exchange traded fund",
+    "fund share",
+    "spot etf",
+    "etf fees",
+    "management fee",
+    "brokerage account",
+    "hold the coins"
+   ],
+   "body": "An ETF, or exchange-traded fund, is a fund whose shares trade on a stock exchange, like a stock. Some ETFs hold crypto. When you buy shares of one, you own part of the fund, not the crypto itself.\n\nHow it differs from holding crypto in your own wallet:\n• You buy and sell ETF shares through a brokerage account, during stock market hours.\n• You don't get a seed phrase, a wallet address, or the ability to send the crypto to someone.\n• The fund, or a custodian it uses, holds the crypto. You're trusting that setup.\n• Funds usually charge a yearly management fee, which slowly reduces the fund's value.\n• The share price aims to follow the crypto's price, but it can differ a little, and the shares can't be traded when the stock market is closed, while crypto trades all the time.\n\nWhy some people choose an ETF: it's bought through a regular investment account, with no wallet to secure. Why some prefer their own wallet: they want to hold and move the crypto themselves.\n\nSafety points:\n• An ETF doesn't remove price risk. The shares can fall just like the crypto.\n• Watch for fake \"ETF\" offers, tokens or presales that borrow the ETF name. A real ETF is bought through a regulated brokerage, not by sending crypto to a wallet.\n• Check the fund's official documents for its fees, what it holds, and who keeps custody.\n• Tax rules for funds and for crypto can differ. Keep records.\n\nThis is general education, not a recommendation to buy or avoid any product. NFA, DYOR.",
+   "try": "Look up the official website of a stock exchange or regulator in your country and find its explanation of what an ETF is. Notice how it describes owning fund shares.",
+   "quiz": [
+    {
+     "q": "When you buy shares of an ETF that holds crypto, what do you own?",
+     "options": [
+      "The crypto itself in your own wallet",
+      "A seed phrase",
+      "Part of the fund, not the crypto itself",
+      "A wallet address"
+     ],
+     "answer": 2,
+     "explain": "ETF shares are part of the fund. You don't get a seed phrase or the ability to send the crypto."
+    },
+    {
+     "q": "Someone offers a special \"ETF token\" and asks you to send crypto to a wallet to buy it. What should you think?",
+     "options": [
+      "It's a normal ETF purchase",
+      "It's a warning sign: a real ETF is bought through a regulated brokerage",
+      "Send a small amount first",
+      "It's guaranteed to rise"
+     ],
+     "answer": 1,
+     "explain": "Real ETFs trade on stock exchanges through brokerages. Offers that ask you to send crypto to a wallet are a warning sign."
+    },
+    {
+     "q": "Does owning a crypto ETF remove the risk of the price falling?",
+     "options": [
+      "Yes, ETFs are guaranteed",
+      "Only on weekends",
+      "Only for small amounts",
+      "No: the shares can fall just like the crypto"
+     ],
+     "answer": 3,
+     "explain": "An ETF follows the crypto's price, so its shares can fall too. It doesn't remove price risk."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto etf",
+      "etf",
+      "exchange traded fund"
+     ],
+     "a": "An ETF is a fund whose shares trade on a stock exchange. If it holds crypto, buying shares means owning part of the fund, not the crypto itself."
+    },
+    {
+     "keys": [
+      "fund share",
+      "spot etf",
+      "etf fees"
+     ],
+     "a": "ETF shares are bought through a brokerage account during market hours. The fund or its custodian holds the crypto, and funds usually charge a yearly management fee."
+    },
+    {
+     "keys": [
+      "fake etf",
+      "etf token"
+     ],
+     "a": "A real ETF is bought through a regulated brokerage. Offers, tokens or presales that use the ETF name and ask you to send crypto to a wallet are a warning sign."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 93,
+   "title": "🧱 Layer 2 networks: faster, cheaper lanes built on top of a blockchain",
+   "keywords": [
+    "layer 2",
+    "layer two",
+    "l2",
+    "rollup",
+    "rollups",
+    "base network",
+    "arbitrum",
+    "optimism",
+    "network fee l2",
+    "withdraw from layer 2",
+    "sequencer"
+   ],
+   "body": "Some blockchains get busy, and fees rise. A layer 2 is a separate network built on top of a main blockchain, called layer 1. It handles many transactions on its own, then posts summaries or proofs back to the main chain, so it can be faster and cheaper while still relying on the main chain's security.\n\nCommon types:\n• Rollups bundle many transactions together and post the result to layer 1.\n• Different layer 2 networks have their own names, apps and bridges.\n\nWhat to know before using one:\n• You usually move funds to a layer 2 through a bridge. (Lesson 35 covers bridges.) Use the official bridge linked from the network's own website.\n• Your wallet may need to switch networks, and the layer 2 still needs a small amount of the fee token, often ETH, to pay fees.\n• A token on a layer 2 can be a bridged version. Check the token's contract on that network, using the official token list or explorer. (Lesson 6 covers contract addresses.)\n• Moving funds back to layer 1 can take time on some networks, sometimes days, depending on the design.\n• Layer 2 networks can have their own risks, like a central operator that orders transactions, or bugs in newer code.\n\nScam warning signs:\n• Fake \"layer 2 airdrop\" or \"claim\" sites asking you to connect your wallet.\n• Look-alike bridge sites from search ads or DMs.\n• Messages saying your funds are stuck and you must pay a fee to release them.\n\nSafer habits: start from official links, send a small test first, and check the network name in your wallet before you approve.",
+   "try": "Open your wallet's network list and see which networks it shows. Notice whether any are labelled as layer 2 networks. Don't switch or send anything.",
+   "quiz": [
+    {
+     "q": "What is a layer 2 network?",
+     "options": [
+      "A bank's internal system",
+      "A type of hardware wallet",
+      "A separate network built on top of a main blockchain that handles transactions and posts results back to it",
+      "A crypto exchange"
+     ],
+     "answer": 2,
+     "explain": "A layer 2 handles many transactions on its own and posts summaries or proofs back to the main chain, which can make it faster and cheaper."
+    },
+    {
+     "q": "How do funds usually get onto a layer 2 network?",
+     "options": [
+      "Through a bridge",
+      "By email",
+      "By changing your seed phrase",
+      "Automatically from your bank"
+     ],
+     "answer": 0,
+     "explain": "Funds usually move to a layer 2 through a bridge. Use the official bridge linked from the network's own website."
+    },
+    {
+     "q": "A site says your layer 2 funds are stuck and you must pay a fee to release them. What should you think?",
+     "options": [
+      "Pay the fee quickly",
+      "It's a warning sign: check through the official network or bridge site yourself",
+      "Send your seed phrase",
+      "Connect your main wallet to the site"
+     ],
+     "answer": 1,
+     "explain": "Messages about stuck funds that ask for a fee are a common scam. Check through official sites you reached yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "layer 2",
+      "layer two",
+      "l2",
+      "rollup"
+     ],
+     "a": "A layer 2 is a separate network built on top of a main blockchain. It handles many transactions and posts summaries or proofs back to the main chain, which can make it faster and cheaper."
+    },
+    {
+     "keys": [
+      "withdraw from layer 2",
+      "bridge to layer 2"
+     ],
+     "a": "Funds usually move to and from a layer 2 through a bridge. Use the official bridge, and know that moving back to layer 1 can take time on some networks."
+    },
+    {
+     "keys": [
+      "layer 2 token",
+      "bridged version"
+     ],
+     "a": "A token on a layer 2 can be a bridged version. Check the token's contract on that network using the official token list or explorer."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 94,
+   "title": "🔮 Prediction markets: trading on outcomes, and the risks behind the odds",
+   "keywords": [
+    "prediction market",
+    "prediction markets",
+    "event contract",
+    "outcome shares",
+    "odds",
+    "market resolution",
+    "oracle",
+    "settle market",
+    "betting on events"
+   ],
+   "body": "A prediction market lets people buy and sell shares in the outcome of a future event, like an election result, a sports match or whether something will happen by a date. Shares usually pay a fixed amount if the outcome happens, and nothing if it doesn't.\n\nHow to read it:\n• The share price is often read as the market's estimate of how likely the outcome is. For example, a share priced at 30 cents is often described as roughly a 30% chance. It's an estimate from traders, not a guarantee.\n• You can usually sell before the event ends, at whatever the current price is.\n• When the event ends, the market is settled, or \"resolved\". Some markets rely on a referee system, sometimes called an oracle, to decide the result.\n\nRisks to understand:\n• If your outcome doesn't happen, the shares can become worthless.\n• Resolution rules matter. A market can settle differently from what you expected if the wording or the data source is unusual, or if the result is disputed.\n• Thin markets can have big price gaps between buyers and sellers.\n• Rules differ by country and region. Some places restrict prediction markets, so check what's allowed where you live.\n\nScam warning signs:\n• Fake prediction market sites or apps, often promoted in DMs, that ask you to connect your wallet or deposit crypto.\n• \"Insider tips\" or guaranteed outcomes sold for a fee.\n• Look-alike tokens named after a prediction market.\n\nSafer habits: use only official sites or apps you reached yourself, read the resolution rules before buying, and only use money you can afford to lose.\n\nThis is general education, not a recommendation. NFA, DYOR.",
+   "try": "Find a news article or official explainer about how prediction markets settle results, and notice who or what decides the outcome.",
+   "quiz": [
+    {
+     "q": "What do shares in a prediction market usually pay if the outcome happens?",
+     "options": [
+      "Double every day",
+      "Nothing ever",
+      "Your seed phrase",
+      "A fixed amount"
+     ],
+     "answer": 3,
+     "explain": "Prediction market shares usually pay a fixed amount if the outcome happens, and nothing if it doesn't."
+    },
+    {
+     "q": "Why do a prediction market's resolution rules matter?",
+     "options": [
+      "They set the app's colours",
+      "They decide your wallet address",
+      "A market can settle differently from what you expected if the wording or data source is unusual",
+      "They don't matter"
+     ],
+     "answer": 2,
+     "explain": "Resolution rules and data sources decide the result. Read them before buying, because the market may settle differently from what you expected."
+    },
+    {
+     "q": "A DM promotes a \"prediction market\" site and asks you to connect your wallet to deposit. What should you do?",
+     "options": [
+      "Connect and deposit",
+      "Share your seed phrase",
+      "Send crypto to the DM sender",
+      "Be careful: use only official sites you reached yourself, and don't connect from a DM link"
+     ],
+     "answer": 3,
+     "explain": "Fake prediction market sites are promoted in DMs. Use only official sites or apps you reached yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "prediction market",
+      "prediction markets",
+      "event contract"
+     ],
+     "a": "A prediction market lets people buy and sell shares in the outcome of a future event. Shares usually pay a fixed amount if the outcome happens, and nothing if it doesn't."
+    },
+    {
+     "keys": [
+      "market resolution",
+      "oracle",
+      "settle market"
+     ],
+     "a": "When the event ends, the market is resolved using its rules and data source, sometimes through a referee system called an oracle. Read the resolution rules before buying."
+    },
+    {
+     "keys": [
+      "odds",
+      "outcome shares"
+     ],
+     "a": "A share price is often read as the market's estimate of how likely an outcome is, but it's an estimate from traders, not a guarantee."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L85-L94 (Mike: keep pushing to 98%, t4166u). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

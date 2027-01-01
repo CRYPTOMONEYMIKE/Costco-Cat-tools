@@ -1,0 +1,6 @@
+<cursor_untrusted_data_1337 source="CallDynamicTool">
+
+{"data":[{"end":"2026-11-15T19:00:00.000Z","start":"2026-11-15T18:49:28.000Z","tweet_count":0},{"end":"2026-11-15T20:00:00.000Z","start":"2026-11-15T19:00:00.000Z","tweet_count":4},{"end":"2026-11-15T21:00:00.000Z","start":"2026-11-15T20:00:00.000Z","tweet_count":0},{"end":"2026-11-15T22:00:00.000Z","start":"2026-11-15T21:00:00.000Z","tweet_count":3},{"end":"2026-11-15T23:00:00.000Z","start":"2026-11-15T22:00:00.000Z","tweet_count":3},{"end":"2026-11-16T00:00:00.000Z","start":"2026-11-15T23:00:00.000Z","tweet_count":3},{"end":"2026-11-16T00:49:28.000Z","start":"2026-11-16T00:00:00.000Z","tweet_count":0}],"meta":{"total_tweet_count":13}}
+X reads left for this user: 29 of 30 this minute (resets at 2026-11-16T00:51:00.000Z), 989 of 1000 today (resets at 2026-11-17T00:00:00.000Z).
+
+</cursor_untrusted_data_1337>

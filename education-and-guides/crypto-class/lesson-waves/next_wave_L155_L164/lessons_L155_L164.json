@@ -1,0 +1,781 @@
+{
+ "meta": {
+  "note": "Draft next wave L155-L164, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 155,
+   "title": "⚽ Fan tokens: tokens linked to a sports team, club or creator, and what holding one actually gives you",
+   "keywords": [
+    "fan token",
+    "fan tokens",
+    "team token",
+    "club token",
+    "creator token",
+    "fan poll",
+    "fan perks",
+    "sports token",
+    "look-alike fan token",
+    "token perks"
+   ],
+   "body": "Some sports teams, clubs and creators have their own tokens, often called fan tokens. People buy them to feel closer to a team or community, or to unlock perks.\n\nWhat might a fan token offer?\n• Some projects let holders vote in fan polls, such as choosing a design or a song.\n• Some offer access to contests, rewards, meet-ups or special content.\n• The exact perks depend on the project, and they can change or end.\n\nWhat should you understand?\n• A fan token is not a share in the team or club. It usually doesn't give ownership, a share of profits, or a say in how the organisation is run.\n• Its price can rise and fall quickly, like other crypto tokens. A perk doesn't protect the price.\n• Wanting a souvenir or a vote in a poll is different from expecting the price to go up.\n\nWhat to check before buying:\n• What the token actually gives you, on the official website of the team or project.\n• Whether perks have conditions or an end date.\n• The contract address from an official source, because look-alike tokens can copy a famous name. (Lesson 6 explains why the contract address matters.)\n\nWarning signs:\n• Messages promising free fan tokens if you connect your wallet. (Lesson 43 covers fake airdrops.)\n• Tokens that use a famous team's name but aren't linked from the team's official pages.\n\nA fan token is a way to take part. Know what it gives you, and what it doesn't.",
+   "try": "Pick one team, club or creator you know and search whether it has an official token. If it does, write down two perks it lists and whether it says the token gives any ownership.",
+   "quiz": [
+    {
+     "q": "What is a fan token?",
+     "options": [
+      "A share in a sports team or club",
+      "A token linked to a sports team, club or creator, sometimes with perks for holders",
+      "A free ticket to every game",
+      "A type of bank account"
+     ],
+     "answer": 1,
+     "explain": "A fan token is linked to a team, club or creator and may offer perks, but it is not a share in the organisation."
+    },
+    {
+     "q": "Does holding a fan token usually make you a part-owner of the team?",
+     "options": [
+      "Yes, it gives ownership and a share of profits",
+      "Yes, if you hold it for a year",
+      "No, it usually gives no ownership, profit or say in how the organisation is run",
+      "Only if the team wins"
+     ],
+     "answer": 2,
+     "explain": "A fan token is not a share in the team or club. It usually gives no ownership, profit or control."
+    },
+    {
+     "q": "A message says you can claim free fan tokens from a famous team if you connect your wallet to a linked site. What should you do?",
+     "options": [
+      "Connect and claim quickly before it ends",
+      "Share the link with friends",
+      "Connect using a new wallet",
+      "Treat it as a warning sign, and check only through the team's official pages"
+     ],
+     "answer": 3,
+     "explain": "Unexpected offers of free tokens that ask you to connect your wallet are a common scam pattern. Use official pages you found yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fan token",
+      "fan tokens"
+     ],
+     "a": "A fan token is a token linked to a sports team, club or creator. It may offer perks such as fan polls or rewards, but it is not a share in the organisation."
+    },
+    {
+     "keys": [
+      "fan token ownership",
+      "fan token share"
+     ],
+     "a": "Holding a fan token usually gives no ownership, profit or say in how the team or club is run."
+    },
+    {
+     "keys": [
+      "fake fan token",
+      "look-alike fan token"
+     ],
+     "a": "Look-alike tokens can copy a famous name. Check the contract address from the official pages, and be wary of free-token offers that ask you to connect your wallet."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 156,
+   "title": "🪞 Reflection tokens: tokens that share a part of every trade with holders, and the hidden costs",
+   "keywords": [
+    "reflection token",
+    "reflection tokens",
+    "reward token",
+    "holder rewards",
+    "transaction tax",
+    "sell tax",
+    "fee on trades",
+    "rewards from trading",
+    "token permissions",
+    "guaranteed rewards"
+   ],
+   "body": "Some tokens are designed so that a small part of every buy and sell is taken as a fee and shared among the people who hold the token. These are often called reflection tokens, or reward tokens.\n\nHow does it usually work?\n• When someone trades the token, a percentage of that trade is collected.\n• Part of it may be sent to holders, sometimes in the same token and sometimes in another token.\n• Other parts may go to a project wallet or a liquidity pool.\n\nWhat should you understand?\n• The rewards come from trading activity. If trading slows down, rewards can shrink.\n• The fee also applies when you sell, so selling costs you part of your tokens. (The weekday quiz \"Tokens With a Sell Tax\" covers sell fees.)\n• A high reward rate shown on a website is not a promise. It depends on future trading, which nobody can know.\n\nOther controls to check:\n• Some reflection tokens let the creator change the fee, pause trading, or keep special permissions. (Lesson 61 covers token extensions and hidden fees.)\n• Check the token with a scanner and read what permissions remain.\n\nWarning signs:\n• Very high promised rewards.\n• Pressure to buy quickly.\n• Claims that rewards are guaranteed.\n\nA reward paid from trading fees is not free money. Look at the fees, the controls and where the rewards really come from.",
+   "try": "Find a token described as a reflection or reward token on a scanner or explorer page. Write down its buy and sell fees, if shown, and any permissions the creator still has.",
+   "quiz": [
+    {
+     "q": "Where do the rewards of a reflection token usually come from?",
+     "options": [
+      "A fee taken from each buy and sell, shared among holders",
+      "A bank pays them",
+      "Free coins created by the blockchain",
+      "The government"
+     ],
+     "answer": 0,
+     "explain": "Reflection tokens take a fee from trades and share part of it among holders."
+    },
+    {
+     "q": "What happens to rewards from a reflection token if trading slows down?",
+     "options": [
+      "They always stay the same",
+      "They are paid by the exchange instead",
+      "They can shrink, because they come from trading activity",
+      "They double automatically"
+     ],
+     "answer": 2,
+     "explain": "Rewards depend on trading activity, so they can shrink when trading slows."
+    },
+    {
+     "q": "A reflection token website shows a very high reward rate and says it is guaranteed. What is the safest view?",
+     "options": [
+      "The rate is certain because the site says so",
+      "High rates are always safe",
+      "Guaranteed rewards are normal in crypto",
+      "A reward rate depends on future trading and can't be guaranteed"
+     ],
+     "answer": 3,
+     "explain": "Rewards depend on future trading, which nobody can know. Guaranteed-reward claims are a warning sign."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "reflection token",
+      "reflection tokens"
+     ],
+     "a": "A reflection token takes a small fee from each buy and sell and shares part of it among holders."
+    },
+    {
+     "keys": [
+      "reflection rewards",
+      "holder rewards"
+     ],
+     "a": "Rewards come from trading activity, so they can shrink when trading slows. The fee also applies when you sell."
+    },
+    {
+     "keys": [
+      "reward rate",
+      "guaranteed rewards"
+     ],
+     "a": "A high reward rate shown on a website is not a promise. Check the fees, the creator's remaining permissions and where the rewards come from."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 157,
+   "title": "🔑 NFT rentals: using an NFT for a limited time without buying it, and what the rules allow",
+   "keywords": [
+    "nft rental",
+    "nft rentals",
+    "rent an nft",
+    "renting nfts",
+    "temporary use",
+    "rental period",
+    "rental fee",
+    "rented nft",
+    "nft lending rights",
+    "rental terms"
+   ],
+   "body": "An NFT rental lets someone use an NFT for a set period without buying it. The owner keeps ownership, and the renter gets temporary use, often for a fee.\n\nWhy would someone rent an NFT?\n• Some games and apps give benefits to holders of certain NFTs, such as access to an item or feature.\n• A renter might want that benefit for a while without paying the full price.\n• Some owners rent out NFTs they are not using.\n\nHow can rentals work?\n• Some services use smart contracts that lend the use of an NFT, or a separate right to use it, for a fixed time.\n• When the time ends, the use returns to the owner.\n• Designs differ, so read how a particular service works.\n\nWhat should you check?\n• What exactly the renter receives, and whether the NFT itself moves.\n• How long the rental lasts, and what happens at the end.\n• What fees or deposits apply.\n• Whether the game or app accepts rented NFTs for its benefits. (Lesson 130 covers crypto games and in-game items.)\n\nSafety:\n• A rental site should never ask for your seed phrase.\n• Read what you are asked to approve before signing, and use official links. (Lesson 65 covers blind signing.)\n• Be wary of offers that promise income from renting out NFTs.\n\nRenting gives temporary use, not ownership. Know the terms before you agree.",
+   "try": "Look up one NFT rental service or guide from an official source. Write down what the renter receives, how long a rental lasts, and what happens when it ends.",
+   "quiz": [
+    {
+     "q": "What does renting an NFT usually give the renter?",
+     "options": [
+      "Full ownership of the NFT",
+      "Temporary use for a set period, while the owner keeps ownership",
+      "The owner's seed phrase",
+      "A guaranteed profit"
+     ],
+     "answer": 1,
+     "explain": "A rental gives temporary use. The owner keeps ownership, and the use returns to the owner when the rental ends."
+    },
+    {
+     "q": "When an NFT rental period ends, what usually happens?",
+     "options": [
+      "The renter keeps the NFT forever",
+      "The NFT is deleted",
+      "The renter receives a refund of the NFT's price",
+      "The use returns to the owner"
+     ],
+     "answer": 3,
+     "explain": "Rentals last for a fixed time. When the time ends, the use returns to the owner."
+    },
+    {
+     "q": "Before renting an NFT to use in a game, what is worth checking?",
+     "options": [
+      "Whether the game accepts rented NFTs for its benefits, plus the rental length and fees",
+      "Only the colour of the NFT",
+      "Whether the rental site promises guaranteed income",
+      "Nothing, because rentals have no rules"
+     ],
+     "answer": 0,
+     "explain": "Check what you receive, the length, the fees, and whether the app accepts rented NFTs. A rental site should never ask for your seed phrase."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "nft rental",
+      "rent an nft"
+     ],
+     "a": "An NFT rental lets someone use an NFT for a set period without buying it. The owner keeps ownership."
+    },
+    {
+     "keys": [
+      "rental ends",
+      "rental period"
+     ],
+     "a": "When the rental period ends, the use returns to the owner. Check the length, fees and what you receive before agreeing."
+    },
+    {
+     "keys": [
+      "nft rental safety",
+      "rental scam"
+     ],
+     "a": "A rental site should never ask for your seed phrase. Read approvals before signing, use official links, and be wary of promised income from renting out NFTs."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 158,
+   "title": "♻️ Auto-compounding: when rewards are reinvested automatically, and what that changes",
+   "keywords": [
+    "auto-compounding",
+    "auto compounding",
+    "compounding",
+    "compound rewards",
+    "reinvest rewards",
+    "vault",
+    "performance fee",
+    "advertised rate",
+    "lock-up",
+    "rewards reinvested"
+   ],
+   "body": "Compounding means adding earned rewards back to the amount that earns more rewards. Auto-compounding means a service or smart contract does this for you, without you claiming and redepositing by hand.\n\nWhere is it used?\n• Some staking services, vaults and liquidity tools advertise auto-compounding.\n• Instead of paying rewards to your wallet, they add them back into your deposit, so the deposited amount can grow over time.\n• (Lesson 142 covers yield farming and reward tokens, and Lesson 70 covers staking and yield promises.)\n\nWhat should you understand?\n• Auto-compounding can save the effort and fees of claiming rewards yourself.\n• It doesn't change the basic risks. The reward rate can fall, the token's price can fall, and funds may be locked or take time to withdraw.\n\nFees matter too:\n• A service may charge a performance fee or a withdrawal fee, which reduces what you keep.\n• Read the fee details before depositing.\n\nAdvertised rates can mislead:\n• A rate shown today may not last.\n• Past rates don't promise future results.\n\nWhat to check before using an auto-compounding service:\n• Who holds your funds.\n• What fees apply, and whether there is a lock-up.\n• Whether the contracts have been reviewed.\n• Start from official links, and never share your seed phrase.\n\nAuto-compounding is a convenience. It doesn't make rewards guaranteed.",
+   "try": "Find one service that advertises auto-compounding and read its official fee page. Write down any performance or withdrawal fees, and whether deposits have a lock-up.",
+   "quiz": [
+    {
+     "q": "What does auto-compounding mean?",
+     "options": [
+      "Rewards are paid out to your bank",
+      "Your deposit is insured",
+      "A service or smart contract reinvests rewards for you automatically",
+      "Fees are removed"
+     ],
+     "answer": 2,
+     "explain": "Auto-compounding adds earned rewards back into the deposit automatically, instead of you claiming and redepositing by hand."
+    },
+    {
+     "q": "Does auto-compounding remove the risks of earning rewards?",
+     "options": [
+      "No, reward rates and token prices can still fall, and funds may be locked",
+      "Yes, it removes all risk",
+      "Yes, because rewards are automatic",
+      "Only on weekends"
+     ],
+     "answer": 0,
+     "explain": "Auto-compounding is a convenience. The reward rate and token price can still fall, and funds may be locked."
+    },
+    {
+     "q": "An auto-compounding service may charge which of these?",
+     "options": [
+      "No fees ever",
+      "A performance fee or a withdrawal fee",
+      "A fee paid to your bank",
+      "A fee only if you lose money"
+     ],
+     "answer": 1,
+     "explain": "Services may charge performance or withdrawal fees, which reduce what you keep. Read the fee details before depositing."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "auto-compounding",
+      "auto compounding",
+      "compounding"
+     ],
+     "a": "Auto-compounding means a service or smart contract adds earned rewards back into your deposit automatically."
+    },
+    {
+     "keys": [
+      "auto-compounding risk",
+      "compounding risk"
+     ],
+     "a": "Auto-compounding doesn't remove risk. Reward rates and token prices can fall, and funds may be locked or take time to withdraw."
+    },
+    {
+     "keys": [
+      "auto-compounding fees",
+      "performance fee"
+     ],
+     "a": "Services may charge performance or withdrawal fees. Read the fee details, who holds the funds, and any lock-up before depositing."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 159,
+   "title": "🧩 Fractional NFTs: owning a share of one NFT, and what a share really gives you",
+   "keywords": [
+    "fractional nft",
+    "fractional nfts",
+    "fractions",
+    "fraction tokens",
+    "nft vault",
+    "shared ownership",
+    "nft share",
+    "buyout",
+    "hard to sell",
+    "vault rules"
+   ],
+   "body": "Some services split one NFT into many smaller pieces, often called fractions. Each fraction is a token that represents a share of that NFT.\n\nHow does it usually work?\n• The NFT is placed into a smart contract, sometimes called a vault.\n• The contract then creates fraction tokens.\n• Owning a fraction means owning a share, not the whole NFT.\n\nWhat might a share give you?\n• That depends on the service.\n• Some fractions give a share of any future sale.\n• Some include a way for holders to try to buy out the whole NFT.\n• Rules differ, so read them.\n\nWhat are the risks?\n• Fractions can be hard to sell if few people trade them.\n• The value of a fraction depends on the value of the NFT, which can fall.\n• The smart contract holding the NFT could have bugs.\n• (Lesson 126 explains what owning an NFT gives you.)\n\nWhat to check before buying fractions:\n• Which NFT is locked, and whether it is the real one.\n• How the vault works, and who controls it.\n• What rights fraction holders actually have.\n\nSafety:\n• Use official links.\n• Be careful with offers of free fractions that ask you to connect your wallet.\n\nA fraction is a share. Know the rules of the vault before you buy one.",
+   "try": "Look up one fractional NFT service or guide from an official source. Write down what happens to the NFT, what rights fraction holders get, and how a buyout would work if there is one.",
+   "quiz": [
+    {
+     "q": "What is a fractional NFT?",
+     "options": [
+      "An NFT that is deleted after one day",
+      "A free NFT sent to every wallet",
+      "A type of stablecoin",
+      "A share of one NFT, created by splitting it into smaller pieces"
+     ],
+     "answer": 3,
+     "explain": "Fractional NFTs are shares of one NFT, often created by locking the NFT in a vault that issues fraction tokens."
+    },
+    {
+     "q": "Where is the NFT usually kept when it is split into fractions?",
+     "options": [
+      "In the buyer's email",
+      "In a smart contract, sometimes called a vault",
+      "In a paper envelope",
+      "It is deleted"
+     ],
+     "answer": 1,
+     "explain": "The NFT is usually placed into a smart contract, sometimes called a vault, which creates the fraction tokens."
+    },
+    {
+     "q": "Why can fractional NFTs be hard to sell?",
+     "options": [
+      "They can never be sold",
+      "They expire every week",
+      "Few people may trade them, so buyers can be scarce",
+      "The vault deletes them"
+     ],
+     "answer": 2,
+     "explain": "If few people trade the fractions, it can be hard to find a buyer."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fractional nft",
+      "fractional nfts",
+      "fractions"
+     ],
+     "a": "A fractional NFT is a share of one NFT. The NFT is usually locked in a smart contract, or vault, that creates fraction tokens."
+    },
+    {
+     "keys": [
+      "fraction rights",
+      "buyout"
+     ],
+     "a": "What a fraction gives you depends on the service. Some give a share of a future sale, and some include a way for holders to try to buy out the whole NFT."
+    },
+    {
+     "keys": [
+      "fractional nft risk",
+      "fraction risk"
+     ],
+     "a": "Fractions can be hard to sell, their value depends on the NFT, and the vault contract could have bugs. Check the NFT, the vault and the holders' rights before buying."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 160,
+   "title": "🎛️ Dynamic NFTs: NFTs whose image or details can change over time, and what that means for owners",
+   "keywords": [
+    "dynamic nft",
+    "dynamic nfts",
+    "changing nft",
+    "nft metadata",
+    "metadata update",
+    "mutable metadata",
+    "who controls changes",
+    "evolving nft",
+    "surprise nft",
+    "nft files"
+   ],
+   "body": "Most NFTs point to an image and details, called metadata, that stay the same. A dynamic NFT is designed so that its image, traits or details can change, based on time, activity or outside information.\n\nWhy would an NFT change?\n• A game item might level up as it is used.\n• A badge might change after an event.\n• An artwork might change with the date.\n• Changes can be automatic, or controlled by the creator or an app.\n\nWhat should owners understand?\n• Because the NFT can change, what you see today may not be what you see later.\n• Whoever controls the changes has influence over the NFT.\n• (Lesson 126 explains what owning an NFT gives you.)\n\nMetadata that was never locked:\n• Some NFTs can also be changed because their metadata was never locked, even if they weren't meant to be dynamic. (The weekday quiz \"Metadata Mutability\" covers this.)\n• Check whether the metadata can be updated, and by whom.\n\nWhat to check before buying:\n• How the NFT changes, and who can trigger changes.\n• Whether the files are stored somewhere permanent.\n\nSafety:\n• Be careful with surprise NFTs that change to show a link.\n• Don't click links inside NFTs you didn't ask for. (Safety Quiz 24 covers surprise NFTs.)\n\nA dynamic NFT can be fun, but know who controls the changes.",
+   "try": "Find one NFT project that describes its NFTs as dynamic or evolving. Write down what makes the NFT change and who can trigger the change.",
+   "quiz": [
+    {
+     "q": "What is a dynamic NFT?",
+     "options": [
+      "An NFT designed so its image, traits or details can change over time",
+      "An NFT that can never be sold",
+      "An NFT that exists only on paper",
+      "A wallet password"
+     ],
+     "answer": 0,
+     "explain": "A dynamic NFT is designed so its image, traits or details can change, based on time, activity or outside information."
+    },
+    {
+     "q": "Why does it matter who controls the changes to a dynamic NFT?",
+     "options": [
+      "It doesn't matter",
+      "Because only buyers can change it",
+      "Because changes are always made by the blockchain itself",
+      "Because whoever controls the changes has influence over what the NFT shows"
+     ],
+     "answer": 3,
+     "explain": "Whoever controls the changes has influence over the NFT, so check who can trigger them."
+    },
+    {
+     "q": "An NFT you didn't ask for appears in your wallet and changes to show a website link. What should you do?",
+     "options": [
+      "Click the link to see what it is",
+      "Connect your wallet on the linked site",
+      "Don't click the link inside an NFT you didn't ask for",
+      "Send the NFT to a friend"
+     ],
+     "answer": 2,
+     "explain": "Surprise NFTs can carry scam links. Don't click links inside NFTs you didn't ask for."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "dynamic nft",
+      "dynamic nfts"
+     ],
+     "a": "A dynamic NFT is designed so its image, traits or details can change over time, based on time, activity or outside information."
+    },
+    {
+     "keys": [
+      "nft metadata",
+      "metadata update"
+     ],
+     "a": "Metadata is the image and details an NFT points to. Check whether it can be updated, and by whom."
+    },
+    {
+     "keys": [
+      "dynamic nft safety",
+      "surprise nft link"
+     ],
+     "a": "Before buying, read how the NFT changes and who controls the changes. Don't click links inside NFTs you didn't ask for."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 161,
+   "title": "⚖️ Fair launches: token launches that say everyone starts on equal terms, and how to check the claim",
+   "keywords": [
+    "fair launch",
+    "fair launches",
+    "equal start",
+    "no private sale",
+    "early buyers",
+    "linked wallets",
+    "funding source",
+    "mint permissions",
+    "marketing claim",
+    "launch check"
+   ],
+   "body": "A fair launch is a token launch that claims everyone can buy on the same terms, with no private sale and no special early allocation for insiders.\n\nWhy does it matter?\n• If some people get tokens earlier or cheaper, they may be able to sell into later buyers. (Lesson 78 covers token unlocks and vesting, and Lesson 83 covers presales.)\n• A truly equal start can reduce that advantage, but it doesn't remove other risks.\n\nWhat can still go wrong?\n• A project can call itself a fair launch even when insiders bought early through other wallets.\n• Bots can buy in the first moments. (Lesson 20 covers snipers.)\n• The team may still control permissions, such as minting more tokens or changing fees. (Lesson 15 covers mint and freeze authority.)\n• Liquidity may not be locked.\n\nHow can you check?\n• Look at the early buyers on a block explorer.\n• See whether many early wallets share a funding source, which can be a sign they are linked by funding/transfers. (Lesson 17 covers bundles and linked wallets.)\n• Check holder concentration and mint permissions.\n\nBe careful with the word itself:\n• \"Fair launch\" is a marketing claim, not a guarantee.\n• A fair launch can still fall in price, and it can still be a rug pull.\n\nJudge a launch by what you can check, not by what it calls itself.",
+   "try": "Find a token whose page or posts call it a fair launch. On a block explorer, look at its earliest buyers and write down whether several of them share a funding source.",
+   "quiz": [
+    {
+     "q": "What does a project usually claim when it calls its launch a fair launch?",
+     "options": [
+      "That the price will rise",
+      "That everyone can buy on the same terms, with no private sale or special early allocation for insiders",
+      "That the token is insured",
+      "That it is approved by a bank"
+     ],
+     "answer": 1,
+     "explain": "A fair launch claims everyone can buy on the same terms, with no private sale or special early allocation for insiders."
+    },
+    {
+     "q": "Can a token that calls itself a fair launch still be a rug pull?",
+     "options": [
+      "Yes, the name is a marketing claim, not a guarantee",
+      "No, the name prevents it",
+      "No, if it launched on a weekend",
+      "Only if it is old"
+     ],
+     "answer": 0,
+     "explain": "\"Fair launch\" is a marketing claim. A fair launch can still fall in price or be a rug pull."
+    },
+    {
+     "q": "How can you check whether insiders may have bought early in a launch that claims to be fair?",
+     "options": [
+      "Trust the launch post",
+      "Ask the team to promise",
+      "Check the token's logo",
+      "Look at the earliest buyers on a block explorer and see whether many share a funding source"
+     ],
+     "answer": 3,
+     "explain": "Early buyers can be checked on a block explorer. Many early wallets sharing a funding source can be a sign they are linked by funding/transfers."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fair launch",
+      "fair launches"
+     ],
+     "a": "A fair launch is a token launch that claims everyone can buy on the same terms, with no private sale or special early allocation for insiders."
+    },
+    {
+     "keys": [
+      "fair launch check",
+      "early buyers"
+     ],
+     "a": "Look at the early buyers on a block explorer, see whether many share a funding source, and check holder concentration and mint permissions."
+    },
+    {
+     "keys": [
+      "fair launch guarantee",
+      "fair launch rug"
+     ],
+     "a": "\"Fair launch\" is a marketing claim, not a guarantee. Insiders may still buy early through other wallets, and the token can still fall or be a rug pull."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 162,
+   "title": "🔀 Protocol fee switches: when a crypto app starts keeping part of its fees, and what that means for users and token holders",
+   "keywords": [
+    "fee switch",
+    "protocol fee switch",
+    "protocol fees",
+    "liquidity providers",
+    "governance vote",
+    "fee proposal",
+    "treasury",
+    "token holders",
+    "trading fees",
+    "guaranteed reward"
+   ],
+   "body": "Many crypto apps, such as smart contract exchanges, charge a fee on each trade. Often most of that fee goes to the people who supplied the liquidity. A fee switch is a setting that lets the app send part of the fees somewhere else, such as to the project's treasury or token holders.\n\nHow is it turned on?\n• Usually through governance, where token holders vote on a proposal. (Lesson 102 covers DAOs and governance tokens.)\n• The vote may decide whether to turn it on and where the share goes.\n• (Lesson 80 covers liquidity pools and the fees liquidity providers earn.)\n\nWhat can it mean for users?\n• Liquidity providers may then earn less, or traders may pay more, depending on how it is set up.\n\nWhat can it mean for token holders?\n• Some people expect a fee switch to send value to holders, but a token doesn't always receive anything.\n• It is a governance choice, and it can be changed again.\n\nWhat to check before relying on claims about a fee switch:\n• Read the actual proposal and the official documents.\n• Check whether it is on and where the fees go.\n\nWarning signs:\n• Posts that treat a possible fee switch as a guaranteed reward.\n• Claims that a token must rise because a fee switch might be turned on.\n\nA fee switch is a setting decided by governance. Read what it actually does.",
+   "try": "Find one crypto app whose documents or governance forum mention a fee switch or protocol fee. Write down whether it is on, and where the fees go.",
+   "quiz": [
+    {
+     "q": "What is a protocol fee switch?",
+     "options": [
+      "A button that turns off a wallet",
+      "A type of hardware wallet",
+      "A setting that lets an app send part of its fees somewhere else, such as to the treasury or token holders",
+      "A fee charged by banks only"
+     ],
+     "answer": 2,
+     "explain": "A fee switch lets an app send part of its fees somewhere other than the liquidity providers, such as to the treasury or token holders."
+    },
+    {
+     "q": "How is a fee switch usually turned on?",
+     "options": [
+      "By each user in their wallet settings",
+      "Automatically every day",
+      "By a bank",
+      "Through governance, where token holders vote on a proposal"
+     ],
+     "answer": 3,
+     "explain": "A fee switch is usually turned on through governance, where token holders vote on a proposal."
+    },
+    {
+     "q": "A post says a token must rise because a fee switch might be turned on. What is the safest view?",
+     "options": [
+      "The post is a guarantee",
+      "A possible fee switch is not a guaranteed reward, so read the actual proposal",
+      "Fee switches always raise prices",
+      "Ignore the proposal"
+     ],
+     "answer": 1,
+     "explain": "A fee switch is a governance choice that can change, and a token doesn't always receive anything. Read the actual proposal."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "fee switch",
+      "protocol fee switch"
+     ],
+     "a": "A fee switch is a setting that lets a crypto app send part of its fees somewhere else, such as to the project's treasury or token holders."
+    },
+    {
+     "keys": [
+      "fee switch vote",
+      "governance fee"
+     ],
+     "a": "A fee switch is usually turned on through governance, where token holders vote on a proposal. It can be changed again."
+    },
+    {
+     "keys": [
+      "fee switch token holders",
+      "fee switch reward"
+     ],
+     "a": "A token doesn't always receive anything from a fee switch. Treat posts that call it a guaranteed reward with caution and read the actual proposal."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 163,
+   "title": "🗳️ Quadratic voting: a way of voting where extra votes cost more, and why some communities use it",
+   "keywords": [
+    "quadratic voting",
+    "quadratic",
+    "voting power",
+    "one token one vote",
+    "vote credits",
+    "sybil problem",
+    "many wallets",
+    "quadratic funding",
+    "voting rules",
+    "community voting"
+   ],
+   "body": "In many crypto communities, voting power depends on how many tokens someone holds. One token, one vote. That lets a few large holders decide votes.\n\nQuadratic voting counts votes differently. A voter can cast several votes on an issue, but each extra vote costs more than the one before. For example, one vote might cost one credit, two votes four credits, and three votes nine credits.\n\nWhat is the idea?\n• It lets people show how strongly they care, while making it costly for one person to dominate.\n• It gives more weight to how many people support something, not only how many tokens they hold.\n• (Lesson 102 covers DAOs and governance tokens.)\n\nWhat are the limits?\n• If one person creates many wallets, they could split their votes and avoid the rising cost.\n• That is called a Sybil problem. (Lesson 138 covers Sybil attacks.)\n• So it works best when voters can be shown to be separate people, which is hard to do fairly.\n\nDon't mix it up:\n• Quadratic voting is different from quadratic funding, which is a way of matching donations.\n\nIf a community uses it, read its rules:\n• How credits are given.\n• How identity is checked.\n• How results are counted.\n\nA voting rule shapes who has influence. Know how the votes are counted.",
+   "try": "Look up one community or project that says it uses quadratic voting. Write down how voters get their credits and how it tries to stop one person from using many wallets.",
+   "quiz": [
+    {
+     "q": "What is the main feature of quadratic voting?",
+     "options": [
+      "A voter can cast several votes, but each extra vote costs more than the one before",
+      "Each voter can vote only once ever",
+      "Votes are counted by a bank",
+      "The largest holder always wins"
+     ],
+     "answer": 0,
+     "explain": "In quadratic voting, each extra vote on an issue costs more than the one before."
+    },
+    {
+     "q": "What problem can weaken quadratic voting?",
+     "options": [
+      "Voters reading the rules",
+      "One person creating many wallets to split votes and avoid the rising cost",
+      "Tokens having prices",
+      "Voting taking place online"
+     ],
+     "answer": 1,
+     "explain": "If one person creates many wallets, they could split their votes and avoid the rising cost. This is called a Sybil problem."
+    },
+    {
+     "q": "How is quadratic voting different from one token, one vote?",
+     "options": [
+      "It gives all power to the largest holder",
+      "It removes voting",
+      "It gives more weight to how many people support something, not only how many tokens they hold",
+      "It is the same thing"
+     ],
+     "answer": 2,
+     "explain": "Because extra votes cost more, quadratic voting gives more weight to how many people support something, not only how many tokens they hold."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "quadratic voting",
+      "quadratic"
+     ],
+     "a": "Quadratic voting lets a voter cast several votes on an issue, but each extra vote costs more than the one before."
+    },
+    {
+     "keys": [
+      "quadratic voting sybil",
+      "many wallets voting"
+     ],
+     "a": "If one person creates many wallets, they could split their votes and avoid the rising cost. Quadratic voting works best when voters can be shown to be separate people."
+    },
+    {
+     "keys": [
+      "quadratic funding",
+      "quadratic voting vs funding"
+     ],
+     "a": "Quadratic voting is a way of counting votes. Quadratic funding is different: it is a way of matching donations."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 164,
+   "title": "🕶️ Zero-knowledge proofs: proving something is true without revealing the details, and where crypto uses them",
+   "keywords": [
+    "zero-knowledge proof",
+    "zero knowledge",
+    "zk proof",
+    "zk rollup",
+    "privacy tools",
+    "prove without revealing",
+    "verifier",
+    "prover",
+    "privacy marketing",
+    "scaling"
+   ],
+   "body": "A zero-knowledge proof is a way for one party to prove to another that a statement is true, without revealing the information behind it. For example, you could prove you are old enough to enter somewhere without showing your birth date.\n\nHow can that work?\n• The prover creates a mathematical proof.\n• The verifier checks the proof and learns that the statement is true, but not the secret details.\n• The idea is simple: prove it without showing it.\n\nWhere is it used in crypto?\n• Some privacy tools use zero-knowledge proofs to hide transaction details while still proving the transaction follows the rules. (Lesson 134 covers privacy coins.)\n• Some scaling systems, called zero-knowledge rollups, bundle many transactions and post a proof that they were processed correctly. (Lesson 93 covers Layer 2 networks and rollups.)\n\nWhat should you understand?\n• A proof shows that certain rules were followed. It doesn't prove that a project is safe, honest or a good investment.\n• Some exchanges or services may restrict privacy tools, and rules differ by place.\n\nCheck the claims:\n• Claims about privacy or security should be checked in official documents.\n• Be wary of projects that use technical words like zero-knowledge only as marketing.\n\nZero-knowledge proofs let someone prove a fact without revealing the details behind it.",
+   "try": "Find one official document from a crypto project that mentions zero-knowledge proofs. Write down what the proof is used for: privacy, scaling, or something else.",
+   "quiz": [
+    {
+     "q": "What does a zero-knowledge proof let someone do?",
+     "options": [
+      "Recover a lost seed phrase",
+      "Guarantee a profit",
+      "Delete blockchain history",
+      "Prove a statement is true without revealing the information behind it"
+     ],
+     "answer": 3,
+     "explain": "A zero-knowledge proof proves a statement is true without revealing the secret details behind it."
+    },
+    {
+     "q": "How do some scaling systems use zero-knowledge proofs?",
+     "options": [
+      "To print new coins",
+      "To store seed phrases",
+      "They bundle many transactions and post a proof that they were processed correctly",
+      "To set token prices"
+     ],
+     "answer": 2,
+     "explain": "Zero-knowledge rollups bundle many transactions and post a proof that they were processed correctly."
+    },
+    {
+     "q": "A project says it uses zero-knowledge proofs. What does that prove by itself?",
+     "options": [
+      "Nothing about whether the project is safe, honest or a good investment",
+      "That the project is safe and a good investment",
+      "That the price will rise",
+      "That it is approved by regulators"
+     ],
+     "answer": 0,
+     "explain": "A proof shows certain rules were followed. It doesn't prove a project is safe, honest or a good investment."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "zero-knowledge proof",
+      "zero knowledge",
+      "zk proof"
+     ],
+     "a": "A zero-knowledge proof lets one party prove a statement is true without revealing the information behind it."
+    },
+    {
+     "keys": [
+      "zk rollup",
+      "zero-knowledge rollup"
+     ],
+     "a": "Zero-knowledge rollups bundle many transactions and post a proof that they were processed correctly."
+    },
+    {
+     "keys": [
+      "zero-knowledge marketing",
+      "privacy claims"
+     ],
+     "a": "Using zero-knowledge proofs doesn't prove a project is safe or a good investment. Check privacy and security claims in official documents."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L155-L164 (delegated L155-L164 task). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

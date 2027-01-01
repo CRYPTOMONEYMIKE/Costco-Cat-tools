@@ -1,0 +1,28 @@
+{
+ "registered_at": "2026-11-09T22:57:00-07:00",
+ "note": "sha256 of files whose thresholds are FROZEN (a change means a new version + side-by-side evaluation, never an edit), plus every exitsim rule spec hash registered so far. status.py checks these. callercluster_config.json was added 2026-11-10 5:32 PM PT (new pre-registered rule, existing frozen files unchanged). exit_v1_config.json was added 2026-11-10 8:05 PM PT (new paper exit-v1 / exit-v1b component; existing frozen file hashes unchanged).",
+ "files": {
+  "config.json": "e9daec38e2ef323cf79e46528dd8bca0a8b5299dc34205c681aefa4f8e6254f1",
+  "rugwarn_config.json": "5867451f45f621f1209b719fb24d31a61496f744f2081f7569b7f32e867172fb",
+  "rugfilter_config.json": "049a5fc65b2ac29f1888df68ab2995efb8cbf68d7d288bb7c8b484e541238fb8",
+  "callercluster_config.json": "42e2ee2faa5fec2605d6589b2b15654231f3951072adfdb2f4d01a6c430d6129",
+  "exit_v1_config.json": "8a2d6f4f0f5cff917374e3c2e441d2410a9619413b9cca54a05b0f052dcd9b16"
+ },
+ "exitsim_rule_spec_hashes": {
+  "R1_half2x_trail30": "98170737",
+  "R1S_half2x_trail30_stop30": "bc16060c",
+  "T2h_time_exit": "22351801",
+  "T5h_time_exit": "fbe72e3e",
+  "T12h_time_exit": "a8f0e6cc",
+  "HS30_hold24": "d1517824",
+  "LQ_liqdrop_stop30": "d4a85999",
+  "B24_hold24": "2ca3c7fa",
+  "T30m_time_exit": "642dc764",
+  "T1h_time_exit": "d567a741",
+  "X2_sell_all_at_2x": "b9a164df"
+ },
+ "added": {
+  "callercluster_config.json": "2026-11-10T17:32:00-07:00",
+  "exit_v1_config.json": "2026-11-10T20:05:00-07:00"
+ }
+}

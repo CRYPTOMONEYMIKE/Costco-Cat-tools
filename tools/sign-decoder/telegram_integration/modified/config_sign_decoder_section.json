@@ -1,0 +1,8 @@
+{
+  "sign_decoder": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "simulate": true,
+    "_note": "Sign Decoder (/signdecoder, alias /decode, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. simulate = read-only simulateTransaction for pasted raw transactions (never signs or sends). Edit live, no restart. See sign_decoder_tg.py. /presign stays the older Phase 11B decoder."
+  }
+}

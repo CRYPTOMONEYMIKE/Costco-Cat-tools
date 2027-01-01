@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "kinscaller",
+  "handle": "Kinscaller",
+  "title": "Kinscaller caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Kinscaller: 17 logged token calls, 13 crashed (76%), risk score 89. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 17,
+    "total_posts": 22,
+    "rug_count": 13,
+    "crash_rate_pct": 76.5,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 11,
+    "avg_1h_return": -35.56,
+    "avg_24h_return": -60.79,
+    "avg_7d_return": -80.45,
+    "risk_score": 89.4,
+    "first_seen": "2026-11-19T18:02:17Z"
+  },
+  "receipts": [
+    {
+      "ticker": "SANTACHAT",
+      "ca": "GhYqp8…pump",
+      "posted_at": "2026-12-16T18:44:43Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -3.81,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "BTC",
+      "ca": "Boe5Pr…pump",
+      "posted_at": "2026-12-03T17:35:31Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JIMMY",
+      "ca": "CteV3x…pump",
+      "posted_at": "2026-12-03T00:32:23Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "alivo",
+      "ca": "DZGZbE…pump",
+      "posted_at": "2026-12-25T02:53:57Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -98.86,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "PUMPDOG",
+      "ca": "9SSH6J…pump",
+      "posted_at": "2026-12-16T20:35:46Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "TREV",
+      "ca": "B2yn4v…WaLs",
+      "posted_at": "2026-12-05T20:09:25Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -76.57,
+      "r24": -83.29,
+      "r7": -97.85
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Kinscaller caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Kinscaller is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Kinscaller. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Kinscaller",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

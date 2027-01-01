@@ -1,0 +1,7 @@
+{
+  "honest_bags": {
+    "mode": "public",
+    "user_cooldown_seconds": 30,
+    "_note": "Honest Bags (/bags, aliases /honestbags /realvalue, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See honest_bags_tg.py."
+  }
+}

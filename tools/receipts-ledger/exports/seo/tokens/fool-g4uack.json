@@ -1,0 +1,111 @@
+{
+  "kind": "token",
+  "slug": "fool-g4uack",
+  "ticker": "FOOL",
+  "ca": "G4UACk…ETCH",
+  "title": "$FOOL token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $FOOL (G4UACk…ETCH): 19 logged posts from 14 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-11T21:26:41Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 19,
+  "callers_count": 14,
+  "post_crash_claims": 10,
+  "callers": [
+    {
+      "handle": "Great_Meme02",
+      "posted_at": "2026-12-11T16:41:02Z",
+      "claim_kind": "claim",
+      "r24": -96.48,
+      "r7": -98.54
+    },
+    {
+      "handle": "addamsol_999",
+      "posted_at": "2026-12-11T16:47:08Z",
+      "claim_kind": "claim",
+      "r24": -96.97,
+      "r7": -98.75
+    },
+    {
+      "handle": "MEME_PUMP009",
+      "posted_at": "2026-12-11T16:49:02Z",
+      "claim_kind": "claim",
+      "r24": -96.4,
+      "r7": -98.51
+    },
+    {
+      "handle": "SOLANACHAD009",
+      "posted_at": "2026-12-11T16:52:32Z",
+      "claim_kind": "claim",
+      "r24": -95.78,
+      "r7": -98.25
+    },
+    {
+      "handle": "MemeSniper_0",
+      "posted_at": "2026-12-11T18:44:34Z",
+      "claim_kind": "claim",
+      "r24": -73.0,
+      "r7": -90.87
+    },
+    {
+      "handle": "whales_snipe",
+      "posted_at": "2026-12-11T19:17:00Z",
+      "claim_kind": "post_crash_claim",
+      "r24": -66.64,
+      "r7": -88.34
+    },
+    {
+      "handle": "ALPHACALZ",
+      "posted_at": "2026-12-11T19:21:42Z",
+      "claim_kind": "post_crash_claim",
+      "r24": -62.94,
+      "r7": -87.05
+    },
+    {
+      "handle": "AndySterlingX",
+      "posted_at": "2026-12-11T19:41:24Z",
+      "claim_kind": "claim",
+      "r24": -57.84,
+      "r7": -85.27
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 4,
+      "window_start": "2026-12-11T16:41:02Z",
+      "notes": "4 accounts posted inside 12 min"
+    },
+    {
+      "caller_count": 6,
+      "window_start": "2026-12-11T18:44:34Z",
+      "notes": "6 accounts posted inside 59 min; 2 used the same copy-paste text"
+    },
+    {
+      "caller_count": 4,
+      "window_start": "2026-12-11T20:06:08Z",
+      "notes": "4 accounts posted inside 43 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $FOOL?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (G4UACk…ETCH). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $FOOL."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $FOOL",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

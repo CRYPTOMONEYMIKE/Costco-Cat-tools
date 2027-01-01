@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L105-weekday",
+  "lesson": 105,
+  "topic": "CRYPTO INDEX PRODUCTS",
+  "q": "A crypto index or basket product holds a mix of several coins. If most of those coins fall in price, what usually happens to the basket?",
+  "options": [
+   "It falls too: a mix spreads risk but doesn't remove it",
+   "It rises automatically",
+   "It stays exactly the same",
+   "It turns into cash"
+  ],
+  "answer": 0,
+  "explain": "A basket's value moves with the coins inside it. Spreading across coins can reduce the impact of one coin, but it doesn't remove price risk."
+ },
+ {
+  "id": "L106-weekday",
+  "lesson": 106,
+  "topic": "LIGHTNING NETWORK",
+  "q": "What is the Lightning Network?",
+  "options": [
+   "A new type of seed phrase",
+   "A payment system built on top of Bitcoin for fast, small payments",
+   "A crypto exchange",
+   "A hardware wallet brand"
+  ],
+  "answer": 1,
+  "explain": "Lightning is built on top of Bitcoin and is designed for fast, small payments using payment channels."
+ },
+ {
+  "id": "L107-weekday",
+  "lesson": 107,
+  "topic": "ORDINALS AND INSCRIPTIONS",
+  "q": "Why should you use a Bitcoin wallet that supports inscriptions when handling them?",
+  "options": [
+   "All wallets handle them the same way",
+   "It makes inscriptions worth more",
+   "A wallet that doesn't understand inscriptions can accidentally move or damage them",
+   "It removes network fees"
+  ],
+  "answer": 2,
+  "explain": "Not every Bitcoin wallet can see or handle inscriptions. A wallet that doesn't understand them can move or damage them by accident."
+ },
+ {
+  "id": "L108-weekday",
+  "lesson": 108,
+  "topic": "EMAIL AND SOCIAL LOGIN WALLETS",
+  "q": "You use a wallet that you open by signing in with your email. Why does protecting that email account matter?",
+  "options": [
+   "It doesn't, email is separate from wallets",
+   "It makes transactions faster",
+   "It lowers network fees",
+   "It can be the way back into the wallet, so a takeover could put the wallet at risk"
+  ],
+  "answer": 3,
+  "explain": "For email or social login wallets, the linked account can be the way back in. Protect it with a strong, unique password and two-factor login."
+ },
+ {
+  "id": "L109-weekday",
+  "lesson": 109,
+  "topic": "TELEGRAM TRADING BOTS",
+  "q": "A Telegram trading bot created a wallet for you. In many such bots, who holds that wallet's private key?",
+  "options": [
+   "The bot's service",
+   "Only you, always",
+   "Your phone company",
+   "No one"
+  ],
+  "answer": 0,
+  "explain": "Many trading bots are custodial: the service holds the wallet's private key. Keep only small amounts there."
+ },
+ {
+  "id": "L110-weekday",
+  "lesson": 110,
+  "topic": "EXCHANGE DELISTINGS",
+  "q": "An email says a token you hold will be delisted and tells you to move it to a wallet address in the email. What should you do?",
+  "options": [
+   "Send it right away",
+   "Don't use that address: check the exchange's official app or website yourself",
+   "Reply with your seed phrase",
+   "Send half to be safe"
+  ],
+  "answer": 1,
+  "explain": "Fake delisting notices push you to move tokens to a scammer's wallet. Check any notice through the exchange's official app or website yourself."
+ },
+ {
+  "id": "L111-weekday",
+  "lesson": 111,
+  "topic": "LIQUID STAKING TOKENS",
+  "q": "You deposit SOL into a liquid staking service. What do you usually get back?",
+  "options": [
+   "Your SOL locked with nothing in return",
+   "A hardware wallet",
+   "A liquid staking token that represents your staked share",
+   "A bank deposit receipt"
+  ],
+  "answer": 2,
+  "explain": "A liquid staking service gives you a liquid staking token, or staking receipt, representing your staked share. It can usually be moved or traded while the coins stay staked."
+ },
+ {
+  "id": "L112-weekday",
+  "lesson": 112,
+  "topic": "CRYPTO OPTIONS",
+  "q": "You buy a crypto option and it expires worthless. What happens to the premium you paid for it?",
+  "options": [
+   "You get it back in full",
+   "It doubles",
+   "It is turned into the underlying coin",
+   "It is lost"
+  ],
+  "answer": 3,
+  "explain": "If an option expires worthless, the buyer loses the premium they paid."
+ },
+ {
+  "id": "L113-weekday",
+  "lesson": 113,
+  "topic": "BANK CHECKS AND CRYPTO",
+  "q": "A caller says they're from your bank and tells you to move your savings into crypto to keep it safe. What should you do?",
+  "options": [
+   "Hang up and contact your bank yourself using an official number",
+   "Move the money as told",
+   "Move a small amount first",
+   "Give the caller your seed phrase"
+  ],
+  "answer": 0,
+  "explain": "Real banks don't tell customers to move money into crypto to protect it. Hang up and contact your bank yourself using the number on your card or its official website."
+ },
+ {
+  "id": "L114-weekday",
+  "lesson": 114,
+  "topic": "REBALANCING",
+  "q": "What does rebalancing a crypto portfolio mean?",
+  "options": [
+   "Selling everything and leaving crypto",
+   "Adjusting your holdings back toward a mix you chose in advance",
+   "Borrowing money to buy more",
+   "Sending crypto to a portfolio manager"
+  ],
+  "answer": 1,
+  "explain": "Rebalancing means bringing your holdings back toward a target mix you chose in advance. It doesn't guarantee a profit."
+ }
+]

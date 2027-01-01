@@ -168,6 +168,12 @@ def _lp_addresses_from_rc(rc):
 # ==============================================================================
 def fund_info(mint):
     """Trace who funded a Solana token's creator and whether that same wallet funded top/early buyers."""
+    try:   # full audit Jan 1 2027: pause switch while a safety fix is in progress
+        import fullaudit_pause as _FAP
+        if _FAP.paused("fund"):
+            return {"ok": False, "mint": mint, "error": "paused"}
+    except ImportError:
+        pass
     def _fetch():
         rc = ST.rugcheck(mint)
         if not rc:
@@ -229,6 +235,7 @@ def fund_info(mint):
         shared_funder_buyers = []
         creator_funded_buyers = []
         checked = 0
+        unresolved = 0
         rpc_limited = False
 
         for cand in candidates:
@@ -238,8 +245,16 @@ def fund_info(mint):
                 if "429" in str(b_trace.get("error") or ""):
                     break
                 continue
-            checked += 1
             bf = b_trace.get("funder")
+            if bf and bf == creator and b_trace.get("truncated"):   # FULLAUDIT_R6: still evidence of a link
+                creator_funded_buyers.append({"wallet": cand["wallet"], "pct": cand["pct"],
+                                              "sol": b_trace.get("sol") or 0.0, "funded_at": b_trace.get("funded_at")})
+                unresolved += 1
+                continue
+            if not bf or b_trace.get("truncated"):   # FULLAUDIT_FUND: funder not resolved / trace cut short = NOT checked
+                unresolved += 1
+                continue
+            checked += 1
             if bf and funder and bf == funder:
                 shared_funder_buyers.append({
                     "wallet": cand["wallet"],
@@ -266,6 +281,8 @@ def fund_info(mint):
             "creator_sig": c_trace.get("sig"),
             "creator_truncated": bool(c_trace.get("truncated")),
             "checked_buyers": checked,
+            "unresolved_buyers": unresolved,
+            "candidate_buyers": len(candidates),
             "shared_funder_buyers": shared_funder_buyers,
             "creator_funded_buyers": creator_funded_buyers,
             "rpc_limited": rpc_limited,
@@ -278,6 +295,8 @@ def format_fund_report(info):
     """Format plain-English + technical Dev Funding Trace report."""
     if not info or not info.get("ok"):
         err = (info or {}).get("error") or "unavailable"
+        if err == "paused":
+            return "💸 Dev Funding Trace is paused for a safety fix and will be back soon. 🛡️"
         if "429" in str(err) or "rpc" in str(err).lower():
             return "💸 Free public Solana RPC is busy right now — please retry /fund in ~30 seconds. 🛡️"
         return "💸 Couldn't load creator funding data for that contract right now. Please check the CA and try again. 🛡️"
@@ -311,6 +330,20 @@ def format_fund_report(info):
             f"👀 When one wallet pays for both the dev and early buyers, it often means the same person or tight group controls multiple wallets. "
             f"💸 Be extra careful before buying."
         )
+    elif funder and info.get("creator_truncated"):   # FULLAUDIT_FUND: not the creator's real first funding
+        verdict = (
+            f"🟡 Partial check: the creator wallet has more history than our free trace can reach, so the earliest "
+            f"transfer we found ({fsol:.3f} SOL) may NOT be its real starting SOL. We can't say who funded the dev. "
+            f"🔍 Check the creator on Solscan directly below. 🛡️"
+        )
+    elif funder and (checked < 3 or info.get("rpc_limited")
+                     or checked < 0.6 * int(info.get("candidate_buyers") or checked)):   # FULLAUDIT_R6   # FULLAUDIT_FUND: too few holders resolved for a green
+        verdict = (
+            f"🟡 Partial check: we found who sent the creator its starting SOL ({fsol:.3f} SOL), but we could only "
+            f"confirm the funder of {checked} of the {int(info.get('candidate_buyers') or checked)} top holder(s) "
+            f"(very active wallets or busy public data). None of those matched, but that's not enough for a clean result. "
+            f"🔍 Check the holders on Solscan. 🛡️"
+        )
     elif funder and checked == 0:
         verdict = (
             f"🟡 Partial check: we found who sent the creator its starting SOL ({fsol:.3f} SOL), "
@@ -341,6 +374,8 @@ def format_fund_report(info):
         + (f" ({fsol:.4f} SOL · {ftime})" if funder else ""),
         f"• Top non-LP holders traced: {checked}",
     ]
+    if info.get("unresolved_buyers"):
+        lines.append(f"• Holders whose funder couldn't be resolved (very active wallets): {int(info.get('unresolved_buyers') or 0)}")
     if info.get("creator_truncated"):
         lines.append("• Note: creator has >2,000 transactions; checked the oldest signature within our 2,000-tx free-RPC cap.")
     if shared:
@@ -464,6 +499,10 @@ def map_info(mint):
         if mint == ST.CA:
             verdict_level, verdict_label = "clean", "OFFICIAL $CCAT"
             plain = "Official Costco Cat ($CCAT) contract. Bubbles show live on-chain top holders and pool accounts from RugCheck."
+        elif not non_lp_pcts:   # full code audit (Jan 1 2027): no holder list is "unknown", never green
+            verdict_level, verdict_label = "warn", "HOLDER DATA MISSING"
+            plain = ("RugCheck didn't return a holder list for this coin yet, so we can't tell how spread out it is. "
+                     "Don't treat this as safe. Try again later.")
         elif n_clusters >= 2 or cluster_pct_total >= 15 or biggest_pct >= 25 or top10_pct >= 65:
             verdict_level, verdict_label = "danger", "CLUSTER / WHALE WARNING"
             plain = (

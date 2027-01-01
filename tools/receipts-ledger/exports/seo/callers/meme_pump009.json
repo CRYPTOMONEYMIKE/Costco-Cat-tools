@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "meme_pump009",
+  "handle": "MEME_PUMP009",
+  "title": "MEME_PUMP009 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for MEME_PUMP009: 24 logged token calls, 16 crashed (67%), risk score 85. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 24,
+    "total_posts": 25,
+    "rug_count": 16,
+    "crash_rate_pct": 66.7,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 16,
+    "avg_1h_return": -35.34,
+    "avg_24h_return": -61.14,
+    "avg_7d_return": -88.17,
+    "risk_score": 85.0,
+    "first_seen": "2026-12-09T17:10:13Z"
+  },
+  "receipts": [
+    {
+      "ticker": "kinko",
+      "ca": "6F1V9D…pump",
+      "posted_at": "2026-12-11T20:50:54Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": false,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "xboboycott",
+      "ca": "3GZZxe…pump",
+      "posted_at": "2026-12-11T20:44:04Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "vanish",
+      "ca": "6n3weH…pump",
+      "posted_at": "2026-12-09T21:57:14Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "room",
+      "ca": "9Zjp1P…pump",
+      "posted_at": "2026-12-11T22:58:37Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "ape",
+      "ca": "5mhfRU…pump",
+      "posted_at": "2026-12-11T22:31:00Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -7.66,
+      "r24": -94.74,
+      "r7": -98.36
+    },
+    {
+      "ticker": "amc",
+      "ca": "EXxLSr…zoVr",
+      "posted_at": "2026-12-11T19:05:07Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the MEME_PUMP009 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean MEME_PUMP009 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger MEME_PUMP009. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger MEME_PUMP009",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

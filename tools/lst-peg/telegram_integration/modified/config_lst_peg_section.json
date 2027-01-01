@@ -1,0 +1,7 @@
+{
+  "lst_peg": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "LST Peg Check (/lst, alias /lstpeg, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See lst_peg_tg.py."
+  }
+}

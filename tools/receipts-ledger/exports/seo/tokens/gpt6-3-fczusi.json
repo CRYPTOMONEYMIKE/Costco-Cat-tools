@@ -1,0 +1,66 @@
+{
+  "kind": "token",
+  "slug": "gpt6-3-fczusi",
+  "ticker": "GPT6.3",
+  "ca": "FcZusi…pump",
+  "title": "$GPT6.3 token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $GPT6.3 (FcZusi…pump): 3 logged posts from 3 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-12T03:36:21Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 3,
+  "callers_count": 3,
+  "post_crash_claims": 1,
+  "callers": [
+    {
+      "handle": "SOLANACHAD009",
+      "posted_at": "2026-12-12T02:52:14Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "caller_fredd9",
+      "posted_at": "2026-12-12T03:03:55Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Alph_gems",
+      "posted_at": "2026-12-12T03:20:33Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 3,
+      "window_start": "2026-12-12T02:52:14Z",
+      "notes": "3 accounts posted inside 28 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $GPT6.3?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (FcZusi…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $GPT6.3."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $GPT6.3",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

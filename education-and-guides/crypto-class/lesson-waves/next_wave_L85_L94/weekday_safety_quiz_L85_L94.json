@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L85-weekday",
+  "lesson": 85,
+  "topic": "CRYPTO CARDS",
+  "q": "You load crypto onto a crypto debit card. Where is that crypto usually held?",
+  "options": [
+   "With the card provider",
+   "In your own wallet, under your own keys",
+   "Inside the card chip",
+   "At the shop where you spend it"
+  ],
+  "answer": 0,
+  "explain": "The crypto behind most crypto cards sits with the card provider, which sells some of it when you pay. Only load what you plan to spend soon."
+ },
+ {
+  "id": "L86-weekday",
+  "lesson": 86,
+  "topic": "TESTNET VS MAINNET",
+  "q": "A wallet shows a big balance of \"testnet\" tokens, and someone offers to \"unlock\" them for a real crypto fee. What are those tokens?",
+  "options": [
+   "Real tokens waiting to be released",
+   "Play money on a practice network, with no real value",
+   "Tokens that double every day",
+   "The same as cash in a bank"
+  ],
+  "answer": 1,
+  "explain": "Testnet tokens are practice tokens with no real value. Never pay a real fee to unlock, activate or convert them."
+ },
+ {
+  "id": "L87-weekday",
+  "lesson": 87,
+  "topic": "CHARITY SCAMS",
+  "q": "After a disaster, a new social media account posts a charity's logo and a wallet address for crypto donations. What should you do?",
+  "options": [
+   "Donate to that address right away",
+   "Send the account your seed phrase to verify it",
+   "Go to the charity's official website yourself and check whether it accepts crypto donations",
+   "Share the post so others can donate"
+  ],
+  "answer": 2,
+  "explain": "New accounts can copy a real charity's name and logo. Find the charity's official website yourself and use only donation details listed there."
+ },
+ {
+  "id": "L88-weekday",
+  "lesson": 88,
+  "topic": "COPY TRADING",
+  "q": "A lead trader on a copy-trading leaderboard shows huge gains from last month. What does that guarantee?",
+  "options": [
+   "That they will keep winning",
+   "Nothing: past results don't promise future results",
+   "That copied trades can't lose money",
+   "That they never use leverage"
+  ],
+  "answer": 1,
+  "explain": "Leaderboards often rank by recent gains, which can come from lucky, risky trades. Copying a trader means copying their risks too."
+ },
+ {
+  "id": "L89-weekday",
+  "lesson": 89,
+  "topic": "CASHING OUT",
+  "q": "Someone messages you saying your crypto withdrawal is frozen and you must pay a fee to release it. What should you do?",
+  "options": [
+   "Pay the fee to release it",
+   "Don't pay: check your withdrawal through the platform's official app or website yourself",
+   "Send them your seed phrase",
+   "Move your crypto to the wallet they give you"
+  ],
+  "answer": 1,
+  "explain": "Fees to unlock frozen withdrawals are a common scam. Check your account through the platform's official app or website, never through a link or contact that reached out to you."
+ },
+ {
+  "id": "L90-weekday",
+  "lesson": 90,
+  "topic": "SOCIAL RECOVERY",
+  "q": "In a social recovery wallet, what do guardians normally do?",
+  "options": [
+   "Spend your funds whenever they like",
+   "Hold your seed phrase for you",
+   "Approve a recovery so you can get back into your wallet if you lose access",
+   "Trade your crypto for you"
+  ],
+  "answer": 2,
+  "explain": "Guardians are trusted people or devices you choose ahead of time. Enough of them can approve a recovery, but they don't normally get to spend your funds."
+ },
+ {
+  "id": "L91-weekday",
+  "lesson": 91,
+  "topic": "LOST OR STOLEN PHONE",
+  "q": "Your phone with a wallet app on it is stolen. What lets you get your crypto back on a new device?",
+  "options": [
+   "Your offline seed phrase backup, restored in the official wallet app",
+   "The thief returning the phone",
+   "Calling the wallet's support and reading them your PIN",
+   "A screenshot of your balance"
+  ],
+  "answer": 0,
+  "explain": "Your offline seed phrase backup lets you restore the wallet on a new device. Keep it safe and separate from the phone."
+ },
+ {
+  "id": "L92-weekday",
+  "lesson": 92,
+  "topic": "CRYPTO ETFS",
+  "q": "You buy shares of an ETF that holds crypto. What do you own?",
+  "options": [
+   "Part of the fund, not the crypto itself",
+   "The crypto itself, in your own wallet",
+   "A seed phrase for the fund's wallet",
+   "The right to withdraw the crypto to any address"
+  ],
+  "answer": 0,
+  "explain": "ETF shares are part of the fund. You don't get a seed phrase, a wallet address or the ability to send the crypto."
+ },
+ {
+  "id": "L93-weekday",
+  "lesson": 93,
+  "topic": "LAYER 2 NETWORKS",
+  "q": "What is a layer 2 network?",
+  "options": [
+   "A second password for your wallet",
+   "A crypto exchange's mobile app",
+   "A backup copy of your seed phrase",
+   "A separate network built on top of a main blockchain that handles transactions and posts results back to it"
+  ],
+  "answer": 3,
+  "explain": "A layer 2 handles many transactions on its own and posts summaries or proofs back to the main blockchain, which can make it faster and cheaper."
+ },
+ {
+  "id": "L94-weekday",
+  "lesson": 94,
+  "topic": "PREDICTION MARKETS",
+  "q": "In a prediction market, a share is priced at 30 cents. How is that price often described?",
+  "options": [
+   "A guarantee that the outcome will happen",
+   "A promise of 30% profit",
+   "A fee charged by the market",
+   "Roughly a 30% chance, as estimated by traders, not a guarantee"
+  ],
+  "answer": 3,
+  "explain": "Share prices in prediction markets are often read as traders' estimate of how likely an outcome is. It's an estimate, not a guarantee, and shares can become worthless."
+ }
+]

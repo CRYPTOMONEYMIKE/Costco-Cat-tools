@@ -1,0 +1,882 @@
+{
+ "meta": {
+  "note": "Draft next wave L115-L124, same lesson schema as lessons.json (4 quiz questions per lesson). Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 115,
+   "title": "⛏️ Proof of work vs proof of stake: how blockchains agree on what's true",
+   "keywords": [
+    "proof of work",
+    "proof of stake",
+    "consensus",
+    "mining",
+    "validators",
+    "staking basics",
+    "blockchain agreement",
+    "51 percent attack"
+   ],
+   "body": "A blockchain has no single boss. Many computers share the same record, so they need a way to agree on valid transactions and who adds the next block. That is called consensus.\n\nTwo common methods:\n• Proof of work: computers called miners compete to solve a hard puzzle. The winner adds the next block and earns a reward. This uses lots of computing power and electricity. Bitcoin uses proof of work.\n• Proof of stake: participants called validators lock up coins as a stake. The network picks validators to propose and check blocks. A validator that cheats can lose part of its stake, called slashing. Solana and Ethereum use proof of stake.\n\nWhy should a beginner care?\n• Both make rewriting history expensive: an attacker would need huge computing power or a huge stake.\n• Confirmations matter. The more blocks added after your transaction, the harder it is to undo.\n• Staking is not free money: rewards change, prices can fall, and funds may be locked.\n• Be wary of offers to \"run a node\" or \"mine\" for you that promise guaranteed returns.",
+   "try": "Pick one coin you know and look up on its official website or documentation whether it uses proof of work or proof of stake. Write down one sentence explaining how it agrees on new blocks.",
+   "quiz": [
+    {
+     "q": "What is consensus on a blockchain?",
+     "options": [
+      "A vote by the coin's founder",
+      "A fee paid to exchanges",
+      "A type of crypto wallet",
+      "The way many computers agree on which transactions are valid"
+     ],
+     "answer": 3,
+     "explain": "Consensus is how the network's computers agree on the valid record without a single boss."
+    },
+    {
+     "q": "In proof of work, who competes to add the next block?",
+     "options": [
+      "Validators chosen by how many coins they lock up",
+      "Miners, using computing power to solve a puzzle",
+      "Exchange customer support",
+      "Anyone who holds the most NFTs"
+     ],
+     "answer": 1,
+     "explain": "Proof of work uses miners that compete with computing power. The winner adds the next block and earns a reward."
+    },
+    {
+     "q": "In proof of stake, what can happen to a validator that cheats?",
+     "options": [
+      "It gets a bigger reward",
+      "Nothing, staking has no rules",
+      "It becomes a miner automatically",
+      "It can lose part of its staked coins (slashing)"
+     ],
+     "answer": 3,
+     "explain": "Proof of stake can penalize misbehaving validators by taking part of their stake, which is called slashing."
+    },
+    {
+     "q": "Why do more confirmations make a transaction harder to undo?",
+     "options": [
+      "More blocks have been added after it, so rewriting history gets harder",
+      "The wallet password gets stronger",
+      "The fee is refunded",
+      "The transaction becomes private"
+     ],
+     "answer": 0,
+     "explain": "Each new block builds on the ones before it. The more blocks follow a transaction, the harder it is to change."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "proof of work",
+      "mining",
+      "miners"
+     ],
+     "a": "Proof of work is a consensus method where miners compete with computing power to add the next block and earn a reward. Bitcoin uses proof of work."
+    },
+    {
+     "keys": [
+      "proof of stake",
+      "validators",
+      "staking"
+     ],
+     "a": "Proof of stake is a consensus method where validators lock up coins and are picked to propose and check blocks. Cheating validators can lose part of their stake."
+    },
+    {
+     "keys": [
+      "consensus",
+      "which is safer",
+      "pow vs pos"
+     ],
+     "a": "Both methods are designed to make rewriting the blockchain very expensive. Neither removes other risks, such as price changes, scams or losing your keys."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 116,
+   "title": "₿ Bitcoin address formats: what the start of an address tells you",
+   "keywords": [
+    "bitcoin address",
+    "address format",
+    "legacy address",
+    "segwit",
+    "taproot",
+    "bc1",
+    "bech32",
+    "address compatibility"
+   ],
+   "body": "Bitcoin addresses don't all look the same. Over the years, new address formats were added, and each one usually starts in its own way:\n\n• Legacy addresses start with 1.\n• Addresses that start with 3 are often nested SegWit addresses, or older multisig addresses.\n• Native SegWit addresses start with bc1q.\n• Taproot addresses start with bc1p.\n\nWhy does this matter?\n• Fees: newer formats like SegWit and Taproot are usually cheaper to spend from than legacy ones.\n• Compatibility: most modern wallets and exchanges support all of these, but some older services may not accept newer formats. If a withdrawal is rejected, check which formats the service supports.\n• Networks: a Bitcoin address is not a Solana address. Sending on the wrong network can lose funds.\n\nSafe habits:\n• Copy the address from the receiving wallet or deposit page, and check the whole thing.\n• Send a small test amount first when using a new address or service.\n• Never share your seed phrase. A receiving address is safe to share; your seed phrase is not.",
+   "try": "Open a Bitcoin wallet or an exchange deposit page you already use, and look at the first characters of the Bitcoin receiving address. Note which format it looks like, without sending anything.",
+   "quiz": [
+    {
+     "q": "A Bitcoin address starts with bc1q. Which format is it?",
+     "options": [
+      "Legacy",
+      "Taproot",
+      "Native SegWit",
+      "A Solana address"
+     ],
+     "answer": 2,
+     "explain": "Native SegWit addresses start with bc1q. Taproot addresses start with bc1p, and legacy addresses start with 1."
+    },
+    {
+     "q": "Which Bitcoin address format usually starts with the number 1?",
+     "options": [
+      "Native SegWit",
+      "Taproot",
+      "Legacy",
+      "Lightning invoice"
+     ],
+     "answer": 2,
+     "explain": "Legacy Bitcoin addresses start with 1. Newer formats like SegWit and Taproot start with bc1."
+    },
+    {
+     "q": "Why are newer Bitcoin address formats like SegWit often preferred?",
+     "options": [
+      "They hide your transactions completely",
+      "They never need a backup",
+      "They work on every blockchain",
+      "Spending from them is usually cheaper in fees"
+     ],
+     "answer": 3,
+     "explain": "SegWit and Taproot formats are usually cheaper to spend from than legacy addresses."
+    },
+    {
+     "q": "An exchange rejects a withdrawal to your newer-format Bitcoin address. What should you check?",
+     "options": [
+      "Whether your seed phrase is correct",
+      "Whether Bitcoin has stopped working",
+      "Whether you need to pay a release fee to a stranger",
+      "Which address formats that service supports"
+     ],
+     "answer": 3,
+     "explain": "Some older services may not support newer address formats. Check the service's supported formats through its official help pages."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bitcoin address",
+      "address format",
+      "bc1"
+     ],
+     "a": "Bitcoin has several address formats: legacy (starts with 1), addresses starting with 3, native SegWit (bc1q) and Taproot (bc1p)."
+    },
+    {
+     "keys": [
+      "segwit",
+      "taproot",
+      "legacy"
+     ],
+     "a": "SegWit and Taproot are newer Bitcoin formats that are usually cheaper to spend from than legacy addresses. Some older services may not accept them."
+    },
+    {
+     "keys": [
+      "address rejected",
+      "withdrawal rejected",
+      "unsupported address"
+     ],
+     "a": "If a service rejects an address, check which formats it supports on its official help pages. Don't pay anyone who offers to 'release' a withdrawal."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 117,
+   "title": "⏳ Unconfirmed transactions and the mempool: why a transfer can sit and wait",
+   "keywords": [
+    "unconfirmed transaction",
+    "mempool",
+    "pending transaction",
+    "stuck transaction",
+    "transaction fee",
+    "replace by fee",
+    "confirmations",
+    "waiting room"
+   ],
+   "body": "When you send crypto, it doesn't always arrive instantly. A new transaction is broadcast to the network and waits in a holding area, often called the mempool, until it joins a block. Until then, it is unconfirmed or pending.\n\nWhy can a transaction wait?\n• The network is busy, with more transactions waiting than fit in the next blocks.\n• The fee is low compared with what others are paying, so it may be picked later.\n• On some networks, a transaction can expire or be dropped if it waits too long.\n\nWhat to do:\n• Look up the transaction on a block explorer to see whether it is pending, confirmed or failed.\n• Wait. Many pending transactions confirm once the network is less busy.\n• Some wallets let you raise the fee on a pending transaction; only use your own wallet's features.\n\nWarning signs:\n• A stranger or \"support\" offers to speed up or release a stuck transaction for a fee.\n• A site asks for your seed phrase to \"unstick\" a transfer.\nNobody legitimate needs your seed phrase to fix a transaction.",
+   "try": "Next time you send a small amount, open the transaction on a block explorer and watch its status change from pending to confirmed. Note how long it took.",
+   "quiz": [
+    {
+     "q": "What is the mempool?",
+     "options": [
+      "A folder where seed phrases are stored",
+      "A waiting area where broadcast transactions sit before they are added to a block",
+      "A type of exchange account",
+      "A list of blocked wallets"
+     ],
+     "answer": 1,
+     "explain": "The mempool is where transactions wait after being broadcast, until they are included in a block."
+    },
+    {
+     "q": "Why might a transaction stay unconfirmed for a while?",
+     "options": [
+      "The receiving wallet is closed",
+      "The sender's password is wrong",
+      "The blockchain is turned off at night",
+      "The network is busy or the fee is low compared with others"
+     ],
+     "answer": 3,
+     "explain": "Busy networks and low fees can leave a transaction waiting longer before it is picked up."
+    },
+    {
+     "q": "Someone messages you offering to 'release' your stuck transaction if you pay them a fee. What should you think?",
+     "options": [
+      "It's a warning sign: use only your own wallet's features and official support",
+      "Pay quickly before the transaction expires",
+      "Send them your seed phrase to speed it up",
+      "It's normal for strangers to fix transactions"
+     ],
+     "answer": 0,
+     "explain": "Offers from strangers to release or speed up a stuck transaction for a fee are a common scam warning sign."
+    },
+    {
+     "q": "How can you check whether a transaction is pending, confirmed or failed?",
+     "options": [
+      "Ask in a public group chat",
+      "Send it again right away",
+      "Look it up on a block explorer",
+      "Enter your seed phrase on a help site"
+     ],
+     "answer": 2,
+     "explain": "A block explorer shows the real status of a transaction. Checking there beats guessing or sending again."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "mempool",
+      "unconfirmed",
+      "pending transaction"
+     ],
+     "a": "After you send crypto, the transaction waits in the mempool until it is included in a block. Until then it is unconfirmed or pending."
+    },
+    {
+     "keys": [
+      "stuck transaction",
+      "transaction stuck",
+      "slow transaction"
+     ],
+     "a": "Check the transaction on a block explorer and wait. Some wallets let you raise the fee on a pending transaction. Never pay a stranger to 'release' it."
+    },
+    {
+     "keys": [
+      "speed up transaction",
+      "release fee"
+     ],
+     "a": "Only use fee options built into your own wallet, and contact support only through official channels. Nobody legitimate needs your seed phrase to fix a transaction."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 118,
+   "title": "🪙 Bitcoin change addresses: why some coins come back to a new address",
+   "keywords": [
+    "change address",
+    "utxo",
+    "bitcoin change",
+    "new receiving address",
+    "wallet balance",
+    "address reuse",
+    "transaction outputs"
+   ],
+   "body": "Bitcoin doesn't keep one balance number like a bank account. Your wallet holds pieces of bitcoin from earlier payments, called unspent outputs, and your balance is their total.\n\nWhen you spend, your wallet uses one or more pieces, like paying with a banknote. If they add up to more than the amount plus the fee, the leftover comes back as change. That change often goes to a new address that your own wallet controls, called a change address.\n\nWhy this confuses beginners:\n• A new address may appear in your wallet after sending. It's usually your own change address.\n• The amount leaving can look bigger than what you meant to send, because change is listed separately.\n• On a block explorer, it can be hard to tell which output went to the recipient and which was change.\n\nGood habits:\n• Check the recipient's address and the amount on your wallet's confirmation screen before sending.\n• Afterwards, check the block explorer if something looks odd.\n• A new address in your own wallet is no reason to panic or share your seed phrase.",
+   "try": "Look at one of your own past Bitcoin transactions, or a public example on a block explorer, and see whether it has more than one output. Try to spot which one might be change.",
+   "quiz": [
+    {
+     "q": "In Bitcoin, what is a change address?",
+     "options": [
+      "An address that belongs to the exchange's support team",
+      "A new address your own wallet controls, receiving leftover bitcoin from a payment",
+      "A setting that changes your password",
+      "An address used only for NFTs"
+     ],
+     "answer": 1,
+     "explain": "When the pieces of bitcoin you spend are larger than the payment plus fee, the leftover often returns to a change address your wallet controls."
+    },
+    {
+     "q": "How does a Bitcoin wallet work out your balance?",
+     "options": [
+      "It asks your bank",
+      "It adds up the unspent pieces of bitcoin it controls",
+      "It counts your transactions",
+      "It reads your seed phrase backup"
+     ],
+     "answer": 1,
+     "explain": "Bitcoin tracks pieces of bitcoin called unspent outputs. Your balance is the total of the pieces your wallet controls."
+    },
+    {
+     "q": "After sending bitcoin, a new address appears in your wallet. What is the most likely explanation?",
+     "options": [
+      "A hacker added it",
+      "Your wallet was deleted",
+      "The recipient sent it to you",
+      "It is your own change address"
+     ],
+     "answer": 3,
+     "explain": "Wallets often create a new change address for the leftover bitcoin. It is normally controlled by your own wallet."
+    },
+    {
+     "q": "Why can a Bitcoin payment look bigger than the amount you meant to send?",
+     "options": [
+      "The recipient doubled the amount",
+      "The fee is always equal to the payment",
+      "The change coming back to you is listed as a separate output",
+      "The explorer shows future payments"
+     ],
+     "answer": 2,
+     "explain": "A transaction can show the payment and the change as separate outputs, so the total leaving can look larger than the amount sent."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "change address",
+      "bitcoin change"
+     ],
+     "a": "A change address is an address, usually new and controlled by your own wallet, that receives the leftover bitcoin when the pieces you spend are larger than the payment plus the fee."
+    },
+    {
+     "keys": [
+      "utxo",
+      "unspent output",
+      "unspent outputs"
+     ],
+     "a": "UTXO stands for unspent transaction output: a piece of bitcoin from an earlier payment that hasn't been spent yet. Your balance is the total of these pieces."
+    },
+    {
+     "keys": [
+      "new address appeared",
+      "new address in wallet"
+     ],
+     "a": "A new address appearing in your own wallet after sending is often a change address. Check the transaction on a block explorer if something looks odd, and never share your seed phrase."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 119,
+   "title": "🎨 NFT royalties: creator fees on resales, and why they aren't always paid",
+   "keywords": [
+    "nft royalties",
+    "royalties",
+    "creator fee",
+    "creator earnings",
+    "secondary sales",
+    "optional royalties",
+    "nft resale",
+    "marketplace fees"
+   ],
+   "body": "When an NFT is sold again by a later owner, some marketplaces send a share of that sale to the original creator. That share is called a royalty, or creator fee, meant to let artists keep earning when their work is resold.\n\nWhat beginners should know:\n• Royalties are set as a percentage of the resale price, chosen by the creator or collection.\n• Not every marketplace enforces royalties the same way. Some let buyers or sellers choose whether to pay them, so a creator may receive less than expected.\n• Royalties are separate from marketplace fees, which the platform charges for the trade.\n• A royalty setting does not make an NFT valuable. Prices depend on demand, and many NFTs lose value.\n\nSafety notes:\n• Check the royalty and fee details on the marketplace before listing or buying, so you know what you will pay or receive.\n• Be wary of \"royalty\" NFTs or tokens promoted as passive income. Royalties only exist if there are real resales.\n• Fake marketplace links in DMs can lead to drainers. Use official sites you reached yourself.",
+   "try": "Open an NFT marketplace you know through its official site, and look at a collection page to see whether it shows a creator royalty percentage. Don't buy or list anything.",
+   "quiz": [
+    {
+     "q": "What is an NFT royalty?",
+     "options": [
+      "A tax paid to the government",
+      "A reward for holding an NFT for a year",
+      "A share of a resale that some marketplaces send to the original creator",
+      "A fee paid to buy a wallet"
+     ],
+     "answer": 2,
+     "explain": "An NFT royalty, or creator fee, is a share of a later resale that some marketplaces send to the creator."
+    },
+    {
+     "q": "Are NFT royalties always paid on every resale?",
+     "options": [
+      "Yes, every marketplace always enforces them",
+      "Yes, but only on weekends",
+      "No, royalties are illegal",
+      "No, some marketplaces let buyers or sellers choose whether to pay them"
+     ],
+     "answer": 3,
+     "explain": "Marketplaces handle royalties differently. Some make them optional, so creators may receive less than expected."
+    },
+    {
+     "q": "How are NFT royalties different from marketplace fees?",
+     "options": [
+      "Royalties go to the creator, while marketplace fees are charged by the platform",
+      "They are exactly the same thing",
+      "Royalties go to the buyer",
+      "Marketplace fees go to the creator"
+     ],
+     "answer": 0,
+     "explain": "Royalties are meant for the creator. Marketplace fees are what the platform charges for the trade."
+    },
+    {
+     "q": "A post promotes an NFT as 'passive income from royalties.' What should you remember?",
+     "options": [
+      "Royalties are guaranteed every month",
+      "NFTs always rise in price",
+      "Passive income NFTs are approved by wallets",
+      "Royalties only exist if there are real resales, and NFT prices can fall"
+     ],
+     "answer": 3,
+     "explain": "Royalties depend on resales actually happening. A royalty setting doesn't make an NFT valuable."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "nft royalties",
+      "royalty",
+      "creator fee"
+     ],
+     "a": "An NFT royalty, or creator fee, is a share of a resale that some marketplaces send to the original creator."
+    },
+    {
+     "keys": [
+      "optional royalties",
+      "royalties enforced"
+     ],
+     "a": "Marketplaces handle royalties differently. Some let buyers or sellers choose whether to pay them, so a creator may receive less than expected."
+    },
+    {
+     "keys": [
+      "royalty passive income",
+      "nft passive income"
+     ],
+     "a": "Royalties only exist if there are real resales, and NFT prices can fall. Treat 'passive income' NFT promotions with caution."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 120,
+   "title": "🍴 Hard forks and chain splits: when one blockchain becomes two",
+   "keywords": [
+    "hard fork",
+    "chain split",
+    "soft fork",
+    "fork coins",
+    "replay protection",
+    "network upgrade",
+    "airdrop claim fork",
+    "two chains"
+   ],
+   "body": "A blockchain follows a set of rules that every computer on the network agrees to. Sometimes the rules are changed. If an upgrade is not compatible with the old rules, it is called a hard fork.\n\nWhat can happen:\n• If everyone upgrades, the network continues as one chain with new rules.\n• If some participants keep the old rules, the chain can split into two blockchains, each with its own history from then on.\n• A soft fork is a change that stays compatible with older software.\n\nWhy holders should care:\n• After a split, coins held before the fork may appear on both chains.\n• Wallets and exchanges decide which chain they support. An exchange may not credit coins from the other chain.\n• Forks can cause confusion, and scammers use that.\n\nScam warning signs:\n• A \"claim your fork coins\" site that asks you to connect your wallet and sign, or enter your seed phrase.\n• Messages saying you must upgrade or migrate by sending coins to an address.\nOnly follow fork information from official project channels you find yourself.",
+   "try": "Search for a well-known blockchain upgrade on the project's official blog or documentation, and note whether it was described as a hard fork or a soft fork.",
+   "quiz": [
+    {
+     "q": "What is a hard fork?",
+     "options": [
+      "A tool for mining with a shovel",
+      "A change to a blockchain's rules that is not compatible with the old rules",
+      "A wallet password reset",
+      "A type of trading fee"
+     ],
+     "answer": 1,
+     "explain": "A hard fork changes the rules in a way older software doesn't accept. If some participants stay on the old rules, the chain can split."
+    },
+    {
+     "q": "What can happen if some participants keep following the old rules after a hard fork?",
+     "options": [
+      "The chain can split into two separate blockchains",
+      "All coins are deleted",
+      "The blockchain stops forever",
+      "Every wallet gets a new seed phrase"
+     ],
+     "answer": 0,
+     "explain": "If part of the network stays on the old rules, two chains can continue separately, each with its own history after the split."
+    },
+    {
+     "q": "A site says 'Claim your fork coins: connect your wallet and sign.' What should you do?",
+     "options": [
+      "Be careful: reach official project channels yourself before connecting or signing anything",
+      "Connect and sign quickly before it expires",
+      "Enter your seed phrase to prove ownership",
+      "Share the link with friends"
+     ],
+     "answer": 0,
+     "explain": "Fork claim sites can be drainers. Check fork information only through official project channels you find yourself."
+    },
+    {
+     "q": "How is a soft fork different from a hard fork?",
+     "options": [
+      "A soft fork always splits the chain",
+      "A soft fork deletes old transactions",
+      "A soft fork only happens on exchanges",
+      "A soft fork stays compatible with older software"
+     ],
+     "answer": 3,
+     "explain": "A soft fork is a rule change that older software can still accept, unlike a hard fork."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "hard fork",
+      "fork"
+     ],
+     "a": "A hard fork is a change to a blockchain's rules that is not compatible with the old rules. If some participants keep the old rules, the chain can split into two."
+    },
+    {
+     "keys": [
+      "chain split",
+      "fork coins"
+     ],
+     "a": "After a split, coins held before the fork may appear on both chains. Wallets and exchanges decide which chain they support."
+    },
+    {
+     "keys": [
+      "claim fork coins",
+      "fork claim",
+      "fork scam"
+     ],
+     "a": "Be wary of 'claim your fork coins' sites that ask you to connect and sign, or enter your seed phrase. Follow fork information only from official project channels."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 121,
+   "title": "⛽ Gasless and sponsored transactions: when someone else pays the fee",
+   "keywords": [
+    "gasless transaction",
+    "sponsored transaction",
+    "fee payer",
+    "relayer",
+    "paymaster",
+    "someone else pays fee",
+    "free transaction",
+    "meta transaction"
+   ],
+   "body": "Normally, the wallet that sends a transaction pays the network fee. Some apps offer \"gasless\" or sponsored transactions, where another party, such as the app, pays the fee for you. On some networks this other party is called a fee payer, relayer or paymaster.\n\nWhy apps do this:\n• To make onboarding easier, so new users don't need to buy the network's coin first.\n• To cover fees for certain actions, like claiming a reward.\n\nWhat to understand:\n• Gasless does not mean risk-free. You still sign the transaction, and signing is what gives it permission to move your assets.\n• A sponsored fee says nothing about whether the transaction itself is safe.\n• Scam sites can also offer \"free\" transactions to lower your guard.\n\nSafe habits:\n• Read your wallet's preview before you approve. Check what leaves your wallet and what permissions you give.\n• If the preview is unclear, shows assets leaving that you didn't expect, or asks for permissions you don't understand, reject it.\n• Use a separate wallet with small amounts for new apps.",
+   "try": "Next time a wallet approval pop-up appears, find where it shows who pays the network fee and what will leave your wallet. Just look; you don't need to approve anything.",
+   "quiz": [
+    {
+     "q": "What is a gasless or sponsored transaction?",
+     "options": [
+      "A transaction that can never fail",
+      "A transaction that needs no signature",
+      "A transaction where another party, such as the app, pays the network fee",
+      "A transaction sent without the internet"
+     ],
+     "answer": 2,
+     "explain": "In a sponsored transaction, another party like the app pays the fee. You still sign it."
+    },
+    {
+     "q": "Does a gasless transaction mean you don't need to sign anything?",
+     "options": [
+      "Yes, gasless transactions sign themselves",
+      "No, you still sign, and your signature gives permission to move assets",
+      "Yes, if the app is popular",
+      "Only hardware wallets need to sign"
+     ],
+     "answer": 1,
+     "explain": "Even when someone else pays the fee, your signature authorizes the transaction."
+    },
+    {
+     "q": "A new site offers a 'free, gasless claim' and asks you to approve. What matters most?",
+     "options": [
+      "What your wallet's preview shows leaving your wallet or being permitted",
+      "That the fee is zero",
+      "That the site has a nice design",
+      "That the claim is limited time"
+     ],
+     "answer": 0,
+     "explain": "A sponsored fee says nothing about safety. Read the preview and reject anything unclear or unexpected."
+    },
+    {
+     "q": "Why do some apps offer sponsored transactions?",
+     "options": [
+      "To remove all risk from the transaction",
+      "To guarantee profits",
+      "To make onboarding easier so new users don't need the network's coin first",
+      "To hide the transaction from the blockchain"
+     ],
+     "answer": 2,
+     "explain": "Sponsoring fees can make it easier for new users to start, but it doesn't make a transaction safe."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "gasless",
+      "sponsored transaction",
+      "fee payer"
+     ],
+     "a": "A gasless or sponsored transaction is one where another party, such as the app, pays the network fee. You still sign it."
+    },
+    {
+     "keys": [
+      "gasless safe",
+      "free transaction safe"
+     ],
+     "a": "Gasless does not mean risk-free. Read your wallet's preview and reject anything unclear or unexpected."
+    },
+    {
+     "keys": [
+      "relayer",
+      "paymaster"
+     ],
+     "a": "A relayer, paymaster or fee payer is a party that can pay the network fee for a transaction on some networks."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 122,
+   "title": "📄 Reading a crypto whitepaper: what it explains, and what it doesn't prove",
+   "keywords": [
+    "whitepaper",
+    "white paper",
+    "project documentation",
+    "docs",
+    "tokenomics",
+    "roadmap",
+    "research a project",
+    "litepaper"
+   ],
+   "body": "A whitepaper is a document a crypto project publishes to explain what it is building and how it works.\n\nWhat a whitepaper often covers:\n• The problem the project says it solves.\n• How the technology works, sometimes with technical detail.\n• Tokenomics: how many tokens exist, how they are shared out, and what the token is used for.\n• The team, roadmap or plans, depending on the project.\n\nHow to read one with care:\n• Look for clear explanations. Lots of buzzwords with little detail is a warning sign.\n• Check the tokenomics. A large share held by the team or early investors can mean selling pressure later.\n• Compare the claims with what exists today, such as working products, code or public updates.\n• Find the whitepaper from the project's official website, not from a link in a DM.\n\nWhat a whitepaper doesn't prove:\n• It is a plan, not a guarantee. Promises can change or never happen.\n• A professional-looking document doesn't make a project safe. Scam projects can have polished whitepapers too.",
+   "try": "Find the whitepaper or documentation of a crypto project you know, starting from its official website. Write down what problem it says it solves, and how the tokens are shared out.",
+   "quiz": [
+    {
+     "q": "What is a crypto whitepaper?",
+     "options": [
+      "A government licence for a coin",
+      "A document a project publishes to explain what it is building and how it works",
+      "A receipt for buying crypto",
+      "A wallet backup file"
+     ],
+     "answer": 1,
+     "explain": "A whitepaper explains a project's idea, technology and often its tokenomics. It is part of doing your own research."
+    },
+    {
+     "q": "What does tokenomics in a whitepaper usually describe?",
+     "options": [
+      "How many tokens exist, how they are shared out and what the token is used for",
+      "The project's logo colours",
+      "The exchange's customer support hours",
+      "Your wallet password rules"
+     ],
+     "answer": 0,
+     "explain": "Tokenomics covers token supply, distribution and use, which can hint at future selling pressure."
+    },
+    {
+     "q": "Does a professional-looking whitepaper prove a project is safe?",
+     "options": [
+      "Yes, only safe projects can write one",
+      "No, scam projects can have polished whitepapers too",
+      "Yes, if it is long enough",
+      "Yes, if it has charts"
+     ],
+     "answer": 1,
+     "explain": "A whitepaper is a plan or description, not a guarantee or safety check."
+    },
+    {
+     "q": "Where should you find a project's whitepaper?",
+     "options": [
+      "From a link in a stranger's DM",
+      "On the project's official website, which you find yourself",
+      "From a sponsored search ad without checking",
+      "From a random file shared in a group"
+     ],
+     "answer": 1,
+     "explain": "Links in DMs or ads can lead to fake documents or malware. Start from the official website."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "whitepaper",
+      "white paper"
+     ],
+     "a": "A whitepaper is a document a crypto project publishes to explain what it is building and how it works."
+    },
+    {
+     "keys": [
+      "tokenomics",
+      "token distribution"
+     ],
+     "a": "Tokenomics describes how many tokens exist, how they are shared out and what the token is used for. A large share held by insiders can mean selling pressure later."
+    },
+    {
+     "keys": [
+      "whitepaper safe",
+      "trust whitepaper"
+     ],
+     "a": "A whitepaper is a plan, not a guarantee. Compare its claims with what exists today, and remember polished documents can come from scam projects too."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 123,
+   "title": "🧾 After a crypto scam: saving evidence and reporting it",
+   "keywords": [
+    "report a scam",
+    "scam evidence",
+    "save evidence",
+    "transaction id",
+    "report fraud",
+    "anti-fraud centre",
+    "police report",
+    "what to save after scam"
+   ],
+   "body": "If you or someone you know is caught in a crypto scam, keeping good records can help. Reporting may not bring funds back, because confirmed blockchain transactions can't be reversed, but reports help authorities track scams and warn others.\n\nWhat to save:\n• Transaction IDs or signatures, wallet addresses involved, and amounts and dates.\n• Screenshots of chats, profiles, websites and phone numbers the scammer used.\n• Payment records, such as bank or card statements, if money was sent that way.\n• The web addresses of fake sites.\n\nWhere to report:\n• Your local police, and the national anti-fraud reporting centre where you live.\n• The exchange or wallet provider involved, through its official support.\n• The platform where the scam happened, using its report or block tools.\n\nProtect yourself afterwards:\n• If you signed something harmful or shared your seed phrase, move remaining funds to a brand-new wallet from a clean device.\n• Change passwords on affected accounts and check for unknown logins.\n• Beware of recovery scams: anyone who contacts you offering to get funds back for a fee is likely a scammer.",
+   "try": "Write down, in a private note, where you would report a scam where you live, such as your local police non-emergency line and your national anti-fraud reporting centre's official website.",
+   "quiz": [
+    {
+     "q": "After a crypto scam, which record is most useful for tracing the funds on the blockchain?",
+     "options": [
+      "The scammer's profile picture",
+      "Your wallet password",
+      "The transaction ID or signature",
+      "A screenshot of the price chart"
+     ],
+     "answer": 2,
+     "explain": "A transaction ID or signature lets anyone look up the transfer on a block explorer."
+    },
+    {
+     "q": "Can reporting a scam reverse a confirmed blockchain transaction?",
+     "options": [
+      "No, confirmed transactions can't be reversed, but reports can help track scams",
+      "Yes, reports always return the funds",
+      "Yes, if you report within an hour",
+      "Only if you pay a reporting fee"
+     ],
+     "answer": 0,
+     "explain": "Confirmed blockchain transactions can't be reversed. Reports still help authorities track scams and warn others."
+    },
+    {
+     "q": "After reporting a loss, someone contacts you offering to recover your funds for a fee. What is this likely to be?",
+     "options": [
+      "Official help from the police",
+      "A service your wallet provides",
+      "A recovery scam",
+      "A refund from the blockchain"
+     ],
+     "answer": 2,
+     "explain": "People who contact victims offering to recover funds for a fee are often running a second scam."
+    },
+    {
+     "q": "You shared your seed phrase with a scammer. What should you do?",
+     "options": [
+      "Move any remaining funds to a brand-new wallet from a clean device",
+      "Keep using the same wallet",
+      "Share the seed phrase with the police by email",
+      "Wait for the scammer to return the funds"
+     ],
+     "answer": 0,
+     "explain": "Anyone with your seed phrase can take the funds. Move what's left to a brand-new wallet created on a clean device."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "report a scam",
+      "report scam",
+      "scammed"
+     ],
+     "a": "Save transaction IDs, addresses, screenshots and payment records, then report to local police, your national anti-fraud reporting centre, and the exchange or platform involved through official channels."
+    },
+    {
+     "keys": [
+      "scam evidence",
+      "what to save",
+      "evidence"
+     ],
+     "a": "Save transaction IDs or signatures, wallet addresses, amounts and dates, screenshots of chats, profiles and sites, payment records, and the web addresses of fake sites."
+    },
+    {
+     "keys": [
+      "recover funds",
+      "recovery scam after report"
+     ],
+     "a": "Anyone who contacts you offering to recover lost funds for a fee is likely running a recovery scam. Confirmed blockchain transactions can't be reversed."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 124,
+   "title": "🎢 Crypto volatility: why prices can swing fast, and how to plan for it",
+   "keywords": [
+    "volatility",
+    "volatile",
+    "price swings",
+    "price drop",
+    "drawdown",
+    "market swings",
+    "plan for volatility",
+    "risk tolerance"
+   ],
+   "body": "Volatility means how much and how quickly a price moves up and down. Crypto prices are known for being volatile: they can rise or fall sharply in a short time, sometimes within hours.\n\nWhy crypto can be volatile:\n• Many coins have smaller markets, so buying or selling can move the price more.\n• Crypto trades around the clock, every day, so prices can move while you sleep.\n• News, social media hype, large holders selling, and overall market mood can all cause sudden moves.\n• Thin liquidity makes swings bigger.\n\nHow to plan for it:\n• Only use money you can afford to lose.\n• Decide your plan before you buy, including how much of a drop you could handle without panic selling.\n• Avoid borrowed money and leverage, which can turn a normal swing into a forced sale.\n• Don't make rushed decisions because of sudden moves or hype.\n\nVolatility works both ways. A fast rise doesn't mean it will keep rising, and a fast drop doesn't always mean it will recover. Nobody can reliably predict short-term price moves.",
+   "try": "Look at a price chart for any major coin over the past year and note the biggest rise and the biggest drop you can see. Think about how you would have felt holding through the drop.",
+   "quiz": [
+    {
+     "q": "What does volatility mean?",
+     "options": [
+      "The total number of coins that exist",
+      "A fee charged by exchanges",
+      "How many people hold a coin",
+      "How much and how quickly a price moves up and down"
+     ],
+     "answer": 3,
+     "explain": "Volatility describes the size and speed of price moves, in either direction."
+    },
+    {
+     "q": "Why can coins with thin liquidity have bigger price swings?",
+     "options": [
+      "Thin liquidity freezes the price",
+      "Thin liquidity guarantees gains",
+      "Smaller trades can move the price more when there is less to trade against",
+      "Thin liquidity removes all fees"
+     ],
+     "answer": 2,
+     "explain": "When there is less liquidity, each trade has a bigger effect on the price."
+    },
+    {
+     "q": "Why is leverage risky during volatile markets?",
+     "options": [
+      "Leverage removes price swings",
+      "Price swings are multiplied, which can lead to liquidation",
+      "Leverage guarantees profits in drops",
+      "Leverage lowers trading fees"
+     ],
+     "answer": 1,
+     "explain": "Leverage multiplies gains and losses, so a normal swing can wipe out a leveraged position."
+    },
+    {
+     "q": "A coin rises quickly in a few hours. What does that tell you about what happens next?",
+     "options": [
+      "Nothing certain: a fast rise doesn't mean it will keep rising",
+      "It will keep rising",
+      "It must double again",
+      "It is guaranteed to be safe"
+     ],
+     "answer": 0,
+     "explain": "Volatility works both ways, and nobody can reliably predict short-term price moves."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "volatility",
+      "volatile",
+      "price swings"
+     ],
+     "a": "Volatility means how much and how quickly a price moves up and down. Crypto prices can rise or fall sharply in a short time."
+    },
+    {
+     "keys": [
+      "why crypto volatile",
+      "why prices swing"
+     ],
+     "a": "Smaller markets, round-the-clock trading, news, hype, large holders selling and thin liquidity can all cause sudden moves."
+    },
+    {
+     "keys": [
+      "handle volatility",
+      "plan for volatility"
+     ],
+     "a": "Only use money you can afford to lose, make a plan before you buy, avoid leverage, and don't make rushed decisions because of sudden moves."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L115-L124. DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

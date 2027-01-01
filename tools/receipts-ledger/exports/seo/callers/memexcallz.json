@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "memexcallz",
+  "handle": "memexcallz",
+  "title": "memexcallz caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for memexcallz: 14 logged token calls, 11 crashed (79%), risk score 83. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 14,
+    "total_posts": 16,
+    "rug_count": 11,
+    "crash_rate_pct": 78.6,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 11,
+    "avg_1h_return": -18.83,
+    "avg_24h_return": -18.05,
+    "avg_7d_return": -95.07,
+    "risk_score": 82.9,
+    "first_seen": "2026-11-27T22:59:41Z"
+  },
+  "receipts": [
+    {
+      "ticker": "QSOL",
+      "ca": "3eJnqL…pump",
+      "posted_at": "2026-12-03T22:50:52Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "P=NIS",
+      "ca": "8qaUqp…pump",
+      "posted_at": "2026-12-05T01:53:16Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -54.97,
+      "r24": -59.97,
+      "r7": -96.75
+    },
+    {
+      "ticker": "COOKED",
+      "ca": "Ai8KuT…pump",
+      "posted_at": "2026-12-04T18:29:29Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JELLYKIT",
+      "ca": "As3rxG…pump",
+      "posted_at": "2026-12-02T10:42:07Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": 25.49,
+      "r24": -76.37,
+      "r7": -96.56
+    },
+    {
+      "ticker": "JELLYKIT",
+      "ca": "3HR4nE…pump",
+      "posted_at": "2026-12-02T09:23:32Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "INFINITE",
+      "ca": "daKZvB…m7or",
+      "posted_at": "2026-11-30T14:41:21Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": 12.48,
+      "r24": 160.23,
+      "r7": -90.07
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the memexcallz caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean memexcallz is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger memexcallz. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger memexcallz",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

@@ -1,0 +1,27 @@
+{
+ "version": "rugwarn-v1",
+ "note": "PRIVATE, PAPER-ONLY early rug/dump warning detector. PRE-REGISTERED 2026-11-09 ~22:50 PT before any warning outcome was computed. Thresholds below are frozen: do NOT tune them on results; a change = new version (rugwarn-v2) evaluated side by side, old rows stay. Separate from config.json (prepump-v1) and exitsim_config.json.",
+ "signals": {
+  "lp_drop_15": "liquidity (DexScreener liq, same pair) is down >= lp.drop_pct vs the max of the previous observation and every observation in the previous lp.window_min minutes, with that reference >= lp.min_ref_liq. A pair that vanishes from DexScreener (GONE) with such a reference also fires, flagged already_drained_at_warning (not early).",
+  "lp_removal_excess": "subset of lp_drop_15 where liquidity fell at least lp.excess_pts percentage points MORE than the price fell over the same window (a pure price sell-off shrinks USD liquidity by about half as much as the price falls, so liquidity falling faster than price points to liquidity being taken out, not just selling)",
+  "dev_sell_rc": "RugCheck refresh (holder_hist): creator token balance <= (1 - holders.dev_drop_pct) of the largest earlier balance seen for that coin (earlier balance > 0)",
+  "topholder_dump_rc": "RugCheck refresh: a non-pool top-10 wallet holding >= holders.min_wallet_pct of supply cut its balance by >= holders.wallet_drop_pct since the previous refresh, OR top-10-ex-pool share fell >= holders.top10_drop_rel_pct (relative) since the previous refresh",
+  "dev_sell_rpc": "FORWARD ONLY: Helius/Solana RPC balance of the creator's token account <= (1 - rpc.dev_drop_pct) of the largest balance seen by us; polled every tick for cohort coins within rpc.max_age_h of entry, within a credit budget",
+  "topholder_dump_rpc": "FORWARD ONLY: Helius/Solana RPC balance of one of the top-3 non-pool holders' token accounts <= (1 - rpc.wallet_drop_pct) of the largest balance seen by us"
+ },
+ "lp": {"drop_pct": 15, "window_min": 15, "min_ref_liq": 3000, "excess_pts": 10},
+ "holders": {"dev_drop_pct": 25, "wallet_drop_pct": 50, "min_wallet_pct": 1.0, "top10_drop_rel_pct": 20},
+ "rpc": {"dev_drop_pct": 25, "wallet_drop_pct": 50, "max_age_h": 3, "top_n": 3, "max_calls_per_tick": 12, "daily_credit_cap": 3000, "min_interval_s": 240},
+ "first_only": "one warning per (coin, signal): the FIRST meaningful event for that signal",
+ "outcome": {
+  "horizons_h": [2, 6, 24],
+  "tolerance_min": {"2": 30, "6": 60, "24": 120},
+  "dead_liq_usd": 1000,
+  "dump_x": 0.5,
+  "definitions": "drained = pair vanished or liquidity < dead_liq_usd at any observation after the warning (value 0). dump50 = price (dead pool = 0) <= dump_x * price at the warning observation at any observation inside the window. rug_event = drained or dump50. Windows with no event need observation coverage up to (horizon - tolerance) or they are marked incomplete and not counted. A warning whose own observation is already drained is 'after the fact' and is excluded from lead-time and precision statistics (counted separately). Lead time = minutes from the warning to the first drained observation.",
+  "false_alarm": "a pre-drain warning with no rug_event inside the horizon (complete windows only)"
+ },
+ "baseline": {"min_liq": 3000, "note": "unconditional base rate of rug_event within the same horizon from every observation of a tracked coin with liquidity >= min_liq (clustered by coin; overlapping windows)"},
+ "event_recall": {"ref_liq_min": 3000, "ref_window_min": 60, "note": "a rug EVENT = first observation where a pool that held >= ref_liq_min in the previous ref_window_min is drained (vanished or < dead_liq_usd). Recall = share of events preceded (strictly earlier observation) by at least one warning for that coin."},
+ "universe_note": "tracked coins only: coins that reached the +60 min check and were eligible/flagged/ingested into the watch list. Pools that rugged inside their first hour are NOT in this universe (survivorship), so early-hour rug lead time cannot be measured here."
+}

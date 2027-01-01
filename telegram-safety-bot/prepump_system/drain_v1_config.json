@@ -1,0 +1,12 @@
+{
+  "version": "drain-v1",
+  "registered_pt": "2026-11-19 23:18",
+  "status": "paper observation only \u2014 not a buy/sell rule, not frozen, no alerts",
+  "definition": "For every S15 snapshot with missed=0 and a liquidity value, record venue and whether liquidity at S30 and/or S60 is under $1,000 (drained) or the later snapshot is missing. Primary slice: S15 liq >= $25,000, matching the Nov 19 audit.",
+  "drain_liq_usd": 1000,
+  "primary_s15_liq_usd": 25000,
+  "stages": [
+    "S30",
+    "S60"
+  ]
+}

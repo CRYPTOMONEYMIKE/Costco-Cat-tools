@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "moonrunner001",
+  "handle": "moonrunner001",
+  "title": "moonrunner001 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for moonrunner001: 106 logged token calls, 63 crashed (59%), risk score 82. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 106,
+    "total_posts": 139,
+    "rug_count": 63,
+    "crash_rate_pct": 59.4,
+    "post_crash_claims": 26,
+    "coordinated_cluster_count": 77,
+    "avg_1h_return": -23.86,
+    "avg_24h_return": -53.76,
+    "avg_7d_return": -79.08,
+    "risk_score": 81.7,
+    "first_seen": "2026-11-19T19:33:02Z"
+  },
+  "receipts": [
+    {
+      "ticker": "BTCC",
+      "ca": "3xAsNq…pump",
+      "posted_at": "2026-12-22T22:40:25Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": false,
+      "r1": -64.82,
+      "r24": -67.18,
+      "r7": null
+    },
+    {
+      "ticker": "Nietzsche",
+      "ca": "8YxfBW…pump",
+      "posted_at": "2026-12-21T23:58:21Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -2.33,
+      "r24": -16.67,
+      "r7": null
+    },
+    {
+      "ticker": "SANTACHAT",
+      "ca": "GhYqp8…pump",
+      "posted_at": "2026-12-16T18:53:58Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -4.2,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Apple",
+      "ca": "FYjgbe…pump",
+      "posted_at": "2026-12-08T13:00:26Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": false,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "AI",
+      "ca": "EMqhxi…pump",
+      "posted_at": "2026-12-06T01:18:48Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "p(zoo)",
+      "ca": "CzvE38…pVWE",
+      "posted_at": "2026-12-05T21:21:36Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the moonrunner001 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean moonrunner001 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger moonrunner001. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger moonrunner001",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

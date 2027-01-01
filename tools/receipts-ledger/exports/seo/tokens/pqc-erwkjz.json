@@ -1,0 +1,80 @@
+{
+  "kind": "token",
+  "slug": "pqc-erwkjz",
+  "ticker": "PQC",
+  "ca": "ERwKjz…pump",
+  "title": "$PQC token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $PQC (ERwKjz…pump): 21 logged posts from 5 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-11T00:29:57Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 21,
+  "callers_count": 5,
+  "post_crash_claims": 20,
+  "callers": [
+    {
+      "handle": "_Shonsol",
+      "posted_at": "2026-12-10T19:15:23Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "kraven_calls",
+      "posted_at": "2026-12-10T20:14:22Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "solCallermike_",
+      "posted_at": "2026-12-10T20:24:14Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sol_mega1",
+      "posted_at": "2026-12-10T20:39:00Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MuskEraAlpnpw",
+      "posted_at": "2026-12-10T21:23:01Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 4,
+      "window_start": "2026-12-10T20:14:22Z",
+      "notes": "4 accounts posted inside 54 min; 2 used the same copy-paste text"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $PQC?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (ERwKjz…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $PQC."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $PQC",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

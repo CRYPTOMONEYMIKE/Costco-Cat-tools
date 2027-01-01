@@ -1,0 +1,75 @@
+[
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/5qx2t4zyvdyd6lepfcnzacbixpbwyyk8aebeqt5zsusg",
+  "pairAddress": "5qX2T4ZyVDyd6LePFCNZACbixpbwyYK8aEBeQT5zSusG",
+  "baseToken": {
+   "address": "BEd8GoJccoDA9gpfYdxqGupVFZwKrMWWMHnJYqnrpump",
+   "name": "shiken cult",
+   "symbol": "shiken"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.0001538",
+  "priceUsd": "0.01293",
+  "txns": {
+   "m5": {
+    "buys": 26,
+    "sells": 0
+   },
+   "h1": {
+    "buys": 310,
+    "sells": 3
+   },
+   "h6": {
+    "buys": 1462,
+    "sells": 23
+   },
+   "h24": {
+    "buys": 4903,
+    "sells": 540
+   }
+  },
+  "volume": {
+   "h24": 27079.86,
+   "h6": 626.22,
+   "h1": 100.81,
+   "m5": 0
+  },
+  "priceChange": {
+   "m5": -0.49,
+   "h1": 0.37,
+   "h6": 336542,
+   "h24": 48913
+  },
+  "liquidity": {
+   "usd": 8584408.57,
+   "base": 663489431,
+   "quote": 10.6652
+  },
+  "fdv": 12393896,
+  "marketCap": 12393896,
+  "pairCreatedAt": 1794226443000,
+  "info": {
+   "imageUrl": "https://cdn.dexscreener.com/cms/images/zhw7W1SpodUJAMo8?width=800&height=800&quality=95&format=auto",
+   "header": "https://cdn.dexscreener.com/cms/images/cAWaUqr4eK7hwqd7?width=1500&height=500&quality=95&format=auto",
+   "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/BEd8GoJccoDA9gpfYdxqGupVFZwKrMWWMHnJYqnrpump?timestamp=1794324000000",
+   "websites": [
+    {
+     "url": "https://putashikenonit.lol/",
+     "label": "Website"
+    }
+   ],
+   "socials": [
+    {
+     "url": "https://x.com/shikenonheadsol/status/2119760362941677787",
+     "type": "twitter"
+    }
+   ]
+  }
+ }
+]

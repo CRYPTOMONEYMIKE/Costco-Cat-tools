@@ -1,0 +1,14 @@
+<cursor_untrusted_data_1337 source="CallDynamicTool">
+
+Uploaded the image to the Media Manager.
+
+**Media ID:** 9d1798_1f4fffc71d3c4e48b8ad314279747f2c~mv2.png
+**URL:** https://static.wixstatic.com/media/9d1798_1f4fffc71d3c4e48b8ad314279747f2c~mv2.png
+**Type:** IMAGE
+**Status:** READY
+
+"$file:/workspace/telegram/redflags_graphics_hosted/20261115-175003_hosting_test_20261115.png.b64" was replaced with the contents of /workspace/telegram/redflags_graphics_hosted/20261115-175003_hosting_test_20261115.png.b64 (7076 bytes) before the call.
+Structured content (JSON) the tool also returned:
+{"success":true,"id":"9d1798_1f4fffc71d3c4e48b8ad314279747f2c~mv2.png","url":"https://static.wixstatic.com/media/9d1798_1f4fffc71d3c4e48b8ad314279747f2c~mv2.png","mediaType":"IMAGE","operationStatus":"READY"}
+
+</cursor_untrusted_data_1337>

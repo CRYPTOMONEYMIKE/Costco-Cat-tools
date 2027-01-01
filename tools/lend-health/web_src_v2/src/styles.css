@@ -1,0 +1,304 @@
+:root {
+  color-scheme: light;
+  --bg: #f6efe4;
+  --paper: #fffaf3;
+  --ink: #1f2933;
+  --muted: #5b6570;
+  --line: #e6d7c3;
+  --red: #9b1c1c;
+  --red-dark: #7f1d1d;
+  --navy: #1e3a5f;
+  --gold: #d97706;
+  --safe: #15803d;
+  --watch: #b45309;
+  --danger: #b91c1c;
+  --shadow: 0 12px 30px rgba(80, 40, 10, 0.08);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(217, 119, 6, 0.12), transparent 32%),
+    linear-gradient(180deg, #f8f1e6 0%, #f3e6d4 100%);
+  color: var(--ink);
+}
+
+body {
+  padding: 24px 16px 64px;
+}
+
+#app {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.hero,
+.card,
+.forensics,
+.simulator {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 28px;
+  margin-bottom: 18px;
+}
+
+.kicker {
+  display: inline-block;
+  background: #fee2e2;
+  color: var(--red-dark);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 10px 0 8px;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin: 0 0 14px;
+}
+
+.lede,
+.note,
+.muted {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.kid-box {
+  background: #fff7ed;
+  border-left: 5px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.card,
+.simulator,
+.forensics {
+  padding: 22px;
+  margin-top: 18px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.row.spaced {
+  margin-top: 12px;
+}
+
+.field {
+  flex: 1;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid #d6c3aa;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: white;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: var(--red);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: var(--navy);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hint,
+.error,
+.empty,
+.status {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.ok {
+  color: var(--safe);
+}
+
+.asof {
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.health-bar {
+  height: 16px;
+  background: #efe4d4;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.health-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+}
+
+.band-safe .health-fill,
+.badge.safe {
+  background: var(--safe);
+}
+
+.band-watch .health-fill,
+.badge.watch {
+  background: var(--watch);
+}
+
+.band-danger .health-fill,
+.band-liquidatable .health-fill,
+.badge.danger,
+.badge.liquidatable {
+  background: var(--danger);
+}
+
+.badge {
+  display: inline-block;
+  color: white;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.metric {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.05rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.cross-yes {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.cross-no {
+  color: var(--safe);
+  font-weight: 700;
+}
+
+.position + .position {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+.forensics details {
+  margin-top: 10px;
+}
+
+.forensics a {
+  color: var(--navy);
+}
+
+.footer {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .card,
+  .simulator,
+  .forensics {
+    padding: 18px;
+  }
+}
+

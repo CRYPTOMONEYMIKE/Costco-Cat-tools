@@ -769,6 +769,16 @@ def link_checks(raw):
     except Exception: pass
     if not host or ("." not in host):
         r["bad"] = True; return r
+    # full code audit H1 (Jan 1 2027): browsers treat a backslash as "/" and drop hidden characters, so
+    # "https://evil.com<backslash>.phantom.com" opens evil.com. Never call such a link official.
+    if chr(92) in u or any(ord(c) < 33 or ord(c) == 127 for c in u) or any(c in host for c in "%/?#[]" + chr(92)):
+        r["flags"].append("Has a backslash or hidden character in the address: your browser may open a completely different website than the one shown.")
+        r["trick_chars"] = True
+        try:   # round 3: analyse the site a browser really opens
+            host = (urlsplit(u2.replace(chr(92), "/")).hostname or host).lower().rstrip(".")
+            r["host"] = host
+        except Exception:
+            pass
     uni = host
     if "xn--" in host:
         try: uni = host.encode("ascii").decode("idna")
@@ -784,7 +794,7 @@ def link_checks(raw):
         r["warn"].append(f"Not HTTPS ({r['scheme']}). Real wallet and trading sites use https.")
     base = base_domain(host)
     r["base"] = base
-    if base in OFFICIAL and not r["userinfo"]:
+    if base in OFFICIAL and not r["userinfo"] and not r.get("trick_chars"):
         r["official"] = OFFICIAL[base]
     if not r["official"]:
         skel_base = skeleton(base)
@@ -1559,6 +1569,20 @@ def scan_info(mint):
     out["elapsed"] = round(now() - t0, 2)
     return out
 
+def _audit_cap(total, flags, incomplete):
+    """Full code audit H2/H3 (Jan 1 2027): one red flag caps the score below yellow, two or more cap it in red,
+    and a score can only be green when every check finished."""
+    red = sum(1 for f in flags if f and f[0] == 3)
+    if red >= 2:
+        total = min(total, 39)
+    elif red == 1:
+        total = min(total, 59)
+    if incomplete and total >= 80:
+        total = 79
+        flags.append((2, "⚠️ Some checks could not finish (" + ", ".join(incomplete)[:90] + "), so this can't be rated green"))
+    return total
+
+
 def scan_score(data):
     """Compute a 0-100 Safety Score across 4 equal 25-point pillars. Pure function for easy testing."""
     mint = data.get("mint") or ""
@@ -1569,16 +1593,21 @@ def scan_score(data):
 
     flags = []          # (severity: 3=high, 2=med, 1=good/info, text)
     pillars = {}
+    incomplete = []     # full code audit H3: checks that did not finish
 
     # --- Pillar 1: Dev Detective (0-25) ---
     if not d or (not d.get("rc_ok") and not d.get("jup_ok")):
         p_dev = 12
         dev_note = "Creator data unavailable right now"
+        incomplete.append("creator history")
     elif not d.get("creator"):
         p_dev = 14
         dev_note = "Creator wallet not listed"
+        incomplete.append("creator history (no creator listed)")
     else:
         p_dev = 25
+        if not d.get("rc_ok"):
+            incomplete.append("creator history (RugCheck)")
         total = d.get("total_launches_est") or 0
         dead = d.get("earlier_dead") or 0
         if d.get("creator_history_flag"):
@@ -1610,6 +1639,7 @@ def scan_score(data):
     elif not tw_res:
         p_twins = 15
         twins_note = "Copycat lookup unavailable"
+        incomplete.append("copycat lookup")
     else:
         toks = tw_res.get("toks") or {}
         ccat = bool(tw_res.get("ccat"))
@@ -1624,6 +1654,8 @@ def scan_score(data):
         else:
             me = toks.get(mint) or {}
             my_created = me.get("created")
+            if not my_created:
+                incomplete.append("copycat age check")
             older = [t for m, t in toks.items() if m != mint and t.get("created") and my_created and t["created"] < my_created - 3600]
             if older:
                 p_twins = 13 - (4 if n_toks >= 4 else 0)
@@ -1639,8 +1671,13 @@ def scan_score(data):
     if not tr or (not tr.get("gp_ok") and not tr.get("rpc_ok")):
         p_traps = 12
         traps_note = "Token-trap check unavailable"
+        incomplete.append("token traps")
     else:
         p_traps = 25
+        if not tr.get("rpc_ok"):
+            incomplete.append("mint/freeze check (Solana RPC)")
+        if not tr.get("gp_ok"):
+            incomplete.append("token-trap check (GoPlus)")
         traps = tr.get("traps") or []
         notes = tr.get("notes") or []
         high_traps = [txt for lvl, txt in traps if lvl == "high"]
@@ -1663,8 +1700,11 @@ def scan_score(data):
     if not bn or (not bn.get("rc_ok") and not bn.get("jup_ok") and not bn.get("walk_sigs")):
         p_bundle = 12
         bundle_note = "Launch & holder data unavailable"
+        incomplete.append("launch & holders")
     else:
         p_bundle = 25
+        if not bn.get("rc_ok"):
+            incomplete.append("holder data (RugCheck)")
         if bn.get("launch_checked"):
             bl = bn.get("early_buyers") or []
             early = bn.get("early_pct") or 0
@@ -1702,6 +1742,8 @@ def scan_score(data):
     pillars["bundle"] = {"score": p_bundle, "max": 25, "note": bundle_note}
 
     total_score = p_dev + p_twins + p_traps + p_bundle
+    if mint != CA:
+        total_score = _audit_cap(total_score, flags, incomplete)
     if mint == CA:
         total_score = max(total_score, 85)
         flags = [f for f in flags if f[0] == 1]
@@ -1815,14 +1857,20 @@ def evm_scan_score(data):
     gp = data.get("gp") or {}
     flags = []   # (severity: 3=high, 2=med, 1=good, text)
     pillars = {}
+    incomplete = []   # full code audit H4
 
     # Pillar 1: Contract Security (0-25)
     if not gp:
         p_con = 12
         con_note = "GoPlus contract security data unavailable"
+        incomplete.append("contract security")
     else:
         p_con = 25
         issues = []
+        _missing = [k for k in ("is_honeypot", "is_open_source", "cannot_sell_all", "is_mintable", "buy_tax", "sell_tax")
+                    if str(gp.get(k, "")).strip() == ""]
+        if _missing:
+            incomplete.append("contract fields missing: " + ", ".join(_missing[:3]))
         if _gp_bool(gp, "is_honeypot"):
             p_con -= 25; issues.append("honeypot flagged")
             flags.append((3, "🚩 GoPlus flags a honeypot pattern (selling may be blocked)"))
@@ -1851,9 +1899,11 @@ def evm_scan_score(data):
             p_con -= 5; issues.append("blacklist")
             flags.append((2, "⚠️ Blacklist function present"))
         p_con = max(0, min(25, p_con))
-        if not issues:
+        if not issues and not _missing:
             con_note = "Open-source, no honeypot/mint/proxy traps"
             flags.append((1, "✅ Contract checks clean (open-source, no honeypot or mint traps)"))
+        elif not issues:
+            con_note = "Some contract fields missing from GoPlus"
         else:
             con_note = ", ".join(issues[:3])
     pillars["contract"] = {"score": p_con, "max": 25, "note": con_note}
@@ -1904,8 +1954,11 @@ def evm_scan_score(data):
     if not gp or (not holders and not holder_count):
         p_hold = 13
         hold_note = "Holder distribution unavailable"
+        incomplete.append("holder distribution")
     else:
         p_hold = 25
+        if not holders:
+            incomplete.append("holder list")
         top10_all = sum((fnum(h.get("percent"), 0) or 0) * 100.0 for h in holders[:10])
         burn_addrs = {"0x000000000000000000000000000000000000dead", "0x0000000000000000000000000000000000000000"}
         top10_live = sum(
@@ -1940,6 +1993,7 @@ def evm_scan_score(data):
     if not gp:
         p_tax = 13
         tax_note = "Tax & ownership data unavailable"
+        incomplete.append("tax & ownership")
     else:
         p_tax = 25
         btax = _gp_pct(gp, "buy_tax") or 0.0
@@ -1968,7 +2022,7 @@ def evm_scan_score(data):
         tax_note = f"{btax:.0f}%/{stax:.0f}% tax · " + ("no active owner" if renounced else "active owner")
     pillars["tax_owner"] = {"score": p_tax, "max": 25, "note": tax_note}
 
-    total = sum(v["score"] for v in pillars.values())
+    total = _audit_cap(sum(v["score"] for v in pillars.values()), flags, incomplete)
     if total >= 80:
         grade, label = "🟢", "Looks Clean"
     elif total >= 60:
@@ -2900,3 +2954,35 @@ def bridge_reply(arg="", offline=False, fetcher=None):
         return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /bridge right now. Please try again in a minute."
     except Exception:
         return "🛡️ Couldn't finish /bridge right now. Please try again in a minute."
+
+
+# ---------------- Phase 16 (/nonce & aliases /nonces, /noncecheck — Durable Nonce & Wallet-Takeover Check) ----------------
+PHASE16_NONCE_CMDS = ("nonce", "nonces", "noncecheck")
+NONCE_STOP_PREFIX = "🛑 STOP!"
+
+
+def nonce_secret_pasted(arg):
+    """True if the text after /nonce looks like a seed phrase / private key / keypair. Checked on the FULL text."""
+    arg = arg or ""
+    if not arg.strip():
+        return False
+    try:
+        from phase16_nonce.safety import detect_secret_paste as _p16_secret
+        return bool(_p16_secret("/nonce " + arg))
+    except Exception:
+        # Fail safe: if the guard cannot load, treat long word lists / key-looking blobs as secret
+        return len(arg.split()) >= 11
+
+
+def nonce_reply(arg="", raw=None):
+    """Phase 16: /nonce <public Solana wallet> — durable nonce & wallet-takeover check (read-only).
+
+    The secret guard must see the complete, untruncated message (INTEGRATION.md High #2), so the
+    full '/nonce <arg>' text is passed through and nothing is bounded here."""
+    full = raw if raw is not None else ("/nonce " + (arg or ""))
+    try:
+        from phase16_nonce.telegram_handler import handle_nonce_command
+        out = handle_nonce_command(full)
+        return out if isinstance(out, str) and out.strip() else "🛡️ Couldn't finish /nonce right now. Please try again in a minute."
+    except Exception:
+        return "🛡️ Couldn't finish /nonce right now. Please try again in a minute."

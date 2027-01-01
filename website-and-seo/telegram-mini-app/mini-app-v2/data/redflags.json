@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-30",
+  "note": "Example entries only. Replace these with real Red Flag callouts. Do not treat the sample as a live warning.",
+  "items": [
+    {
+      "id": "example-1",
+      "example": true,
+      "ticker": "EXAMPLE",
+      "ca": "ExampleMint1111111111111111111111111111111",
+      "date": "2026-12-30",
+      "summary": "EXAMPLE ONLY. This sample row shows how a Red Flag callout will look. It is not a real token warning.",
+      "link": "https://costcocat.com"
+    }
+  ]
+}

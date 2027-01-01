@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://solana-rpc.publicnode.com https://solana.api.pocket.network https://api.coingecko.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOL Stake &amp; Validator Health Check</title>
+    <meta
+      name="description"
+      content="Read-only Solana stake account and validator health check for the Costco Cat ($CCAT) community. No wallet connect. Not financial advice."
+    />
+    <meta property="og:title" content="SOL Stake &amp; Validator Health Check" />
+    <meta
+      property="og:description"
+      content="Check a Solana stake account or validator for commission traps, delinquent voting, withdraw authority, and lockups. Read-only. No wallet connect."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://stake-check.apps.grok.bot/" />
+    <meta property="og:image" content="https://stake-check.apps.grok.bot/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SOL Stake &amp; Validator Health Check" />
+    <meta
+      name="twitter:description"
+      content="Read-only Solana staking health check. Spot 100% commission, delinquent validators, mismatched withdraw authority, and active lockups."
+    />
+    <meta name="twitter:image" content="https://stake-check.apps.grok.bot/og.jpg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

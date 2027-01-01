@@ -12,21 +12,6 @@ import sys
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-# GitHub staging (Dec 20 2026): fresh checkouts have no config.json (gitignored) and only the compressed
-# blocklist. Prepare both from the committed templates so the suites run out of the box.
-_cfg = os.path.join(HERE, "config.json")
-_ex = os.path.join(HERE, "config.example.json")
-if not os.path.exists(_cfg) and os.path.exists(_ex):
-    import shutil
-    shutil.copyfile(_ex, _cfg)
-    print("setup: created config.json from config.example.json")
-_bl = os.path.join(HERE, "job2a_phishing_drainer_domains.json")
-if not os.path.exists(_bl) and os.path.exists(_bl + ".gz"):
-    import gzip
-    with gzip.open(_bl + ".gz", "rb") as _src, open(_bl, "wb") as _dst:
-        _dst.write(_src.read())
-    print("setup: unpacked job2a_phishing_drainer_domains.json.gz")
 SUITES = sorted(f for f in glob.glob(os.path.join(HERE, "test_phase*.py"))
                 if os.path.basename(f) != os.path.basename(__file__))
 # Phase 9B: Market Safety Board suite (named test_market_safety_board.py)

@@ -1,0 +1,75 @@
+[
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/diwteo3zaxv5czs1sggge4etlqxphxajb3kvpt9hj6pm",
+  "pairAddress": "DiWtEo3ZaXV5cZs1sgggE4EtLQxPhXAJb3kVPt9hj6PM",
+  "baseToken": {
+   "address": "8QCqrCmjCTmFarmq8SxCryuxzMBLVEWasbFaZQgXpump",
+   "name": "$h1tcoin",
+   "symbol": "h1t"
+  },
+  "quoteToken": {
+   "address": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "name": "SpaceX - Backpack Securities",
+   "symbol": "SPCX"
+  },
+  "priceNative": "0.02000",
+  "priceUsd": "2.87",
+  "txns": {
+   "m5": {
+    "buys": 84,
+    "sells": 12
+   },
+   "h1": {
+    "buys": 933,
+    "sells": 161
+   },
+   "h6": {
+    "buys": 5113,
+    "sells": 3280
+   },
+   "h24": {
+    "buys": 5113,
+    "sells": 3280
+   }
+  },
+  "volume": {
+   "h24": 259679.47,
+   "h6": 259679.47,
+   "h1": 5389.75,
+   "m5": 623.78
+  },
+  "priceChange": {
+   "m5": -0.15,
+   "h1": 33690800,
+   "h6": 6345176,
+   "h24": 6345176
+  },
+  "liquidity": {
+   "usd": 1676313915.07,
+   "base": 582796760,
+   "quote": 11.3655
+  },
+  "fdv": 2743975136,
+  "marketCap": 2743975136,
+  "pairCreatedAt": 1794317101000,
+  "info": {
+   "imageUrl": "https://cdn.dexscreener.com/cms/images/CmHSdJbbgPulSHnS?width=800&height=800&quality=95&format=auto",
+   "header": "https://cdn.dexscreener.com/cms/images/OjVr9CzZF_uH_4jU?width=1500&height=500&quality=95&format=auto",
+   "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8QCqrCmjCTmFarmq8SxCryuxzMBLVEWasbFaZQgXpump?timestamp=1794324000000",
+   "websites": [
+    {
+     "url": "https://x.com/elonmusk/status/1411994673837527040",
+     "label": "Website"
+    }
+   ],
+   "socials": [
+    {
+     "url": "https://x.com/elonmusk/status/1411994673837527040?s=20",
+     "type": "twitter"
+    }
+   ]
+  }
+ }
+]

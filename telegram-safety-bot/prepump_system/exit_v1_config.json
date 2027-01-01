@@ -1,0 +1,59 @@
+{
+  "version": "exit-v1",
+  "registered_at": "2026-11-10T20:05:00-07:00",
+  "paper_only": true,
+  "note": "PAPER-ONLY default exit rule for prepump_watch flags and their matched random controls. Separate from the frozen prepump-v1 / rugwarn-v1 / rugfilter-v1 / callercluster-v1 / v13 thresholds and from exitsim-v1.2 rule specs. Do not tune these settings on results; bump the version and evaluate the new version side by side. Nothing here posts or trades. Official evidence for the pre-registered fresh-only hypothesis is FORWARD only (t0 strictly after registered_at). Replay of earlier live flags is stored and labelled backfill_system.",
+  "dead_liq_usd": 1000,
+  "haircut_each_way": 0.03,
+  "stress_haircut_each_way": 0.10,
+  "gross_haircut_each_way": 0.0,
+  "haircut_note": "Headline net returns and expected value assume a flat 3% cost each way (entry fills at price*(1+h), each sell leg at price*(1-h)). This is the same thin-Solana-pool guess used by exitsim-v1: the base Solana signature fee is tiny, but AMM slippage, price impact and priority fees on sub-$30k pump.fun / Raydium pools usually dominate. 0% (gross mid/last-trade) and 10% stress are also reported. This is a cost assumption, not a measured slippage distribution.",
+  "stake_per_trade": 100,
+  "stake_note": "Cumulative paper P&L assumes a flat $100 notional per trade, no compounding and no size variation. Paper only. Not advice.",
+  "default_rule": {
+    "name": "tp30_s30",
+    "version": "exit-v1",
+    "kind": "target_all",
+    "tp": 0.30,
+    "stop": 0.30,
+    "sell_frac_at_tp": 1.0,
+    "confirm_polls": 1,
+    "desc": "Default paper exit applied to every new prepump_watch flag going forward, and scored in parallel on matched random controls: sell all at +30% from the +60 min entry price, or at a -30% hard stop from entry, whichever is first on the stored poll path. A vanished pair or liquidity under $1,000 is dead and valued at 0. If a stop and a take-profit both fit in the same poll, the stop is assumed first (conservative). Fills at the first poll through the level (no two-poll confirmation)."
+  },
+  "shadow_rule": {
+    "name": "partial20_30_s30",
+    "version": "exit-v1b",
+    "kind": "partial_then_target",
+    "tp1": 0.20,
+    "sell_frac_at_tp1": 0.5,
+    "tp2": 0.30,
+    "stop": 0.30,
+    "confirm_polls": 1,
+    "desc": "Shadow paper rule, tracked in parallel on the same flags and controls, not the default: sell 50% at +20%, the rest at +30%, with a -30% hard stop on the full position until the first sale and on the remainder after. Same dead-pool and same-poll stop-first rules as exit-v1. If one poll clears both +20% and +30%, both legs fill at that poll."
+  },
+  "horizons_h": [1, 6, 24, 168],
+  "horizon_labels": {
+    "1": "1h",
+    "6": "6h",
+    "24": "24h",
+    "168": "7d"
+  },
+  "wait_after_horizon_s": 900,
+  "coverage_slack_frac": 0.1,
+  "track_hours": 192,
+  "age_buckets_min": [5, 15, 60],
+  "age_bucket_labels": ["<5", "5-15", "15-60", "60+"],
+  "fresh_only_hypothesis": {
+    "id": "fresh-only-h1",
+    "registered_at": "2026-11-10T20:05:00-07:00",
+    "cutoff_age_min": 80,
+    "applies_to": "flags and matched controls with t0_unix strictly after registered_at only",
+    "statement": "Paper entries whose pool age at flag or control t0 is 80 minutes or less (the frozen +60 min evaluation plus the frozen S60 stage tolerance of 20 minutes) will have a higher hit_tp30 rate, a lower dead rate, and a higher expected net return after the 3% each-way cost assumption under exit-v1 (tp30_s30) at the 6-hour and 24-hour checkpoints than entries older than 80 minutes. This cutoff is taken from the already-frozen S60 design (60 + 20) and from the already-reported finding that many live flagged pools died within about 14 minutes of the flag. It is NOT the result of a search over historical age-versus-outcome tables. Forward evaluation starts with entries whose t0 is after this registration. The Nov 14 re-test and later weekly scorecards will report this as a pre-registered split. Historical age-bucket tables are exploratory only and must not be used to change this cutoff.",
+    "do_not_fit_on_historical": true,
+    "primary_horizon_h": 6,
+    "secondary_horizon_h": 24,
+    "metrics": ["hit_tp30_rate", "dead_rate", "ev_net_3pct"]
+  },
+  "min_closed_for_result": 50,
+  "min_closed_directional": 30
+}

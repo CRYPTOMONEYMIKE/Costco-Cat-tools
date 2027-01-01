@@ -1,0 +1,73 @@
+{
+  "kind": "token",
+  "slug": "purrbed-9cytbp",
+  "ticker": "PURRBED",
+  "ca": "9CyTbp…pump",
+  "title": "$PURRBED token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $PURRBED (9CyTbp…pump): 6 logged posts from 4 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-10T21:31:23Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 6,
+  "callers_count": 4,
+  "post_crash_claims": 4,
+  "callers": [
+    {
+      "handle": "Great_Meme02",
+      "posted_at": "2026-12-10T10:01:07Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "solCallermike_",
+      "posted_at": "2026-12-10T10:01:21Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "WAVE_CALLS12",
+      "posted_at": "2026-12-10T17:08:08Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SOLANALYSIS01",
+      "posted_at": "2026-12-10T17:11:20Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 3,
+      "window_start": "2026-12-10T17:08:08Z",
+      "notes": "3 accounts posted inside 3 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $PURRBED?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (9CyTbp…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $PURRBED."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $PURRBED",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

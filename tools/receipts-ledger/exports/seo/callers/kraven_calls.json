@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "kraven_calls",
+  "handle": "kraven_calls",
+  "title": "kraven_calls caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for kraven_calls: 95 logged token calls, 60 crashed (63%), risk score 83. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 95,
+    "total_posts": 104,
+    "rug_count": 60,
+    "crash_rate_pct": 63.2,
+    "post_crash_claims": 8,
+    "coordinated_cluster_count": 52,
+    "avg_1h_return": -13.01,
+    "avg_24h_return": -66.45,
+    "avg_7d_return": -80.2,
+    "risk_score": 83.4,
+    "first_seen": "2026-11-23T03:37:02Z"
+  },
+  "receipts": [
+    {
+      "ticker": "PQC",
+      "ca": "ERwKjz…pump",
+      "posted_at": "2026-12-10T20:15:22Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Aztec",
+      "ca": "5wZRt8…pump",
+      "posted_at": "2026-12-08T22:53:37Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "P",
+      "ca": "5Vpu2H…pump",
+      "posted_at": "2026-12-05T21:41:37Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "p",
+      "ca": "CzvE38…pVWE",
+      "posted_at": "2026-12-05T21:36:46Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "GI",
+      "ca": "GgCiqa…pump",
+      "posted_at": "2026-12-04T21:09:36Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "LIBSOL",
+      "ca": "CMWLpk…pump",
+      "posted_at": "2026-12-02T22:25:04Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the kraven_calls caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean kraven_calls is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger kraven_calls. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger kraven_calls",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

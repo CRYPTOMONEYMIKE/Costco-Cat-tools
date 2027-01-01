@@ -1,0 +1,420 @@
+[
+ {
+  "id": "copy-paste-dev-rings",
+  "title": "Copy-Paste Dev Rings",
+  "pattern": "Copy-Paste Dev Rings",
+  "category": "Serial Ruggers",
+  "severity": "Critical",
+  "chain": "Solana",
+  "fictionalTicker": "$AISLE9",
+  "summary": "A fictional ring reused the same token template, website kit, and Telegram script across dozens of launches. Each coin looked new. The deployer history did not. After a short hype window, liquidity was pulled and the same crew shipped the next ticker.",
+  "redFlags": [
+   "Same deployer funded several short-lived tokens in one week",
+   "Website, whitepaper, and Telegram copy match earlier dead launches",
+   "Mint authority still live after the token is already trading",
+   "Social accounts created hours before the first pool"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The crew clones a prior token program, swaps the name and art, and funds a fresh deployer from a wallet that already launched failed coins."
+   },
+   {
+    "title": "Bait",
+    "detail": "Paid callers and a recycled 'community takeover' story push the new ticker. The site promises locked liquidity and a publicly named team that never appears."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "Explorers show the deployer still holds mint authority. Early wallets share the same funding source. The LP is thin and unlocked."
+   },
+   {
+    "title": "Exit",
+    "detail": "Insiders sell into the first wave of buys, then remove the pool. The Telegram goes quiet. The same kit reappears under a new name the next day."
+   }
+  ],
+  "spotChecks": [
+   "Open the deployer wallet and count prior token launches in the last 30 days.",
+   "Search a unique sentence from the website; recycled copy is a ring tell.",
+   "Confirm mint authority is revoked before you treat the supply as fixed.",
+   "Check whether early buyers were funded by the same wallet as the deployer."
+  ],
+  "lesson": "A new ticker is not a new team. Trace the deployer, the funding wallet, and the website copy before you trust the story."
+ },
+ {
+  "id": "serial-ruggers",
+  "title": "Serial Ruggers on Repeat",
+  "pattern": "Serial Ruggers",
+  "category": "Serial Ruggers",
+  "severity": "Critical",
+  "chain": "Base",
+  "fictionalTicker": "$DOCKCAT",
+  "summary": "A fictional promoter launched a new meme coin every few days, each with a louder roadmap than the last. Holders of the previous coin were told the new one would 'make them whole.' Each pool was drained on the same schedule.",
+  "redFlags": [
+   "Promoter wallet history shows repeated LP removals",
+   "New launch marketed as a refund for the last failed coin",
+   "Team tokens unlock on day one with no vesting contract",
+   "Roadmap dates slip while the LP keeps shrinking"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The same public persona opens a new token, a new chart, and a new Telegram. Prior rugs are blamed on 'snipers' or 'the market.'"
+   },
+   {
+    "title": "Bait",
+    "detail": "Holders of the last coin get a snapshot airdrop of the new ticker. The airdrop is small. The real ask is fresh buys into the new pool."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The promoter wallet still holds a large unlocked allocation. LP tokens sit in that same wallet, not a locker. Prior pools show remove-liquidity events."
+   },
+   {
+    "title": "Pressure",
+    "detail": "Countdown posts and 'last chance' voice chats keep buyers from checking the wallet history. Sell pressure from insiders is labeled as paper hands."
+   },
+   {
+    "title": "Exit",
+    "detail": "LP is removed in one transaction. The promoter posts that the chart was attacked, then teases the next ticker as the recovery plan."
+   }
+  ],
+  "spotChecks": [
+   "Paste the promoter or deployer wallet into an explorer and scan prior LP removals.",
+   "Treat any 'we will make holders whole with a new coin' pitch as a repeat-rug pattern.",
+   "Confirm LP tokens are locked or burned, and read the unlock date yourself.",
+   "Ignore countdowns. A real lock and a clean deployer history do not need a timer."
+  ],
+  "lesson": "Serial ruggers sell the next launch as a rescue. Check the wallet history, not the apology thread."
+ },
+ {
+  "id": "fake-lp-lock-certificates",
+  "title": "Fake Liquidity Lock Certificates",
+  "pattern": "Fake Liquidity Lock Certificates",
+  "category": "Fake LP Locks",
+  "severity": "Critical",
+  "chain": "Ethereum",
+  "fictionalTicker": "$BULKFI",
+  "summary": "A fictional project posted a glossy lock certificate and a countdown badge. The certificate was a screenshot. The LP tokens never left the deployer wallet. Buyers treated the picture as proof and skipped the explorer.",
+  "redFlags": [
+   "Lock proof is a PNG or PDF, not a locker contract transaction",
+   "LP tokens still sit in the deployer or team wallet",
+   "Certificate domain is a lookalike of a known locker brand",
+   "Lock duration on the image does not match any on-chain unlock time"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The team adds liquidity, keeps the LP tokens, and designs a certificate that copies a real locker brand's layout."
+   },
+   {
+    "title": "Bait",
+    "detail": "The certificate is pinned in Telegram and on the site. Moderators ban anyone who asks for the locker transaction hash."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The pair explorer shows LP tokens in a normal wallet. No locker contract received them. The certificate link leads to a lookalike domain."
+   },
+   {
+    "title": "Exit",
+    "detail": "After buys fill the pool, the deployer removes liquidity. The certificate image stays online. The tokens in the pool are gone."
+   }
+  ],
+  "spotChecks": [
+   "Find the LP token holder list. If the deployer still holds LP, it is not locked.",
+   "Demand a locker transaction hash and open it on the official explorer.",
+   "Type the locker domain yourself. Do not trust a certificate screenshot.",
+   "Match the unlock date on-chain to the date printed on the marketing image."
+  ],
+  "lesson": "A lock certificate is marketing until the LP tokens sit in a locker contract you can open on an explorer."
+ },
+ {
+  "id": "bundled-launch-insiders",
+  "title": "Bundled Launch Insiders",
+  "pattern": "Bundled Launch Insiders",
+  "category": "Bundled Launches",
+  "severity": "High",
+  "chain": "Solana",
+  "fictionalTicker": "$FORKLIFT",
+  "summary": "A fictional launch looked organic on the chart. In the first block, a bundle of linked wallets bought a large share of supply. Those wallets later sold in a tight cluster, leaving later buyers holding the dump.",
+  "redFlags": [
+   "Many first-block buys funded from one source wallet",
+   "Top holders acquired supply in the same slot or block",
+   "Linked wallets sell within minutes of each other",
+   "Chart shows a vertical open with no public presale explanation"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "Insiders split SOL across fresh wallets, then bundle buys so they land with the pool open."
+   },
+   {
+    "title": "Bait",
+    "detail": "The chart prints a clean first candle. Callers describe it as a fair launch because the public sale filled instantly."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "Holder maps show a cluster of wallets with the same funder, same buy slot, and similar balances. Combined, they control a large share of supply."
+   },
+   {
+    "title": "Exit",
+    "detail": "The cluster sells into later retail buys. The chart rolls over. Remaining holders discover the 'community' was one funded group."
+   }
+  ],
+  "spotChecks": [
+   "Open the first buyers and check whether they share a funding wallet.",
+   "Look at the top 10 holders: clustered entry times are a bundle tell.",
+   "Watch whether those same wallets sell together after the first pump.",
+   "If a handful of linked wallets hold most of the float, size any buy as if they can exit first."
+  ],
+  "lesson": "A fast first candle can be a bundled open. Trace who bought first and who paid for those wallets."
+ },
+ {
+  "id": "spoofed-copycat-tickers",
+  "title": "Spoofed Copycat Tickers",
+  "pattern": "Spoofed Copycat Tickers",
+  "category": "Copycat Tickers",
+  "severity": "Critical",
+  "chain": "Solana",
+  "fictionalTicker": "$PLTIUM",
+  "summary": "A fictional copycat launched with a ticker one character off a trending meme, matching art, and a cloned site. Search results and ticker-only buys sent people into the fake pool. The real project had a different mint address.",
+  "redFlags": [
+   "Ticker matches a trending coin but the mint address does not",
+   "Site and socials are hours old and copy another project's art",
+   "Buy links in replies use the copycat mint, not the official one",
+   "No official channel lists this contract"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The copycat mints a token with a near-identical name, ticker, and image, then clones the trending project's landing page."
+   },
+   {
+    "title": "Bait",
+    "detail": "Reply bots drop the fake mint under the real project's posts. Ticker search on some apps surfaces the louder copy first."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The mint address does not match the official contract published by the original project. Holders and liquidity are unrelated."
+   },
+   {
+    "title": "Exit",
+    "detail": "Copycat insiders sell into ticker-only buyers, then pull the pool. Victims later learn they never held the coin they searched for."
+   }
+  ],
+  "spotChecks": [
+   "Copy the mint or contract from the project's official site, then compare every character.",
+   "Never buy from a ticker search alone. Tickers are not unique.",
+   "Check the token age, holder list, and whether official socials name this exact contract.",
+   "Ignore contract addresses pasted in replies, DMs, or quote posts."
+  ],
+  "lesson": "Tickers collide. The contract address is the identity. Match it to an official source before any buy."
+ },
+ {
+  "id": "wallet-drainer-approvals",
+  "title": "Wallet Drainer Approvals",
+  "pattern": "Wallet Drainer Approvals",
+  "category": "Wallet Drainers",
+  "severity": "Critical",
+  "chain": "Ethereum",
+  "fictionalTicker": "$CLAIMX",
+  "summary": "A fictional 'claim portal' asked visitors to connect a wallet and sign what looked like a login. The signature was an unlimited token approval. Minutes later, approved tokens left the wallet without another prompt.",
+  "redFlags": [
+   "Site asks you to connect and sign before showing any real claim",
+   "Wallet prompt is an approval or permit, not a simple sign-in",
+   "Spender is an unknown contract with unlimited allowance",
+   "Domain is a lookalike of a known app, dropped in a DM or ad"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The operator registers a lookalike domain and hosts a clone of a popular claim or mint page."
+   },
+   {
+    "title": "Bait",
+    "detail": "Ads, DMs, and fake support accounts say a wallet must 'verify' or 'claim' before a deadline."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The signature request is approve, permit, or setApprovalForAll. The spender is a fresh contract. The allowance is unlimited."
+   },
+   {
+    "title": "Exit",
+    "detail": "The drainer contract calls transferFrom and empties approved tokens. The site shows a fake success spinner while the wallet is swept."
+   }
+  ],
+  "spotChecks": [
+   "Read the wallet prompt. If it says approve, permit, or setApprovalForAll, stop.",
+   "Check the domain character by character against the official app.",
+   "Reject unlimited allowances. A real claim does not need to spend your whole balance.",
+   "If you already signed, revoke the approval from a trusted explorer or wallet tool."
+  ],
+  "lesson": "A connect button is not a login. Read the signature. Unlimited approvals are how drainers leave with the bag."
+ },
+ {
+  "id": "freeze-authority-honeypots",
+  "title": "Freeze-Authority Honeypots",
+  "pattern": "Freeze-Authority Honeypots",
+  "category": "Honeypots",
+  "severity": "Critical",
+  "chain": "Solana",
+  "fictionalTicker": "$ICEBOX",
+  "summary": "A fictional token let people buy and watch the chart rise. Sells failed. The mint still had freeze authority, so the creator could freeze holder accounts. Buyers could enter. They could not leave.",
+  "redFlags": [
+   "Freeze authority is still set on the mint",
+   "Buys succeed while sells fail or revert",
+   "Creator wallet can freeze token accounts after launch",
+   "Marketing says 'renounced' but the explorer shows live authorities"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The creator launches a token and leaves freeze authority in place. The pool is seeded so buys work."
+   },
+   {
+    "title": "Bait",
+    "detail": "The chart is pushed with small successful buys. Early screenshots of green candles hide the fact that nobody has sold."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The mint account still lists freeze authority. Test sells fail. Some holder accounts already show as frozen."
+   },
+   {
+    "title": "Trap",
+    "detail": "As more buyers enter, the creator freezes accounts that try to sell, or the sell path stays blocked by the token settings."
+   },
+   {
+    "title": "Exit",
+    "detail": "Insiders exit through a path regular holders cannot use, or they drain the pool while frozen holders watch a stuck chart."
+   }
+  ],
+  "spotChecks": [
+   "On a Solana explorer, open the mint and confirm freeze authority is disabled.",
+   "Confirm mint authority is disabled too, so supply cannot be inflated.",
+   "Look for recent successful sells from ordinary wallets, not only buys.",
+   "If a scanner or explorer flags freeze authority, treat the token as a honeypot until proven otherwise."
+  ],
+  "lesson": "If you can buy and cannot sell, you are in a honeypot. Check freeze authority before the first buy."
+ },
+ {
+  "id": "fake-airdrop-claim-sites",
+  "title": "Fake Airdrop Claim Sites",
+  "pattern": "Fake Airdrop Claim Sites",
+  "category": "Wallet Drainers",
+  "severity": "Critical",
+  "chain": "Base",
+  "fictionalTicker": "$DROPBAG",
+  "summary": "A fictional airdrop page promised a surprise allocation to anyone who 'checked eligibility.' The check asked for a wallet connect, then a signature, then a small 'gas' payment. The airdrop never existed. The approvals and the gas payment did.",
+  "redFlags": [
+   "Airdrop announced only in DMs, ads, or reply spam",
+   "Eligibility check requires a wallet signature or a gas payment",
+   "Official project channels never posted the claim link",
+   "Page copies a real brand but the domain is new"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The operator clones a known project's claim page and buys ads or sends DMs that look like official support."
+   },
+   {
+    "title": "Bait",
+    "detail": "The page shows a large pending allocation and a short timer. Users are told to connect now or lose the drop."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The claim button requests a permit or approval, or asks the user to send ETH or SOL as a 'claim fee.' No official distributor contract is involved."
+   },
+   {
+    "title": "Exit",
+    "detail": "Approved tokens are drained, or the 'gas fee' lands in the scammer wallet. The page later shows a fake error and a second claim attempt."
+   }
+  ],
+  "spotChecks": [
+   "Open the project's official site and socials yourself. If they did not post the claim, it is fake.",
+   "A real airdrop does not ask you to send crypto to unlock it.",
+   "Read every signature. Eligibility checks do not need spend permission.",
+   "Bookmark official claim pages. Do not use links from DMs or ads."
+  ],
+  "lesson": "Surprise airdrops that arrive by DM are bait. Official claims live on official domains, and they never charge a fee to unlock funds."
+ },
+ {
+  "id": "hidden-mint-authority",
+  "title": "Hidden Mint Authority Printer",
+  "pattern": "Hidden Mint Authority",
+  "category": "Serial Ruggers",
+  "severity": "High",
+  "chain": "Solana",
+  "fictionalTicker": "$PRINTZ",
+  "summary": "A fictional token marketed a fixed supply. The mint authority was still live. After the pool filled, the creator minted a fresh pile of tokens and sold them into the same liquidity, crushing the price.",
+  "redFlags": [
+   "Mint authority is still assigned after trading starts",
+   "Supply on the explorer jumps with no public mint announcement",
+   "Creator wallet receives newly minted tokens, then sells",
+   "Marketing says fixed supply while the mint screen says otherwise"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The creator launches with mint authority retained and seeds a pool that looks fully supplied."
+   },
+   {
+    "title": "Bait",
+    "detail": "The site and ticker pages list a round supply number. Buyers assume the float cannot grow."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The mint account still shows mint authority. Later, supply increases and the new tokens land in a creator-linked wallet."
+   },
+   {
+    "title": "Exit",
+    "detail": "The newly minted tokens are sold into the pool. Price collapses. The original marketing still says the supply was fixed."
+   }
+  ],
+  "spotChecks": [
+   "Open the mint on an explorer and confirm mint authority is revoked.",
+   "Compare current supply to the supply promised at launch.",
+   "Watch the creator wallet for sudden token receipts after launch.",
+   "If mint authority is live, treat the supply as unlimited until it is revoked."
+  ],
+  "lesson": "A fixed-supply claim is only as strong as a revoked mint authority. Check the mint account, not the graphic."
+ },
+ {
+  "id": "mutable-tax-honeypot",
+  "title": "Mutable Sell-Tax Honeypot",
+  "pattern": "Mutable Sell Tax",
+  "category": "Honeypots",
+  "severity": "Medium",
+  "chain": "BNB Chain",
+  "fictionalTicker": "$TOLLBOOTH",
+  "summary": "A fictional token launched with a modest buy and sell tax. After buyers arrived, the owner raised the sell tax to a level that made exits pointless. The owner wallet could change tax settings at any time.",
+  "redFlags": [
+   "Owner can change buy or sell tax after launch",
+   "Sell tax is far higher than buy tax",
+   "Contract is unverified or the tax function is owner-only",
+   "Marketing quotes the launch tax, not the current tax"
+  ],
+  "timeline": [
+   {
+    "title": "Setup",
+    "detail": "The token deploys with owner-controlled tax setters and a friendly opening rate."
+   },
+   {
+    "title": "Bait",
+    "detail": "Launch posts advertise a low tax and a growing chart. Early sells still work, which builds trust."
+   },
+   {
+    "title": "On-chain tells",
+    "detail": "The verified or decompiled contract shows setTax or similar owner functions. Current sell tax can be read from the contract."
+   },
+   {
+    "title": "Exit",
+    "detail": "The owner raises sell tax toward 90 percent or more. Holders who sell receive dust. The owner later reduces tax only for linked wallets, or drains fees."
+   }
+  ],
+  "spotChecks": [
+   "Read the current buy and sell tax from the contract or a reputable scanner.",
+   "Check whether the owner can change tax, blacklist, or pause trading.",
+   "Prefer tokens where ownership is renounced and tax is fixed in code.",
+   "Simulate a small sell before any larger buy if the chain and tools allow it."
+  ],
+  "lesson": "A low launch tax means little if the owner can raise it later. Check who can change the rules."
+ }
+]

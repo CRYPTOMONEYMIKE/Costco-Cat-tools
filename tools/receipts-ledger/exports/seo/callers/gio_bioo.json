@@ -1,0 +1,95 @@
+{
+  "kind": "caller",
+  "slug": "gio_bioo",
+  "handle": "gio_bioo",
+  "title": "gio_bioo caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for gio_bioo: 5 logged token calls, 4 crashed (80%), risk score 86. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 5,
+    "total_posts": 10,
+    "rug_count": 4,
+    "crash_rate_pct": 80.0,
+    "post_crash_claims": 7,
+    "coordinated_cluster_count": 2,
+    "avg_1h_return": -44.68,
+    "avg_24h_return": -56.75,
+    "avg_7d_return": -58.78,
+    "risk_score": 86.0,
+    "first_seen": "2026-12-06T19:00:59Z"
+  },
+  "receipts": [
+    {
+      "ticker": "小神仙",
+      "ca": "7VQZKq…pump",
+      "posted_at": "2026-12-12T02:47:53Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Optus",
+      "ca": "EW732q…pump",
+      "posted_at": "2026-12-06T19:01:53Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -79.43,
+      "r24": -88.7,
+      "r7": -90.61
+    },
+    {
+      "ticker": "GLYPH",
+      "ca": "3mrGGk…sdSD",
+      "posted_at": "2026-12-12T02:44:10Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -55.11,
+      "r24": -82.2,
+      "r7": -95.64
+    },
+    {
+      "ticker": "Krakla",
+      "ca": "71joLg…pump",
+      "posted_at": "2026-12-10T02:33:52Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "CRYPTO",
+      "ca": "CuCQoy…E7AS",
+      "posted_at": "2026-12-12T02:40:57Z",
+      "claim_kind": "claim",
+      "crashed": false,
+      "r1": 1.66,
+      "r24": 0.88,
+      "r7": 10.12
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the gio_bioo caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean gio_bioo is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger gio_bioo. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger gio_bioo",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

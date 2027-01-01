@@ -1,0 +1,646 @@
+{
+ "missions": [
+  {
+   "id": 1,
+   "slug": "fake-airdrop-claim",
+   "title": "Fake Airdrop Claim Popup",
+   "scenario": "A claim window appears over a fictional swap page and asks for a wallet signature.",
+   "prompt": "The popup says the signature is free. What is the rug-proof move?",
+   "card": {
+    "kind": "popup",
+    "eyebrow": "Mock claim popup",
+    "title": "You won 2,400 $PUPPAL",
+    "body": "Connect and sign to claim your Pallet Pup airdrop. This signature is free and does not send a transaction.",
+    "facts": [
+     {
+      "label": "Site",
+      "value": "claim-palletpup.example/airdrop",
+      "tone": "warn"
+     },
+     {
+      "label": "Request",
+      "value": "Sign typed data: Permit / transfer authority",
+      "tone": "danger"
+     },
+     {
+      "label": "Urgency",
+      "value": "Claim expires in 04:59",
+      "tone": "warn"
+     },
+     {
+      "label": "Cost shown",
+      "value": "Free signature",
+      "tone": "danger"
+     }
+    ],
+    "footnote": "Drainers often hide a token-permission grant inside a “free claim” signature."
+   },
+   "choices": [
+    {
+     "id": "1b",
+     "label": "Connect and sign, because the popup says the signature is free.",
+     "correct": false,
+     "feedback": "Dangerous. Drainers advertise free signatures because the wallet prompt can hide a permit or approval. Free does not mean harmless."
+    },
+    {
+     "id": "1c",
+     "label": "Sign after checking only that the ticker says $PUPPAL.",
+     "correct": false,
+     "feedback": "Dangerous. A matching ticker does not prove the site or the signature is safe. Read the full permission request, or refuse it."
+    },
+    {
+     "id": "1a",
+     "label": "Close the popup. Unsolicited claims that need a signature are a classic drainer trap.",
+     "correct": true,
+     "feedback": "Safe. A “free” signature can still grant a spender permission to move tokens later. Closing the popup costs nothing."
+    },
+    {
+     "id": "1d",
+     "label": "Forward the claim link to friends so they can grab it before it expires.",
+     "correct": false,
+     "feedback": "Dangerous. Spreading an unverified claim link helps the trap reach more wallets."
+    }
+   ],
+   "proRule": "If a surprise airdrop needs a signature, close it and verify the claim on a source you already trust."
+  },
+  {
+   "id": 2,
+   "slug": "unlimited-approval",
+   "title": "Unlimited Token Approval",
+   "scenario": "A fictional marketplace wallet prompt asks to approve every item in a collection.",
+   "prompt": "The prompt is labeled setApprovalForAll. What should you do?",
+   "card": {
+    "kind": "approval",
+    "eyebrow": "Mock wallet approval",
+    "title": "Approve Dock Badge Club",
+    "body": "This site wants permission to manage all of your Dock Badge Club items, including ones you buy later.",
+    "facts": [
+     {
+      "label": "Method",
+      "value": "setApprovalForAll(operator, true)",
+      "tone": "danger"
+     },
+     {
+      "label": "Spender",
+      "value": "SimDrain0perator1111111111111111111",
+      "tone": "danger"
+     },
+     {
+      "label": "Scope",
+      "value": "Entire collection, not one badge",
+      "tone": "danger"
+     },
+     {
+      "label": "Site label",
+      "value": "List badge for sale",
+      "tone": "warn"
+     }
+    ],
+    "footnote": "A hidden spender can sit behind a friendly “list for sale” button."
+   },
+   "choices": [
+    {
+     "id": "2a",
+     "label": "Reject it. Collection-wide approval can let that spender move every badge.",
+     "correct": true,
+     "feedback": "Safe. setApprovalForAll is broader than a single listing. If you do not recognize the spender, reject the request."
+    },
+    {
+     "id": "2b",
+     "label": "Approve, because the button on the site said “List badge for sale.”",
+     "correct": false,
+     "feedback": "Dangerous. The site label can lie. The wallet method is what matters, and this one grants control of the whole collection."
+    },
+    {
+     "id": "2c",
+     "label": "Approve if the network fee looks small.",
+     "correct": false,
+     "feedback": "Dangerous. A cheap fee does not limit what the spender can take after the approval lands."
+    },
+    {
+     "id": "2d",
+     "label": "Approve, then assume the marketplace will only touch the one badge you listed.",
+     "correct": false,
+     "feedback": "Dangerous. setApprovalForAll is not limited to one item. The operator can move any badge in that collection."
+    }
+   ],
+   "proRule": "Read the wallet method and spender. Reject setApprovalForAll unless you fully trust that exact operator."
+  },
+  {
+   "id": 3,
+   "slug": "copycat-ticker",
+   "title": "Spoofed Copycat Ticker on a Fresh Pool",
+   "scenario": "Two fictional pools share the ticker $HOTDOG. Only one contract matches the listing you already saved.",
+   "prompt": "The fresh pool shows huge volume. Which check matters most?",
+   "card": {
+    "kind": "token",
+    "eyebrow": "Mock token snapshot",
+    "title": "$HOTDOG · two pools, two contracts",
+    "body": "A brand-new pool is advertising the same ticker with louder volume numbers.",
+    "facts": [
+     {
+      "label": "Saved CA",
+      "value": "SimHotDogOfficial111111111111111111",
+      "tone": "ok"
+     },
+     {
+      "label": "Fresh pool CA",
+      "value": "SimHotDogCopycat999999999999999999",
+      "tone": "danger"
+     },
+     {
+      "label": "Fresh 24h volume",
+      "value": "$4.2M on a 38-minute-old pool",
+      "tone": "warn"
+     },
+     {
+      "label": "Ticker match",
+      "value": "Both say $HOTDOG",
+      "tone": "warn"
+     }
+    ],
+    "footnote": "Copycats reuse a popular ticker and rent fake volume. The contract address is the identity."
+   },
+   "choices": [
+    {
+     "id": "3b",
+     "label": "Buy the fresh pool because its 24h volume is higher.",
+     "correct": false,
+     "feedback": "Dangerous. Wash volume is easy to fake on a new pool. High volume does not prove the contract is the real one."
+    },
+    {
+     "id": "3c",
+     "label": "Buy either pool, because both tickers say $HOTDOG.",
+     "correct": false,
+     "feedback": "Dangerous. Anyone can launch a token with a copied ticker. The contract address is the identifier."
+    },
+    {
+     "id": "3d",
+     "label": "Buy the cheaper chart and sort out the contract later.",
+     "correct": false,
+     "feedback": "Dangerous. A cheaper chart on the wrong contract is still the wrong token."
+    },
+    {
+     "id": "3a",
+     "label": "Ignore the ticker. Trade only if the full contract address matches a source you already trust.",
+     "correct": true,
+     "feedback": "Safe. Tickers are not unique. A fresh pool with a different contract is a different token, even when the name matches."
+    }
+   ],
+   "proRule": "Match the full contract address. A copied ticker and loud volume are not proof."
+  },
+  {
+   "id": 4,
+   "slug": "bundled-launch",
+   "title": "Bundled Launch Insider Snipe",
+   "scenario": "A fictional launch shows 15 wallets buying in the first block, all funded from one source.",
+   "prompt": "The chart is already pumping. What does the holder map suggest?",
+   "card": {
+    "kind": "bundle",
+    "eyebrow": "Mock launch map",
+    "title": "$ROTIS launch · block 0 cluster",
+    "body": "Fifteen wallets bought in the same opening block. Each wallet was funded minutes earlier from the same source wallet.",
+    "facts": [
+     {
+      "label": "Wallets in cluster",
+      "value": "15",
+      "tone": "danger"
+     },
+     {
+      "label": "Funding source",
+      "value": "Same wallet · SimFunder000111111111111111",
+      "tone": "danger"
+     },
+     {
+      "label": "Timing",
+      "value": "All buys in block 0",
+      "tone": "danger"
+     },
+     {
+      "label": "Cluster supply",
+      "value": "62% of $ROTIS",
+      "tone": "danger"
+     }
+    ],
+    "footnote": "A same-source bundle can dump into later buyers as soon as the chart looks busy."
+   },
+   "choices": [
+    {
+     "id": "4b",
+     "label": "Ape in, because opening volume proves real demand.",
+     "correct": false,
+     "feedback": "Dangerous. Bundle wallets can manufacture opening volume. The funding map matters more than the first candles."
+    },
+    {
+     "id": "4a",
+     "label": "Walk away. Same-source wallets sniping block 0 often means an insider bundle.",
+     "correct": true,
+     "feedback": "Safe. Fifteen wallets funded by one source and buying the first block is a common bundle pattern. You do not have to be their exit liquidity."
+    },
+    {
+     "id": "4c",
+     "label": "Buy a small bag to see whether the cluster holds.",
+     "correct": false,
+     "feedback": "Dangerous. A small bag can still be sold into when the cluster dumps. Waiting for the dump is not a safety check."
+    },
+    {
+     "id": "4d",
+     "label": "Copy the largest wallet in the cluster.",
+     "correct": false,
+     "feedback": "Dangerous. The largest wallet may be part of the same bundle. Copying it can put you on the wrong side of the dump."
+    }
+   ],
+   "proRule": "If many launch wallets share one funder in block 0, treat the chart as insider-controlled until proven otherwise."
+  },
+  {
+   "id": 5,
+   "slug": "fake-lock-badge",
+   "title": "Fake Liquidity Lock Certificate",
+   "scenario": "A fictional token page shows a shiny lock badge. The LP tokens are still in the deployer wallet.",
+   "prompt": "The badge says liquidity is locked for 365 days. What do you trust?",
+   "card": {
+    "kind": "lock",
+    "eyebrow": "Mock lock badge",
+    "title": "LIQUIDITY LOCKED · 365 DAYS",
+    "body": "The project page displays a gold lock certificate. The certificate image links to lockproof-badges.example, not a locker you can verify.",
+    "facts": [
+     {
+      "label": "Badge",
+      "value": "Photoshop-style LOCKED seal",
+      "tone": "warn"
+     },
+     {
+      "label": "Badge host",
+      "value": "lockproof-badges.example",
+      "tone": "danger"
+     },
+     {
+      "label": "LP token holder",
+      "value": "Deployer wallet still holds LP",
+      "tone": "danger"
+     },
+     {
+      "label": "Locker tx",
+      "value": "No lock transaction found",
+      "tone": "danger"
+     }
+    ],
+    "footnote": "A picture of a lock is not a lock. LP tokens in the deployer wallet can be pulled."
+   },
+   "choices": [
+    {
+     "id": "5b",
+     "label": "Trust the certificate, because it says 365 days in gold letters.",
+     "correct": false,
+     "feedback": "Dangerous. Lock certificates are easy to fake. Verify the LP holder and the lock transaction."
+    },
+    {
+     "id": "5c",
+     "label": "Trust it if the badge looks official enough for a screenshot.",
+     "correct": false,
+     "feedback": "Dangerous. Scam pages reuse official-looking seals. Appearance is not an on-chain lock."
+    },
+    {
+     "id": "5a",
+     "label": "Ignore the badge. Check who holds the LP tokens on an explorer.",
+     "correct": true,
+     "feedback": "Safe. Liquidity is locked only if the LP tokens sit in a locker you can verify. A badge image proves nothing."
+    },
+    {
+     "id": "5d",
+     "label": "Ask the project chat whether liquidity is locked.",
+     "correct": false,
+     "feedback": "Risky and incomplete. Chat mods can repeat the same fake badge. Check the LP holder yourself."
+    }
+   ],
+   "proRule": "Verify the LP token holder on an explorer. A lock badge image is not a lock."
+  },
+  {
+   "id": 6,
+   "slug": "honeypot-authorities",
+   "title": "Freeze-Authority and Mint-Authority Honeypot",
+   "scenario": "A fictional token lets you buy, then the sell path fails. Mint and freeze authority are still active.",
+   "prompt": "Buys succeed. Sells fail. What is the rug-proof reading?",
+   "card": {
+    "kind": "honeypot",
+    "eyebrow": "Mock token controls",
+    "title": "$FREEZEPOP · buy works, sell fails",
+    "body": "A test buy filled. A test sell returned “transaction failed.” The mint authority and freeze authority are both still active.",
+    "facts": [
+     {
+      "label": "Buy",
+      "value": "Succeeded",
+      "tone": "warn"
+     },
+     {
+      "label": "Sell",
+      "value": "Failed",
+      "tone": "danger"
+     },
+     {
+      "label": "Mint authority",
+      "value": "Active · SimMintAuth11111111111111111",
+      "tone": "danger"
+     },
+     {
+      "label": "Freeze authority",
+      "value": "Active · SimFreezeAuth1111111111111",
+      "tone": "danger"
+     }
+    ],
+    "footnote": "A honeypot can welcome buys and block sells. Active freeze authority can lock holder accounts."
+   },
+   "choices": [
+    {
+     "id": "6a",
+     "label": "Do not buy. Failed sells plus live mint and freeze authority is a honeypot pattern.",
+     "correct": true,
+     "feedback": "Safe. If you can buy and cannot sell, the token is a trap. Live freeze authority adds another way to lock holders."
+    },
+    {
+     "id": "6b",
+     "label": "Buy, because the buy transaction already succeeded.",
+     "correct": false,
+     "feedback": "Dangerous. Honeypots are designed so buys work. The sell check is the one that matters."
+    },
+    {
+     "id": "6c",
+     "label": "Buy a tiny amount first and hope the sell path opens later.",
+     "correct": false,
+     "feedback": "Dangerous. A tiny bag can still be stuck. Hope is not a sell simulation."
+    },
+    {
+     "id": "6d",
+     "label": "Wait for more volume, then buy once the chart looks busy.",
+     "correct": false,
+     "feedback": "Dangerous. Volume does not disable mint or freeze authority, and it does not fix a failed sell."
+    }
+   ],
+   "proRule": "If sells fail, or mint and freeze authority are still live, treat the token as a honeypot and stay out."
+  },
+  {
+   "id": 7,
+   "slug": "seed-phrase-dm",
+   "title": "Impersonator Support DM",
+   "scenario": "A fictional support account messages you and asks for a seed phrase to “validate” a wallet.",
+   "prompt": "The DM says your wallet will be frozen unless you reply. What do you send?",
+   "card": {
+    "kind": "dm",
+    "eyebrow": "Mock support DM",
+    "title": "Warehouse Wallet Support",
+    "body": "Hello, we detected unusual activity. Validate your wallet now or it will be locked. Reply with your 12-word seed phrase so we can confirm ownership.",
+    "facts": [
+     {
+      "label": "From",
+      "value": "@WarehouseWalletHelp_Support",
+      "tone": "danger"
+     },
+     {
+      "label": "Ask",
+      "value": "12-word seed phrase",
+      "tone": "danger"
+     },
+     {
+      "label": "Threat",
+      "value": "Wallet will be frozen in 15 minutes",
+      "tone": "warn"
+     },
+     {
+      "label": "Channel",
+      "value": "Unsolicited direct message",
+      "tone": "warn"
+     }
+    ],
+    "footnote": "Real support never needs your seed phrase, private key, or a remote-wallet “validation.”"
+   },
+   "choices": [
+    {
+     "id": "7b",
+     "label": "Send the seed phrase so they can validate the wallet before it freezes.",
+     "correct": false,
+     "feedback": "Dangerous. Anyone with the seed phrase can empty the wallet. The freeze threat is pressure, not a real support process."
+    },
+    {
+     "id": "7c",
+     "label": "Send only the first 6 words, to be careful.",
+     "correct": false,
+     "feedback": "Dangerous. Partial seed words still help an attacker. Never share any part of a seed phrase."
+    },
+    {
+     "id": "7d",
+     "label": "Screen-share the wallet app so they can inspect it.",
+     "correct": false,
+     "feedback": "Dangerous. Screen sharing can expose balances, addresses, and recovery screens. End the chat instead."
+    },
+    {
+     "id": "7a",
+     "label": "Send nothing. Report the DM. Support never needs a seed phrase.",
+     "correct": true,
+     "feedback": "Safe. A seed phrase is full control of the wallet. No legitimate support desk asks for it, including for “validation.”"
+    }
+   ],
+   "proRule": "Never share a seed phrase, private key, or wallet screen with anyone who DMs you first."
+  },
+  {
+   "id": 8,
+   "slug": "lookalike-domain",
+   "title": "Lookalike Domain Phishing Link",
+   "scenario": "A fictional DEX link uses a lookalike host. The path looks normal. The domain does not.",
+   "prompt": "You meant to open bulkswap.example. Close the lookalike, or connect anyway?",
+   "card": {
+    "kind": "url",
+    "eyebrow": "Mock browser bar",
+    "title": "Swap $HOTDOG",
+    "body": "A chat message says the swap is live. The page looks like the usual DEX, including the same button labels.",
+    "facts": [
+     {
+      "label": "Intended host",
+      "value": "https://bulkswap.example/swap",
+      "tone": "ok"
+     },
+     {
+      "label": "Opened host",
+      "value": "https://bu1kswap.example/swap",
+      "tone": "danger"
+     },
+     {
+      "label": "Trick",
+      "value": "Digit 1 in place of the letter l",
+      "tone": "danger"
+     },
+     {
+      "label": "Padlock",
+      "value": "HTTPS is present",
+      "tone": "warn"
+     }
+    ],
+    "footnote": "HTTPS only means the connection is encrypted. It does not mean the domain is the real one."
+   },
+   "choices": [
+    {
+     "id": "8b",
+     "label": "Connect, because the padlock and the /swap path look normal.",
+     "correct": false,
+     "feedback": "Dangerous. Phishing sites use HTTPS and familiar paths. Read every character of the host."
+    },
+    {
+     "id": "8a",
+     "label": "Close it. bu1kswap.example is a typosquat of bulkswap.example, even with HTTPS.",
+     "correct": true,
+     "feedback": "Safe. Lookalike domains swap letters, digits, or extra words. Type the known host yourself, or use a bookmark you already trust."
+    },
+    {
+     "id": "8c",
+     "label": "Connect if the token ticker on the page matches $HOTDOG.",
+     "correct": false,
+     "feedback": "Dangerous. A phishing page can show any ticker. The host name is the first check."
+    },
+    {
+     "id": "8d",
+     "label": "Connect after confirming the page loaded quickly.",
+     "correct": false,
+     "feedback": "Dangerous. Load speed says nothing about who owns the domain."
+    }
+   ],
+   "proRule": "Read the full host, character by character. HTTPS and a familiar layout do not make a lookalike domain safe."
+  },
+  {
+   "id": 9,
+   "slug": "fake-migration",
+   "title": "Rug-Pull Migration v2 Announcement",
+   "scenario": "A hijacked fictional chat pins an urgent “migrate to v2” order with a new contract.",
+   "prompt": "The pin says holders who wait will lose everything. What do you do?",
+   "card": {
+    "kind": "chat",
+    "eyebrow": "Mock hijacked chat",
+    "title": "URGENT: $DOCKLIGHT migration v2",
+    "body": "Admin: The old contract is compromised. Send $DOCKLIGHT to the v2 migrator in the next 20 minutes or your bag goes to zero. New CA: SimDockLightV2Rug111111111111111",
+    "facts": [
+     {
+      "label": "Channel",
+      "value": "Pinned post after admin accounts changed",
+      "tone": "danger"
+     },
+     {
+      "label": "Deadline",
+      "value": "20 minutes",
+      "tone": "warn"
+     },
+     {
+      "label": "Ask",
+      "value": "Send tokens to a new contract",
+      "tone": "danger"
+     },
+     {
+      "label": "Official site",
+      "value": "No matching migration notice",
+      "tone": "ok"
+     }
+    ],
+    "footnote": "Hijacked chats use countdowns so holders skip independent checks."
+   },
+   "choices": [
+    {
+     "id": "9b",
+     "label": "Send immediately so you do not miss the 20-minute window.",
+     "correct": false,
+     "feedback": "Dangerous. The countdown is there to stop you from checking. Tokens sent to a fake migrator do not come back."
+    },
+    {
+     "id": "9c",
+     "label": "Send a test amount to the new contract first.",
+     "correct": false,
+     "feedback": "Dangerous. A test amount can still be stolen, and a successful receive does not prove the migrator is honest."
+    },
+    {
+     "id": "9a",
+     "label": "Do not send. Confirm any migration on official channels you already trusted before the chat changed.",
+     "correct": true,
+     "feedback": "Safe. A sudden send-to-migrate order in a chat is a common rug pattern. Verify outside that chat before moving tokens."
+    },
+    {
+     "id": "9d",
+     "label": "Click the pinned link and follow whatever the page asks you to sign.",
+     "correct": false,
+     "feedback": "Dangerous. Hijacked pins often lead to drainers. Do not sign from a panic link."
+    }
+   ],
+   "proRule": "A surprise migrate-or-lose deadline is a red flag. Verify on channels you trusted before the chat changed."
+  },
+  {
+   "id": 10,
+   "slug": "hidden-sol-drain",
+   "title": "Malicious Solana Transaction Simulation",
+   "scenario": "A fictional claim transaction is titled as a rebate. The simulation shows SOL leaving the wallet.",
+   "prompt": "The wallet preview is the last check. What does this simulation say?",
+   "card": {
+    "kind": "tx",
+    "eyebrow": "Mock transaction simulation",
+    "title": "Claim 0.05 SOL rebate",
+    "body": "The dapp title says rebate claim. The simulation lists a hidden system transfer and no rebate credit.",
+    "facts": [
+     {
+      "label": "Dapp title",
+      "value": "Claim 0.05 SOL rebate",
+      "tone": "warn"
+     },
+     {
+      "label": "Visible instruction",
+      "value": "Memo: rebate-claim",
+      "tone": "neutral"
+     },
+     {
+      "label": "Hidden instruction",
+      "value": "SystemProgram.transfer 4.8 SOL → SimDrainDest1111111111111111",
+      "tone": "danger"
+     },
+     {
+      "label": "SOL change",
+      "value": "−4.8 SOL, rebate received: 0",
+      "tone": "danger"
+     }
+    ],
+    "footnote": "Read the simulated balance changes. A friendly title can sit on top of a drain instruction."
+   },
+   "choices": [
+    {
+     "id": "10b",
+     "label": "Sign, because the title says the transaction is a rebate claim.",
+     "correct": false,
+     "feedback": "Dangerous. Dapp titles are attacker-controlled. The instruction list and balance changes are the real request."
+    },
+    {
+     "id": "10c",
+     "label": "Sign if the network fee itself looks small.",
+     "correct": false,
+     "feedback": "Dangerous. The fee is not the transfer. This simulation moves 4.8 SOL to an unknown address."
+    },
+    {
+     "id": "10d",
+     "label": "Sign after checking only that a memo instruction is present.",
+     "correct": false,
+     "feedback": "Dangerous. A harmless memo can sit beside a hidden SOL transfer. Read every instruction."
+    },
+    {
+     "id": "10a",
+     "label": "Reject it. The simulation shows 4.8 SOL leaving and no rebate arriving.",
+     "correct": true,
+     "feedback": "Safe. Trust the simulated balance changes over the dapp title. SOL leaving with nothing coming back is a drain."
+    }
+   ],
+   "proRule": "Read every simulated instruction and balance change. Reject the transaction if SOL leaves and the promised credit never arrives."
+  }
+ ],
+ "slots": [
+  2,
+  0,
+  3,
+  1,
+  2,
+  0,
+  3,
+  1,
+  2,
+  3
+ ]
+}

@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "apex_gms021",
+  "handle": "Apex_Gms021",
+  "title": "Apex_Gms021 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Apex_Gms021: 39 logged token calls, 22 crashed (56%), risk score 80. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 39,
+    "total_posts": 47,
+    "rug_count": 22,
+    "crash_rate_pct": 56.4,
+    "post_crash_claims": 10,
+    "coordinated_cluster_count": 39,
+    "avg_1h_return": -26.47,
+    "avg_24h_return": -67.67,
+    "avg_7d_return": -83.31,
+    "risk_score": 80.4,
+    "first_seen": "2026-11-20T08:32:37Z"
+  },
+  "receipts": [
+    {
+      "ticker": "MOONDOG",
+      "ca": "GgWz1T…pump",
+      "posted_at": "2026-12-11T02:57:40Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Hanukkat",
+      "ca": "7jkPa4…pump",
+      "posted_at": "2026-12-04T19:06:39Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "QSOL",
+      "ca": "3eJnqL…pump",
+      "posted_at": "2026-12-03T21:56:41Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Jimmy",
+      "ca": "CteV3x…pump",
+      "posted_at": "2026-12-03T00:32:16Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "小神仙",
+      "ca": "7VQZKq…pump",
+      "posted_at": "2026-12-12T01:26:22Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "hearsay",
+      "ca": "4fPwnF…pump",
+      "posted_at": "2026-12-11T02:44:27Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Apex_Gms021 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Apex_Gms021 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Apex_Gms021. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Apex_Gms021",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

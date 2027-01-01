@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L135-weekday",
+  "lesson": 135,
+  "topic": "BLOCKCHAIN ORACLES",
+  "q": "A blockchain can't see prices on outside exchanges by itself. What is a service that brings outside information onto a blockchain called?",
+  "options": [
+   "A blockchain oracle",
+   "A seed phrase",
+   "A mining pool",
+   "A hardware wallet"
+  ],
+  "answer": 0,
+  "explain": "A blockchain oracle brings outside information, like prices, onto a blockchain so smart contracts can use it."
+ },
+ {
+  "id": "L136-weekday",
+  "lesson": 136,
+  "topic": "MINING POOLS",
+  "q": "Many small miners join a mining pool. What does the pool do?",
+  "options": [
+   "Guarantees a fixed daily profit",
+   "Lets miners combine computing power and share block rewards",
+   "Removes the need for electricity",
+   "Stores members' seed phrases"
+  ],
+  "answer": 1,
+  "explain": "A mining pool lets miners combine computing power. When the pool wins a block, the reward is shared among members. It doesn't guarantee profit."
+ },
+ {
+  "id": "L137-weekday",
+  "lesson": 137,
+  "topic": "RESTAKING",
+  "q": "What is restaking?",
+  "options": [
+   "Staking the same coins twice on two exchanges",
+   "Buying coins again after selling",
+   "Using crypto that is already staked to also help secure other services",
+   "Withdrawing staked coins early"
+  ],
+  "answer": 2,
+  "explain": "Restaking uses already staked crypto, or a liquid staking token, to also help secure other services. It can add rewards, and it adds rules and risks."
+ },
+ {
+  "id": "L138-weekday",
+  "lesson": 138,
+  "topic": "SYBIL ATTACKS",
+  "q": "A crypto project has a very large number of wallets taking part in its airdrop. What is one possible explanation to keep in mind?",
+  "options": [
+   "Every wallet must belong to a different person",
+   "The project must be safe",
+   "Large numbers always mean real demand",
+   "One person or group may control many of the wallets"
+  ],
+  "answer": 3,
+  "explain": "One person or group can create many wallets to look like many different people. This is called a Sybil attack."
+ },
+ {
+  "id": "L139-weekday",
+  "lesson": 139,
+  "topic": "BUG BOUNTIES",
+  "q": "A message says you earned a bug bounty reward, but you must pay a fee first to receive it. What should you think?",
+  "options": [
+   "It's a warning sign: real rewards don't require you to pay a fee first",
+   "It's normal for bounty programs",
+   "Pay the fee to get the reward",
+   "It's safe if the message looks official"
+  ],
+  "answer": 0,
+  "explain": "Real bug bounty programs don't ask you to pay a fee to receive a reward. Treat that request as a warning sign."
+ },
+ {
+  "id": "L140-weekday",
+  "lesson": 140,
+  "topic": "INTERNAL TRANSFERS",
+  "q": "Two people have accounts on the same exchange, and one sends crypto to the other inside the exchange. Where might this transfer NOT appear?",
+  "options": [
+   "In the exchange's own records",
+   "On a block explorer, because it may never go on a blockchain",
+   "In the sender's exchange history",
+   "In the recipient's account"
+  ],
+  "answer": 1,
+  "explain": "Internal transfers may happen only in the exchange's records, so they may not appear on a blockchain or block explorer."
+ },
+ {
+  "id": "L141-weekday",
+  "lesson": 141,
+  "topic": "COMPRESSED NFTS",
+  "q": "Why can compressed NFTs be cheaper to create in large numbers?",
+  "options": [
+   "They are stored on paper",
+   "They don't need a blockchain",
+   "They are recorded using a short fingerprint of a larger set of data instead of storing every detail separately",
+   "The buyer pays no fees ever"
+  ],
+  "answer": 2,
+  "explain": "Compressed NFTs store a short fingerprint of a larger structure of data, which can make minting large numbers much cheaper."
+ },
+ {
+  "id": "L142-weekday",
+  "lesson": 142,
+  "topic": "YIELD FARMING",
+  "q": "A yield farm shows a very high yearly reward rate. What should you remember?",
+  "options": [
+   "The rate is guaranteed for a year",
+   "High rates mean no risk",
+   "The rate is set by the blockchain",
+   "The rate is an estimate that can change, and reward tokens can lose value"
+  ],
+  "answer": 3,
+  "explain": "Farming rates are estimates that can change, and rewards paid in a token can be worth less if that token's price falls."
+ },
+ {
+  "id": "L143-weekday",
+  "lesson": 143,
+  "topic": "ALGORITHMIC STABLECOINS",
+  "q": "What backs an algorithmic stablecoin's price?",
+  "options": [
+   "Mainly rules and incentives written into code, instead of full reserves",
+   "Always a full reserve of cash",
+   "A government guarantee",
+   "Gold stored in a vault"
+  ],
+  "answer": 0,
+  "explain": "Algorithmic stablecoins try to hold their price mainly through rules and incentives, instead of holding full reserves of equal value."
+ },
+ {
+  "id": "L144-weekday",
+  "lesson": 144,
+  "topic": "ATOMIC SWAPS",
+  "q": "In an atomic swap, what happens if the trade isn't completed before the time limits run out?",
+  "options": [
+   "One side keeps both amounts",
+   "Each person can get their own crypto back",
+   "The funds are sent to an exchange",
+   "The trade completes anyway"
+  ],
+  "answer": 1,
+  "explain": "Atomic swaps are all or nothing. If the trade isn't completed in time, each person can get their own crypto back."
+ }
+]

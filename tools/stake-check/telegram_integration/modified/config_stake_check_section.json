@@ -1,0 +1,7 @@
+{
+  "stake_check": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Stake Check (/stake, alias /stakecheck, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See stake_check_tg.py."
+  }
+}

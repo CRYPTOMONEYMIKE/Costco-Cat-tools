@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "strong69107",
+  "handle": "Strong69107",
+  "title": "Strong69107 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Strong69107: 8 logged token calls, 7 crashed (88%), risk score 94. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 8,
+    "total_posts": 14,
+    "rug_count": 7,
+    "crash_rate_pct": 87.5,
+    "post_crash_claims": 4,
+    "coordinated_cluster_count": 4,
+    "avg_1h_return": -59.41,
+    "avg_24h_return": -61.07,
+    "avg_7d_return": -97.42,
+    "risk_score": 94.4,
+    "first_seen": "2026-11-29T21:56:34Z"
+  },
+  "receipts": [
+    {
+      "ticker": "TRENCHMAS",
+      "ca": "CPdJQA…pump",
+      "posted_at": "2026-12-22T22:05:38Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -2.87,
+      "r24": 36.05,
+      "r7": null
+    },
+    {
+      "ticker": "botbook",
+      "ca": "e1mM9u…pump",
+      "posted_at": "2026-12-22T21:06:35Z",
+      "claim_kind": "promo",
+      "crashed": true,
+      "r1": 2.78,
+      "r24": -0.98,
+      "r7": null
+    },
+    {
+      "ticker": "ECSTASY",
+      "ca": "HUWZbu…pump",
+      "posted_at": "2026-12-07T00:00:50Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -83.02,
+      "r24": -84.74,
+      "r7": -97.42
+    },
+    {
+      "ticker": "QESUS",
+      "ca": "bM9htv…pump",
+      "posted_at": "2026-12-05T02:15:14Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "QBTC",
+      "ca": "DkFDnF…pump",
+      "posted_at": "2026-12-03T17:20:30Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "GOLDCOIN",
+      "ca": "CFvJ6x…pump",
+      "posted_at": "2026-12-03T13:39:28Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Strong69107 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Strong69107 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Strong69107. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Strong69107",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

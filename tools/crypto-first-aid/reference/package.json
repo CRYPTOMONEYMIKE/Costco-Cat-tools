@@ -1,0 +1,20 @@
+{
+  "name": "crypto-first-aid",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Costco Cat Crypto First-Aid Emergency Kit — read-only, offline recovery and revoke guide.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
+  }
+}

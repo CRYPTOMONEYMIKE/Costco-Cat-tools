@@ -1,0 +1,7 @@
+{
+ "registered_at": "2026-11-29T23:35:00-07:00",
+ "note": "sha256 of dumpwarn_exit_config.json at pre-registration (Mike approved Nov 29 2026, 11:23 PM Pacific, 'Do all'). A change = dumpwarn-exit-v2 side by side; status.py and dumpwarn_exit.py status fail if it changes. Kept separate so existing frozen_hashes*.json stay byte-identical.",
+ "files": {
+  "dumpwarn_exit_config.json": "695544cadd03c86db657614ad01743850200116c7cb71e57ce5e4c670f6ee850"
+ }
+}

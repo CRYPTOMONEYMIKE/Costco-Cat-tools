@@ -1,0 +1,15 @@
+{
+  "version": "retired-variants-v1",
+  "retired_at": "2026-11-29T23:35:00-07:00",
+  "approved_by_mike_at": "2026-11-29T23:23:00-07:00",
+  "paper_only": true,
+  "note": "Mike approved Nov 29 2026, 11:23 PM Pacific ('Do all'). Stop generating NEW paper trades for these rules when entry t0 is after retired_at. Existing rows are never edited or deleted. Shared entry ingest (the flag/control universe) continues so t30m, rug-filter + T30m, and dumpwarn-exit-v1 still get new coins. Frozen configs are not modified. exitsim half-at-2x rules are also marked active=false in exitsim_config.json (spec hashes unchanged; 'active' is excluded from the hash).",
+  "keep_running": ["t30m", "T30m_time_exit", "rugfilter + T30m", "dumpwarn-exit-v1", "exit-v1 historical comparison in reviews"],
+  "rules": [
+    {"name": "exit-v1", "aliases": ["tp30_s30"], "module": "exit_v1", "kind": "plus30_minus30"},
+    {"name": "exit-v1b", "aliases": ["partial20_30_s30"], "module": "exit_v1", "kind": "plus30_family_shadow", "note": "Shadow of the +30/-30 family; retired with it so exit_v1 stops path-simulating new coins."},
+    {"name": "half2x_t30m", "aliases": [], "module": "variant_t10exit", "kind": "half_at_2x"},
+    {"name": "R1_half2x_trail30", "aliases": [], "module": "exitsim", "kind": "half_at_2x", "via": "active=false in exitsim_config.json"},
+    {"name": "R1S_half2x_trail30_stop30", "aliases": [], "module": "exitsim", "kind": "half_at_2x", "via": "active=false in exitsim_config.json"}
+  ]
+}

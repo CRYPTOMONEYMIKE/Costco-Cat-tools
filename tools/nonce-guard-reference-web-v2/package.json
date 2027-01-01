@@ -1,0 +1,27 @@
+{
+  "name": "nonce-guard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Costco Cat Nonce Guard — a read-only Solana wallet check for durable nonce traps and owner takeovers.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.1",
+    "puppeteer-core": "^24.15.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vitest": "^3.2.4"
+  }
+}

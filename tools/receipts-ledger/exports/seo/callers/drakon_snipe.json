@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "drakon_snipe",
+  "handle": "Drakon_snipe",
+  "title": "Drakon_snipe caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Drakon_snipe: 9 logged token calls, 8 crashed (89%), risk score 95. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 9,
+    "total_posts": 9,
+    "rug_count": 8,
+    "crash_rate_pct": 88.9,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 7,
+    "avg_1h_return": -41.43,
+    "avg_24h_return": -51.33,
+    "avg_7d_return": 25.13,
+    "risk_score": 95.0,
+    "first_seen": "2026-11-27T18:04:59Z"
+  },
+  "receipts": [
+    {
+      "ticker": "Nietzsche",
+      "ca": "8YxfBW…pump",
+      "posted_at": "2026-12-21T23:32:25Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -27.24,
+      "r24": -38.12,
+      "r7": null
+    },
+    {
+      "ticker": "DEVILGATES",
+      "ca": "EAm9Mn…pump",
+      "posted_at": "2026-12-12T01:17:34Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "CHAD",
+      "ca": "Ho83h5…pump",
+      "posted_at": "2026-12-04T23:22:28Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JIMMY",
+      "ca": "CteV3x…pump",
+      "posted_at": "2026-12-03T00:31:23Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "AURBIT",
+      "ca": "4qFwbK…pump",
+      "posted_at": "2026-11-28T01:18:55Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SOL",
+      "ca": "Xb6V46…VSoL",
+      "posted_at": "2026-11-27T23:48:52Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -66.66,
+      "r24": -90.03,
+      "r7": -92.27
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Drakon_snipe caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Drakon_snipe is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Drakon_snipe. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Drakon_snipe",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

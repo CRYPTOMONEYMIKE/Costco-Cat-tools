@@ -662,6 +662,105 @@ def _check_website_ssl_and_redirect(url, max_hops=5):
     return out
 
 
+_NO_PROOF_HOSTS = {   # FULLAUDIT_R6: shared / user-content / explorer / launchpad hosts never prove ownership
+    "dexscreener.com", "pump.fun", "solscan.io", "birdeye.so", "jup.ag", "rugcheck.xyz", "coingecko.com",
+    "coinmarketcap.com", "geckoterminal.com", "dextools.io", "x.com", "twitter.com", "t.me", "telegram.me",
+    "linktr.ee", "medium.com", "github.com", "github.io", "google.com", "gitbook.io", "notion.site", "vercel.app",
+    "netlify.app", "pages.dev", "wixsite.com", "carrd.co", "substack.com", "reddit.com", "youtube.com", "tiktok.com",
+    "instagram.com", "facebook.com", "discord.gg", "discord.com", "raydium.io", "letsbonk.fun", "bonk.fun",
+    "believe.app", "moonshot.cc", "etherscan.io", "bscscan.com", "basescan.org", "gmgn.ai", "axiom.trade",
+    "bullx.io", "photon-sol.tinyastro.io", "solana.fm", "explorer.solana.com", "blogspot.com", "wordpress.com",
+    "weebly.com", "webflow.io", "framer.website", "framer.app", "herokuapp.com", "fly.dev", "onrender.com",
+    "replit.app", "glitch.me", "firebaseapp.com", "web.app", "neocities.org", "000webhostapp.com", "apps.grok.bot",
+}
+
+
+def _no_proof_host(host):
+    h = (host or "").lower().rstrip(".")
+    return any(h == x or h.endswith("." + x) for x in _NO_PROOF_HOSTS)
+
+
+_PROOF_SEM = __import__("threading").BoundedSemaphore(4)   # FULLAUDIT_R7: at most 4 proof fetches at once
+PROOF_MIN_AGE_DAYS = 90   # FULLAUDIT_R7: the asset that lists the CA must itself be at least this old
+
+
+def _site_mentions_ca(url, addr, total_deadline=8.0):
+    """FULLAUDIT_R7 wrapper: proof is read ONLY from the homepage of the linked site's registrable domain
+    (https://<base>/ or https://www.<base>/), redirects must stay on that domain, and a hard wall-clock
+    deadline applies (a slow server can't hold the caller). -> True / False / None (couldn't verify)."""
+    import threading as _th
+    if not url or not addr:
+        return None
+    p = urlparse(url if "://" in url else "https://" + url)
+    host = (p.hostname or "").strip().lower().rstrip(".")
+    base = _base_domain(host)
+    if not host or not base or host not in (base, "www." + base) or _no_proof_host(host):
+        return None
+    if not _PROOF_SEM.acquire(blocking=False):
+        return None
+    box = {}
+
+    def _run():
+        try:
+            box["r"] = _site_mentions_ca_inner("https://" + host + "/", addr, base)
+        finally:
+            _PROOF_SEM.release()
+    t = _th.Thread(target=_run, name="socials_proof", daemon=True)
+    try:   # FULLAUDIT_R8: a failed thread start must not leak the permit
+        t.start()
+    except RuntimeError:
+        _PROOF_SEM.release()
+        return None
+    t.join(total_deadline)
+    return box.get("r") if not t.is_alive() else None
+
+
+def _site_mentions_ca_inner(url, addr, base, max_hops=3, max_bytes=400_000, total_deadline=8.0):
+    """FULLAUDIT_SOC: True when the linked website's page text contains this exact contract address,
+    False when the page loaded without it, None when it could not be loaded. Public hosts only, every hop checked."""
+    if not url or not addr or addr in url:   # FULLAUDIT_R6: a URL that carries the CA would just reflect it
+        return None
+    t_end = time.time() + total_deadline
+    try:
+        cur = url if "://" in url else "https://" + url
+        for _ in range(max_hops + 1):
+            cp = urlparse(cur)
+            chost = (cp.hostname or "").strip().lower().rstrip(".")
+            if _base_domain(chost) != base:   # FULLAUDIT_R7: no cross-domain redirects
+                return None
+            if cp.scheme not in ("http", "https") or not chost or                     not _host_is_public(chost, cp.port or (443 if cp.scheme == "https" else 80)) or \
+                    _no_proof_host(chost) or addr in cur or time.time() > t_end:
+                return None
+            r = requests.get(cur, timeout=(3, 3), allow_redirects=False, headers=_UA, stream=True)
+            try:
+                if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("Location"):
+                    cur = urljoin(cur, r.headers.get("Location"))
+                    continue
+                if r.status_code != 200:
+                    return None
+                buf = b""
+                for chunk in r.iter_content(4096):
+                    buf += chunk
+                    if len(buf) >= max_bytes:
+                        break
+                    if time.time() > t_end:   # FULLAUDIT_R6: total deadline, not just per-read
+                        return None
+                page = buf.decode("utf-8", "ignore")
+                # FULLAUDIT_R8: a homepage listing many different contracts (tracker / launchpad) proves nothing
+                others = set(re.findall(r"(?<![A-Za-z0-9])(?:0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})(?![A-Za-z0-9])", page))
+                others.discard(addr)
+                if len(others) > 3:
+                    return None
+                if addr.startswith("0x"):
+                    return addr.lower() in page.lower()
+                return addr in page
+            finally:
+                r.close()
+        return None
+    except Exception:  # noqa: BLE001 - network / parse problems = could not verify
+        return None
+
+
 def _fetch_x_profile(handle):
     """Free read-only X profile lookup via fxtwitter with oEmbed fallback."""
     if not handle:
@@ -683,6 +782,8 @@ def _fetch_x_profile(handle):
             "verified": bool((u.get("verification") or {}).get("verified")),
             "protected": bool(u.get("protected")),
             "exists": True,
+            "bio": str(u.get("description") or "")[:2000],   # FULLAUDIT_SOC: used to verify the CA link-back
+            "x_website": str(((u.get("website") or {}).get("url") if isinstance(u.get("website"), dict) else u.get("website")) or "")[:300],
         }
     # Fallback: publish.twitter.com/oembed (confirms existence when fxtwitter misses)
     oem, ocode = _http_get_json(f"https://publish.twitter.com/oembed?url=https://x.com/{handle}", timeout=7, retries=1)
@@ -834,10 +935,30 @@ def _socials_info_uncached(addr, chain_hint="solana"):
     # Determine verdict (never green if nothing verified)
     # K2 review fix: HTTPS alone is not an age signal. Require X account age or domain (RDAP) age.
     verified_any_social = bool(x_age_days is not None or domain_age_days is not None)
+    # FULLAUDIT_SOC: ownership = the linked site or X bio publishes this exact contract address
+    ca_on_site = None
+    ca_in_bio = None
+    if not is_ccat and website_url and not high_flags:
+        ca_on_site = _site_mentions_ca(website_url, addr)
+    if not is_ccat and isinstance(x_profile, dict) and x_profile.get("exists"):
+        _bio = str(x_profile.get("bio") or "") + " " + str(x_profile.get("x_website") or "")
+        ca_in_bio = bool(addr and ((addr.lower() in _bio.lower()) if addr.startswith("0x") else (addr in _bio)))   # FULLAUDIT_R8
+    # FULLAUDIT_R6: age and CA proof must come from the SAME asset; shared hosts never count
+    site_proven = bool(ca_on_site and domain_age_days is not None and domain_age_days >= PROOF_MIN_AGE_DAYS
+                       and not _no_proof_host(website_host))
+    x_proven = bool(ca_in_bio and x_age_days is not None and x_age_days >= PROOF_MIN_AGE_DAYS)
+    ownership_verified = site_proven or x_proven
+    uses_official_links = bool(not is_ccat and (
+        (website_base or "").lower() == "costcocat.com" or (x_handle or "").lower() == "costcopussycat"))
     if is_ccat:
         verdict_level = "official"
         verdict_label = "OFFICIAL $CCAT"
         plain = "Official Costco Cat ($CCAT) links verified (costcocat.com). Always watch out for fake lookalike accounts or sites."
+    elif uses_official_links:
+        verdict_level = "high"
+        verdict_label = "COPIES OFFICIAL $CCAT LINKS"
+        plain = ("This coin lists official Costco Cat links but it is NOT the official $CCAT contract. "
+                 "Only trust the contract posted on costcocat.com and x.com/costcopussycat.")
     elif high_flags:
         verdict_level = "high"
         verdict_label = "HIGH RISK LINK"
@@ -858,14 +979,21 @@ def _socials_info_uncached(addr, chain_hint="solana"):
         verdict_level = "caution"
         verdict_label = "MIXED / CHECK DETAILS"
         plain = flags[0] + ". Review the details below before trusting the project links."
+    elif not ownership_verified:
+        verdict_level = "caution"
+        verdict_label = "OLD LINKS · OWNERSHIP NOT VERIFIED"
+        plain = ("The linked X account / website are not brand-new, but neither one lists this exact contract address, "
+                 "so we can't confirm they belong to this coin. Copycat coins often borrow a real project's old links.")
     else:
         verdict_level = "clean"
         verdict_label = "ESTABLISHED SOCIALS"
         parts = []
-        if x_age_days is not None:
-            parts.append(f"X account @{x_handle} is ~{int(x_age_days):,} days old")
-        if domain_age_days is not None:
-            parts.append(f"domain {website_base} is ~{int(domain_age_days):,} days old")
+        if x_proven:
+            parts.append(f"X account @{x_handle} is ~{int(x_age_days):,} days old and lists this contract")
+        if site_proven:
+            parts.append(f"domain {website_base} is ~{int(domain_age_days):,} days old and lists this contract")
+        if website_url and x_handle and not (site_proven and x_proven):   # FULLAUDIT_R8: say what stayed unverified
+            parts.append("the other linked " + ("website" if x_proven else "X account") + " could NOT be verified")
         plain = (
             (" and ".join(parts).capitalize() + " with no blocklist hits.")
             if parts else
@@ -882,6 +1010,8 @@ def _socials_info_uncached(addr, chain_hint="solana"):
         "checks_ok": checks_ok,
         "launch_ts": launch_ts,
         "website_url": website_url,
+        "ca_on_site": ca_on_site,
+        "ca_in_bio": ca_in_bio,
         "website_host": website_host,
         "website_base": website_base,
         "phish_hit": phish_hit or redirect_phish_hit,
@@ -905,6 +1035,12 @@ def _socials_info_uncached(addr, chain_hint="solana"):
 
 
 def socials_info(addr, chain_hint="solana"):
+    try:   # full audit Jan 1 2027: pause switch while a safety fix is in progress
+        import fullaudit_pause as _FAP
+        if _FAP.paused("socials"):
+            return {"ok": False, "error": _FAP.MSG}
+    except ImportError:
+        pass
     return ST.cached(f"socials:{chain_hint}:{addr}", lambda: _socials_info_uncached(addr, chain_hint))
 
 

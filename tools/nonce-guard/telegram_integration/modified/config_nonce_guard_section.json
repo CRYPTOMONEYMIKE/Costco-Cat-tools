@@ -1,0 +1,7 @@
+{
+  "nonce_guard": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Nonce Guard (/nonceguard + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See nonce_guard_tg.py. /nonce stays the older Phase 16 check."
+  }
+}

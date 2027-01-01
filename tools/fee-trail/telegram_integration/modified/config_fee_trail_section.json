@@ -1,0 +1,7 @@
+{
+  "fee_trail": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Fee Trail (/feetrail, alias /feetrace, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See fee_trail_tg.py."
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "registered_at": "2026-11-11T22:30:00-07:00",
+ "note": "sha256 of variant_t10rf_config.json at pre-registration (Mike approved Nov 11 2026 ~10:25 PM PT). A change = a new version (t10rf-v2) evaluated side by side; status.py and variant_t10rf.py status fail if it changes. Kept separate so frozen_hashes.json / frozen_hashes_v13.json stay byte-identical.",
+ "files": {
+  "variant_t10rf_config.json": "5e195714a2035fa3f72973aa416e67c85b3bc271d5b7f9c9322d182559ef6265"
+ }
+}

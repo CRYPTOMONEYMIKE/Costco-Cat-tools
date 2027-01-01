@@ -1,0 +1,65 @@
+{
+  "kind": "caller",
+  "slug": "meme_insider11",
+  "handle": "Meme_Insider11",
+  "title": "Meme_Insider11 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Meme_Insider11: 2 logged token calls, 2 crashed (100%), risk score 80. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 2,
+    "total_posts": 5,
+    "rug_count": 2,
+    "crash_rate_pct": 100.0,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 2,
+    "avg_1h_return": -54.78,
+    "avg_24h_return": null,
+    "avg_7d_return": null,
+    "risk_score": 80.0,
+    "first_seen": "2026-12-16T18:38:03Z"
+  },
+  "receipts": [
+    {
+      "ticker": "Memeghanistan",
+      "ca": "JD7HhX…pump",
+      "posted_at": "2026-12-16T20:14:43Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -1.26,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SANTACHAT",
+      "ca": "GhYqp8…pump",
+      "posted_at": "2026-12-16T18:44:31Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -3.81,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Meme_Insider11 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Meme_Insider11 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Meme_Insider11. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Meme_Insider11",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

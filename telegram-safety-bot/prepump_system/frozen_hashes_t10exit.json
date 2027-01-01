@@ -1,0 +1,7 @@
+{
+ "registered_at": "2026-11-15T22:32:00-07:00",
+ "note": "sha256 of variant_t10exit_config.json at pre-registration (Mike approved Nov 15 2026, 10:25 PM Pacific). A change = a new version (t10exit-v2) evaluated side by side; status.py and variant_t10exit.py status fail if it changes. Kept separate so frozen_hashes.json / frozen_hashes_t10rf.json / frozen_hashes_v13.json stay byte-identical.",
+ "files": {
+  "variant_t10exit_config.json": "9efd9f5433b20b5fbd4c52f0a5147cc41aa81145f82e03e1b9cb9aa24dbeced6"
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "solwhale1000x",
+  "handle": "Solwhale1000X",
+  "title": "Solwhale1000X caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Solwhale1000X: 8 logged token calls, 7 crashed (88%), risk score 86. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 8,
+    "total_posts": 8,
+    "rug_count": 7,
+    "crash_rate_pct": 87.5,
+    "post_crash_claims": 2,
+    "coordinated_cluster_count": 6,
+    "avg_1h_return": -9.45,
+    "avg_24h_return": -75.05,
+    "avg_7d_return": -87.16,
+    "risk_score": 86.0,
+    "first_seen": "2026-12-01T08:08:38Z"
+  },
+  "receipts": [
+    {
+      "ticker": "QESUS",
+      "ca": "bM9htv…pump",
+      "posted_at": "2026-12-05T02:31:57Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "HANUKKAT",
+      "ca": "7jkPa4…pump",
+      "posted_at": "2026-12-04T18:44:36Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Patience",
+      "ca": "54ZSc1…pump",
+      "posted_at": "2026-12-21T15:26:44Z",
+      "claim_kind": "promo",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "AMC",
+      "ca": "HHu53Q…pump",
+      "posted_at": "2026-12-07T18:52:09Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "QTC",
+      "ca": "EeGve3…pump",
+      "posted_at": "2026-12-05T10:05:52Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JELLYKIT",
+      "ca": "As3rxG…pump",
+      "posted_at": "2026-12-02T11:15:09Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": 54.26,
+      "r24": -81.71,
+      "r7": -96.47
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Solwhale1000X caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Solwhale1000X is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Solwhale1000X. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Solwhale1000X",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

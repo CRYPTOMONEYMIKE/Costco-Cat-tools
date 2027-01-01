@@ -1,0 +1,7 @@
+{
+  "unlock_watch": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Unlock Watch (/unlockwatch, alias /unlocks, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See unlock_watch_tg.py. /locks stays the older Phase 13C check."
+  }
+}

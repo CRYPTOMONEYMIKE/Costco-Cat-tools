@@ -1,0 +1,779 @@
+{
+ "meta": {
+  "note": "Draft next wave L135-L144, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 135,
+   "title": "🔮 Blockchain oracles: how smart contracts get information from outside the blockchain",
+   "keywords": [
+    "oracle",
+    "blockchain oracle",
+    "price feed",
+    "off-chain data",
+    "outside data",
+    "data source",
+    "smart contract data",
+    "oracle network",
+    "oracle manipulation",
+    "price oracle"
+   ],
+   "body": "A blockchain can see what happens on its own ledger, like balances and transfers. It can't see things outside it, like the price of a coin on exchanges, the weather, or the result of a sports game. A blockchain oracle is a service that brings outside information onto a blockchain so smart contracts can use it.\n\nWhere oracles are used:\n• Lending apps use price data to know when a loan's collateral is worth too little. (Lesson 79 covers lending and collateral.)\n• Some stablecoins and tokenized assets rely on price data.\n• Some apps settle bets or contracts based on real-world results. (Lesson 94 mentions a referee system, sometimes called an oracle, that helps resolve prediction markets.)\n\nHow many oracles work:\n• They collect data from several sources, such as different exchanges.\n• They combine the sources, for example by taking a middle value, so one odd price has less effect.\n• They update the on-chain value on a schedule or when the price moves enough.\n\nWhy it matters:\n• A smart contract follows its code. If the data it receives is wrong, it can still act on it.\n• If an oracle relies on one thin market, someone may be able to push that market's price and affect the data.\n• Delays or outages in updates can cause problems for apps that depend on fresh data.\n\nWhat to check about an app that uses oracles:\n• Where its data comes from, and whether it uses several sources.\n• Whether the project explains this in its official documents.\n\nWarning signs:\n• A project that won't say where its price data comes from.\n• Claims that an app is \"risk-free\" because it runs on smart contracts. Code still depends on the data it gets.\n\nOracles connect blockchains to the outside world. The quality of that connection matters as much as the code.",
+   "try": "Pick one lending or trading app you have heard of and look in its official documents for the word oracle. Write down where it says its price data comes from and whether it uses more than one source.",
+   "quiz": [
+    {
+     "q": "What does a blockchain oracle do?",
+     "options": [
+      "Stores seed phrases for users",
+      "Brings outside information, like prices, onto a blockchain for smart contracts to use",
+      "Mines new coins",
+      "Reverses transactions"
+     ],
+     "answer": 1,
+     "explain": "An oracle brings outside information onto a blockchain so smart contracts can use it."
+    },
+    {
+     "q": "Why do many oracles collect data from several sources?",
+     "options": [
+      "To make transactions free",
+      "To hide the data from users",
+      "Combining several sources means one odd value has less effect",
+      "To avoid using smart contracts"
+     ],
+     "answer": 2,
+     "explain": "Combining several sources, for example by taking a middle value, reduces the effect of one odd or manipulated value."
+    },
+    {
+     "q": "A smart contract receives wrong price data from its oracle. What can happen?",
+     "options": [
+      "The contract always notices and stops",
+      "Nothing, because blockchains check outside prices themselves",
+      "The data is fixed automatically by the wallet",
+      "The contract can still act on the wrong data, because it follows its code"
+     ],
+     "answer": 3,
+     "explain": "A smart contract follows its code. If the data it receives is wrong, it can still act on it."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "oracle",
+      "blockchain oracle"
+     ],
+     "a": "A blockchain oracle is a service that brings outside information, like prices, onto a blockchain so smart contracts can use it."
+    },
+    {
+     "keys": [
+      "price feed",
+      "oracle sources"
+     ],
+     "a": "Many oracles collect data from several sources and combine them, so one odd value has less effect."
+    },
+    {
+     "keys": [
+      "oracle risk",
+      "wrong data"
+     ],
+     "a": "If an oracle's data is wrong, delayed or manipulated, apps that rely on it can act on bad data. Check where an app's data comes from."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 136,
+   "title": "⛏️ Crypto mining pools: miners combining their work and sharing the rewards",
+   "keywords": [
+    "mining pool",
+    "mining pools",
+    "pool fee",
+    "pool payout",
+    "hashrate",
+    "miners",
+    "proof of work mining",
+    "pool centralization",
+    "fake mining pool",
+    "mining rewards"
+   ],
+   "body": "On a proof of work blockchain like Bitcoin, miners use computing power to compete to add the next block and earn a reward. (Lesson 115 covers proof of work.) For one small miner, winning a block alone can be very rare, so rewards would come seldom and unpredictably.\n\nWhat a mining pool does:\n• Many miners combine their computing power and work together.\n• When the pool wins a block, the reward is shared among the members, usually based on how much work each one contributed.\n• Members often get smaller, more regular payouts instead of rare big ones.\n• The pool usually keeps a fee for running the service.\n\nWhat to understand:\n• A pool smooths out rewards. It doesn't make mining profitable, and it doesn't guarantee any income. Mining rewards change with costs, prices and difficulty.\n• Pools can grow very large. If a few pools control a big share of a network's computing power, that concentrates influence, which is a topic people debate.\n• Joining a pool means trusting the pool operator to count your work fairly and pay out.\n\nWhat to check before joining a pool:\n• The pool's fees and how it pays out.\n• Its reputation, from independent sources, and its official website address.\n• The costs of your own equipment and electricity.\n\nWarning signs:\n• A \"mining pool\" that asks you to send crypto first to unlock payouts or withdraw earnings.\n• Promises of fixed daily mining income. (Cloud mining contracts that promise fixed payouts are covered in a Safety Quiz.)\n• A pool website reached through an ad or a message from a stranger, instead of an address you checked yourself.\n\nA mining pool lets miners share work and rewards. It is not a promise of profit.",
+   "try": "Look up one well-known mining pool on its official website. Write down its fee, how it says it pays out, and whether it explains how members' work is counted.",
+   "quiz": [
+    {
+     "q": "Why do many small miners join a mining pool?",
+     "options": [
+      "To combine computing power and share rewards, getting smaller, more regular payouts",
+      "To avoid paying for electricity",
+      "To get guaranteed profits",
+      "To skip proof of work"
+     ],
+     "answer": 0,
+     "explain": "In a pool, miners combine computing power, and rewards are shared, so members often get smaller, more regular payouts."
+    },
+    {
+     "q": "Does joining a mining pool guarantee mining income?",
+     "options": [
+      "Yes, pools pay a fixed daily amount",
+      "Yes, if the pool is large",
+      "No, a pool smooths out rewards but mining rewards still change with costs, prices and difficulty",
+      "Yes, for the first month"
+     ],
+     "answer": 2,
+     "explain": "A pool smooths out rewards. It doesn't guarantee income, because mining rewards change with costs, prices and difficulty."
+    },
+    {
+     "q": "A \"mining pool\" says you must send crypto first to unlock your mining payouts. What should you think?",
+     "options": [
+      "It's a normal pool fee",
+      "Pay quickly to get the payout",
+      "It's safe if they show a chart",
+      "It's a warning sign: real payouts shouldn't need you to send crypto to unlock them"
+     ],
+     "answer": 3,
+     "explain": "A request to send crypto to unlock payouts is a warning sign. Check any pool through its official website and independent sources."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "mining pool",
+      "mining pools"
+     ],
+     "a": "A mining pool lets many miners combine computing power. When the pool wins a block, the reward is shared among members."
+    },
+    {
+     "keys": [
+      "pool fee",
+      "pool payout"
+     ],
+     "a": "Pools usually keep a fee and pay members based on the work they contributed. Check fees and payout rules on the pool's official website."
+    },
+    {
+     "keys": [
+      "mining income",
+      "guaranteed mining"
+     ],
+     "a": "A pool smooths out rewards but doesn't guarantee income. Promises of fixed mining payouts, or requests to send crypto to unlock them, are warning signs."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 137,
+   "title": "🔁 Restaking: reusing staked crypto to help secure other services, and the extra risks",
+   "keywords": [
+    "restaking",
+    "restake",
+    "restaked",
+    "shared security",
+    "extra slashing",
+    "restaking rewards",
+    "liquid restaking",
+    "actively validated services",
+    "staked crypto reuse",
+    "restaking risk"
+   ],
+   "body": "In proof of stake, people stake coins to help secure a blockchain and can earn rewards. (Lesson 115 covers proof of stake. Lesson 111 covers liquid staking tokens.) Restaking means using crypto that is already staked, or a liquid staking token, to also help secure other services. Those services might include bridges, data services or other networks.\n\nHow it works, simply:\n• Staked coins, or a liquid staking token, are committed to a restaking system.\n• Other services use that shared security instead of building their own set of stakers.\n• In return, restakers may earn extra rewards from those services.\n\nThe extra risks:\n• More rules to follow. Each service can have its own conditions. Breaking them can lead to penalties, including losing part of the stake, called slashing.\n• Risks add up. One stake can now be exposed to problems in the main network and in each extra service.\n• Smart contract risk. Restaking systems are programs, and programs can have bugs.\n• Extra tokens. Some services give a receipt token for restaked crypto. Its price can differ from the crypto behind it, and it can be harder to exit quickly.\n• Waiting periods to withdraw can apply.\n\nWhat to check before restaking:\n• Which services your stake would secure, and what rules they have.\n• What can cause penalties, and how withdrawals work and how long they take.\n• Who holds the keys, and what the official documents say about risks.\n\nWarning signs:\n• Promises of high, guaranteed extra yield from restaking. (Lesson 70 covers yield promises.)\n• Links to \"restake\" from DMs, ads or replies instead of the project's official channels.\n• Pressure to act quickly before a deadline.\n\nRestaking can add rewards, but it also adds rules and risks on top of normal staking.",
+   "try": "Find one restaking project's official documents. Write down which services it helps secure, what can lead to penalties, and how long withdrawals can take.",
+   "quiz": [
+    {
+     "q": "What does restaking mean?",
+     "options": [
+      "Selling staked coins",
+      "Using crypto that is already staked, or a liquid staking token, to also help secure other services",
+      "Moving coins to a new wallet",
+      "Cancelling a staking reward"
+     ],
+     "answer": 1,
+     "explain": "Restaking means using already staked crypto, or a liquid staking token, to also help secure other services."
+    },
+    {
+     "q": "Why can restaking add risk compared with normal staking?",
+     "options": [
+      "It makes coins invisible",
+      "It removes all fees",
+      "It guarantees the price won't fall",
+      "One stake can be exposed to the rules and problems of the main network and each extra service"
+     ],
+     "answer": 3,
+     "explain": "Restaking adds rules from each extra service, so one stake can be exposed to more problems, including penalties."
+    },
+    {
+     "q": "A link in a DM offers \"guaranteed high extra yield\" if you restake through it. What should you do?",
+     "options": [
+      "Connect your wallet through the official project's channels only after checking, and treat guaranteed yield and DM links as warning signs",
+      "Connect right away",
+      "Send your seed phrase to confirm",
+      "Forward it to friends"
+     ],
+     "answer": 0,
+     "explain": "Guaranteed yield and links from DMs are warning signs. Use official project channels and read the risks first."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "restaking",
+      "restake"
+     ],
+     "a": "Restaking means using crypto that is already staked, or a liquid staking token, to also help secure other services, which may pay extra rewards."
+    },
+    {
+     "keys": [
+      "restaking risk",
+      "extra slashing"
+     ],
+     "a": "Restaking adds rules from each extra service. Breaking them can lead to penalties, and one stake can be exposed to problems in several places."
+    },
+    {
+     "keys": [
+      "restaking withdrawal",
+      "restaking receipt"
+     ],
+     "a": "Withdrawals can have waiting periods, and receipt tokens for restaked crypto can trade at a different price from the crypto behind them."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 138,
+   "title": "🕵️ Sybil attacks: when one person pretends to be many accounts or wallets",
+   "keywords": [
+    "sybil",
+    "sybil attack",
+    "fake identities",
+    "many wallets",
+    "multiple accounts",
+    "fake accounts",
+    "airdrop farming",
+    "sybil detection",
+    "one person many wallets",
+    "fake votes"
+   ],
+   "body": "A Sybil attack is when one person or group creates many fake accounts, wallets or identities to look like many different people. The name comes from a book about a person with many identities.\n\nWhere it shows up in crypto:\n• Airdrops: some projects give free tokens to early users. One person may use many wallets to try to claim more than their share. (Lesson 43 covers fake airdrops.)\n• Governance votes: if votes count per wallet or account, many fake identities could sway a vote. (Lesson 102 covers DAOs and governance.)\n• Reviews, followers and group members: large numbers can be made to look like real support. (A Safety Quiz covers bought group members.)\n• Networks: in theory, many fake nodes could try to surround a user with false information.\n\nHow projects respond:\n• Some look for patterns, like many wallets funded from the same source or acting the same way.\n• Some use rules like minimum activity, or identity checks.\n• Some remove wallets they judge to be Sybil from rewards. Honest users can sometimes be flagged by mistake, so projects often have an appeal process.\n\nWhat it means for you:\n• Big numbers of wallets, followers or votes don't prove many real people are involved.\n• Don't create many accounts to game an airdrop or vote. It can break a project's rules and get rewards removed.\n• Don't pay anyone who offers to \"farm\" an airdrop for you with many wallets, or asks for your seed phrase to do it.\n\nWarning signs:\n• Offers to sell \"aged\" wallets or bundles of wallets for airdrops.\n• Services asking for your keys or seed phrase to manage multiple wallets.\n\nIn crypto, many accounts don't always mean many people.",
+   "try": "Look up the eligibility rules of one past or upcoming crypto airdrop on the project's official site or announcements. Write down whether it mentions rules about multiple wallets or Sybil activity.",
+   "quiz": [
+    {
+     "q": "What is a Sybil attack?",
+     "options": [
+      "A virus that deletes wallets",
+      "A type of hardware wallet",
+      "One person or group creating many fake accounts, wallets or identities to look like many different people",
+      "A fee charged by exchanges"
+     ],
+     "answer": 2,
+     "explain": "A Sybil attack is when one person or group creates many fake accounts, wallets or identities to look like many different people."
+    },
+    {
+     "q": "Why might someone use many wallets for an airdrop?",
+     "options": [
+      "To try to claim more than their share of free tokens",
+      "To lower network fees",
+      "To protect their seed phrase",
+      "To make transactions faster"
+     ],
+     "answer": 0,
+     "explain": "Some people use many wallets to try to claim more than their share of an airdrop. Projects may check for this and remove rewards."
+    },
+    {
+     "q": "A service offers to \"farm\" an airdrop for you with many wallets and asks for your seed phrase. What should you do?",
+     "options": [
+      "Share it so they can help",
+      "Never share your seed phrase, and don't use services that game airdrops with many wallets",
+      "Share it if they seem popular",
+      "Share only half the words"
+     ],
+     "answer": 1,
+     "explain": "Never share your seed phrase. Services that game airdrops with many wallets can break project rules, and asking for a seed phrase is a major red flag."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sybil",
+      "sybil attack"
+     ],
+     "a": "A Sybil attack is when one person or group creates many fake accounts, wallets or identities to look like many different people."
+    },
+    {
+     "keys": [
+      "sybil airdrop",
+      "many wallets"
+     ],
+     "a": "Some people use many wallets to try to claim more of an airdrop. Projects may look for patterns and remove rewards from wallets they judge to be Sybil."
+    },
+    {
+     "keys": [
+      "fake followers",
+      "fake votes"
+     ],
+     "a": "Big numbers of wallets, followers or votes don't prove many real people are involved."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 139,
+   "title": "🐞 Crypto bug bounties: rewards for reporting security problems, and fake bounty scams",
+   "keywords": [
+    "bug bounty",
+    "bug bounties",
+    "security researcher",
+    "responsible disclosure",
+    "report a vulnerability",
+    "bounty program",
+    "white hat",
+    "fake bug bounty",
+    "vulnerability report",
+    "bounty platform"
+   ],
+   "body": "Crypto projects, wallets and exchanges run on code, and code can have mistakes. A bug bounty is a program where a project offers a reward to security researchers who find and report security problems responsibly, before attackers can use them.\n\nHow bug bounties usually work:\n• The project publishes rules: which products are in scope, what kinds of problems qualify, and how rewards are decided.\n• Researchers report problems privately through the official channel, such as the project's security email or a bounty platform.\n• The project checks the report, fixes the problem, and may pay a reward based on how serious it was.\n• Responsible reporting means not using the problem to steal funds, not making it public before a fix, and not accessing other people's data.\n\nWhat a bug bounty does and doesn't tell you:\n• A bounty program shows a project invites outside review. It doesn't prove the code is safe or has been fully checked.\n• Problems can still exist even with a bounty program.\n\nFake bug bounty scams:\n• A message claims you found a bug, or offers to pay you to \"test\" a wallet or app, then asks you to install software, open a file, or connect your wallet.\n• A fake \"security researcher\" asks for your seed phrase or private key to \"verify\" your wallet.\n• A fake bounty page asks you to pay a fee to receive a reward.\n\nIf you think you found a real problem:\n• Check the project's official security page for its reporting rules.\n• Report privately through the official channel. Never share your seed phrase or private key with anyone.\n\nBug bounties reward honest reporting. Real programs don't ask you for your keys or for a fee.",
+   "try": "Look up the official security or bug bounty page of one wallet or exchange you know. Write down how it says to report a problem, and whether it lists what is in scope.",
+   "quiz": [
+    {
+     "q": "What is a bug bounty?",
+     "options": [
+      "A fee users pay to fix their wallets",
+      "A penalty for failed transactions",
+      "A type of token",
+      "A reward a project offers to security researchers who find and report security problems responsibly"
+     ],
+     "answer": 3,
+     "explain": "A bug bounty is a program that rewards security researchers who find and report security problems responsibly."
+    },
+    {
+     "q": "Does a bug bounty program prove a project's code is safe?",
+     "options": [
+      "Yes, always",
+      "No, it shows the project invites outside review, but problems can still exist",
+      "Yes, if the rewards are large",
+      "Yes, if it uses a bounty platform"
+     ],
+     "answer": 1,
+     "explain": "A bounty program shows a project invites outside review. It doesn't prove the code is safe or fully checked."
+    },
+    {
+     "q": "Someone claiming to be a security researcher asks for your seed phrase to \"verify\" your wallet for a bounty. What should you do?",
+     "options": [
+      "Share it to get the reward",
+      "Share it if they show a badge",
+      "Never share your seed phrase with anyone",
+      "Ask them to send the reward first"
+     ],
+     "answer": 2,
+     "explain": "No real bug bounty or security researcher needs your seed phrase. Never share it with anyone."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bug bounty",
+      "bug bounties"
+     ],
+     "a": "A bug bounty is a program where a project rewards security researchers who find and report security problems responsibly."
+    },
+    {
+     "keys": [
+      "responsible disclosure",
+      "report vulnerability"
+     ],
+     "a": "Responsible reporting means reporting privately through the official channel, not using the problem to steal, and not making it public before a fix."
+    },
+    {
+     "keys": [
+      "fake bug bounty",
+      "bounty scam"
+     ],
+     "a": "Fake bounty messages may ask you to install software, connect your wallet, share your seed phrase or pay a fee. Real programs don't ask for your keys or a fee."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 140,
+   "title": "🏦 Transfers between users on the same exchange: internal transfers that may not appear on a blockchain",
+   "keywords": [
+    "internal transfer",
+    "exchange internal transfer",
+    "off-chain transfer",
+    "same exchange",
+    "exchange ledger",
+    "transfer by email",
+    "transfer by user id",
+    "internal transfer fee",
+    "exchange to exchange",
+    "not on blockchain"
+   ],
+   "body": "When you send crypto from your own wallet to another wallet, the transfer is recorded on a blockchain. But when two people both have accounts on the same exchange, some exchanges let one user send crypto to the other inside the exchange. This is often called an internal transfer.\n\nHow internal transfers usually work:\n• The exchange moves the balance from one user's account to another user's account in its own records.\n• The sender may use the recipient's email, phone number, user ID or an exchange account identifier, depending on the exchange.\n• Because the crypto doesn't leave the exchange, there may be no blockchain transaction, or no network fee.\n• The transfer can be very fast, and it usually can't be reversed once completed.\n\nWhat to understand:\n• An internal transfer may not show up on a block explorer, because it may never go on a blockchain. The exchange's own history is where you check it.\n• The recipient doesn't control the crypto themselves while it stays on the exchange. The exchange holds it for them. (Lesson 82 covers exchange custody.)\n• Rules, limits and fees differ by exchange. Some internal transfers still have fees.\n\nSafety habits:\n• Check the recipient's details very carefully. A wrong email, phone number or ID can send funds to the wrong person.\n• Send a small test amount first when the exchange allows it.\n• Only use internal transfers inside the exchange's official app or website.\n• Keep records of transfers for your own notes.\n\nWarning signs:\n• Someone asks you to send an internal transfer to their exchange account to \"verify\", \"unlock\" or \"double\" your crypto.\n• A buyer asks you to accept an internal transfer and says a screenshot proves it. Check your own account balance and history instead.\n• A stranger offers to help you move funds using their exchange account.\n\nInternal transfers can be quick and cheap, but they depend on the exchange's records, so check details carefully.",
+   "try": "If you use an exchange, open its help pages and search for internal transfer. Write down whether it offers them, what details it uses to find the recipient, and whether there is a fee.",
+   "quiz": [
+    {
+     "q": "What is an internal transfer on an exchange?",
+     "options": [
+      "A transfer from one user's account to another user's account inside the same exchange",
+      "A transfer recorded on several blockchains",
+      "A transfer that always needs a network fee",
+      "A way to reverse a blockchain transaction"
+     ],
+     "answer": 0,
+     "explain": "An internal transfer moves a balance between users' accounts inside the same exchange, in the exchange's own records."
+    },
+    {
+     "q": "Why might an internal transfer not show up on a block explorer?",
+     "options": [
+      "Explorers hide exchange transfers",
+      "It is always deleted",
+      "Explorers only show failed transactions",
+      "It may never go on a blockchain, because the crypto stays inside the exchange"
+     ],
+     "answer": 3,
+     "explain": "Internal transfers may happen only in the exchange's own records, so they may not appear on a blockchain or block explorer."
+    },
+    {
+     "q": "A buyer says they sent you an internal transfer and shows a screenshot. What should you check?",
+     "options": [
+      "Only the screenshot",
+      "The buyer's social media",
+      "Your own account balance and transfer history on the exchange",
+      "Nothing, screenshots are proof"
+     ],
+     "answer": 2,
+     "explain": "Screenshots can be faked. Check your own account balance and history on the exchange."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "internal transfer",
+      "exchange internal transfer"
+     ],
+     "a": "An internal transfer moves a balance from one user's account to another user's account inside the same exchange, often without a blockchain transaction."
+    },
+    {
+     "keys": [
+      "internal transfer explorer",
+      "off-chain transfer"
+     ],
+     "a": "An internal transfer may not appear on a block explorer. Check the exchange's own transfer history."
+    },
+    {
+     "keys": [
+      "internal transfer safety",
+      "wrong recipient"
+     ],
+     "a": "Check the recipient's email, phone number or ID carefully, send a small test first when possible, and check your own balance instead of trusting screenshots."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 141,
+   "title": "🌳 Compressed NFTs: NFTs recorded in a cheaper way, and what that changes",
+   "keywords": [
+    "compressed nft",
+    "compressed nfts",
+    "cnft",
+    "merkle tree",
+    "state compression",
+    "cheap nft mint",
+    "nft airdrop",
+    "compression",
+    "nft storage",
+    "surprise compressed nft"
+   ],
+   "body": "NFTs are unique tokens often used for digital items like art, collectibles or passes. (Lesson 126 covers what owning an NFT gives you.) On some blockchains, creating and storing many NFTs can cost more, because each one takes its own space on the ledger. Compressed NFTs are a way to record NFTs more cheaply.\n\nHow compression works, simply:\n• Instead of storing every NFT's full details directly in separate accounts, the system stores a short fingerprint, called a root, of a larger structure of data.\n• The full details are kept in the blockchain's transaction history, and services that index the chain help wallets look them up.\n• This can make minting large numbers of NFTs much cheaper.\n\nWhat that changes:\n• Large projects can send NFTs to many wallets at low cost, including free collectibles, tickets or membership passes.\n• Some wallets and marketplaces may show compressed NFTs differently, or not support them fully. Check that your wallet supports them before relying on it.\n• Moving or selling a compressed NFT can work differently from a regular NFT, depending on the wallet and marketplace.\n\nSafety notes:\n• Because minting is cheap, unwanted or spam NFTs can also be sent to many wallets. An NFT you didn't ask for may include a link. Don't click links in surprise NFTs. (A Safety Quiz covers surprise NFTs.)\n• Check a collection through official links, not through links inside an NFT's description.\n• Low cost to create doesn't mean an NFT has value.\n\nWhat to check:\n• Whether your wallet and the marketplace you use support compressed NFTs.\n• The collection's official website and verified links.\n\nCompressed NFTs make large collections cheaper to create. Treat unknown ones with the same caution as any surprise NFT.",
+   "try": "Check your wallet's official help pages to see whether it mentions compressed NFTs and how it displays them. Write down what you find.",
+   "quiz": [
+    {
+     "q": "What is a compressed NFT?",
+     "options": [
+      "An NFT stored in a zip file on your computer",
+      "An NFT recorded in a cheaper way, using a short fingerprint of a larger set of data",
+      "An NFT that can never be transferred",
+      "A type of stablecoin"
+     ],
+     "answer": 1,
+     "explain": "Compressed NFTs are recorded more cheaply, using a short fingerprint of a larger structure of data, with details kept in transaction history."
+    },
+    {
+     "q": "Why might some projects use compressed NFTs?",
+     "options": [
+      "They make minting large numbers of NFTs much cheaper",
+      "They guarantee profit",
+      "They can't be spam",
+      "They remove the need for a wallet"
+     ],
+     "answer": 0,
+     "explain": "Compression can make minting large numbers of NFTs much cheaper."
+    },
+    {
+     "q": "A compressed NFT you never asked for appears in your wallet with a link. What should you do?",
+     "options": [
+      "Click the link to see what it is",
+      "Connect your wallet to claim it",
+      "Send it to a friend",
+      "Don't click the link; check any collection through official links"
+     ],
+     "answer": 3,
+     "explain": "Surprise NFTs can contain links to harmful sites. Don't click them, and check collections through official links."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "compressed nft",
+      "compressed nfts",
+      "cnft"
+     ],
+     "a": "Compressed NFTs are NFTs recorded in a cheaper way, using a short fingerprint of a larger set of data, with details kept in the blockchain's transaction history."
+    },
+    {
+     "keys": [
+      "compressed nft wallet",
+      "nft support"
+     ],
+     "a": "Some wallets and marketplaces may show compressed NFTs differently or not support them fully. Check your wallet's official help pages."
+    },
+    {
+     "keys": [
+      "spam nft",
+      "surprise nft link"
+     ],
+     "a": "Cheap minting means spam NFTs can be sent widely. Don't click links in NFTs you didn't ask for."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 142,
+   "title": "🌾 Yield farming: earning extra reward tokens, and the risks behind high rates",
+   "keywords": [
+    "yield farming",
+    "yield farm",
+    "farming rewards",
+    "reward tokens",
+    "liquidity mining",
+    "apr farming",
+    "farm rewards",
+    "farm token price",
+    "defi yield",
+    "high yield risk"
+   ],
+   "body": "Yield farming means putting crypto into a DeFi app, such as a liquidity pool or a lending market, to earn rewards. The rewards are often paid in the app's own token, sometimes on top of trading fees or interest. (Lesson 80 covers adding liquidity, LP tokens and impermanent loss. Lesson 79 covers lending.)\n\nHow it often works:\n• You deposit tokens into the app.\n• The app tracks your deposit and gives you rewards over time.\n• You can claim rewards, and sometimes reinvest them.\n• Some apps show an estimated yearly rate, often called APR or APY.\n\nWhy high rates can be misleading:\n• Rates are estimates. They can change quickly as more people deposit or as the app changes rewards.\n• Rewards paid in the app's token can lose value if that token's price falls. A high rate in a falling token may be worth much less than it looks.\n• New tokens used as rewards may be sold by farmers, which can push the price down.\n• Other risks include smart contract bugs, impermanent loss, and fees for depositing, claiming and withdrawing.\n\nWhat to check before farming:\n• Where the rewards come from, and which token pays them.\n• Whether your deposit is locked, and what fees apply.\n• The app's official website and documents, and whether it explains its risks.\n\nWarning signs:\n• Promises of fixed, guaranteed high daily returns. (Lesson 70 covers staking and yield promises.)\n• \"Farms\" shared through DMs, ads or replies, or sites asking for your seed phrase.\n• Pressure to deposit quickly before rewards end.\n\nYield farming can pay rewards, but high rates come with changing rewards, token prices and real risks.",
+   "try": "Look up one DeFi app's official page that shows farming rewards. Write down which token pays the rewards, whether the rate is described as an estimate, and any lock-up or fees listed.",
+   "quiz": [
+    {
+     "q": "What is yield farming?",
+     "options": [
+      "Mining coins with farm equipment",
+      "Buying crypto on a schedule",
+      "Putting crypto into a DeFi app to earn rewards, often paid in the app's token",
+      "A way to recover lost funds"
+     ],
+     "answer": 2,
+     "explain": "Yield farming means putting crypto into a DeFi app, like a liquidity pool or lending market, to earn rewards, often paid in the app's token."
+    },
+    {
+     "q": "Why can a high farming rate be misleading?",
+     "options": [
+      "Rates never change",
+      "High rates are guaranteed by the blockchain",
+      "Rates include insurance",
+      "Rates are estimates that can change, and reward tokens can lose value if their price falls"
+     ],
+     "answer": 3,
+     "explain": "Farming rates are estimates that can change, and rewards paid in a token can be worth less if that token's price falls."
+    },
+    {
+     "q": "A \"farm\" shared in a DM promises fixed high daily returns. What should you think?",
+     "options": [
+      "It's safe because it's DeFi",
+      "It's a warning sign: fixed guaranteed high returns are a classic red flag",
+      "Deposit quickly before rewards end",
+      "Share your seed phrase to join"
+     ],
+     "answer": 1,
+     "explain": "Fixed, guaranteed high returns are a classic warning sign. Use official websites and read the risks."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "yield farming",
+      "yield farm"
+     ],
+     "a": "Yield farming means putting crypto into a DeFi app to earn rewards, often paid in the app's own token."
+    },
+    {
+     "keys": [
+      "farming rate",
+      "apr apy"
+     ],
+     "a": "Farming rates are estimates and can change quickly. Rewards paid in a token can lose value if that token's price falls."
+    },
+    {
+     "keys": [
+      "farming risk",
+      "farm scam"
+     ],
+     "a": "Risks include changing rewards, falling reward token prices, smart contract bugs, impermanent loss and fees. Promises of fixed high returns are a warning sign."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 143,
+   "title": "🧮 Algorithmic stablecoins: trying to hold a price with rules and incentives instead of full reserves",
+   "keywords": [
+    "algorithmic stablecoin",
+    "algorithmic stablecoins",
+    "stablecoin peg",
+    "peg mechanism",
+    "mint and burn",
+    "seigniorage",
+    "stablecoin collapse",
+    "reflexive",
+    "arbitrage incentive",
+    "reserve backed"
+   ],
+   "body": "A stablecoin is a token that aims to stay worth a set value, usually one dollar. (Lesson 34 covers stablecoin basics.) Many stablecoins are backed by reserves, like cash and short-term government debt, held by an issuer. Algorithmic stablecoins try to hold their price mainly through rules and incentives written into code, instead of holding full reserves of equal value.\n\nHow some designs try to hold the price:\n• When the price is above the target, the system may encourage creating more tokens, which can push the price down.\n• When the price is below the target, the system may encourage removing tokens from circulation, which can push the price up.\n• Some designs use a second token that absorbs price swings, or reward people who trade to bring the price back.\n\nWhy this can be fragile:\n• The system depends on people believing it will keep working and acting on its incentives.\n• If confidence drops, people may rush to sell. Selling can push the price down, which can cause more selling.\n• A second token meant to absorb losses can also lose value quickly.\n• Some designs that failed lost their peg, and holders lost much of their value.\n\nWhat to check about any stablecoin:\n• What backs it: reserves, other crypto, or mainly rules and incentives.\n• Who issues it, and whether it publishes information about reserves.\n• Whether it has kept its price through stressful markets.\n\nWarning signs:\n• Very high yields offered just for holding or depositing a stablecoin.\n• Claims that a design \"can't fail\" or is \"mathematically guaranteed\".\n• No clear explanation of what backs the token.\n\nA stable price is a goal, not a guarantee. Knowing what backs a stablecoin helps you understand its risks.",
+   "try": "Pick two stablecoins and look up what backs each one on the issuer's official website or documents. Write down whether each is backed by reserves, by other crypto, or mainly by rules and incentives.",
+   "quiz": [
+    {
+     "q": "What is an algorithmic stablecoin?",
+     "options": [
+      "A stablecoin that tries to hold its price mainly through rules and incentives in code, instead of full reserves",
+      "A stablecoin that is always backed fully by cash",
+      "A coin whose price is fixed by law",
+      "A token used only for paying fees"
+     ],
+     "answer": 0,
+     "explain": "Algorithmic stablecoins try to hold their price mainly through rules and incentives, instead of holding full reserves of equal value."
+    },
+    {
+     "q": "Why can an algorithmic stablecoin be fragile?",
+     "options": [
+      "It can never change price",
+      "It depends on confidence and incentives, and a rush to sell can push the price down and cause more selling",
+      "It is insured by the government",
+      "It has no users"
+     ],
+     "answer": 1,
+     "explain": "These designs depend on confidence and incentives. If confidence drops, selling can push the price down and lead to more selling."
+    },
+    {
+     "q": "A stablecoin offers very high yield just for holding it and says its design \"can't fail\". What should you think?",
+     "options": [
+      "It's a safe savings product",
+      "It's guaranteed by the blockchain",
+      "High yields and \"can't fail\" claims are warning signs; check what backs the token",
+      "It's risk-free if many people use it"
+     ],
+     "answer": 2,
+     "explain": "Very high yields and claims that a design can't fail are warning signs. Check what backs the stablecoin."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "algorithmic stablecoin",
+      "algorithmic stablecoins"
+     ],
+     "a": "An algorithmic stablecoin tries to hold its price mainly through rules and incentives written into code, instead of holding full reserves of equal value."
+    },
+    {
+     "keys": [
+      "stablecoin peg",
+      "peg mechanism"
+     ],
+     "a": "Some designs encourage creating or removing tokens to push the price back toward the target. These mechanisms can fail if confidence drops."
+    },
+    {
+     "keys": [
+      "stablecoin backing",
+      "what backs it"
+     ],
+     "a": "Check what backs a stablecoin: reserves, other crypto, or mainly rules and incentives. A stable price is a goal, not a guarantee."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 144,
+   "title": "🔄 Atomic swaps: trading crypto directly so that either both sides complete or neither does",
+   "keywords": [
+    "atomic swap",
+    "atomic swaps",
+    "hash timelock",
+    "htlc",
+    "peer to peer swap",
+    "trustless swap",
+    "cross-chain swap",
+    "swap timeout",
+    "refund",
+    "direct crypto trade"
+   ],
+   "body": "Usually, trading one crypto for another involves an exchange or a liquidity pool. An atomic swap is a way for two people to trade crypto directly, with rules that make the trade complete for both sides or for neither. \"Atomic\" here means all or nothing.\n\nHow an atomic swap works, simply:\n• One person locks their crypto in a special contract with a secret puzzle and a time limit.\n• The other person locks their crypto with the same puzzle.\n• When the first person claims the crypto, the secret is revealed, and the other person can use it to claim theirs.\n• If the trade isn't completed before the time limits run out, each person can get their own crypto back.\n\nWhere atomic swaps can be used:\n• Trading between two different blockchains, if both support the needed features.\n• Peer-to-peer trades without handing funds to a middleman.\n\nLimits to understand:\n• Not every blockchain supports atomic swaps.\n• Finding someone who wants the other side of the trade can be hard, and prices depend on who you trade with.\n• Swaps can take time, and fees apply on each chain.\n• The software and contracts involved can have bugs, so use well-known tools from official sources.\n\nAtomic swaps vs other options:\n• A centralized exchange holds funds for users. (Lesson 7 covers DEX vs CEX.)\n• A bridge moves value between chains, often by locking coins and issuing a matching token. (Lesson 35 covers bridges.)\n• An atomic swap aims to exchange directly with all-or-nothing rules.\n\nWarning signs:\n• A stranger offers an \"atomic swap\" but asks you to send crypto to their wallet first.\n• A tool asks for your seed phrase to \"enable\" swaps.\n• Pressure to trade quickly with someone you don't know. (Lesson 73 covers P2P trade risks.)\n\nAtomic swaps use all-or-nothing rules for direct trades. As always, check the tool and never share your seed phrase.",
+   "try": "Look up one wallet or tool that says it supports atomic swaps, using its official website. Write down which coins or chains it supports and whether it explains refunds if a swap isn't completed.",
+   "quiz": [
+    {
+     "q": "What does \"atomic\" mean in an atomic swap?",
+     "options": [
+      "The swap uses nuclear energy",
+      "The swap is always instant",
+      "The swap is done by an exchange",
+      "The swap is all or nothing: either both sides complete or neither does"
+     ],
+     "answer": 3,
+     "explain": "In an atomic swap, atomic means all or nothing: either both sides of the trade complete or neither does."
+    },
+    {
+     "q": "What happens if an atomic swap isn't completed before its time limits run out?",
+     "options": [
+      "The funds go to the exchange",
+      "The funds are destroyed",
+      "Each person can get their own crypto back",
+      "The funds go to miners"
+     ],
+     "answer": 2,
+     "explain": "If the trade isn't completed before the time limits run out, each person can get their own crypto back."
+    },
+    {
+     "q": "A stranger offers an \"atomic swap\" but asks you to send crypto to their wallet first. What should you do?",
+     "options": [
+      "Don't send it: a real atomic swap uses contracts with all-or-nothing rules, and sending first to a stranger is a warning sign",
+      "Send it to start the swap",
+      "Send half first",
+      "Share your seed phrase instead"
+     ],
+     "answer": 0,
+     "explain": "A request to send crypto to a stranger's wallet first is a warning sign. Real atomic swaps use contracts with time limits and refunds."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "atomic swap",
+      "atomic swaps"
+     ],
+     "a": "An atomic swap lets two people trade crypto directly with rules so that either both sides complete or neither does."
+    },
+    {
+     "keys": [
+      "atomic swap timeout",
+      "swap refund"
+     ],
+     "a": "Atomic swaps use time limits. If a trade isn't completed in time, each person can get their own crypto back."
+    },
+    {
+     "keys": [
+      "atomic swap limits",
+      "swap support"
+     ],
+     "a": "Not every blockchain supports atomic swaps, finding a trading partner can be hard, and fees apply on each chain."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L135-L144 (delegated L135-L144 task). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Costco Cat Crypto First-Aid Emergency Kit" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="Costco Cat Crypto First-Aid Emergency Kit: a read-only 60-second triage and revoke guide for Solana, Ethereum, and Base. NFA · Research aid only. Not affiliated with Costco Wholesale."
+    />
+    <title>Costco Cat Crypto First-Aid Emergency Kit</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#triage">Skip to triage</a>
+    <header class="hero">
+      <p class="eyebrow">Costco Cat Safety</p>
+      <h1>Crypto First-Aid Emergency Kit</h1>
+      <p class="lede">
+        A calm, read-only 60-second guide for Solana, Ethereum, and Base. No wallet connect. Nothing
+        you type leaves this page.
+      </p>
+    </header>
+
+    <main>
+      <aside class="banner" role="note">
+        <strong>Anti-recovery-scam warning.</strong>
+        Nobody in DMs can reverse a blockchain transaction — anyone offering paid recovery is a
+        second scam.
+      </aside>
+
+      <p class="privacy">
+        Read-only and local-only. This page never connects a wallet, never sends a transaction, and
+        never makes a network call. Incident notes stay in this browser tab.
+      </p>
+
+      <section class="panel" id="triage" aria-labelledby="triage-title">
+        <h2 id="triage-title">60-Second Triage</h2>
+        <p class="hint">What just happened? Pick a chain, then the incident that matches.</p>
+
+        <p class="label" id="chain-label">Chain</p>
+        <div class="tabs" role="radiogroup" aria-labelledby="chain-label" id="chain-tabs"></div>
+
+        <p class="label" id="incident-label">Incident Type</p>
+        <div class="tabs incident-tabs" role="radiogroup" aria-labelledby="incident-label" id="incident-tabs"></div>
+      </section>
+
+      <section class="panel" id="checklist-panel" aria-labelledby="checklist-title" hidden>
+        <div class="checklist-head">
+          <div>
+            <h2 id="checklist-title">60-Second Action Checklist</h2>
+            <p class="hint" id="plan-urgency"></p>
+          </div>
+          <p class="progress-label" id="progress-label">Completed 0 of 0</p>
+        </div>
+        <div
+          class="progress"
+          id="progress-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-labelledby="progress-label"
+        >
+          <span id="progress-fill"></span>
+        </div>
+        <ol class="steps" id="step-list"></ol>
+      </section>
+
+      <section class="panel" id="log-panel" aria-labelledby="log-title">
+        <h2 id="log-title">Incident Evidence Log</h2>
+        <p class="hint">
+          Optional and local-only. Public addresses, transaction hashes, and URLs only. A seed phrase
+          or private key is erased immediately.
+        </p>
+
+        <div id="stop-banner" class="stop" role="alert" hidden>
+          <strong>STOP.</strong>
+          <span id="stop-text"></span>
+          <button type="button" id="stop-dismiss">Dismiss</button>
+        </div>
+
+        <form id="incident-form" autocomplete="off">
+          <label for="field-address">Optional compromised public address</label>
+          <input id="field-address" name="address" type="text" spellcheck="false" />
+
+          <label for="field-tx">Optional transaction hash</label>
+          <input id="field-tx" name="txHash" type="text" spellcheck="false" aria-describedby="tx-solana-note" />
+          <p class="field-note" id="tx-solana-note" hidden></p>
+
+          <label for="field-url">Optional scammer site URL</label>
+          <input id="field-url" name="scammerUrl" type="text" spellcheck="false" maxlength="300" aria-describedby="url-feedback" />
+          <p class="field-note warn" id="url-feedback" hidden></p>
+
+          <label for="field-notes">Optional incident notes</label>
+          <textarea id="field-notes" name="notes" maxlength="500" rows="3"></textarea>
+        </form>
+
+        <div class="actions">
+          <button type="button" class="go" id="copy-report">Copy Incident Report</button>
+          <button type="button" class="ghost" id="export-card">Export 1200×675 PNG Action Card</button>
+        </div>
+        <p class="status" id="action-status" aria-live="polite"></p>
+        <canvas id="card-canvas" width="1200" height="675" hidden></canvas>
+      </section>
+    </main>
+
+    <footer>
+      <p>NFA · Research aid only</p>
+      <p>Not affiliated with Costco Wholesale.</p>
+      <nav aria-label="Costco Cat safety links">
+        <a href="https://costcocat.com" target="_blank" rel="noopener noreferrer">costcocat.com</a>
+        <a href="https://safety-hub.apps.grok.bot" target="_blank" rel="noopener noreferrer">Safety Hub</a>
+        <a href="https://rug-check.apps.grok.bot" target="_blank" rel="noopener noreferrer">Rug-Check</a>
+        <a href="https://launch-radar.apps.grok.bot" target="_blank" rel="noopener noreferrer">Launch Radar</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

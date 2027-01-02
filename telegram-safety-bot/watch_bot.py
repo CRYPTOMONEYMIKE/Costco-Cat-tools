@@ -43,6 +43,69 @@ TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
 OFFICIAL_CCAT_CA = "EYwSS8FoY6ifCjorwBrxPgEMwpZmh1xF47jofDwqEoJH"
 from concurrent.futures import ThreadPoolExecutor
 _cb_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="wb_cb")
+_off_sem = threading.BoundedSemaphore(12)   # full audit Jan 1 2027: at most 12 queued + running offloaded jobs
+
+
+_off_user = {}   # FULLAUDIT_R6: uid -> offloaded jobs queued or running
+_off_user_lock = threading.Lock()
+
+
+def _offload(b, fn, on_busy=None, uid=None):
+    """Run slow network work off the Telegram polling thread. Inline for tests / dry runs (b is not the live bot).
+    Bounded: when 12 jobs are already queued or running, on_busy() is called and the job is dropped."""
+    if getattr(b, "DRY_RUN", False) or getattr(b, "__name__", None) != "__main__":
+        fn()
+        return True
+    if uid is not None:
+        with _off_user_lock:
+            if _off_user.get(uid, 0) >= 2:
+                busy_user = True
+            else:
+                busy_user = False
+                _off_user[uid] = _off_user.get(uid, 0) + 1
+        if busy_user:
+            if on_busy is not None:
+                try:
+                    on_busy()
+                except Exception:  # noqa: BLE001
+                    pass
+            return False
+
+    def _user_done():
+        if uid is not None:
+            with _off_user_lock:
+                n = _off_user.get(uid, 1) - 1
+                if n <= 0:
+                    _off_user.pop(uid, None)
+                else:
+                    _off_user[uid] = n
+    if not _off_sem.acquire(blocking=False):
+        _user_done()
+        if on_busy is not None:
+            try:
+                on_busy()
+            except Exception:  # noqa: BLE001
+                pass
+        return False
+
+    def _job():
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001
+            try:
+                b.log("watch_offload_error", error=b.redact(f"{type(e).__name__}: {e}"))
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            _off_sem.release()
+            _user_done()
+    try:
+        _cb_pool.submit(_job)
+    except Exception:  # noqa: BLE001
+        _off_sem.release()
+        _user_done()
+        raise
+    return True
 _HTTP = None
 def _sess():
     global _HTTP
@@ -377,6 +440,7 @@ def fetch_wallet_snapshot(wallet):
     if isinstance(sigs, list) and sigs:
         latest_sig = sigs[0].get("signature")
     tokens = {}
+    parse_fail = False
     if isinstance(toks_res, dict):
         for item in (toks_res.get("value") or []):
             try:
@@ -386,8 +450,58 @@ def fetch_wallet_snapshot(wallet):
                 if m and amt and amt > 0:
                     tokens[m] = round(tokens.get(m, 0.0) + amt, 6)
             except Exception:
+                parse_fail = True
+                sys.stderr.write("watch_bot: a token account could not be parsed; token alerts skipped this cycle\n")
                 continue
-    return {"ok": True, "sol": sol, "latest_sig": latest_sig, "tokens": tokens}
+    # full code audit H1 (Jan 1 2027): if either token query failed, token data is unknown, not "empty"
+    tokens_ok = toks_spl is not None and toks_22 is not None and not parse_fail
+    return {"ok": True, "sol": sol, "latest_sig": latest_sig, "tokens": tokens, "tokens_ok": tokens_ok}
+
+# full code audit H2 (Jan 1 2027): which saved baseline each alert kind advances. If that alert is suppressed by the
+# cooldown or the DM fails, the baseline is kept so the move is still reported later instead of being lost.
+def _baseline_keys(kind):
+    if kind in ("price_up", "price_down"):
+        return ("base_price",)
+    if kind == "liq_drop":
+        return ("base_liq",)
+    if kind == "mint_auth":
+        return ("last_mint_auth",)
+    if kind == "freeze_auth":
+        return ("last_freeze_auth",)
+    if kind in ("sol_out", "sol_in"):
+        return ("last_sol",)
+    return ()   # token kinds are merged per mint by _merge_tokens (audit round 2)
+
+
+def _merge_tokens(upd, w, keep_kinds):
+    """Audit round 2: save new token balances except for mints whose alert is held/undelivered (keep the old one)."""
+    if "last_tokens" not in upd:
+        return upd
+    keep = {k.split(":", 1)[1] for k in keep_kinds if k.startswith(("tok_sell:", "tok_in:"))}
+    if not keep:
+        return upd
+    try:
+        prev = json.loads(w.get("last_tokens") or "{}")
+        cur = json.loads(upd["last_tokens"])
+    except Exception:
+        return {k: v for k, v in upd.items() if k != "last_tokens"}
+    merged = {}
+    for m in set(prev) | set(cur):
+        src = prev if m[:8] in keep else cur
+        if m in src:
+            merged[m] = src[m]
+    out = dict(upd)
+    out["last_tokens"] = json.dumps(merged)
+    return out
+
+
+def _hold(upd, kinds):
+    held = dict(upd)
+    for k in kinds:
+        for col in _baseline_keys(k):
+            held.pop(col, None)
+    return held
+
 
 # ---------------- alert detection (pure functions, unit-tested) ----------------
 def detect(w, mk, rc):
@@ -459,7 +573,8 @@ def detect_wallet(w, snap):
     prev_sol = w.get("last_sol")
     cur_sol = snap.get("sol")
     prev_tokens = json.loads(w["last_tokens"]) if w.get("last_tokens") else {}
-    cur_tokens = snap.get("tokens") or {}
+    tokens_ok = snap.get("tokens_ok", True)
+    cur_tokens = (snap.get("tokens") or {}) if tokens_ok else dict(prev_tokens)   # unknown: compare nothing, keep old
     prev_sig = w.get("last_sig")
     cur_sig = snap.get("latest_sig")
 
@@ -500,7 +615,8 @@ def detect_wallet(w, snap):
         upd["last_sig"] = cur_sig
     if cur_sol is not None:
         upd["last_sol"] = cur_sol
-    upd["last_tokens"] = json.dumps(cur_tokens)
+    if tokens_ok:
+        upd["last_tokens"] = json.dumps(cur_tokens)
     upd["last_checked"] = now()
     upd["last_status"] = "checked" if (cur_sig != prev_sig or prev_sig is None) else "checked (quiet)"
     return events, upd
@@ -642,6 +758,7 @@ USAGE = ("📬 Costco Cat Watch Bot v2 (private alerts) 🐾\n\n"
          "📦 /repocheck <github/npm/pypi/mcp> - Repo, Package & MCP Safety Check · 🔒 /locks <Solana CA> - Token Locks & Unlocks\n"
          "🐋 /hlwallet <0x address> - Hyperliquid Whale Check · 🪤 /copytrap <wallet> - Copy-Trader Trap Check · 🎯 /polycheck <0x or market> - Polymarket Check\n"
          "🪂 /airdrop <url, text, or EIP-712 JSON> - Airdrop & Drain Trap Check · 🌉 /bridge <url, CA, or ticker> - Canonical Bridge & Token Check\n"
+         "🕰️ /nonce <public wallet> - Durable Nonce & Wallet-Takeover Check (aliases /nonces, /noncecheck)\n"
          "🥪 /sandwich <tx or wallet> - MEV / Sandwich Attack Detector\n"
          "📄 /report <CA or $TICKER> - Safety Lab Deep Report (summary + printable HTML file)\n\n"
          "Watched tokens also alert you if the creator or a top holder sells or moves a big chunk.\n"
@@ -770,7 +887,7 @@ def cmd_watchwallet(uid, rest, private):
     if len(rows) >= MAX_WALLETS_PER_USER:
         return f"👛 Your wallet watch list is full ({MAX_WALLETS_PER_USER} wallets). Remove one with /unwatchwallet <#> first."
     snap = fetch_wallet_snapshot(addr)
-    if not snap.get("ok"):
+    if not snap.get("ok") or not snap.get("tokens_ok", True):
         return "👛 Public Solana RPC is busy right now. Please try /watchwallet again in a minute."
     with _lock, db() as con:
         con.execute("""INSERT INTO wallet_watches(user_id,wallet,label,added_at,last_sig,last_sol,last_tokens,last_checked,last_status)
@@ -890,15 +1007,17 @@ def handle_group(b, cmd, rest, msg):
     uid = frm.get("id") or 0
     if not uid or frm.get("is_bot"): return True
     if not _rate_ok(uid): return True
-    try:
-        txt = dispatch(uid, cmd, rest, private=False)
-    except Exception as e:
-        b.log("watch_error", cmd=cmd, error=b.redact(f"{type(e).__name__}: {e}"))
-        txt = "📬 Watch Bot couldn't do that right now. Please try again in a minute."
-    res = b.send(safe_text(txt), f"command:/{cmd}:group", reply_to=msg["message_id"])
-    try: b.schedule_delete((res.get("result") or {}).get("message_id"), b.CFG.get("warning_delete_after_seconds", 60))
-    except Exception: pass
-    b.log("watch_cmd", cmd=cmd, where="group", user_id=uid)
+    def _wb_job():
+        try:
+            txt = dispatch(uid, cmd, rest, private=False)
+        except Exception as e:
+            b.log("watch_error", cmd=cmd, error=b.redact(f"{type(e).__name__}: {e}"))
+            txt = "📬 Watch Bot couldn't do that right now. Please try again in a minute."
+        res = b.send(safe_text(txt), f"command:/{cmd}:group", reply_to=msg["message_id"])
+        try: b.schedule_delete((res.get("result") or {}).get("message_id"), b.CFG.get("warning_delete_after_seconds", 60))
+        except Exception: pass
+        b.log("watch_cmd", cmd=cmd, where="group", user_id=uid)
+    _offload(b, _wb_job, lambda: b.log("watch_busy", cmd=cmd, where="group", user_id=uid), uid=uid)
     return True
 
 def handle_private(b, msg):
@@ -913,6 +1032,8 @@ def handle_private(b, msg):
     if not m:
         b.log("private_message_ignored", user_id=uid); return False
     cmd, target, rest = m.group(1).lower(), m.group(2), (m.group(3) or "").strip()
+    if cmd in ("nonces", "noncecheck"):            # Phase 16: documented /nonce aliases
+        cmd = "nonce"
     if target and target.lower() != BOT_NAME[1:].lower():
         return False
     if cmd in ("start", "help", "tools"):
@@ -923,79 +1044,83 @@ def handle_private(b, msg):
     if cmd == "scan":
         mark_dm(uid, True)
         if not _rate_ok(uid, 3): return True
-        card_payload = None
-        try:
-            import safety_tools, features
-            lab_url = (getattr(b, "CFG", None) or {}).get("safety_lab_url")
-            txt, card_payload = safety_tools.scan_full(rest, features.resolve, safety_lab_url=lab_url)
-        except Exception as e:
-            b.log("scan_dm_error", error=b.redact(f"{type(e).__name__}: {e}"))
-            txt = "🛡️ Couldn't run /scan right now. Please try again in a minute."
-        sent_photo = False
-        if card_payload is not None and hasattr(b, "send_photos"):
-            png_path = None
+        def _wb_job():
+            card_payload = None
             try:
-                import tempfile, scan_card
-                fd, png_path = tempfile.mkstemp(prefix="ccat_dm_scan_", suffix=".png")
-                os.close(fd)
-                scan_card.render_scan_card(card_payload, png_path)
-                cap = f"🛡️ ${card_payload['symbol']} [{card_payload['chain_label']}] · Safety Score: {card_payload['score']}/100 ({card_payload['grade_label']}) · costcocat.com"
-                safe_full = safe_text(txt)
-                if len(safe_full) <= 1024:
-                    res = b.send_photos([png_path], "private:/scan", caption=safe_full, chat_id=chat_id)
-                    sent_photo = bool(res and res.get("ok"))
-                else:
-                    res = b.send_photos([png_path], "private:/scan:card", caption=safe_text(cap)[:1024], chat_id=chat_id)
-                    if res and res.get("ok"):
-                        b.send(safe_full, "private:/scan", chat_id=chat_id)
-                        sent_photo = True
-            except Exception as pe:
-                b.log("scan_dm_card_fallback", error=b.redact(f"{type(pe).__name__}: {pe}"))
-            finally:
-                if png_path and os.path.exists(png_path):
-                    try: os.remove(png_path)
-                    except OSError: pass
-        if not sent_photo:
-            b.send(safe_text(txt), "private:/scan", chat_id=chat_id)
-        b.log("scan_cmd", where="private", user_id=uid)
+                import safety_tools, features
+                lab_url = (getattr(b, "CFG", None) or {}).get("safety_lab_url")
+                txt, card_payload = safety_tools.scan_full(rest, features.resolve, safety_lab_url=lab_url)
+            except Exception as e:
+                b.log("scan_dm_error", error=b.redact(f"{type(e).__name__}: {e}"))
+                txt = "🛡️ Couldn't run /scan right now. Please try again in a minute."
+            sent_photo = False
+            if card_payload is not None and hasattr(b, "send_photos"):
+                png_path = None
+                try:
+                    import tempfile, scan_card
+                    fd, png_path = tempfile.mkstemp(prefix="ccat_dm_scan_", suffix=".png")
+                    os.close(fd)
+                    scan_card.render_scan_card(card_payload, png_path)
+                    cap = f"🛡️ ${card_payload['symbol']} [{card_payload['chain_label']}] · Safety Score: {card_payload['score']}/100 ({card_payload['grade_label']}) · costcocat.com"
+                    safe_full = safe_text(txt)
+                    if len(safe_full) <= 1024:
+                        res = b.send_photos([png_path], "private:/scan", caption=safe_full, chat_id=chat_id)
+                        sent_photo = bool(res and res.get("ok"))
+                    else:
+                        res = b.send_photos([png_path], "private:/scan:card", caption=safe_text(cap)[:1024], chat_id=chat_id)
+                        if res and res.get("ok"):
+                            b.send(safe_full, "private:/scan", chat_id=chat_id)
+                            sent_photo = True
+                except Exception as pe:
+                    b.log("scan_dm_card_fallback", error=b.redact(f"{type(pe).__name__}: {pe}"))
+                finally:
+                    if png_path and os.path.exists(png_path):
+                        try: os.remove(png_path)
+                        except OSError: pass
+            if not sent_photo:
+                b.send(safe_text(txt), "private:/scan", chat_id=chat_id)
+            b.log("scan_cmd", where="private", user_id=uid)
+        _offload(b, _wb_job, lambda: b.send("⏳ The bot is busy right now. Please try again in a minute.", "private:/scan:busy", chat_id=chat_id), uid=uid)
         return True
     if cmd == "caller":
         mark_dm(uid, True)
         if not _rate_ok(uid, 3): return True
-        card_info = None
-        try:
-            import safety_tools
-            txt, card_info = safety_tools.caller_full(rest)
-        except Exception as e:
-            b.log("caller_dm_error", error=b.redact(f"{type(e).__name__}: {e}"))
-            txt = "🧾 Couldn't check that caller right now. Please try again in a minute."
-        safe_full = safe_text(txt)
-        sent_card = False
-        if card_info is not None and hasattr(b, "send_photos"):
-            png_path = None
+        def _wb_job():
+            card_info = None
             try:
-                import tempfile, phase7_cards
-                fd, png_path = tempfile.mkstemp(prefix="ccat_caller_", suffix=".png")
-                os.close(fd)
-                phase7_cards.render_caller_card(card_info, png_path)
-                if len(safe_full) <= 1024:
-                    r = b.send_photos([png_path], "private:/caller", caption=safe_full, chat_id=chat_id)
-                    sent_card = bool(r and r.get("ok"))
-                else:
-                    cap = f"🧾 Caller Receipt · @{card_info.get('handle', '?')} · costcocat.com"
-                    r = b.send_photos([png_path], "private:/caller:card", caption=safe_text(cap)[:1024], chat_id=chat_id)
-                    if r and r.get("ok"):
-                        b.send(safe_full, "private:/caller", chat_id=chat_id)
-                        sent_card = True
-            except Exception as pe:
-                b.log("caller_card_fallback", where="private", error=f"{type(pe).__name__}: {pe}")
-            finally:
-                if png_path and os.path.exists(png_path):
-                    try: os.remove(png_path)
-                    except OSError: pass
-        if not sent_card:
-            b.send(safe_full, "private:/caller", chat_id=chat_id)
-        b.log("caller_cmd", where="private", user_id=uid)
+                import safety_tools
+                txt, card_info = safety_tools.caller_full(rest)
+            except Exception as e:
+                b.log("caller_dm_error", error=b.redact(f"{type(e).__name__}: {e}"))
+                txt = "🧾 Couldn't check that caller right now. Please try again in a minute."
+            safe_full = safe_text(txt)
+            sent_card = False
+            if card_info is not None and hasattr(b, "send_photos"):
+                png_path = None
+                try:
+                    import tempfile, phase7_cards
+                    fd, png_path = tempfile.mkstemp(prefix="ccat_caller_", suffix=".png")
+                    os.close(fd)
+                    phase7_cards.render_caller_card(card_info, png_path)
+                    if len(safe_full) <= 1024:
+                        r = b.send_photos([png_path], "private:/caller", caption=safe_full, chat_id=chat_id)
+                        sent_card = bool(r and r.get("ok"))
+                    else:
+                        cap = f"🧾 Caller Receipt · @{card_info.get('handle', '?')} · costcocat.com"
+                        r = b.send_photos([png_path], "private:/caller:card", caption=safe_text(cap)[:1024], chat_id=chat_id)
+                        if r and r.get("ok"):
+                            b.send(safe_full, "private:/caller", chat_id=chat_id)
+                            sent_card = True
+                except Exception as pe:
+                    b.log("caller_card_fallback", where="private", error=f"{type(pe).__name__}: {pe}")
+                finally:
+                    if png_path and os.path.exists(png_path):
+                        try: os.remove(png_path)
+                        except OSError: pass
+            if not sent_card:
+                b.send(safe_full, "private:/caller", chat_id=chat_id)
+            b.log("caller_cmd", where="private", user_id=uid)
+        _offload(b, _wb_job, lambda: b.send("⏳ The bot is busy right now. Please try again in a minute.", "private:/caller:busy", chat_id=chat_id), uid=uid)
         return True
     if cmd == "weeklyreport":
         mark_dm(uid, True)
@@ -1069,7 +1194,7 @@ def handle_private(b, msg):
             _cb_pool.submit(_run_report_dm)
         b.log("report_cmd", where="private", user_id=uid)
         return True
-    if cmd in ("wrapped", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge"):
+    if cmd in ("wrapped", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge", "nonce"):
         mark_dm(uid, True)
         if not _rate_ok(uid, 20 if cmd in ("wrapped", "tx") else 5): return True
         if cmd in ("pegs", "funding", "fees", "tx", "wrapped"):
@@ -1225,6 +1350,9 @@ def handle_private(b, msg):
                     b.send(safe_text(safety_tools.airdrop_reply(rest)), "private:/airdrop", chat_id=chat_id)
                 elif cmd == "bridge":
                     b.send(safe_text(safety_tools.bridge_reply(rest)), "private:/bridge", chat_id=chat_id)
+                elif cmd == "nonce":
+                    # Phase 16: full untruncated DM text goes to the Stop! guard; plain text reply
+                    b.send(safe_text(safety_tools.nonce_reply(rest or "")), "private:/nonce", chat_id=chat_id)
                 else:
                     b.send(safe_text(safety_tools.sandwich_reply(rest)), "private:/sandwich", chat_id=chat_id)
             except Exception as e:
@@ -1451,13 +1579,15 @@ def handle_private(b, msg):
         b.log("private_message_ignored", user_id=uid, cmd=cmd); return False
     mark_dm(uid, True)            # they messaged us privately, so DMs can reach them
     if not _rate_ok(uid, 3): return True
-    try:
-        txt = dispatch(uid, cmd, rest, private=True)
-    except Exception as e:
-        b.log("watch_error", cmd=cmd, error=b.redact(f"{type(e).__name__}: {e}"))
-        txt = "📬 Watch Bot couldn't do that right now. Please try again in a minute."
-    b.send(safe_text(txt), f"private:/{cmd}", chat_id=chat_id)
-    b.log("watch_cmd", cmd=cmd, where="private", user_id=uid)
+    def _wb_job():
+        try:
+            txt = dispatch(uid, cmd, rest, private=True)
+        except Exception as e:
+            b.log("watch_error", cmd=cmd, error=b.redact(f"{type(e).__name__}: {e}"))
+            txt = "📬 Watch Bot couldn't do that right now. Please try again in a minute."
+        b.send(safe_text(txt), f"private:/{cmd}", chat_id=chat_id)
+        b.log("watch_cmd", cmd=cmd, where="private", user_id=uid)
+    _offload(b, _wb_job, lambda: b.send("⏳ The bot is busy right now. Please try again in a minute.", f"private:/{cmd}:busy", chat_id=chat_id), uid=uid)
     return True
 
 # ---------------- inline button callbacks ----------------
@@ -1530,45 +1660,60 @@ def handle_callback(b, cq):
         if not SOL_MINT.match(arg):
             _ack("Invalid token address.")
             return True
+        if not _rate_ok(uid, 5):   # full audit Jan 1 2027: callback buttons are rate-limited too
+            _ack("Please wait a few seconds.")
+            return True
         _ack("Running /check…")
-        try:
-            import features
-            txt, _, _ = features.check_reply(arg)
-        except Exception as e:
-            b.log("watch_callback_error", cb_action="check", error=b.redact(f"{type(e).__name__}: {e}"))
-            txt = "🔍 Couldn't run /check right now. Please try again in a minute."
-        b.send(safe_text(txt), "callback:check", chat_id=chat_id)
-        b.log("watch_callback", cb_action="check", user_id=uid, mint=arg)
+        def _wb_job():
+            try:
+                import features
+                txt, _, _ = features.check_reply(arg)
+            except Exception as e:
+                b.log("watch_callback_error", cb_action="check", error=b.redact(f"{type(e).__name__}: {e}"))
+                txt = "🔍 Couldn't run /check right now. Please try again in a minute."
+            b.send(safe_text(txt), "callback:check", chat_id=chat_id)
+            b.log("watch_callback", cb_action="check", user_id=uid, mint=arg)
+        _offload(b, _wb_job, lambda: b.send("⏳ The bot is busy right now. Please try again in a minute.", "callback:check:busy", chat_id=chat_id), uid=uid)
         return True
 
     if action == "bundle":
         if not SOL_MINT.match(arg):
             _ack("Invalid token address.")
             return True
+        if not _rate_ok(uid, 5):   # full audit Jan 1 2027: callback buttons are rate-limited too
+            _ack("Please wait a few seconds.")
+            return True
         _ack("Running /bundle…")
-        try:
-            import safety_tools, features
-            txt = safety_tools.bundle_reply(arg, features.resolve)
-        except Exception as e:
-            b.log("watch_callback_error", cb_action="bundle", error=b.redact(f"{type(e).__name__}: {e}"))
-            txt = "📦 Couldn't run /bundle right now. Please try again in a minute."
-        b.send(safe_text(txt), "callback:bundle", chat_id=chat_id)
-        b.log("watch_callback", cb_action="bundle", user_id=uid, mint=arg)
+        def _wb_job():
+            try:
+                import safety_tools, features
+                txt = safety_tools.bundle_reply(arg, features.resolve)
+            except Exception as e:
+                b.log("watch_callback_error", cb_action="bundle", error=b.redact(f"{type(e).__name__}: {e}"))
+                txt = "📦 Couldn't run /bundle right now. Please try again in a minute."
+            b.send(safe_text(txt), "callback:bundle", chat_id=chat_id)
+            b.log("watch_callback", cb_action="bundle", user_id=uid, mint=arg)
+        _offload(b, _wb_job, lambda: b.send("⏳ The bot is busy right now. Please try again in a minute.", "callback:bundle:busy", chat_id=chat_id), uid=uid)
         return True
 
     if action == "wallet":
         if not SOL_MINT.match(arg):
             _ack("Invalid wallet address.")
             return True
+        if not _rate_ok(uid, 5):   # full audit Jan 1 2027: callback buttons are rate-limited too
+            _ack("Please wait a few seconds.")
+            return True
         _ack("Running /wallet…")
-        try:
-            import safety_tools
-            txt = safety_tools.wallet_reply(arg)
-        except Exception as e:
-            b.log("watch_callback_error", cb_action="wallet", error=b.redact(f"{type(e).__name__}: {e}"))
-            txt = "👛 Couldn't run /wallet right now. Please try again in a minute."
-        b.send(safe_text(txt), "callback:wallet", chat_id=chat_id)
-        b.log("watch_callback", cb_action="wallet", user_id=uid, wallet=arg)
+        def _wb_job():
+            try:
+                import safety_tools
+                txt = safety_tools.wallet_reply(arg)
+            except Exception as e:
+                b.log("watch_callback_error", cb_action="wallet", error=b.redact(f"{type(e).__name__}: {e}"))
+                txt = "👛 Couldn't run /wallet right now. Please try again in a minute."
+            b.send(safe_text(txt), "callback:wallet", chat_id=chat_id)
+            b.log("watch_callback", cb_action="wallet", user_id=uid, wallet=arg)
+        _offload(b, _wb_job, lambda: b.send("⏳ The bot is busy right now. Please try again in a minute.", "callback:wallet:busy", chat_id=chat_id), uid=uid)
         return True
 
     _ack("Unknown action.")
@@ -1698,25 +1843,38 @@ def run_cycle(b, dry=False):
             except Exception as e:
                 b.log("red_flag_queue_error", mint=w["mint"], error=b.redact(f"{type(e).__name__}: {e}"))
 
-            fire = []
+            fire, held_kinds = [], []
             with _lock, db() as con:
                 for kind, t in events:
                     r = con.execute("SELECT sent_at FROM alerts WHERE watch_id=? AND kind=?", (w["id"], kind)).fetchone()
                     if r and now() - r[0] < ALERT_COOLDOWN:
+                        held_kinds.append(kind)
                         continue
                     fire.append((kind, t))
-                if upd:
-                    cols = ", ".join(f"{k}=?" for k in upd)
-                    con.execute(f"UPDATE watches SET {cols} WHERE id=?", list(upd.values()) + [w["id"]])
+                upd_now = _hold(upd, held_kinds + [k for k, _ in fire])   # fired baselines are saved after delivery
+                if upd_now:
+                    cols = ", ".join(f"{k}=?" for k in upd_now)
+                    con.execute(f"UPDATE watches SET {cols} WHERE id=?", list(upd_now.values()) + [w["id"]])  # noqa: S608  # nosec B608 - column names are fixed detect() keys, values are bound
             if not fire:
                 continue
             text = alert_text(w, fire, mk)
             kb = alert_keyboard(w["id"], w["mint"])
             ok = True if dry else send_dm(b, w["user_id"], text, reply_markup=kb)
+            if not ok:   # audit round 4: a failed DM retries after ~15 minutes, not a full cooldown
+                with _lock, db() as con:
+                    for kind, _ in fire:
+                        con.execute("INSERT OR REPLACE INTO alerts(watch_id,kind,sent_at) VALUES (?,?,?)",
+                                    (w["id"], kind, now() - max(0, ALERT_COOLDOWN - 900)))
             if ok:
                 with _lock, db() as con:
                     for kind, _ in fire:
                         con.execute("INSERT OR REPLACE INTO alerts(watch_id,kind,sent_at) VALUES (?,?,?)", (w["id"], kind, now()))
+                    _held_cols = {c for hk in held_kinds for c in _baseline_keys(hk)}
+                    fired_upd = {k: v for k, v in upd.items()
+                                 if k not in _held_cols and any(k in _baseline_keys(fk) for fk, _ in fire)}
+                    if fired_upd:
+                        cols = ", ".join(f"{k}=?" for k in fired_upd)
+                        con.execute(f"UPDATE watches SET {cols} WHERE id=?", list(fired_upd.values()) + [w["id"]])  # noqa: S608  # nosec B608 - column names are fixed detect() keys, values are bound
             sent.append((w["user_id"], text))
             b.log("watch_alert", user_id=w["user_id"], mint=w["mint"], kinds=[k for k, _ in fire], delivered=ok, dry=dry)
 
@@ -1731,25 +1889,40 @@ def run_cycle(b, dry=False):
                 time.sleep(0.35)
             snap = snap_cache[w["wallet"]]
             events, upd = detect_wallet(w, snap)
-            fire = []
+            fire, held_kinds = [], []
             with _lock, db() as con:
                 for kind, t in events:
                     r = con.execute("SELECT sent_at FROM wallet_alerts WHERE watch_id=? AND kind=?", (w["id"], kind)).fetchone()
                     if r and now() - r[0] < WALLET_ALERT_COOLDOWN:
+                        held_kinds.append(kind)
                         continue
                     fire.append((kind, t))
-                if upd:
-                    cols = ", ".join(f"{k}=?" for k in upd)
-                    con.execute(f"UPDATE wallet_watches SET {cols} WHERE id=?", list(upd.values()) + [w["id"]])
+                upd_now = _merge_tokens(_hold(upd, held_kinds + [k for k, _ in fire]), w, held_kinds + [k for k, _ in fire])
+                if upd_now:
+                    cols = ", ".join(f"{k}=?" for k in upd_now)
+                    con.execute(f"UPDATE wallet_watches SET {cols} WHERE id=?", list(upd_now.values()) + [w["id"]])  # noqa: S608  # nosec B608 - column names are fixed detect() keys, values are bound
             if not fire:
                 continue
             text = wallet_alert_text(w, fire, snap)
             kb = wallet_alert_keyboard(w["id"], w["wallet"])
             ok = True if dry else send_dm(b, w["user_id"], text, reply_markup=kb)
+            if not ok:   # audit round 4: a failed DM retries after ~15 minutes, not a full cooldown
+                with _lock, db() as con:
+                    for kind, _ in fire:
+                        con.execute("INSERT OR REPLACE INTO wallet_alerts(watch_id,kind,sent_at) VALUES (?,?,?)",
+                                    (w["id"], kind, now() - max(0, WALLET_ALERT_COOLDOWN - 900)))
             if ok:
                 with _lock, db() as con:
                     for kind, _ in fire:
                         con.execute("INSERT OR REPLACE INTO wallet_alerts(watch_id,kind,sent_at) VALUES (?,?,?)", (w["id"], kind, now()))
+                    _held_cols = {c for hk in held_kinds for c in _baseline_keys(hk)}
+                    fired_upd = {k: v for k, v in upd.items()
+                                 if k not in _held_cols and any(k in _baseline_keys(fk) for fk, _ in fire)}
+                    if "last_tokens" in upd:   # audit round 2: delivered mints advance, held mints keep old values
+                        fired_upd["last_tokens"] = _merge_tokens(upd, w, held_kinds)["last_tokens"]
+                    if fired_upd:
+                        cols = ", ".join(f"{k}=?" for k in fired_upd)
+                        con.execute(f"UPDATE wallet_watches SET {cols} WHERE id=?", list(fired_upd.values()) + [w["id"]])  # noqa: S608  # nosec B608 - column names are fixed detect() keys, values are bound
             sent.append((w["user_id"], text))
             b.log("watch_wallet_alert", user_id=w["user_id"], wallet=w["wallet"], kinds=[k for k, _ in fire], delivered=ok, dry=dry)
 
@@ -1770,6 +1943,18 @@ def _loop(b):
             run_daily_digests(b)
         except Exception as e:
             try: b.log("watch_loop_error", error=b.redact(f"{type(e).__name__}: {e}"))
+            except Exception: pass
+        try:                                   # Dec 29 2026: Bag Watch rides this loop (own 4-minute timer, no-op while off)
+            import bag_watch_tg
+            bag_watch_tg.maybe_cycle(b)
+        except Exception as e:
+            try: b.log("bag_watch_loop_error", error=b.redact(f"{type(e).__name__}: {e}"))
+            except Exception: pass
+        try:                                   # Dec 30 2026: Personal Alerts rides this loop (own timer, no-op while off)
+            import personal_alerts_tg
+            personal_alerts_tg.maybe_cycle(b)
+        except Exception as e:
+            try: b.log("personal_alerts_loop_error", error=b.redact(f"{type(e).__name__}: {e}"))
             except Exception: pass
         for _ in range(IDLE_POLL):
             if not getattr(b, "RUNNING", True): return

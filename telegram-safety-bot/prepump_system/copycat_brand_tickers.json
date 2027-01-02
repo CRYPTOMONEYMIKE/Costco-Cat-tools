@@ -1,0 +1,385 @@
+{
+  "_note": "PRIVATE. Maintained big-brand ticker list for the copycat-ticker watch. official_contract is a Solana mint or the exact string 'none official'. Never invent a CA. Hits are private Red Flags drafts / family leads only; never publish a family as a scam; never classify on ticker alone. Append-only families file; back up before edits. This file is not a routine.",
+  "updated_at": "2026-12-02T09:33:00-07:00",
+  "updated_pt_note": "2026-12-02 (America/Dawson_Creek, Pacific)",
+  "brands": [
+    {
+      "ticker": "ANTHROPIC",
+      "aliases": [],
+      "label": "Anthropic (AI company)",
+      "official_contract": "none official",
+      "official_contract_note": "Anthropic has not issued an official Solana token. Any $ANTHROPIC mint on Solana is a copycat ticker. The Dec 2 2026 8:13 AM PT Red Flags run stated no verified official Anthropic contract.",
+      "sources": [
+        "https://www.anthropic.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "OPENAI",
+      "aliases": [],
+      "label": "OpenAI",
+      "official_contract": "none official",
+      "official_contract_note": "OpenAI has not issued an official Solana token.",
+      "sources": [
+        "https://openai.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "CHATGPT",
+      "aliases": [],
+      "label": "ChatGPT (OpenAI product)",
+      "official_contract": "none official",
+      "official_contract_note": "ChatGPT is an OpenAI product, not an official Solana token.",
+      "sources": [
+        "https://openai.com/chatgpt/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "CLAUDE",
+      "aliases": [],
+      "label": "Claude (Anthropic product)",
+      "official_contract": "none official",
+      "official_contract_note": "Claude is an Anthropic product, not an official Solana token.",
+      "sources": [
+        "https://www.anthropic.com/claude"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "NVIDIA",
+      "aliases": [
+        "NVDA"
+      ],
+      "label": "NVIDIA",
+      "official_contract": "none official",
+      "official_contract_note": "NVIDIA has not issued an official Solana token. $NVDA is the equity ticker, not a Solana mint.",
+      "sources": [
+        "https://www.nvidia.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "GROK",
+      "aliases": [],
+      "label": "Grok (xAI product)",
+      "official_contract": "none official",
+      "official_contract_note": "xAI/Grok has not issued an official Solana token.",
+      "sources": [
+        "https://x.ai/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "XAI",
+      "aliases": [],
+      "label": "xAI",
+      "official_contract": "none official",
+      "official_contract_note": "xAI has not issued an official Solana token.",
+      "sources": [
+        "https://x.ai/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "TESLA",
+      "aliases": [
+        "TSLA"
+      ],
+      "label": "Tesla",
+      "official_contract": "none official",
+      "official_contract_note": "Tesla has not issued an official Solana token. $TSLA is the equity ticker.",
+      "sources": [
+        "https://www.tesla.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "APPLE",
+      "aliases": [
+        "AAPL"
+      ],
+      "label": "Apple",
+      "official_contract": "none official",
+      "official_contract_note": "Apple has not issued an official Solana token. $AAPL is the equity ticker.",
+      "sources": [
+        "https://www.apple.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "GOOGLE",
+      "aliases": [
+        "GOOG",
+        "GOOGL"
+      ],
+      "label": "Google / Alphabet",
+      "official_contract": "none official",
+      "official_contract_note": "Google/Alphabet has not issued an official Solana token.",
+      "sources": [
+        "https://about.google/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "GEMINI",
+      "aliases": [],
+      "label": "Gemini (Google product name; also a separate exchange brand)",
+      "official_contract": "none official",
+      "official_contract_note": "No official Solana token for Google Gemini, and no verified official 'GEMINI' Solana mint is listed here. Do not invent a CA.",
+      "sources": [
+        "https://gemini.google.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "META",
+      "aliases": [],
+      "label": "Meta",
+      "official_contract": "none official",
+      "official_contract_note": "Meta has not issued an official Solana token.",
+      "sources": [
+        "https://www.meta.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "MICROSOFT",
+      "aliases": [
+        "MSFT"
+      ],
+      "label": "Microsoft",
+      "official_contract": "none official",
+      "official_contract_note": "Microsoft has not issued an official Solana token.",
+      "sources": [
+        "https://www.microsoft.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "COPILOT",
+      "aliases": [],
+      "label": "Microsoft Copilot",
+      "official_contract": "none official",
+      "official_contract_note": "Copilot is a Microsoft product, not an official Solana token.",
+      "sources": [
+        "https://www.microsoft.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "AMAZON",
+      "aliases": [
+        "AMZN"
+      ],
+      "label": "Amazon",
+      "official_contract": "none official",
+      "official_contract_note": "Amazon has not issued an official Solana token.",
+      "sources": [
+        "https://www.amazon.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "SPACEX",
+      "aliases": [],
+      "label": "SpaceX",
+      "official_contract": "none official",
+      "official_contract_note": "SpaceX has not issued an official Solana token.",
+      "sources": [
+        "https://www.spacex.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "STARLINK",
+      "aliases": [],
+      "label": "Starlink (SpaceX)",
+      "official_contract": "none official",
+      "official_contract_note": "Starlink has not issued an official Solana token.",
+      "sources": [
+        "https://www.starlink.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "NEURALINK",
+      "aliases": [],
+      "label": "Neuralink",
+      "official_contract": "none official",
+      "official_contract_note": "Neuralink has not issued an official Solana token.",
+      "sources": [
+        "https://neuralink.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "COSTCO",
+      "aliases": [],
+      "label": "Costco",
+      "official_contract": "none official",
+      "official_contract_note": "Costco Wholesale has not issued an official Solana token. Costco Cat ($CCAT) is a separate fan/meme project, not an official Costco token.",
+      "sources": [
+        "https://www.costco.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "INTEL",
+      "aliases": [
+        "INTC"
+      ],
+      "label": "Intel",
+      "official_contract": "none official",
+      "official_contract_note": "Intel has not issued an official Solana token.",
+      "sources": [
+        "https://www.intel.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "AMD",
+      "aliases": [],
+      "label": "AMD",
+      "official_contract": "none official",
+      "official_contract_note": "AMD has not issued an official Solana token.",
+      "sources": [
+        "https://www.amd.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "NETFLIX",
+      "aliases": [
+        "NFLX"
+      ],
+      "label": "Netflix",
+      "official_contract": "none official",
+      "official_contract_note": "Netflix has not issued an official Solana token.",
+      "sources": [
+        "https://www.netflix.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "DISNEY",
+      "aliases": [],
+      "label": "Disney",
+      "official_contract": "none official",
+      "official_contract_note": "Disney has not issued an official Solana token.",
+      "sources": [
+        "https://www.disney.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "WALMART",
+      "aliases": [
+        "WMT"
+      ],
+      "label": "Walmart",
+      "official_contract": "none official",
+      "official_contract_note": "Walmart has not issued an official Solana token.",
+      "sources": [
+        "https://www.walmart.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "NIKE",
+      "aliases": [],
+      "label": "Nike",
+      "official_contract": "none official",
+      "official_contract_note": "Nike has not issued an official Solana token.",
+      "sources": [
+        "https://www.nike.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "SAMALTMAN",
+      "aliases": [
+        "SAM"
+      ],
+      "label": "Sam Altman (name ticker)",
+      "official_contract": "none official",
+      "official_contract_note": "No official Solana token. Alias SAM is only used when the token name also clearly refers to Sam Altman, to avoid flagging unrelated $SAM tickers.",
+      "sources": [
+        "https://openai.com/"
+      ],
+      "verified_pt": "2026-12-02",
+      "alias_requires_name_hint": [
+        "SAM"
+      ]
+    },
+    {
+      "ticker": "JENSEN",
+      "aliases": [],
+      "label": "Jensen Huang (name ticker)",
+      "official_contract": "none official",
+      "official_contract_note": "No official Solana token.",
+      "sources": [
+        "https://www.nvidia.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "ELON",
+      "aliases": [],
+      "label": "Elon Musk (name ticker)",
+      "official_contract": "none official",
+      "official_contract_note": "No official Solana token.",
+      "sources": [
+        "https://x.com/elonmusk"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "DEEPSEEK",
+      "aliases": [],
+      "label": "DeepSeek",
+      "official_contract": "none official",
+      "official_contract_note": "DeepSeek has not issued an official Solana token.",
+      "sources": [
+        "https://www.deepseek.com/"
+      ],
+      "verified_pt": "2026-12-02"
+    },
+    {
+      "ticker": "PUMP",
+      "aliases": [],
+      "label": "pump.fun",
+      "official_contract": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "official_contract_note": "Verified official pump.fun token on Solana. Only this mint is official; any other $PUMP mint is a copycat ticker. Sourced from the existing Red Flags KNOWN_REAL_TOKENS map (research_publish.py), CoinGecko, and Phantom learn page.",
+      "sources": [
+        "https://www.coingecko.com/en/coins/pump-fun",
+        "https://api.coingecko.com/api/v3/coins/pump-fun",
+        "https://phantom.com/learn/crypto-101/how-to-buy-pump-token"
+      ],
+      "verified_pt": "2026-11-09"
+    },
+    {
+      "ticker": "TRUMP",
+      "aliases": [],
+      "label": "Trump",
+      "official_contract": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "official_contract_note": "Verified Dec 30 2026 on the official site gettrumpmemes.com, which lists this as the Solana contract address (it also lists a separate TRON address, not used here). Only this Solana mint is official.",
+      "sources": [
+        "https://gettrumpmemes.com/"
+      ],
+      "verified_pt": "2026-12-30"
+    },
+    {
+      "ticker": "MELANIA",
+      "aliases": [],
+      "label": "Melania Meme",
+      "official_contract": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+      "official_contract_note": "Verified Dec 30 2026 on the official site melaniameme.com (site script links the Jupiter swap for this mint). Only this mint is official.",
+      "sources": [
+        "https://melaniameme.com/"
+      ],
+      "verified_pt": "2026-12-30"
+    }
+  ]
+}

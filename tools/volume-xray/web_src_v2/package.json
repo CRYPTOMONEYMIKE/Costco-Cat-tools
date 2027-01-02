@@ -1,0 +1,27 @@
+{
+  "name": "volume-xray",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Costco Cat Organic Volume & Wash-Trade X-Ray — read-only Solana and multi-chain volume authenticity scanner.",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

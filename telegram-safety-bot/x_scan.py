@@ -580,6 +580,12 @@ def cmd_summary(a):
         "mints": mints,
     }
     write_json(os.path.join(d, "posts.json"), posts)
+    try:   # Dec 24 2026: archive CA posts into the X CA Receipt Vault; a failure here never breaks the scan
+        sys.path.insert(0, "/workspace/tools/x-ca-vault")
+        import feed_scanners as _vault_feed
+        _vault_feed.feed_file(os.path.join(d, "posts.json"), "redflags", _vault_feed.vault.connect())
+    except Exception as e:
+        print(f"receipt vault feed skipped: {type(e).__name__}: {e}", file=sys.stderr)
     write_json(os.path.join(d, "summary.json"), summary)
     digest = {k: summary[k] for k in ("window_pt", "calls_used", "calls_cap", "failed_calls", "matching_post_counts_6h",
                                        "posts_collected", "posts_by_kind", "distinct_authors", "distinct_original_authors", "unread_pages_after")}

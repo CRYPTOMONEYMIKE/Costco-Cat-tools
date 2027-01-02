@@ -27,7 +27,7 @@ Sources: prepump_system/data/state.db (read-only), DexScreener /tokens/v1 (30 mi
 """
 from __future__ import annotations
 
-import argparse, hashlib, json, math, os, random, signal, sqlite3, subprocess, sys, time
+import argparse, gzip, hashlib, json, math, os, random, signal, sqlite3, subprocess, sys, tempfile, threading, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -48,6 +48,11 @@ PULL_FRAC = 0.80
 MATCHED_PER_CALL = 3
 # Panel quota per closed PT launch hour (pre-registered). Typical collector hours hold 300-1,500 unique mints.
 PANEL_QUOTA = {"amm": 100, "bonding": 150}      # up to 6,000/day with dense paths (all AMM launches most hours)
+# Dec 28 2026 (Mike approved morning routine suggestion #1, "Do all suggestions for mike", 10:34 AM PT):
+# disk cap on the dense-path panel. New hourly draws use this smaller quota (up to ~3,000 panel mints/day
+# instead of ~6,000). The census arm (EVERY captured mint, the large random denominator) is unchanged, and
+# panel rows already drawn keep their schedule and logged inclusion weights. Each draw row records the quota used.
+PANEL_QUOTA_CAPPED = {"amm": 50, "bonding": 75}
 PANEL_DENSE_S = 1800                             # 30-minute path for the first 24h
 PANEL_SPARSE_S = 6 * 3600                        # then 6-hourly to 7 days
 BONDING_DEXES = {"pump-fun", "meteora-dbc", "raydium-launchlab", "bags-fm", "stonkfun", "moonshot",
@@ -70,6 +75,11 @@ DB_PATH = ROOT / "samples.db"
 POOLS_DB = PREPUMP / "data" / "state.db"
 REPEAT_CALLERS = HERE / "research_work" / "repeat_callers.json"
 DRAFTS = HERE / "research_drafts"
+# Dec 20 2026 (Mike "Apply all"): from Dec 12 2026 the Red Flags X scans moved out of research_drafts/<date>/<time>/x_scan
+# into /workspace/redflags/candidates_*/xrun*/x_scan/posts.json, and some later runs saved raw post dumps instead.
+# ingest-calls only read research_drafts, so no call was ingested after Dec 11 8:28 PM Pacific while every run printed 0 new.
+REDFLAGS_ROOT = Path(os.environ.get("CVR_REDFLAGS_ROOT") or (HERE.parent / "redflags"))
+LATE_INGEST_MAX_LAG_H = 24   # a call first ingested more than 24 h after the post is a late backfill (not matched on current FDV)
 PIDFILE = ROOT / "run.pid"
 LOG = ROOT / "run.log"
 
@@ -102,6 +112,44 @@ def log(msg):
 # (reported, tolerated); any fork/duplicate written at or after it is "new" and makes verify() fail.
 LEDGER_LOCK_FIX_AT = "2026-11-17T17:54:00-07:00"   # old unlocked collector (pid 83864) stopped 5:53:38 PM Pacific
 
+# Dec 28 2026 outcomes rotation (Mike approved morning suggestion #1): rows of outcomes.jsonl older than 7 days
+# are moved, byte-exact and in order, into outcomes.rotated-<stamp>.jsonl.gz archives listed in
+# outcomes.rotation.json. Readers below see archives (oldest first) followed by the live file, so the
+# hash chain, verify(), report() and row iteration are unchanged. See cvr_rotate_outcomes.py.
+ROTATION_MANIFEST = "outcomes.rotation.json"
+ROTATION_PENDING = "outcomes.rotation.pending.json"
+
+def outcomes_archives(root=None):
+    """Committed rotated outcomes archives, oldest first (paths). Includes a pending rotation whose
+    live-file replace already happened but whose manifest update did not (crash window)."""
+    root = Path(root) if root is not None else ROOT
+    names = []
+    try:
+        mp = root / ROTATION_MANIFEST
+        if mp.exists():
+            names = [a["file"] for a in json.loads(mp.read_text()).get("archives", [])]
+    except Exception:
+        names = []
+    try:
+        pp = root / ROTATION_PENDING
+        if pp.exists():
+            pend = json.loads(pp.read_text())
+            arc = pend["archive"]
+            live = root / "outcomes.jsonl"
+            if arc["file"] not in names and (root / arc["file"]).exists() and live.exists():
+                replaced = live.stat().st_ino == pend.get("new_inode")
+                if not replaced:
+                    with open(live, "rb") as f:
+                        for line in f:
+                            if line.strip():
+                                replaced = json.loads(line).get("prev_hash") == arc.get("last_hash")
+                                break
+                if replaced:
+                    names.append(arc["file"])
+    except Exception:
+        pass
+    return [root / n for n in names if (root / n).exists()]
+
 class Ledger:
     def __init__(self, name):
         self.name = name
@@ -111,6 +159,10 @@ class Ledger:
         self._ids = None
         self._idx_con = None
         self._disk = False
+        self._off_start0 = False
+        # Dec 22 2026 hardening: lock depth is per thread, so a second thread of the same process
+        # cannot mistake another thread's held lock for its own and skip flock.
+        self._lock_tls = threading.local()
 
     # -- index: built incrementally from the file (complete lines only), so other writers' rows are seen.
     # Ledgers at or above LEDGER_IDX_MIN_BYTES (the outcomes log grew past 1.6GB / 2M rows)
@@ -119,6 +171,7 @@ class Ledger:
     def _reset(self):
         self._ids, self._last, self._meta, self._calls, self._off = set(), "0" * 64, {}, set(), 0
         self._disk = False
+        self._off_start0 = False
 
     def close(self):
         con = getattr(self, "_idx_con", None)
@@ -160,29 +213,78 @@ class Ledger:
             self._idx_con = con
         return self._idx_con
 
-    def _flush_idx(self, batch):
-        if not batch:
+    def _flush_idx(self, batch, force=False):
+        if not batch and not force:
             return
         con = self._open_idx()
         con.executemany("INSERT OR IGNORE INTO ids(id, written_at, state, call_mint) VALUES(?,?,?,?)", batch)
         con.execute("INSERT OR REPLACE INTO kvs(k,v) VALUES('off',?)", (str(self._off),))
         con.execute("INSERT OR REPLACE INTO kvs(k,v) VALUES('last',?)", (self._last,))
+        if self._off_start0:
+            # every row from byte 0 through self._off is in this index
+            con.execute("INSERT OR REPLACE INTO kvs(k,v) VALUES('complete_from_start','1')")
         con.commit()
         batch.clear()
 
+    def _archives(self):
+        return outcomes_archives(self.path.parent) if self.name == "outcomes" else []
+
+    def _rotation_explains_shrink(self, size):
+        """True when a smaller live file is the suffix left by a rotation (archives hold the prefix and the
+        first live row links to the last archived row), so the id index must be KEPT, not rebuilt."""
+        arcs = self._archives()
+        if not arcs:
+            return False
+        try:
+            with gzip.open(arcs[-1], "rt") as f:
+                last = None
+                for line in f:
+                    if line.strip():
+                        last = line
+            last_hash = json.loads(last)["hash"] if last else None
+            with open(self.path, "rb") as f:
+                for line in f:
+                    if line.strip():
+                        return json.loads(line).get("prev_hash") == last_hash
+            return True          # empty live file right after rotation
+        except Exception:
+            return False
+
     def _prepare_disk(self, size):
-        """Adopt a persisted tail pointer if it matches this file; otherwise rebuild."""
+        """Adopt a persisted tail pointer ONLY if that index was built from byte 0 of this file
+        (kvs complete_from_start=1) and matches this file; otherwise rebuild the index from byte 0.
+
+        Dec 22 2026 fix: before this, a process that had loaded the ledger in memory while it was under
+        LEDGER_IDX_MIN_BYTES switched to the sqlite index when the file crossed the bar, found no saved
+        offset, kept its in-memory offset (near the end of the file) and indexed only the lines after it.
+        It then cleared its in-memory ids, so every earlier id looked missing. On draws.jsonl this began
+        Dec 21 2026 2:41 AM Pacific and re-drew old hours as duplicate draw ids from 2:49 AM Pacific.
+        An index without the complete_from_start marker (every index written by the old code) is rebuilt once.
+        """
         con = self._open_idx()
         kv = dict(con.execute("SELECT k, v FROM kvs"))
-        off = int(kv["off"]) if "off" in kv else None
-        if off is not None and 0 <= off <= size and self._off <= off:
+        try:
+            off = int(kv["off"]) if "off" in kv else None
+        except (ValueError, TypeError):
+            off = None                # unreadable saved offset: treat as not adoptable and rebuild
+        complete = kv.get("complete_from_start") == "1"
+        if complete and off is not None and 0 <= off <= size and self._off <= off:
             self._off = off
             if kv.get("last"):
                 self._last = kv["last"]
-        elif off is not None and off > size:
+        elif complete and off is not None and off > size and self._rotation_explains_shrink(size):
+            # Dec 28 2026 rotation: live file is the kept suffix; keep every indexed id (archived rows too)
+            # and rescan the live file from byte 0 (INSERT OR IGNORE) to pick up rows appended since.
+            self._off, self._last = 0, "0" * 64
+        else:
             con.execute("DELETE FROM ids"); con.execute("DELETE FROM kvs"); con.commit()
             self._off, self._last = 0, "0" * 64
         self._disk = True
+        # Dec 22 2026 hardening: drop the in-memory sets now, also when the caller returns early
+        # because the adopted index is already at the end of the file.
+        for s_ in (self._ids, getattr(self, "_meta", None), getattr(self, "_calls", None)):
+            if s_:
+                s_.clear()
 
     def _ingest(self, r, to_disk, batch):
         d = r.get("data") or {}
@@ -194,6 +296,83 @@ class Ledger:
             self._meta.setdefault(r["id"], (r["written_at"], d.get("state")))
             if d.get("call_mint"):
                 self._calls.add(d["call_mint"])
+
+    def _idx_marked_complete(self):
+        if not self._disk:
+            return False
+        try:
+            row = self._open_idx().execute("SELECT v FROM kvs WHERE k='complete_from_start'").fetchone()
+        except sqlite3.Error:
+            return False
+        return bool(row) and row[0] == "1"
+
+    def index_status(self):
+        """Read-only check: does the on-disk id index hold every id in the ledger file?
+
+        Dec 22 2026 hardening: runs under the ledger lock (so it never sees a half-rebuilt index),
+        streams the ledger into a temporary on-disk sqlite table instead of holding every id in two
+        Python sets (safe for outcomes.jsonl, ~2 GB / 2M+ rows), and is ok only when the index is
+        marked complete_from_start=1."""
+        with self.locked():
+            return self._index_status_locked()
+
+    def _index_status_locked(self):
+        out = {"ledger": self.name, "file_ids": 0, "file_rows": 0, "index": None}
+        rows = 0; bad = 0
+        with tempfile.TemporaryDirectory(prefix="cvr_index_status_") as td:
+            tcon = sqlite3.connect(os.path.join(td, "file_ids.db"))
+            try:
+                tcon.execute("PRAGMA journal_mode=OFF")
+                tcon.execute("PRAGMA synchronous=OFF")
+                tcon.execute("PRAGMA temp_store=FILE")
+                tcon.execute("CREATE TABLE file_ids(id TEXT PRIMARY KEY)")
+                batch = []
+                streams = []
+                for ap in self._archives():
+                    streams.append(gzip.open(ap, "rb"))
+                if self.path.exists():
+                    streams.append(open(self.path, "rb"))
+                for f in streams:
+                    with f:
+                        for line in f:
+                            if not line.strip():
+                                continue
+                            rows += 1
+                            try:
+                                rid = json.loads(line)["id"]
+                            except Exception:
+                                bad += 1
+                                continue
+                            if not isinstance(rid, str):
+                                rid = str(rid)
+                            batch.append((rid,))
+                            if len(batch) >= 5000:
+                                tcon.executemany("INSERT OR IGNORE INTO file_ids(id) VALUES(?)", batch)
+                                batch.clear()
+                if batch:
+                    tcon.executemany("INSERT OR IGNORE INTO file_ids(id) VALUES(?)", batch)
+                tcon.commit()
+                n_ids = tcon.execute("SELECT COUNT(*) FROM file_ids").fetchone()[0]
+                out.update(file_rows=rows, file_ids=n_ids, bad_lines=bad, duplicate_rows=rows - bad - n_ids)
+                ip = self.path.parent / (self.path.name + ".idx.db")
+                if ip.exists():
+                    tcon.execute("ATTACH DATABASE ? AS ix", (f"file:{ip}?mode=ro",))
+                    idx_n = tcon.execute("SELECT COUNT(*) FROM ix.ids").fetchone()[0]
+                    kv = dict(tcon.execute("SELECT k, v FROM ix.kvs"))
+                    missing = tcon.execute(
+                        "SELECT COUNT(*) FROM file_ids WHERE id NOT IN (SELECT id FROM ix.ids)").fetchone()[0]
+                    extra = tcon.execute(
+                        "SELECT COUNT(*) FROM ix.ids WHERE id NOT IN (SELECT id FROM file_ids)").fetchone()[0]
+                    out["index"] = {"ids": idx_n, "missing": missing, "extra": extra,
+                                    "off": kv.get("off"), "complete_from_start": kv.get("complete_from_start"),
+                                    "file_bytes": self.path.stat().st_size if self.path.exists() else 0}
+                    out["ok"] = (missing == 0 and extra == 0 and bad == 0
+                                 and kv.get("complete_from_start") == "1")
+                else:
+                    out["ok"] = bad == 0 and (not self.path.exists() or self.path.stat().st_size < LEDGER_IDX_MIN_BYTES)
+            finally:
+                tcon.close()
+        return out
 
     def _has_id(self, rid):
         if self._disk:
@@ -208,6 +387,15 @@ class Ledger:
         return call_mint in self._calls
 
     def _refresh(self):
+        # Serialize index refreshes/rebuilds across processes with the ledger's own lock (re-entrant per instance,
+        # because append() refreshes while already holding it). flock conflicts between two fds of one process too,
+        # so the depth counter avoids self-deadlock.
+        if self._lock_depth():
+            return self._refresh_locked()
+        with self.locked():
+            return self._refresh_locked()
+
+    def _refresh_locked(self):
         if self._ids is None:
             self._reset()
         try:
@@ -215,28 +403,36 @@ class Ledger:
         except FileNotFoundError:
             return
         if size < self._off:          # never expected (append-only); rebuild rather than trust a stale index
-            self._reset()
-            self._drop_idx()
+            if self._disk and self._rotation_explains_shrink(size):
+                # Dec 28 2026 rotation: keep the id index (it still holds archived ids, so they are never
+                # re-appended); rescan the live suffix from byte 0.
+                self._off = 0
+            else:
+                self._reset()
+                self._drop_idx()
         if size == self._off:
             return
         want_disk = size >= LEDGER_IDX_MIN_BYTES
+        if not want_disk and self._disk and self._archives():
+            want_disk = True          # rotated outcomes: the live suffix may be small, the index still holds archived ids
         if want_disk:
             if not self._disk:
-                # New process (or first time this file crossed the size bar):
-                # reuse a persisted index tail if it is valid.
-                prev_off = self._off
+                # New process, or first time this file crossed the size bar: adopt the persisted index only
+                # if it is marked complete from byte 0; otherwise _prepare_disk resets to byte 0 and the
+                # scan below rebuilds the whole index (Dec 22 2026 fix).
                 self._prepare_disk(size)
-                if prev_off and prev_off > self._off:
-                    # In-memory pointer was ahead of the idx (file grew in this
-                    # process past the bar). Rebuild from the start into sqlite.
-                    self._open_idx().execute("DELETE FROM ids")
-                    self._open_idx().execute("DELETE FROM kvs")
-                    self._open_idx().commit()
-                    self._off, self._last = 0, "0" * 64
         if size == self._off:
             return
         batch = []
         pos = self._off
+        self._off_start0 = (self._off == 0) or self._idx_marked_complete()
+        if self._off == 0 and self._archives():
+            # Dec 28 2026 rotation: a scan from byte 0 must also index the archived prefix rows.
+            for ap in self._archives():
+                with gzip.open(ap, "rb") as g:
+                    for line in g:
+                        if line.strip():
+                            self._ingest(json.loads(line), want_disk, batch)
         buf = b""
         with open(self.path, "rb") as f:
             f.seek(self._off)
@@ -257,37 +453,58 @@ class Ledger:
                         self._flush_idx(batch)
         self._off = pos
         if want_disk:
-            self._flush_idx(batch)
+            self._flush_idx(batch, force=True)   # always persist off/last/marker, even if the last batch was flushed
             self._disk = True
             if self._ids:
                 self._ids.clear(); self._meta.clear(); self._calls.clear()
 
     _load = _refresh                  # backwards-compatible name
 
+    def _lock_depth(self):
+        return getattr(self._lock_tls, "depth", 0)
+
     class _Lock:
-        def __init__(self, path):
-            self.path = path
+        def __init__(self, ledger):
+            self.ledger = ledger
+            self.path = ledger.lock_path
         def __enter__(self):
             import fcntl
+            lg = self.ledger
+            if lg._lock_depth():
+                lg._lock_tls.depth += 1
+                return self
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self.f = open(self.path, "a")
-            fcntl.flock(self.f.fileno(), fcntl.LOCK_EX)
+            try:
+                fcntl.flock(self.f.fileno(), fcntl.LOCK_EX)
+            except BaseException:
+                self.f.close()        # do not leak the fd if flock is interrupted or fails
+                raise
+            lg._lock_tls.depth = 1
             return self
         def __exit__(self, *a):
             import fcntl
+            lg = self.ledger
+            lg._lock_tls.depth = lg._lock_depth() - 1
+            if lg._lock_depth():
+                return
             try:
                 fcntl.flock(self.f.fileno(), fcntl.LOCK_UN)
             finally:
                 self.f.close()
 
     def locked(self):
-        return Ledger._Lock(self.lock_path)
+        return Ledger._Lock(self)
 
+    # Dec 22 2026 hardening: refresh AND read inside one lock hold, so another process rebuilding the
+    # sqlite index (which empties it first) can never make a read between the two return False/None/0.
     def has(self, rid):
-        self._refresh(); return self._has_id(rid)
+        with self.locked():
+            self._refresh(); return self._has_id(rid)
 
     def has_call(self, call_mint):
-        self._refresh(); return self._has_call_id(call_mint)
+        with self.locked():
+            self._refresh(); return self._has_call_id(call_mint)
 
     def append(self, rid, data):
         ROOT.mkdir(parents=True, exist_ok=True)
@@ -308,6 +525,10 @@ class Ledger:
 
     def meta(self, rid):
         """(written_at, state) of the FIRST row with this id."""
+        with self.locked():
+            return self._meta_locked(rid)
+
+    def _meta_locked(self, rid):
         self._refresh()
         if self._disk:
             row = self._open_idx().execute("SELECT written_at, state FROM ids WHERE id=?", (rid,)).fetchone()
@@ -315,7 +536,13 @@ class Ledger:
         return self._meta.get(rid)
 
     def iter_rows(self):
-        """Yield each ledger row without loading the whole file into a list."""
+        """Yield each ledger row without loading the whole file into a list.
+        outcomes: rotated archives (oldest first) first, then the live file (Dec 28 2026 rotation)."""
+        for ap in self._archives():
+            with gzip.open(ap, "rt") as g:
+                for line in g:
+                    if line.strip():
+                        yield json.loads(line)
         if not self.path.exists():
             return
         with open(self.path, "r") as f:
@@ -324,12 +551,21 @@ class Ledger:
                     yield json.loads(line)
 
     def row_count(self):
+        with self.locked():
+            return self._row_count_locked()
+
+    def _row_count_locked(self):
         self._refresh()
         if self._disk:
             return self._open_idx().execute("SELECT COUNT(*) FROM ids").fetchone()[0]
-        if not self.path.exists():
-            return 0
         n = 0
+        for ap in self._archives():
+            with gzip.open(ap, "rb") as g:
+                for line in g:
+                    if line.strip():
+                        n += 1
+        if not self.path.exists():
+            return n
         with open(self.path, "rb") as f:
             for line in f:
                 if line.strip():
@@ -522,7 +758,7 @@ def draw_hour(h_start, now_ts=None, pcon=None, con=None):
         ms = [r["mint"] for r in rs]
         rng = random.Random(seed_int(VERSION, "panel", iso(h_start), s))
         rng.shuffle(ms)
-        k = min(PANEL_QUOTA[s], len(ms))
+        k = min(PANEL_QUOTA_CAPPED[s], len(ms))
         panel += [(m, s) for m in ms[:k]]
         incl[s] = (k / len(ms)) if ms else None
     by = {r["mint"]: r for r in uni}
@@ -542,7 +778,7 @@ def draw_hour(h_start, now_ts=None, pcon=None, con=None):
     con.commit()
     data = {"hour_start_pt": iso(h_start), "universe_n": len(uni),
             "strata_n": {s: len(v) for s, v in strata.items()},
-            "census_n": len(uni), "panel_n": len(panel), "panel_quota": PANEL_QUOTA,
+            "census_n": len(uni), "panel_n": len(panel), "panel_quota": PANEL_QUOTA_CAPPED,
             "panel_inclusion_prob": incl, "panel_mints": [m for m, _ in panel],
             "seed": [VERSION, "panel", iso(h_start)],
             "universe_label": "Unique mints first discovered that PT hour by the GeckoTerminal new_pools collector (captured universe; collector outages reduce it)"}
@@ -620,30 +856,151 @@ def repeat_caller_set():
     return {k.lower() for k in json.loads(REPEAT_CALLERS.read_text())}
 
 def _post_ts(x):
-    s = x.get("created_at_utc")
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() if s else None
+    """Post time as epoch seconds, or None when missing/unparseable (never raises).
+
+    Dec 20 2026 (Kepler #2 review): accepts ISO-8601 ("...Z" or offsets) and X/Twitter v1.1 dates
+    ("Sun Dec 20 23:00:00 +0000 2026"); anything else returns None so one bad timestamp only skips that post
+    instead of aborting ingestion of every remaining source file. Naive ISO times are read as UTC."""
+    s = x.get("created_at_utc") if isinstance(x, dict) else None
+    if s is None or isinstance(s, bool):
+        return None
+    if isinstance(s, (int, float)):
+        return float(s) if math.isfinite(s) else None
+    if not isinstance(s, str) or not s.strip():
+        return None
+    s = s.strip()
+    dt = None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        try:
+            dt = datetime.strptime(s, "%a %b %d %H:%M:%S %z %Y")
+        except (ValueError, TypeError):
+            return None
+    try:
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except (ValueError, OverflowError, OSError):
+        return None
+
+def call_source_files():
+    """All Red Flags X-scan post files the called arm reads (Dec 20 2026: both layouts)."""
+    files = list(DRAFTS.glob("*/*/x_scan/posts.json"))
+    if REDFLAGS_ROOT and Path(REDFLAGS_ROOT).exists():
+        rf = Path(REDFLAGS_ROOT)
+        files += list(rf.glob("candidates_*/xrun*/x_scan/posts.json"))
+        files += list(rf.glob("candidates_*/x_posts_raw.json"))
+        files += list(rf.glob("candidates_*/x_posts_window.json"))
+    # Dec 20 2026 (Kepler #2 review): posts.json first. '_' sorts before 'r', so plain sorted() put
+    # x_posts_raw.json / x_posts_window.json ahead of candidates_*/xrun*/x_scan/posts.json, and on a timestamp tie
+    # the raw/window dump (kind, call_phrase, claim_multiples, tickers all None) won. posts.json carries that metadata.
+    return sorted(set(files), key=lambda f: (0 if Path(f).name == "posts.json" else 1, str(f)))
+
+
+def _urls_text(urls):
+    """Join URL strings from an entities.urls / urls list; tolerates None, non-lists and non-dict entries."""
+    if urls is None:
+        return ""
+    if isinstance(urls, str):
+        return urls
+    if isinstance(urls, dict):
+        urls = [urls]
+    if not isinstance(urls, (list, tuple)):
+        return str(urls)
+    out = []
+    for u in urls:
+        if isinstance(u, dict):
+            out.append(str(u.get("expanded_url") or u.get("url") or ""))
+        elif u is not None:
+            out.append(str(u))
+    return " ".join(out)
+
+
+def _norm_posts(pp):
+    """Yield posts in the posts.json shape from posts.json, x_posts_raw.json (X API fields) or x_posts_window.json (t/u/txt)."""
+    try:
+        data = json.loads(Path(pp).read_text())
+    except Exception:
+        return
+    if isinstance(data, dict):
+        data = data.get("posts") or data.get("data") or []
+    if not isinstance(data, list):
+        return
+    for x in data:
+        if not isinstance(x, dict):
+            continue
+        if "username" in x and "created_at_utc" in x:
+            yield x
+            continue
+        if "username" in x and "created_at" in x:          # raw X API dump
+            text = x.get("text") or ""
+            if not isinstance(text, str):
+                text = str(text)
+            mints = x.get("mints")
+            if mints is None:
+                ents = x.get("entities")
+                mints = _mints_in_text(text + " " + _urls_text(ents.get("urls") if isinstance(ents, dict) else None))
+            yield {"username": x.get("username"), "created_at_utc": x.get("created_at"), "url": x.get("url"),
+                   "kind": None, "call_phrase": None, "claim_multiples": None, "tickers": None,
+                   "mints": mints, "mints_via_referenced": []}
+            continue
+        if "u" in x and "t" in x:                            # compact window dump
+            mints = x.get("mints")
+            if mints is None:
+                t_ = x.get("txt") or ""
+                mints = _mints_in_text((t_ if isinstance(t_, str) else str(t_)) + " " + _urls_text(x.get("urls")))
+            yield {"username": x.get("u"), "created_at_utc": x.get("t"), "url": f"https://x.com/{x.get('u')}/status/{x.get('id')}",
+                   "kind": None, "call_phrase": None, "claim_multiples": None, "tickers": None,
+                   "mints": mints, "mints_via_referenced": []}
+
+
+def _mints_in_text(text):
+    import re
+    out = []
+    # Dec 20 2026 (Kepler #2 review): anchor on base58 boundaries so a longer base58 string (e.g. an 87-88 char
+    # Solana transaction signature in a solscan.io/tx/... link) is never sliced into fake 32-44 char "mints".
+    if not isinstance(text, str):
+        text = "" if text is None else str(text)
+    for m in re.findall(r"(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,44}(?![1-9A-HJ-NP-Za-km-z])", text):
+        if m not in out:
+            out.append(m)
+    return out
+
 
 def collect_call_events(run_dirs=None):
     """Earliest post per mint by a listed repeat caller, across the given (or all) x_scan run dirs."""
     lst = repeat_caller_set()
-    dirs = run_dirs or sorted(DRAFTS.glob("*/*/x_scan"))
+    if run_dirs:
+        files = []
+        for d in run_dirs:
+            d = Path(d)
+            files.append(d if d.is_file() else (d / "posts.json" if d.name == "x_scan" else d / "x_scan" / "posts.json"))
+    else:
+        files = call_source_files()
     ev = {}
-    for d in dirs:
-        d = Path(d)
-        pp = d / "posts.json" if d.name == "x_scan" else d / "x_scan" / "posts.json"
+    for pp in files:
+        pp = Path(pp)
         if not pp.exists():
             continue
-        for x in json.loads(pp.read_text()):
-            if (x.get("username") or "").lower() not in lst:
+        for x in _norm_posts(pp):
+            u = x.get("username")
+            if not isinstance(u, str) or u.lower() not in lst:
                 continue
             ts = _post_ts(x)
             if ts is None:
                 continue
-            for m in (x.get("mints") or []) + (x.get("mints_via_referenced") or []):
-                if not m or m == CCAT:
+            ms = x.get("mints") or []
+            mr = x.get("mints_via_referenced") or []
+            ms = [ms] if isinstance(ms, str) else (ms if isinstance(ms, (list, tuple)) else [])
+            mr = [mr] if isinstance(mr, str) else (mr if isinstance(mr, (list, tuple)) else [])
+            for m in list(ms) + list(mr):
+                if not m or not isinstance(m, str) or m == CCAT:
                     continue
                 cur = ev.get(m)
-                if cur is None or ts < cur["t0"]:
+                richer_tie = (cur is not None and ts == cur["t0"] and cur.get("post_kind") is None
+                              and x.get("kind") is not None)
+                if cur is None or ts < cur["t0"] or richer_tie:
                     ev[m] = {"mint": m, "t0": ts, "post_url": x.get("url"), "post_kind": x.get("kind"),
                              "call_phrase": x.get("call_phrase"), "claim_multiples": x.get("claim_multiples"),
                              "tickers": x.get("tickers"), "source_file": str(pp)}
@@ -672,12 +1029,19 @@ def ingest_calls(run_dirs=None, now_ts=None, fetch=None, do_match=True, sleep=ti
                     row = pcon.execute("SELECT MIN(discovered_ts) FROM pools WHERE mint = ?", (m,)).fetchone()
                     first = row[0] if row else None
                 launch_ts = first or p.get("created_ts")
+                # Dec 20 2026: a late backfill (post older than LATE_INGEST_MAX_LAG_H at ingest) must not be matched on
+                # TODAY's FDV/liquidity, which would break the registered "same band at detection" rule. Store no
+                # at_detection so match_call records state=no_match; the called arm is still scored from OHLCV at t0.
+                late = (now_ts - e["t0"]) > LATE_INGEST_MAX_LAG_H * 3600
                 data = dict(e, t0_pt=pt_label(e["t0"]), detected_at_pt=pt_label(now_ts),
                             detection_lag_min=round((now_ts - e["t0"]) / 60, 1),
                             cohort="forward" if e["t0"] >= reg else "pilot_pre_registration",
                             repeat_caller_list_size=n_list, launch_ts=launch_ts,
                             launch_source="collector_first_discovery" if first else ("dexscreener_pairCreatedAt" if p.get("created_ts") else None),
-                            at_detection={k: p.get(k) for k in ("pair", "dex", "price", "fdv", "liq", "vol_h24", "created_ts")} if p else None)
+                            at_detection=({k: p.get(k) for k in ("pair", "dex", "price", "fdv", "liq", "vol_h24", "created_ts")} if p else None) if not late else None)
+                if late:
+                    data["late_ingest"] = True
+                    data["late_ingest_note"] = f"ingested > {LATE_INGEST_MAX_LAG_H} h after the post (source-path gap fixed Dec 20 2026); not matched"
                 row = L["events"].append(f"call|{m}", data)
                 if not row:
                     continue
@@ -1129,6 +1493,14 @@ def tick():
     o = ohlcv_due(t) if time.time() < deadline else {"gt_calls": 0, "skipped": True}
     remain = max(1.0, deadline - time.time())
     n = outcomes_due(t, limit=OUTCOMES_PER_TICK, time_budget_s=min(OUTCOMES_TIME_BUDGET_S, remain)) if time.time() < deadline else 0
+    rot = None
+    try:                               # Dec 28 2026: daily outcomes rotation check (keep 7 days raw)
+        import cvr_rotate_outcomes
+        rot = cvr_rotate_outcomes.maybe_rotate(ROOT)
+        if rot:
+            log("outcomes rotation " + json.dumps(rot))
+    except Exception as e:
+        log(f"outcomes rotation error {type(e).__name__}: {e}")
     info = {"draw_hours": len(d), "census_added": sum(r["data"]["census_n"] for r in d),
             "panel_added": sum(r["data"]["panel_n"] for r in d), "sample": s, "ohlcv": {"gt_calls": o["gt_calls"]},
             "outcomes_written": n, "matched_pending_done": mp, "secs": round(time.time() - t, 1)}

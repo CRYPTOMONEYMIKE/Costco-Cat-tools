@@ -1,0 +1,106 @@
+{
+  "kind": "token",
+  "slug": "btcc-3xasnq",
+  "ticker": "BTCC",
+  "ca": "3xAsNq…pump",
+  "title": "$BTCC token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $BTCC (3xAsNq…pump): 25 logged posts from 10 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-23T15:25:07Z",
+  "crash_at": "2026-12-22T20:47:00Z",
+  "crash_drop_pct": -84.78,
+  "total_posts": 25,
+  "callers_count": 10,
+  "post_crash_claims": 15,
+  "callers": [
+    {
+      "handle": "MemeInsight247",
+      "posted_at": "2026-12-22T21:25:25Z",
+      "claim_kind": "promo",
+      "r24": -98.79,
+      "r7": null
+    },
+    {
+      "handle": "Meme_Lord_ups",
+      "posted_at": "2026-12-22T21:26:57Z",
+      "claim_kind": "promo",
+      "r24": -98.67,
+      "r7": null
+    },
+    {
+      "handle": "SOLORACLE8s",
+      "posted_at": "2026-12-22T21:29:23Z",
+      "claim_kind": "promo",
+      "r24": -99.09,
+      "r7": null
+    },
+    {
+      "handle": "MemeSniper_0",
+      "posted_at": "2026-12-22T21:31:29Z",
+      "claim_kind": "post_crash_claim",
+      "r24": -99.05,
+      "r7": null
+    },
+    {
+      "handle": "solblender99",
+      "posted_at": "2026-12-22T21:34:34Z",
+      "claim_kind": "promo",
+      "r24": -99.07,
+      "r7": null
+    },
+    {
+      "handle": "Bruna_meme0",
+      "posted_at": "2026-12-22T22:08:28Z",
+      "claim_kind": "promo",
+      "r24": -98.35,
+      "r7": null
+    },
+    {
+      "handle": "moonrunner001",
+      "posted_at": "2026-12-22T22:35:18Z",
+      "claim_kind": "promo",
+      "r24": -84.81,
+      "r7": null
+    },
+    {
+      "handle": "moon_sol_01",
+      "posted_at": "2026-12-22T22:40:32Z",
+      "claim_kind": "post_crash_claim",
+      "r24": -67.18,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 6,
+      "window_start": "2026-12-22T21:25:25Z",
+      "notes": "6 accounts posted inside 43 min"
+    },
+    {
+      "caller_count": 3,
+      "window_start": "2026-12-22T22:35:18Z",
+      "notes": "3 accounts posted inside 55 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $BTCC?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (3xAsNq…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $BTCC."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $BTCC",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

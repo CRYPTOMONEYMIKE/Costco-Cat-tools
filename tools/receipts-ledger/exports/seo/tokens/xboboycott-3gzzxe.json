@@ -1,0 +1,101 @@
+{
+  "kind": "token",
+  "slug": "xboboycott-3gzzxe",
+  "ticker": "XBOBOYCOTT",
+  "ca": "3GZZxe…pump",
+  "title": "$XBOBOYCOTT token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $XBOBOYCOTT (3GZZxe…pump): 16 logged posts from 15 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-11T21:26:41Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 16,
+  "callers_count": 15,
+  "post_crash_claims": 11,
+  "callers": [
+    {
+      "handle": "ZEALOT_Sol1",
+      "posted_at": "2026-12-11T19:42:51Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MEMECHAD004",
+      "posted_at": "2026-12-11T19:44:41Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Great_Meme02",
+      "posted_at": "2026-12-11T19:46:17Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sol_mega1",
+      "posted_at": "2026-12-11T19:47:24Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sollegacy01",
+      "posted_at": "2026-12-11T19:48:20Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "solCallermike_",
+      "posted_at": "2026-12-11T19:48:22Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SOLANALYSIS01",
+      "posted_at": "2026-12-11T19:48:24Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Early_Sniper111",
+      "posted_at": "2026-12-11T19:50:00Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 14,
+      "window_start": "2026-12-11T19:42:51Z",
+      "notes": "14 accounts posted inside 42 min; 2 used the same copy-paste text"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $XBOBOYCOTT?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (3GZZxe…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $XBOBOYCOTT."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $XBOBOYCOTT",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

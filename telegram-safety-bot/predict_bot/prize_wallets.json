@@ -1,0 +1,4 @@
+{
+  "_note": "Winners' linked CCAT wallets for prize checks. Public wallet addresses only. NEVER put seed phrases or private keys here.",
+  "_format": "\"<telegram user id>\": {\"wallet\": \"<solana address>\", \"proof\": \"pending|ok|failed\", \"note\": \"\"}"
+}

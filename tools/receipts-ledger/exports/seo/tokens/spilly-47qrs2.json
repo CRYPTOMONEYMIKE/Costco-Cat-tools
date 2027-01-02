@@ -1,0 +1,106 @@
+{
+  "kind": "token",
+  "slug": "spilly-47qrs2",
+  "ticker": "SPILLY",
+  "ca": "47qrS2…pump",
+  "title": "$SPILLY token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $SPILLY (47qrS2…pump): 25 logged posts from 12 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-23T15:25:07Z",
+  "crash_at": "2026-12-22T16:34:00Z",
+  "crash_drop_pct": -83.46,
+  "total_posts": 25,
+  "callers_count": 12,
+  "post_crash_claims": 0,
+  "callers": [
+    {
+      "handle": "memex_callers",
+      "posted_at": "2026-12-22T15:22:39Z",
+      "claim_kind": "claim",
+      "r24": -99.92,
+      "r7": null
+    },
+    {
+      "handle": "Sol_95X",
+      "posted_at": "2026-12-22T15:27:05Z",
+      "claim_kind": "promo",
+      "r24": -99.91,
+      "r7": null
+    },
+    {
+      "handle": "DegenFlow_",
+      "posted_at": "2026-12-22T15:35:00Z",
+      "claim_kind": "claim",
+      "r24": -99.91,
+      "r7": null
+    },
+    {
+      "handle": "moon_sol_01",
+      "posted_at": "2026-12-22T15:50:50Z",
+      "claim_kind": "claim",
+      "r24": -99.86,
+      "r7": null
+    },
+    {
+      "handle": "moonrunner001",
+      "posted_at": "2026-12-22T16:09:56Z",
+      "claim_kind": "claim",
+      "r24": -99.87,
+      "r7": null
+    },
+    {
+      "handle": "PennWritesX",
+      "posted_at": "2026-12-22T16:17:48Z",
+      "claim_kind": "promo",
+      "r24": -99.85,
+      "r7": null
+    },
+    {
+      "handle": "solid_profit",
+      "posted_at": "2026-12-22T16:23:46Z",
+      "claim_kind": "claim",
+      "r24": -99.85,
+      "r7": null
+    },
+    {
+      "handle": "solpeal",
+      "posted_at": "2026-12-22T16:27:38Z",
+      "claim_kind": "claim",
+      "r24": -99.86,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 6,
+      "window_start": "2026-12-22T15:22:39Z",
+      "notes": "6 accounts posted inside 55 min"
+    },
+    {
+      "caller_count": 3,
+      "window_start": "2026-12-22T16:23:46Z",
+      "notes": "3 accounts posted inside 50 min; 2 used the same copy-paste text"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $SPILLY?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (47qrS2…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $SPILLY."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $SPILLY",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

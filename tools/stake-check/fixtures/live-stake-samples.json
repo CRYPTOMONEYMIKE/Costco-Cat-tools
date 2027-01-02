@@ -1,0 +1,76 @@
+{
+ "1vqy1P5Dc867hPrH4vHkwgpxFy6qabwfTb38E3hWT7": {
+  "data": {
+   "parsed": {
+    "info": {
+     "meta": {
+      "authorized": {
+       "staker": "FFxLbZifXEnjiqUjJmtNuk8L4mzH4dnucusCQJ1A6bf1",
+       "withdrawer": "FFxLbZifXEnjiqUjJmtNuk8L4mzH4dnucusCQJ1A6bf1"
+      },
+      "lockup": {
+       "custodian": "11111111111111111111111111111111",
+       "epoch": 0,
+       "unixTimestamp": 0
+      },
+      "rentExemptReserve": "2282880"
+     },
+     "stake": {
+      "creditsObserved": 144863781739745,
+      "delegation": {
+       "activationEpoch": "908",
+       "deactivationEpoch": "18446744073709551615",
+       "stake": "1188127569",
+       "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk"
+      }
+     }
+    },
+    "type": "delegated"
+   },
+   "program": "stake",
+   "space": 200
+  },
+  "executable": false,
+  "lamports": 1191048473,
+  "owner": "Stake11111111111111111111111111111111111111",
+  "rentEpoch": 18446744073709551615,
+  "space": 200
+ },
+ "131LuMWxPCCT2qebM5MRQ7cjSFZuBK4pYQVFkTUgYgG": {
+  "data": {
+   "parsed": {
+    "info": {
+     "meta": {
+      "authorized": {
+       "staker": "9iV2Jzr1BYvbhMFt9CHL8wpfhegHb8pn7NFrasTkyT1M",
+       "withdrawer": "9iV2Jzr1BYvbhMFt9CHL8wpfhegHb8pn7NFrasTkyT1M"
+      },
+      "lockup": {
+       "custodian": "11111111111111111111111111111111",
+       "epoch": 0,
+       "unixTimestamp": 0
+      },
+      "rentExemptReserve": "2282880"
+     },
+     "stake": {
+      "creditsObserved": 144863781739745,
+      "delegation": {
+       "activationEpoch": "958",
+       "deactivationEpoch": "18446744073709551615",
+       "stake": "3636509729",
+       "voter": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk"
+      }
+     }
+    },
+    "type": "delegated"
+   },
+   "program": "stake",
+   "space": 200
+  },
+  "executable": false,
+  "lamports": 3640438275,
+  "owner": "Stake11111111111111111111111111111111111111",
+  "rentEpoch": 18446744073709551615,
+  "space": 200
+ }
+}

@@ -1,0 +1,101 @@
+{
+  "kind": "token",
+  "slug": "treasures-2zarg9",
+  "ticker": "Treasures",
+  "ca": "2zarg9…pump",
+  "title": "$Treasures token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $Treasures (2zarg9…pump): 21 logged posts from 19 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-09T21:22:21Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 21,
+  "callers_count": 19,
+  "post_crash_claims": 9,
+  "callers": [
+    {
+      "handle": "WAVE_CALLS12",
+      "posted_at": "2026-12-09T18:45:15Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "meme_calz",
+      "posted_at": "2026-12-09T18:57:49Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "ZEALOT_Sol1",
+      "posted_at": "2026-12-09T18:59:43Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sollegacy01",
+      "posted_at": "2026-12-09T19:11:11Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Great_Meme02",
+      "posted_at": "2026-12-09T19:11:14Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "solid_callZ",
+      "posted_at": "2026-12-09T19:11:18Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MEME_PUMP009",
+      "posted_at": "2026-12-09T19:12:18Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sol_95X",
+      "posted_at": "2026-12-09T19:13:22Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 17,
+      "window_start": "2026-12-09T18:45:15Z",
+      "notes": "17 accounts posted inside 44 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $Treasures?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (2zarg9…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $Treasures."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $Treasures",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

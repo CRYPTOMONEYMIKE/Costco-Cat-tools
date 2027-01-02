@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "vexon_09",
+  "handle": "Vexon_09",
+  "title": "Vexon_09 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Vexon_09: 6 logged token calls, 6 crashed (100%), risk score 92. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 6,
+    "total_posts": 6,
+    "rug_count": 6,
+    "crash_rate_pct": 100.0,
+    "post_crash_claims": 2,
+    "coordinated_cluster_count": 6,
+    "avg_1h_return": -3.71,
+    "avg_24h_return": -83.78,
+    "avg_7d_return": -97.36,
+    "risk_score": 91.7,
+    "first_seen": "2026-11-27T18:46:52Z"
+  },
+  "receipts": [
+    {
+      "ticker": "JWAIL",
+      "ca": "DU662C…pump",
+      "posted_at": "2026-12-03T19:26:18Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SWORDCAT",
+      "ca": "J3jd3f…pump",
+      "posted_at": "2026-12-01T21:15:25Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SHITCOIN",
+      "ca": "26fF1M…pump",
+      "posted_at": "2026-12-08T15:15:10Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -3.71,
+      "r24": -83.78,
+      "r7": -97.36
+    },
+    {
+      "ticker": "MIKE",
+      "ca": "HLVaXm…6qZm",
+      "posted_at": "2026-12-06T23:19:35Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "GROKTIMUS",
+      "ca": "Fpkjqw…pump",
+      "posted_at": "2026-12-01T07:49:56Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SBF",
+      "ca": "8xEhHD…pump",
+      "posted_at": "2026-11-27T18:46:52Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Vexon_09 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Vexon_09 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Vexon_09. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Vexon_09",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

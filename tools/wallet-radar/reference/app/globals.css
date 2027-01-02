@@ -1,0 +1,310 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --panel: #141824;
+  --line: #2a3142;
+  --text: #f4f1ea;
+  --muted: #9aa3b5;
+  --red: #e31837;
+  --gold: #f5c518;
+  --ok: #7ddea0;
+  --danger: #ff8a80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.page {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  background: var(--gold);
+  color: #111;
+  padding: 8px 12px;
+}
+
+.hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.lede,
+.help,
+.status,
+.footer,
+.notes,
+.plain {
+  color: var(--muted);
+}
+
+.banner,
+.stop,
+.error,
+.panel,
+.finding,
+.playbook {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.banner {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: #2a1608;
+  border-color: #8a5a12;
+  color: #ffe7a3;
+  font-weight: 700;
+}
+
+.stop {
+  margin: 0 0 18px;
+  padding: 16px;
+  background: #4a0d14;
+  border-color: #ff4d5a;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.panel {
+  background: var(--panel);
+  padding: 18px;
+}
+
+.lookup,
+.demos,
+.results,
+.playbook {
+  display: grid;
+  gap: 12px;
+}
+
+label,
+legend {
+  font-weight: 700;
+}
+
+input[type="text"],
+#wallet-input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0f1320;
+  color: var(--text);
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.chain-row,
+.demo-grid,
+.actions,
+.score-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.counts li {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0f1320;
+  color: var(--text);
+}
+
+.chip,
+.demo,
+.primary,
+.secondary {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #0f1320;
+  color: var(--text);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip input {
+  accent-color: var(--gold);
+}
+
+.chip.active,
+.primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  font-weight: 700;
+}
+
+.secondary {
+  background: transparent;
+}
+
+.demo {
+  flex: 1 1 220px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.results {
+  margin-top: 18px;
+}
+
+.score-row {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grade {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  background: #0f1320;
+  border: 3px solid var(--gold);
+}
+
+.grade-A,
+.grade-B {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.grade-F,
+.grade-D {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.findings,
+.notes,
+.playbook ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.finding {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 14px;
+  background: #101522;
+}
+
+.findings {
+  padding: 0;
+}
+
+.finding.danger {
+  border-color: #7a2430;
+}
+
+.finding h3,
+.playbook h2,
+.demos h2,
+.results h2 {
+  margin: 0 0 8px;
+}
+
+details {
+  margin-top: 10px;
+}
+
+dt {
+  color: var(--gold);
+  font-size: 0.82rem;
+}
+
+dd {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #3a1218;
+  color: #ffd5d8;
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 0.92rem;
+}
+
+.hidden-canvas {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 16px 12px 40px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .actions button,
+  .primary,
+  .demo {
+    width: 100%;
+  }
+}

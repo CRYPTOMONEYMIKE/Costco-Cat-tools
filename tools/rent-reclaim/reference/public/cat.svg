@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Costco Cat">
+  <rect width="64" height="64" rx="14" fill="#0d1117"/>
+  <path d="M14 28 20 12l8 10h8L44 12l6 16v14c0 8-8 14-18 14S14 50 14 42V28z" fill="#e6edf3"/>
+  <path d="M20 14.5 24.5 24H18z" fill="#e31837"/>
+  <path d="M44 14.5 39.5 24H46z" fill="#005daa"/>
+  <circle cx="26" cy="34" r="2.4" fill="#0d1117"/>
+  <circle cx="38" cy="34" r="2.4" fill="#0d1117"/>
+  <path d="M30 39.5c1.2 1.4 2.8 1.4 4 0" stroke="#0d1117" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M18 40h-6M18 43h-6M46 40h6M46 43h6" stroke="#9da7b3" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

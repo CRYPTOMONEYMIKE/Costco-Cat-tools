@@ -1,0 +1,87 @@
+{
+  "kind": "token",
+  "slug": "cryptoshekel-9kujsx",
+  "ticker": "cryptoshekel",
+  "ca": "9KUjsx…pump",
+  "title": "$cryptoshekel token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $cryptoshekel (9KUjsx…pump): 12 logged posts from 6 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-11T03:28:59Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 12,
+  "callers_count": 6,
+  "post_crash_claims": 12,
+  "callers": [
+    {
+      "handle": "satoshiqueen001",
+      "posted_at": "2026-12-10T22:17:20Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "_Shonsol",
+      "posted_at": "2026-12-10T22:19:12Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SmythOnChain",
+      "posted_at": "2026-12-10T22:19:56Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Monster_743",
+      "posted_at": "2026-12-10T22:22:04Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "addamsol_999",
+      "posted_at": "2026-12-10T22:25:07Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MemeSniper_0",
+      "posted_at": "2026-12-10T22:25:33Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 6,
+      "window_start": "2026-12-10T22:17:20Z",
+      "notes": "6 accounts posted inside 14 min; 2 used the same copy-paste text"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $cryptoshekel?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (9KUjsx…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $cryptoshekel."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $cryptoshekel",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

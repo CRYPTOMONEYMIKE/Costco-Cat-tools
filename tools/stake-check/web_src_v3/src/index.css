@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --panel: #141824;
+  --panel-2: #1b2130;
+  --line: #2c3548;
+  --text: #eef2f8;
+  --muted: #9aa6bb;
+  --gold: #f0c14b;
+  --red: #e31837;
+  --good: #3dd68c;
+  --warn: #f5b942;
+  --bad: #ff6b7a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(227, 24, 55, 0.16), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(240, 193, 75, 0.1), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+code,
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+

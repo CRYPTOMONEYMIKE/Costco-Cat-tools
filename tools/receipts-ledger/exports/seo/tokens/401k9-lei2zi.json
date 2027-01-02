@@ -1,0 +1,38 @@
+{
+  "kind": "token",
+  "slug": "401k9-lei2zi",
+  "ticker": "401K9",
+  "ca": "Lei2zi…pump",
+  "title": "$401K9 token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $401K9 (Lei2zi…pump): 0 logged posts from 0 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-12T21:49:16Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 0,
+  "callers_count": 0,
+  "post_crash_claims": 0,
+  "callers": [],
+  "clusters": [],
+  "faqs": [
+    {
+      "q": "What are the receipts for $401K9?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (Lei2zi…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $401K9."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $401K9",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

@@ -353,6 +353,18 @@ def _early_info_uncached(mint, state_db_path=None, balance_fn=None):
         verdict_label = "PARTIAL CHECK"
         plain += f" Only {checked_n} of {discovered_n} early buyers could be fully checked, so this is a partial result."
 
+    # FULLAUDIT_EARLY: the RPC walk did not reach launch, so "early" RPC buyers may be recent traders
+    if not is_ccat and rpc_buyers and not reached_launch:
+        note = (" We couldn't reach this coin's launch in the public transaction history (too busy), so the wallets "
+                "checked may be recent buyers, not the real launch buyers.")
+        if verdict_level in ("holding", "mixed", "partial"):
+            verdict_level = "partial"
+            verdict_label = "LAUNCH BUYERS NOT FOUND"
+            plain = ("Partial check only." + note + " Recent buyers usually still hold, so this can't show whether "
+                     "early money stayed. Check /bundle and /map too.")
+        else:
+            plain += note
+
     dots = [r["status"] for r in checked_rows[:50]]
 
     return {
@@ -386,6 +398,12 @@ def _early_info_uncached(mint, state_db_path=None, balance_fn=None):
 
 
 def early_info(mint, state_db_path=None):
+    try:   # full audit Jan 1 2027: pause switch while a safety fix is in progress
+        import fullaudit_pause as _FAP
+        if _FAP.paused("early"):
+            return {"ok": False, "error": _FAP.MSG}
+    except ImportError:
+        pass
     return ST.cached(f"early:{mint}", lambda: _early_info_uncached(mint, state_db_path=state_db_path))
 
 

@@ -1,0 +1,431 @@
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --card2: #1f2630;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #9da7b3;
+  --red: #e31837;
+  --blue: #005daa;
+  --stop: #ff4d5e;
+  --warn: #ffbf3c;
+  --ok: #3fd17a;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  padding: 22px 16px 18px;
+  background: linear-gradient(90deg, var(--red), #8c1024 55%, var(--blue));
+  text-align: center;
+}
+
+.hero-kicker {
+  margin: 0 0 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4vw, 2.1rem);
+}
+
+.hero-copy {
+  margin: 8px auto 0;
+  max-width: 40rem;
+  font-size: 0.98rem;
+}
+
+.badge-row,
+.mission-head,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.badge-row {
+  margin-top: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.badge-sim {
+  background: #3b2a00;
+  color: var(--warn);
+  border: 1px solid #8a6a12;
+}
+
+.badge-nfa {
+  background: #102033;
+  color: #9fd0ff;
+  border: 1px solid #2b5d8a;
+}
+
+.badge-drill {
+  background: #10261a;
+  color: var(--ok);
+  border: 1px solid #1f6f43;
+}
+
+.main {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+  flex: 1;
+}
+
+.hud,
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.hud {
+  margin-bottom: 12px;
+}
+
+.hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.progress-track {
+  margin-top: 10px;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b0f14;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--blue));
+}
+
+.panel h2 {
+  margin: 8px 0 8px;
+  font-size: 1.25rem;
+}
+
+.muted,
+.footnote {
+  color: var(--muted);
+}
+
+.mission-list {
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.mission-list li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mission-list span {
+  flex: 0 0 5.6rem;
+  color: var(--warn);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.scenario {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0b0f14;
+  border: 1px solid var(--line);
+}
+
+.scenario h3 {
+  margin: 4px 0 8px;
+  font-size: 1.1rem;
+}
+
+.scenario-eyebrow {
+  margin: 0;
+  color: var(--warn);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.kind-popup,
+.kind-dm,
+.kind-chat {
+  border-color: #8c1024;
+}
+
+.kind-approval,
+.kind-tx {
+  border-color: #2b5d8a;
+}
+
+.kind-url {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.facts {
+  margin: 10px 0 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.fact dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tone-danger dd {
+  color: var(--stop);
+}
+
+.tone-warn dd {
+  color: var(--warn);
+}
+
+.tone-ok dd {
+  color: var(--ok);
+}
+
+.prompt {
+  font-weight: 700;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choice,
+.btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.choice:hover,
+.choice:focus-visible,
+.btn:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+
+.btn {
+  width: auto;
+  min-width: min(100%, 220px);
+  text-align: center;
+  border: 0;
+  font-weight: 800;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.feedback.is-safe {
+  border-color: var(--ok);
+}
+
+.feedback.is-danger {
+  border-color: var(--stop);
+}
+
+.feedback-kicker {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.feedback.is-safe .feedback-kicker {
+  color: var(--ok);
+}
+
+.feedback.is-danger .feedback-kicker {
+  color: var(--stop);
+}
+
+.pro-rule {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0b0f14;
+  border: 1px solid var(--line);
+}
+
+.results-score,
+.results-rank {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.handle-label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 700;
+}
+
+input[type="text"] {
+  width: 100%;
+  background: #0b0f14;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.cert-frame {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0f14;
+}
+
+.cert-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.status {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.footer {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 16px 12px 24px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.footer a {
+  color: #9fd0ff;
+}
+
+.footer p {
+  margin: 6px 0;
+}
+
+@media (max-width: 520px) {
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .btn,
+  .choice {
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 720px) {
+  .main,
+  .footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .choice,
+  .btn {
+    width: auto;
+  }
+
+  .choices .choice {
+    width: 100%;
+  }
+}

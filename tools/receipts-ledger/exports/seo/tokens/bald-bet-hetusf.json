@@ -1,0 +1,106 @@
+{
+  "kind": "token",
+  "slug": "bald-bet-hetusf",
+  "ticker": "BALD BET",
+  "ca": "HEtUSF…pump",
+  "title": "$BALDBET token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $BALD BET (HEtUSF…pump): 14 logged posts from 12 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-12T00:28:20Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 14,
+  "callers_count": 12,
+  "post_crash_claims": 2,
+  "callers": [
+    {
+      "handle": "_coinsMaster1",
+      "posted_at": "2026-12-11T20:47:51Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "WikiKol1",
+      "posted_at": "2026-12-11T20:48:29Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Sollegacy01",
+      "posted_at": "2026-12-11T20:52:04Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MEMECHAD004",
+      "posted_at": "2026-12-11T20:52:51Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Dhee_111x",
+      "posted_at": "2026-12-11T20:59:00Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Early_Sniper111",
+      "posted_at": "2026-12-11T20:59:29Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Great_Meme02",
+      "posted_at": "2026-12-11T21:01:04Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SOLANACHAD009",
+      "posted_at": "2026-12-11T21:02:00Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 10,
+      "window_start": "2026-12-11T20:47:51Z",
+      "notes": "10 accounts posted inside 19 min"
+    },
+    {
+      "caller_count": 4,
+      "window_start": "2026-12-11T21:51:45Z",
+      "notes": "4 accounts posted inside 20 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $BALD BET?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (HEtUSF…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $BALD BET."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $BALD BET",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

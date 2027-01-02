@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L155-weekday",
+  "lesson": 155,
+  "topic": "FAN TOKENS",
+  "q": "A sports team launches its own fan token. Does holding it usually make you a part-owner of the team?",
+  "options": [
+   "No, it usually gives no ownership or share of profits",
+   "Yes, every holder becomes a part-owner",
+   "Yes, if you hold more than ten tokens",
+   "Only during the season"
+  ],
+  "answer": 0,
+  "explain": "A fan token is not a share in the team. It usually gives no ownership, profit or control."
+ },
+ {
+  "id": "L156-weekday",
+  "lesson": 156,
+  "topic": "REFLECTION TOKENS",
+  "q": "A token shares a small part of every buy and sell with its holders. What is this kind of token often called?",
+  "options": [
+   "A hardware wallet",
+   "A reflection token",
+   "A stablecoin",
+   "A seed phrase"
+  ],
+  "answer": 1,
+  "explain": "Reflection tokens take a fee from trades and share part of it among holders."
+ },
+ {
+  "id": "L157-weekday",
+  "lesson": 157,
+  "topic": "NFT RENTALS",
+  "q": "You rent an NFT for a week to use in a game. Who keeps ownership of the NFT?",
+  "options": [
+   "The renter, from the first day",
+   "The game",
+   "The original owner",
+   "Nobody"
+  ],
+  "answer": 2,
+  "explain": "Renting gives temporary use. The owner keeps ownership, and the use returns to the owner when the rental ends."
+ },
+ {
+  "id": "L158-weekday",
+  "lesson": 158,
+  "topic": "AUTO-COMPOUNDING",
+  "q": "A service says it auto-compounds your rewards. What does that mean?",
+  "options": [
+   "It pays rewards to your bank",
+   "It insures your deposit",
+   "It removes all fees",
+   "It adds your rewards back into your deposit automatically"
+  ],
+  "answer": 3,
+  "explain": "Auto-compounding adds earned rewards back into the deposit automatically."
+ },
+ {
+  "id": "L159-weekday",
+  "lesson": 159,
+  "topic": "FRACTIONAL NFTS",
+  "q": "A service splits one NFT into many smaller pieces called fractions. What does owning one fraction mean?",
+  "options": [
+   "You own a share of the NFT",
+   "You own the whole NFT",
+   "You own the vault",
+   "You own nothing at all"
+  ],
+  "answer": 0,
+  "explain": "Owning a fraction means owning a share of the NFT, not the whole NFT."
+ },
+ {
+  "id": "L160-weekday",
+  "lesson": 160,
+  "topic": "DYNAMIC NFTS",
+  "q": "What makes an NFT a dynamic NFT?",
+  "options": [
+   "It can never be transferred",
+   "Its image, traits or details are designed to change over time",
+   "It is stored on paper",
+   "It always costs the same"
+  ],
+  "answer": 1,
+  "explain": "A dynamic NFT is designed so its image, traits or details can change over time."
+ },
+ {
+  "id": "L161-weekday",
+  "lesson": 161,
+  "topic": "FAIR LAUNCHES",
+  "q": "A new token's posts say it had a fair launch. What is the safest way to treat that claim?",
+  "options": [
+   "As proof the token is safe",
+   "As a guarantee against rug pulls",
+   "As a marketing claim to check against early buyers and permissions",
+   "As a reason to buy quickly"
+  ],
+  "answer": 2,
+  "explain": "\"Fair launch\" is a marketing claim, not a guarantee. Check early buyers, linked funding sources and permissions."
+ },
+ {
+  "id": "L162-weekday",
+  "lesson": 162,
+  "topic": "FEE SWITCHES",
+  "q": "A crypto app turns on a fee switch. What does a fee switch do?",
+  "options": [
+   "It deletes the app",
+   "It gives every user free trades",
+   "It locks everyone's wallet",
+   "It lets the app send part of its fees somewhere else, such as to its treasury"
+  ],
+  "answer": 3,
+  "explain": "A fee switch lets an app send part of its fees somewhere else, such as to the treasury or token holders."
+ },
+ {
+  "id": "L163-weekday",
+  "lesson": 163,
+  "topic": "QUADRATIC VOTING",
+  "q": "In quadratic voting, what happens as a voter casts more votes on the same issue?",
+  "options": [
+   "Each extra vote costs more than the one before",
+   "Each extra vote becomes free",
+   "The vote is cancelled",
+   "Only large holders can vote"
+  ],
+  "answer": 0,
+  "explain": "In quadratic voting, each extra vote on an issue costs more than the one before."
+ },
+ {
+  "id": "L164-weekday",
+  "lesson": 164,
+  "topic": "ZERO-KNOWLEDGE PROOFS",
+  "q": "What is special about a zero-knowledge proof?",
+  "options": [
+   "It reveals every secret detail",
+   "It proves a statement is true without revealing the details behind it",
+   "It deletes transactions",
+   "It creates free coins"
+  ],
+  "answer": 1,
+  "explain": "A zero-knowledge proof proves a statement is true without revealing the information behind it."
+ }
+]

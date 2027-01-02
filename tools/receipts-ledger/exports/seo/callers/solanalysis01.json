@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "solanalysis01",
+  "handle": "SOLANALYSIS01",
+  "title": "SOLANALYSIS01 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for SOLANALYSIS01: 20 logged token calls, 13 crashed (65%), risk score 84. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 20,
+    "total_posts": 21,
+    "rug_count": 13,
+    "crash_rate_pct": 65.0,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 17,
+    "avg_1h_return": -10.3,
+    "avg_24h_return": -60.78,
+    "avg_7d_return": -78.42,
+    "risk_score": 84.2,
+    "first_seen": "2026-11-27T18:10:30Z"
+  },
+  "receipts": [
+    {
+      "ticker": "XBOBOYCOTT",
+      "ca": "3GZZxe…pump",
+      "posted_at": "2026-12-11T19:48:24Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "PNUT",
+      "ca": "8tR4eG…pump",
+      "posted_at": "2026-12-11T14:52:09Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": false,
+      "r1": 116.0,
+      "r24": -90.79,
+      "r7": -93.16
+    },
+    {
+      "ticker": "PURRBED",
+      "ca": "9CyTbp…pump",
+      "posted_at": "2026-12-10T17:11:20Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "KOJI",
+      "ca": "24DAbY…pump",
+      "posted_at": "2026-12-11T12:39:53Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -37.18,
+      "r24": -84.4,
+      "r7": -93.97
+    },
+    {
+      "ticker": "PQC",
+      "ca": "2CofXz…pump",
+      "posted_at": "2026-12-09T20:45:34Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "401K9",
+      "ca": "4yEyTE…wxKA",
+      "posted_at": "2026-12-08T21:56:55Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -70.44,
+      "r24": -86.26,
+      "r7": -98.43
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the SOLANALYSIS01 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean SOLANALYSIS01 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger SOLANALYSIS01. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger SOLANALYSIS01",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

@@ -1,0 +1,101 @@
+{
+  "kind": "token",
+  "slug": "cat-9nav8t",
+  "ticker": "CAT",
+  "ca": "9NAv8t…Zcat",
+  "title": "$CAT token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $CAT (9NAv8t…Zcat): 12 logged posts from 12 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-10T00:30:15Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 12,
+  "callers_count": 12,
+  "post_crash_claims": 0,
+  "callers": [
+    {
+      "handle": "SolVexXXXX",
+      "posted_at": "2026-12-09T22:56:47Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "earlydex1",
+      "posted_at": "2026-12-09T22:57:05Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "WAVE_CALLS12",
+      "posted_at": "2026-12-09T22:57:34Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SolnixHunter",
+      "posted_at": "2026-12-09T22:58:34Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "DegenWar01",
+      "posted_at": "2026-12-09T23:00:48Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "insiderdigi",
+      "posted_at": "2026-12-09T23:01:12Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "ZEALOT_Sol1",
+      "posted_at": "2026-12-09T23:02:14Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Early_Sniper111",
+      "posted_at": "2026-12-09T23:03:07Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 12,
+      "window_start": "2026-12-09T22:56:47Z",
+      "notes": "12 accounts posted inside 42 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $CAT?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (9NAv8t…Zcat). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $CAT."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $CAT",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

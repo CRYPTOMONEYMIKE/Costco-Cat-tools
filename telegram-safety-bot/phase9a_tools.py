@@ -315,6 +315,32 @@ def _phase11bc_log_redact(s):
     return s
 
 
+_P16_LOG_CMD_RE = re.compile(r"^\s*/(nonce|nonces|noncecheck)(?:@\w+)?(?=\s|$)", re.I)
+
+
+def _phase16_log_redact(s):
+    """Phase 16: '/nonce <public wallet>' log redaction (aliases /nonces, /noncecheck).
+
+    Any pasted seed phrase / private key / keypair is logged ONLY as '/nonce [redacted potential secret]'.
+    Returns None if not a /nonce command line."""
+    m = _P16_LOG_CMD_RE.match(s)
+    if not m:
+        return None
+    body = s[m.end():].strip()
+    if body:
+        secret = False
+        try:
+            from phase16_nonce.safety import detect_secret_paste as _p16_secret
+            secret = bool(_p16_secret("/nonce " + body))
+        except Exception:
+            secret = looks_like_secret(s, context="log") or len(body.split()) >= 11
+        if secret:
+            return "/nonce " + REDACTED_SECRET
+        if len(body) > 160:
+            return "/nonce " + body[:160] + "… [truncated, %d chars total]" % len(body)
+    return s
+
+
 def redact_secrets_for_log(text):
     """Redact seed phrases / private keys before persisting a message to recent.jsonl."""
     s = str(text or "")
@@ -326,6 +352,9 @@ def redact_secrets_for_log(text):
     _p12 = _phase12_log_redact(s)
     if _p12 is not None:
         return _p12
+    _p16 = _phase16_log_redact(s)
+    if _p16 is not None:
+        return _p16
     if looks_like_secret(s, context="log"):
         m = _CMD_PREFIX_RE.match(s)
         return (s[:m.end()] + " " + REDACTED_SECRET) if m else REDACTED_SECRET

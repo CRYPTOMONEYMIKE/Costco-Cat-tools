@@ -1,0 +1,7 @@
+{
+  "crypto_first_aid": {
+    "mode": "public",
+    "user_cooldown_seconds": 10,
+    "_note": "Crypto First-Aid (/firstaid, alias /hacked, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Offline emergency triage checklist, no network calls. Edit live, no restart. See crypto_first_aid_tg.py. /drainer is not an alias (moderation scam phrase)."
+  }
+}

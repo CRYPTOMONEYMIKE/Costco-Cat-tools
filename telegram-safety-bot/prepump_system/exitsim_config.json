@@ -1,0 +1,105 @@
+{
+ "version": "exitsim-v1.2",
+ "note": "PAPER-ONLY exit-rule simulation. Separate from config.json (prepump-v1 thresholds stay frozen). Add/modify rules here and run `python3 exitsim.py rerun` to evaluate them on all stored raw paths (new results are appended, old ones are never edited; a changed rule gets a new spec hash).",
+ "haircut_each_way": 0.03,
+ "stress_haircut_each_way": 0.1,
+ "haircut_note": "Entry fills at price*(1+h), every sell leg fills at price*(1-h). 3% = flat guess for slippage + fees on thin Solana pools; 10% stress shown too. A pair that disappears from DexScreener ('GONE') values the position at 0 (cannot be sold). A pool with liquidity below dead_liq_usd ($1,000) is valued at 0 (after a rug the emptied pool prints garbage prices).",
+ "horizon_h": 24,
+ "tolerance_min": 60,
+ "confirm_polls": 2,
+ "min_liq_for_2x": 1000,
+ "signal_up_frac": 0.6,
+ "signal_min_candles": 3,
+ "random_draw_pct": 25,
+ "random_seed": "exitsim-v1",
+ "min_closed_for_result": 50,
+ "night_start_pt": 18,
+ "night_end_pt": 6,
+ "rules": [
+  {
+   "name": "R1_half2x_trail30",
+   "kind": "half_trail",
+   "mult": 2.0,
+   "sell_frac": 0.5,
+   "trail": 0.3,
+   "stop": null,
+   "desc": "RETIRED Nov 29 2026 11:35 PM PT for new paper trades (Mike approved 'Do all'); historical rows kept, not evaluated for new coins. sell half at 2x (2 confirming polls, liq>=$1k); rest on 30% trailing stop from peak; if 2x never confirmed hold to 24h",
+   "active": false
+  },
+  {
+   "name": "R1S_half2x_trail30_stop30",
+   "kind": "half_trail",
+   "mult": 2.0,
+   "sell_frac": 0.5,
+   "trail": 0.3,
+   "stop": 0.3,
+   "desc": "RETIRED Nov 29 2026 11:35 PM PT for new paper trades (Mike approved 'Do all'); historical rows kept, not evaluated for new coins. as R1 plus -30% hard stop from entry until 2x is hit",
+   "active": false
+  },
+  {
+   "name": "T2h_time_exit",
+   "kind": "time",
+   "hours": 2,
+   "desc": "exit at 2h"
+  },
+  {
+   "name": "T5h_time_exit",
+   "kind": "time",
+   "hours": 5,
+   "desc": "exit at 5h"
+  },
+  {
+   "name": "T12h_time_exit",
+   "kind": "time",
+   "hours": 12,
+   "desc": "exit at 12h (INACTIVE since v1.2: historical rows kept, not reported or evaluated for new coins)",
+   "active": false
+  },
+  {
+   "name": "HS30_hold24",
+   "kind": "stop_hold",
+   "stop": 0.3,
+   "liq_exit": false,
+   "desc": "-30% hard stop, else hold to 24h"
+  },
+  {
+   "name": "LQ_liqdrop_stop30",
+   "kind": "stop_hold",
+   "stop": 0.3,
+   "liq_exit": true,
+   "desc": "exit on the dump-risk watcher's sharp 1h liquidity-drop trigger (>=40% vs 1h max, or pair pulled) or -30% stop; else hold to 24h"
+  },
+  {
+   "name": "B24_hold24",
+   "kind": "time",
+   "hours": 24,
+   "desc": "baseline: hold 24h"
+  },
+  {
+   "name": "T30m_time_exit",
+   "kind": "time",
+   "hours": 0.5,
+   "tolerance_min": 15,
+   "added_at": "2026-11-09T22:48:13-07:00",
+   "desc": "exit at 30 min after entry (first poll at/after 30 min, at most 15 min late)"
+  },
+  {
+   "name": "T1h_time_exit",
+   "kind": "time",
+   "hours": 1,
+   "tolerance_min": 20,
+   "added_at": "2026-11-09T22:48:13-07:00",
+   "desc": "exit at 1h after entry (first poll at/after 1h, at most 20 min late)"
+  },
+  {
+   "name": "X2_sell_all_at_2x",
+   "kind": "target_all",
+   "mult": 2.0,
+   "stop": null,
+   "added_at": "2026-11-09T22:48:13-07:00",
+   "desc": "sell the WHOLE position at 2x (2 consecutive confirming polls, liq>=$1k; fills at the 2nd confirming poll price, so it is conservative vs a resting limit order); if 2x never confirmed hold to 24h (pair vanished/dead pool = 0)"
+  }
+ ],
+ "dead_liq_usd": 1000,
+ "rules_version_note": "v1.2 (2026-11-09T22:48:13-07:00): added T30m_time_exit, T1h_time_exit, X2_sell_all_at_2x (pre-registered before any result was computed; existing rule specs/hashes unchanged). T12h_time_exit set active=false (dropped from active reporting/new evaluation; all historical rows kept in the ledger and CSV)."
+}

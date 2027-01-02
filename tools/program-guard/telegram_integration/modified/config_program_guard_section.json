@@ -1,0 +1,7 @@
+{
+  "program_guard": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Program Guard (/program, aliases /programguard /pguard, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See program_guard_tg.py."
+  }
+}

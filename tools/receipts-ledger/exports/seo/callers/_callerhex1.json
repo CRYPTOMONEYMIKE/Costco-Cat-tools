@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "_callerhex1",
+  "handle": "_callerhex1",
+  "title": "_callerhex1 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for _callerhex1: 102 logged token calls, 75 crashed (74%), risk score 88. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 102,
+    "total_posts": 106,
+    "rug_count": 75,
+    "crash_rate_pct": 73.5,
+    "post_crash_claims": 8,
+    "coordinated_cluster_count": 91,
+    "avg_1h_return": -32.32,
+    "avg_24h_return": -53.07,
+    "avg_7d_return": -72.26,
+    "risk_score": 88.1,
+    "first_seen": "2026-11-18T13:56:22Z"
+  },
+  "receipts": [
+    {
+      "ticker": "Memeghanistan",
+      "ca": "JD7HhX…pump",
+      "posted_at": "2026-12-16T20:13:54Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -1.71,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SANTACHAT",
+      "ca": "GhYqp8…pump",
+      "posted_at": "2026-12-16T18:49:09Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -3.76,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "NBC100",
+      "ca": "4mkyGb…pump",
+      "posted_at": "2026-12-10T18:37:59Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SAH",
+      "ca": "4Sbf8k…pump",
+      "posted_at": "2026-12-09T19:18:16Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "/GOAL",
+      "ca": "Bbtv4r…pump",
+      "posted_at": "2026-12-04T19:49:34Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JWAIL",
+      "ca": "DU662C…pump",
+      "posted_at": "2026-12-03T19:31:30Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the _callerhex1 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean _callerhex1 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger _callerhex1. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger _callerhex1",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

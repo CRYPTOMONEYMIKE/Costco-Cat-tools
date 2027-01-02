@@ -1,0 +1,787 @@
+{
+ "meta": {
+  "note": "Draft next wave L105-L114, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 105,
+   "title": "🧺 Crypto index and basket products: one product that holds a mix of coins",
+   "keywords": [
+    "crypto index",
+    "index product",
+    "basket product",
+    "crypto basket",
+    "index token",
+    "basket of coins",
+    "rebalancing fees",
+    "index holdings",
+    "managed basket",
+    "fake index platform"
+   ],
+   "body": "A crypto index or basket product holds a mix of several cryptocurrencies, often chosen by a set of rules, like the largest coins by size. Instead of buying each coin yourself, you buy one product that follows the whole mix.\n\nWhat to understand:\n• The product's value moves with the coins inside it. If most of them fall, the basket falls too. A mix spreads risk across coins, but it doesn't remove price risk.\n• Some baskets are tokens on a blockchain. Others are accounts or products held by a company. Who holds the coins, and what you can withdraw, depends on the product. (Lesson 82 covers custody risk. Lesson 92 covers crypto ETFs, which are fund shares bought through a brokerage.)\n• Baskets are often rebalanced, meaning the mix is adjusted back to its rules. Rebalancing can bring trading costs.\n\nWhat to check before using one:\n• What's in the basket, and how the mix is chosen and updated.\n• Fees: management fees, trading fees and withdrawal fees.\n• Who holds the underlying coins, and whether you can withdraw coins or only sell the product.\n• The official documents on the provider's own website.\n\nWarning signs:\n• A platform or \"manager\" offering a crypto index with guaranteed or steady high returns.\n• Someone asking you to send crypto to a wallet to \"join\" an index or basket.\n• A basket token whose contract address doesn't match the provider's official links. (Lesson 6 covers contract addresses.)\n\nA basket can make a mix simpler to hold. It still carries the ups and downs of the coins inside it.",
+   "try": "Look up one crypto index or basket product on its provider's official website. Write down which coins it holds, how the mix is chosen, the fees, and who holds the coins.",
+   "quiz": [
+    {
+     "q": "What does a crypto index or basket product hold?",
+     "options": [
+      "Only one coin",
+      "A mix of several cryptocurrencies",
+      "Only cash",
+      "Only NFTs"
+     ],
+     "answer": 1,
+     "explain": "An index or basket product holds a mix of several cryptocurrencies, often chosen by a set of rules."
+    },
+    {
+     "q": "Does holding a basket of coins remove price risk?",
+     "options": [
+      "Yes, baskets never fall",
+      "Yes, if it holds ten coins",
+      "No, a mix spreads risk but the basket can still fall",
+      "Only on weekends"
+     ],
+     "answer": 2,
+     "explain": "A mix spreads risk across coins, but if most of them fall, the basket falls too."
+    },
+    {
+     "q": "Someone asks you to send crypto to a wallet to \"join\" their crypto index, promising steady high returns. What should you think?",
+     "options": [
+      "It's a normal index purchase",
+      "Send a small amount to test it",
+      "It's safe if they send a chart",
+      "It's a warning sign: guaranteed returns and wallet payments are red flags"
+     ],
+     "answer": 3,
+     "explain": "Guaranteed returns and requests to send crypto to a wallet are warning signs. Check any product on the provider's official website."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto index",
+      "basket",
+      "index product"
+     ],
+     "a": "A crypto index or basket product holds a mix of several cryptocurrencies. Its value moves with the coins inside it, so it can still fall."
+    },
+    {
+     "keys": [
+      "basket fees",
+      "index fees",
+      "rebalancing"
+     ],
+     "a": "Check management, trading and withdrawal fees, and remember rebalancing the mix can bring trading costs. Read the provider's official documents."
+    },
+    {
+     "keys": [
+      "join index",
+      "index manager"
+     ],
+     "a": "Be wary of anyone offering guaranteed returns on a crypto index, or asking you to send crypto to a wallet to join one. Those are warning signs."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 106,
+   "title": "⚡ The Lightning Network: fast, small Bitcoin payments, invoices and channels",
+   "keywords": [
+    "lightning network",
+    "lightning",
+    "bitcoin payments",
+    "lightning invoice",
+    "payment channel",
+    "lightning wallet",
+    "custodial lightning wallet",
+    "lnurl",
+    "lightning address",
+    "channel capacity"
+   ],
+   "body": "The Lightning Network is a payment system built on top of Bitcoin. It's designed for fast, small payments, like paying for a coffee, without writing every payment onto the Bitcoin blockchain itself.\n\nHow it works, simply:\n• People and businesses open payment channels by locking some bitcoin on the Bitcoin blockchain.\n• Payments can travel across connected channels from the sender to the receiver.\n• To receive a payment, you usually share a Lightning invoice, often as a QR code. Many invoices include the amount and an expiry time.\n• Some wallets also offer a Lightning address, which looks a bit like an email address.\n\nWhat to know:\n• Payments are usually quick, but they can fail if there isn't enough room along the route. A failed payment doesn't go through.\n• Invoices usually expire. An expired invoice needs a new one.\n• Some Lightning wallets are custodial: the provider holds the bitcoin for you. Others let you hold your own keys, which can involve managing channels and backups. (Lesson 25 covers hot and cold wallets.)\n• Lightning wallets can have their own backup needs. Follow the official wallet's backup instructions.\n\nSafer habits:\n• Before paying, check the amount and who you're paying in your wallet's preview.\n• Use Lightning wallets from official sources, and check the developer name.\n• Never share your seed phrase or wallet backup with anyone, including \"Lightning support\".\n• Try small amounts while you learn how a wallet works.\n\nLightning can make small Bitcoin payments quick. Read each invoice before you pay it.",
+   "try": "Open a Lightning wallet's official help pages and find how it handles backups, and whether it holds the bitcoin for you or lets you hold your own keys. Write down what you find. Don't share any backup.",
+   "quiz": [
+    {
+     "q": "What is the Lightning Network designed for?",
+     "options": [
+      "Fast, small Bitcoin payments",
+      "Storing seed phrases",
+      "Mining new coins",
+      "Creating NFTs"
+     ],
+     "answer": 0,
+     "explain": "Lightning is built on top of Bitcoin for fast, small payments."
+    },
+    {
+     "q": "A Lightning invoice has passed its expiry time. What should happen?",
+     "options": [
+      "Pay it anyway",
+      "The payment doubles",
+      "A new invoice is needed",
+      "The wallet is locked"
+     ],
+     "answer": 2,
+     "explain": "Lightning invoices usually expire. An expired invoice needs a new one."
+    },
+    {
+     "q": "Before paying a Lightning invoice, what should you check?",
+     "options": [
+      "Only the colour of the QR code",
+      "Nothing",
+      "Your seed phrase",
+      "The amount and who you're paying, in your wallet's preview"
+     ],
+     "answer": 3,
+     "explain": "Check the amount and the receiver in your wallet's preview before paying."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "lightning",
+      "lightning network"
+     ],
+     "a": "The Lightning Network is a payment system built on top of Bitcoin for fast, small payments, using payment channels."
+    },
+    {
+     "keys": [
+      "lightning invoice",
+      "invoice expired"
+     ],
+     "a": "A Lightning invoice is a payment request, often a QR code, and it usually has an expiry time. If it expired, ask for a new one."
+    },
+    {
+     "keys": [
+      "custodial lightning",
+      "lightning wallet"
+     ],
+     "a": "Some Lightning wallets are custodial, meaning the provider holds the bitcoin. Others let you hold your own keys. Check the official wallet's details and backup instructions."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 107,
+   "title": "🟧 Bitcoin Ordinals and inscriptions: data like images written onto satoshis",
+   "keywords": [
+    "ordinals",
+    "inscriptions",
+    "bitcoin ordinals",
+    "inscription",
+    "satoshi",
+    "rare sats",
+    "ordinals marketplace",
+    "bitcoin nft",
+    "inscribed",
+    "brc"
+   ],
+   "body": "Ordinals are a way of numbering and tracking individual satoshis, the smallest units of bitcoin. An inscription attaches data, like an image, text or other file, to a satoshi. People often trade inscriptions much like NFTs.\n\nWhat to understand:\n• An inscription lives on the Bitcoin blockchain, attached to the satoshi that carries it.\n• The satoshi itself is still bitcoin, but the value people put on an inscription depends on demand, which can change quickly.\n• Not every Bitcoin wallet can see or handle inscriptions. Sending from a wallet that doesn't understand them can accidentally move or damage them. Check that a wallet supports inscriptions before using it for them.\n• Inscriptions can be large files, and activity around them can make Bitcoin network fees rise when the network is busy.\n\nRisks and warning signs:\n• Fake mint sites that copy a popular inscription collection and ask you to connect a wallet or send bitcoin. (Lesson 81 covers look-alike NFT collections.)\n• Inscriptions or tokens you didn't ask for that point to a website. Don't visit links from unexpected items. (Lesson 43 covers surprise tokens and NFTs.)\n• Marketplaces or \"support\" asking for your seed phrase.\n• Hype that promises quick profits.\n\nSafer habits:\n• Reach marketplaces and mint pages from official links or your own bookmarks.\n• Use a wallet that supports inscriptions, and keep valuable inscriptions separate from everyday spending.\n• Read your wallet's preview before approving anything.\n• Treat inscriptions as collectibles with changing demand, not as guaranteed value.\n\nInscriptions are an interesting use of Bitcoin. Handle them with a wallet that understands them, and check every site before connecting.",
+   "try": "Look up the official help pages of a Bitcoin wallet you know and find out whether it supports viewing and sending inscriptions safely. Write down what it says.",
+   "quiz": [
+    {
+     "q": "What is a satoshi?",
+     "options": [
+      "A Bitcoin wallet brand",
+      "The smallest unit of bitcoin",
+      "A type of exchange",
+      "A seed phrase word"
+     ],
+     "answer": 1,
+     "explain": "A satoshi is the smallest unit of bitcoin. Ordinals number and track individual satoshis."
+    },
+    {
+     "q": "Why check that a Bitcoin wallet supports inscriptions before using it for them?",
+     "options": [
+      "Inscriptions need a different internet connection",
+      "Wallets charge extra otherwise",
+      "Inscriptions only work on phones",
+      "A wallet that doesn't understand them can accidentally move or damage them"
+     ],
+     "answer": 3,
+     "explain": "Not every Bitcoin wallet can see or handle inscriptions, so sending from one that doesn't can move or damage them by accident."
+    },
+    {
+     "q": "A mint site for a popular inscription collection is linked in a DM from a stranger. What should you do?",
+     "options": [
+      "Reach the project through its official links or your own bookmarks",
+      "Connect your wallet quickly",
+      "Send bitcoin to reserve a spot",
+      "Share your seed phrase to verify"
+     ],
+     "answer": 0,
+     "explain": "Fake mint sites copy popular collections. Reach projects through official links or bookmarks, not stranger DMs."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "ordinals",
+      "inscriptions",
+      "inscription"
+     ],
+     "a": "Ordinals number and track individual satoshis, the smallest units of bitcoin. An inscription attaches data, like an image, to a satoshi, and inscriptions are often traded like NFTs."
+    },
+    {
+     "keys": [
+      "inscription wallet",
+      "ordinals wallet"
+     ],
+     "a": "Not every Bitcoin wallet can see or handle inscriptions. Use a wallet that supports them, so they aren't moved or damaged by accident."
+    },
+    {
+     "keys": [
+      "fake mint",
+      "inscription mint"
+     ],
+     "a": "Fake mint sites copy popular collections. Reach mint pages and marketplaces from official links or your own bookmarks, and never share your seed phrase."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 108,
+   "title": "📧 Wallets that sign in with email or a social login: convenient, but who controls the keys?",
+   "keywords": [
+    "email wallet",
+    "social login wallet",
+    "sign in with google",
+    "seedless wallet",
+    "embedded wallet",
+    "mpc wallet",
+    "key shares",
+    "wallet recovery email",
+    "no seed phrase wallet",
+    "login wallet"
+   ],
+   "body": "Some newer wallets let you create and open a wallet by signing in with an email address, or with a Google, Apple or other social account, instead of writing down a seed phrase. They're often called seedless, embedded or social login wallets. They're convenient, but it's worth knowing how the keys are handled.\n\nHow the keys may be handled:\n• Some split the key into parts, sometimes called key shares, held in different places, such as your device and the provider. This is sometimes called MPC.\n• Some keep an encrypted copy of the key that is unlocked when you sign in.\n• Some are custodial: the provider controls the keys for you. (Lesson 1 covers self-custody.)\n\nWhy it matters:\n• Your email or social account can become the way back into the wallet. If someone takes over that account, they may be able to reach the wallet.\n• If the provider shuts down, changes its service, or locks your account, getting access could depend on the provider's recovery process.\n• Recovery options differ. Some let you export a private key or seed phrase, others don't. Read the provider's official help pages.\n\nSafer habits:\n• Protect the email or social account linked to the wallet with a strong, unique password and two-factor login. (Lesson 68 covers account security.)\n• Find out who controls the keys, and what recovery options exist, before keeping much in the wallet.\n• If key export is offered, store any exported key or seed phrase offline, never in email, notes or the cloud. (Lesson 58 covers cloud backups.)\n• Watch for fake wallet emails or login pages. Reach the wallet through its official app or site.\n• Never share login codes. No real support needs them.\n\nAn easy sign-in is nice. Just know which account protects the wallet, and who controls the keys.",
+   "try": "If you use, or are curious about, a wallet that signs in with email or a social account, read its official help pages and write down who controls the keys, how recovery works, and whether you can export a key.",
+   "quiz": [
+    {
+     "q": "With a wallet that signs in using your email, what can your email account become?",
+     "options": [
+      "A hardware wallet",
+      "A bank account",
+      "A way back into the wallet, so it needs strong protection",
+      "A blockchain"
+     ],
+     "answer": 2,
+     "explain": "The email or social account can become the way back into the wallet. Protect it with a strong, unique password and two-factor login."
+    },
+    {
+     "q": "What does MPC mean for some seedless wallets?",
+     "options": [
+      "The key is split into parts held in different places",
+      "The wallet has no keys",
+      "The provider prints your seed phrase",
+      "The wallet is insured"
+     ],
+     "answer": 0,
+     "explain": "In some MPC designs the key is split into parts, or key shares, held in different places such as your device and the provider."
+    },
+    {
+     "q": "Before keeping much in a social login wallet, what should you find out?",
+     "options": [
+      "The colour of the app icon",
+      "Who controls the keys and what recovery options exist",
+      "How many followers the provider has",
+      "Nothing"
+     ],
+     "answer": 1,
+     "explain": "Know who controls the keys and how recovery works, including whether you can export a key, before keeping much in the wallet."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "email wallet",
+      "social login",
+      "seedless wallet"
+     ],
+     "a": "Some wallets let you sign in with email or a social account instead of a seed phrase. Find out who controls the keys and how recovery works."
+    },
+    {
+     "keys": [
+      "mpc",
+      "key shares"
+     ],
+     "a": "Some seedless wallets use MPC, splitting the key into parts held in different places, such as your device and the provider."
+    },
+    {
+     "keys": [
+      "email wallet security",
+      "login wallet hacked"
+     ],
+     "a": "Protect the email or social account linked to the wallet with a strong, unique password and two-factor login, and watch for fake login pages."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 109,
+   "title": "🤖 Telegram trading bots: buying and selling from a chat, and who holds the wallet",
+   "keywords": [
+    "telegram trading bot",
+    "trading bot",
+    "bot wallet",
+    "custodial bot",
+    "export private key",
+    "fake trading bot",
+    "copycat bot",
+    "bot fees",
+    "chat trading",
+    "sniper bot telegram"
+   ],
+   "body": "Telegram trading bots let people buy and sell tokens by tapping buttons or typing commands in a chat. Many of them create a wallet for you inside the bot, so you can start quickly. That convenience comes with trade-offs.\n\nWhat to understand:\n• Many trading bots are custodial: the bot's service creates the wallet and holds its private key. If the service is hacked, shut down, or run by bad actors, funds in that wallet can be at risk. (Lesson 82 covers custody risk.)\n• Bots often charge fees on each trade, and fast trades can add up.\n• Bots make trading fast, which can encourage quick, emotional trades. Speed isn't the same as a good decision. (Lesson 23 covers FOMO and trading psychology.)\n• Some bots let you export the wallet's private key. Treat an exported key like a seed phrase: never share it, and don't leave it sitting in a chat.\n\nWarning signs:\n• Copycat bots with names or usernames close to a popular bot's.\n• A \"bot\" that asks you to type or paste your seed phrase or private key into the chat.\n• Links to bot \"updates\" or \"verification\" pages that ask you to connect or verify a wallet.\n• Promises of automatic profits.\n\nSafer habits:\n• Find a bot only through the official project's website or links, and check the exact username.\n• Keep only small amounts in a bot wallet, and move profits out to a wallet you control.\n• Turn on any security PIN or password the bot offers for withdrawals.\n• Never paste a seed phrase or private key into any chat, and be careful exporting keys where others or other apps could see them.\n• Protect your Telegram account with two-step verification.\n\nA trading bot can be handy for quick trades. Just remember who holds the wallet, and keep only what you can afford to lose there.",
+   "try": "If you've used a Telegram trading bot, check its official help pages: does the bot hold the wallet's key, can you export it, and is there a security PIN for withdrawals? Write down what you find, without exporting anything into a chat.",
+   "quiz": [
+    {
+     "q": "In many Telegram trading bots, who holds the private key of the wallet created inside the bot?",
+     "options": [
+      "Only you",
+      "Telegram itself for every user",
+      "Nobody",
+      "The bot's service"
+     ],
+     "answer": 3,
+     "explain": "Many trading bots are custodial: the bot's service creates the wallet and holds its private key."
+    },
+    {
+     "q": "A Telegram bot asks you to paste your seed phrase to \"import\" your wallet. What should you do?",
+     "options": [
+      "Paste it, bots are private",
+      "Never paste a seed phrase into any chat",
+      "Paste only half",
+      "Paste it if the bot is popular"
+     ],
+     "answer": 1,
+     "explain": "Never paste a seed phrase or private key into any chat. A bot asking for it is a warning sign."
+    },
+    {
+     "q": "What's a sensible way to use a trading bot wallet?",
+     "options": [
+      "Keep all your savings in it",
+      "Share its key with friends",
+      "Keep only small amounts there and move profits to a wallet you control",
+      "Leave exported keys in the chat"
+     ],
+     "answer": 2,
+     "explain": "Keep only small amounts in a bot wallet, and move profits out to a wallet you control."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "telegram trading bot",
+      "trading bot",
+      "bot wallet"
+     ],
+     "a": "Many Telegram trading bots create a wallet for you and hold its private key. Keep only small amounts there, and move profits to a wallet you control."
+    },
+    {
+     "keys": [
+      "fake trading bot",
+      "copycat bot"
+     ],
+     "a": "Copycat bots use names close to popular bots. Find a bot only through the official project's website or links, and check the exact username."
+    },
+    {
+     "keys": [
+      "export private key",
+      "bot export key"
+     ],
+     "a": "Treat an exported private key like a seed phrase. Never share it, and don't leave it sitting in a chat where others or other apps could see it."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 110,
+   "title": "📤 When an exchange delists a token: deadlines, withdrawals and fake delisting notices",
+   "keywords": [
+    "delisting",
+    "delist",
+    "token delisting",
+    "exchange delisting",
+    "delisting deadline",
+    "withdrawal deadline",
+    "delisting notice",
+    "trading halt",
+    "fake delisting email",
+    "removed from exchange"
+   ],
+   "body": "Sometimes an exchange removes a token from its platform. This is called delisting. It can happen for reasons like low trading activity, a project shutting down, or the exchange's own rules.\n\nWhat usually happens:\n• The exchange announces the delisting, often with dates: when trading stops, and sometimes when deposits and withdrawals of that token stop.\n• After trading stops, you usually can't sell that token on the exchange any more.\n• If withdrawals stay open for a while, you may be able to withdraw the token to a wallet that supports it, on the right network.\n• After the deadlines, getting the token out can be difficult or impossible, depending on the exchange.\n\nWhat to do if a token you hold is delisted:\n• Read the official announcement on the exchange's own website or app, and write down every deadline.\n• Check whether the token can be withdrawn, to which networks, and whether you have a wallet that supports it.\n• Decide early whether to sell before trading stops or withdraw, if those options are available. Leave time before deadlines.\n• Keep records of what happened for your own notes and tax records. (Lesson 29 covers tax basics.)\n\nFake delisting notices:\n• Scammers send emails or messages saying a token will be delisted and you must \"move\" it to a wallet they give you, or click a link to \"secure\" it.\n• Check any notice by opening the exchange's official app or website yourself, not through the message's link.\n\nA delisting isn't always a loss, but missed deadlines can be. Check official announcements and act early.",
+   "try": "Open an exchange's official announcements page and look for any delisting notices. For one of them, write down the dates when trading stops and when withdrawals stop, if listed.",
+   "quiz": [
+    {
+     "q": "What does it mean when an exchange delists a token?",
+     "options": [
+      "The exchange removes the token from its platform",
+      "The token is added to the exchange",
+      "The token's price is fixed",
+      "The token becomes a stablecoin"
+     ],
+     "answer": 0,
+     "explain": "Delisting means the exchange removes a token from its platform, often with dates for when trading and withdrawals stop."
+    },
+    {
+     "q": "Your exchange announces it will delist a token you hold. Where should you check the deadlines?",
+     "options": [
+      "A link in an email about the delisting",
+      "A stranger's DM",
+      "A random group chat",
+      "The exchange's official announcement on its own website or app"
+     ],
+     "answer": 3,
+     "explain": "Check official announcements on the exchange's own website or app, and write down every deadline."
+    },
+    {
+     "q": "An email says your token will be delisted and you must move it to a wallet address in the email. What should you do?",
+     "options": [
+      "Send it quickly before the deadline",
+      "Reply with your seed phrase",
+      "Don't use the address: check the exchange's official app or website yourself",
+      "Forward it to friends"
+     ],
+     "answer": 2,
+     "explain": "Fake delisting notices try to make you move tokens to a scammer's wallet. Check through the exchange's official app or website yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "delisting",
+      "delist",
+      "delisted"
+     ],
+     "a": "Delisting is when an exchange removes a token from its platform. Announcements often include dates for when trading, deposits and withdrawals stop."
+    },
+    {
+     "keys": [
+      "delisting deadline",
+      "withdrawal deadline"
+     ],
+     "a": "Write down every deadline from the official announcement. After withdrawals stop, getting the token out can be difficult or impossible."
+    },
+    {
+     "keys": [
+      "fake delisting",
+      "delisting email"
+     ],
+     "a": "Scammers send fake delisting notices asking you to move tokens to their wallet or click a link. Check through the exchange's official app or website yourself."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 111,
+   "title": "💧 Liquid staking tokens: staking receipts you can still move or trade",
+   "keywords": [
+    "liquid staking",
+    "liquid staking token",
+    "staking receipt",
+    "staked token",
+    "lst",
+    "unstaking",
+    "exchange rate staking",
+    "liquid staking depeg",
+    "restaking"
+   ],
+   "body": "When you stake crypto, the staked coins are often locked for a while. Liquid staking is a service that stakes for you and gives you a token in return. That token is sometimes called a liquid staking token, or a staking receipt. You can usually move, trade or use it while the original coins stay staked.\n\nHow it usually works:\n• You deposit a coin, like SOL, into a liquid staking service.\n• You receive a liquid staking token that represents your staked share plus rewards.\n• Rewards often show up as the liquid staking token becoming worth more of the original coin over time, or as more tokens, depending on the design.\n• To get the original coin back, you swap the token, or unstake through the service, which can take time.\n\nRisks to understand:\n• Smart contract risk: the service's code could have bugs or be exploited.\n• Price differences: on the open market, a liquid staking token can trade below the value of the staked coin, especially during market stress.\n• Unstaking delays: getting back the original coin through the service can take days, depending on the network and service.\n• Validator risk: some networks can penalize misbehaving validators, which can reduce rewards. (Lesson 70 covers staking and yield promises.)\n• Extra layers: using liquid staking tokens in lending or other apps adds more smart contract risk.\n\nWarning signs:\n• Fake \"liquid staking\" sites or tokens copying a well-known service's name.\n• Promises of guaranteed high returns.\n• A look-alike token whose contract address doesn't match the service's official links. (Lesson 6 covers contract addresses.)\n\nSafer habits:\n• Start from the service's official website or your wallet's own staking feature.\n• Check the token's contract address from official sources.\n• Understand how to unstake, and how long it takes, before depositing.\n• Try a small amount first.\n\nA liquid staking token lets staked coins stay usable. It still carries staking risk, plus the risks of the service itself.",
+   "try": "Look up one liquid staking token on its service's official website. Write down which coin it represents, how rewards show up, how unstaking works and how long it takes.",
+   "quiz": [
+    {
+     "q": "What do you usually receive when you deposit a coin into a liquid staking service?",
+     "options": [
+      "A new seed phrase",
+      "A liquid staking token that represents your staked share",
+      "Cash in your bank",
+      "An NFT of your stake"
+     ],
+     "answer": 1,
+     "explain": "A liquid staking service stakes for you and gives you a liquid staking token, or staking receipt, that represents your staked share plus rewards."
+    },
+    {
+     "q": "Can a liquid staking token trade below the value of the staked coin on the open market?",
+     "options": [
+      "Yes, especially during market stress",
+      "No, it always matches exactly",
+      "Only on weekends",
+      "No, the price is fixed by law"
+     ],
+     "answer": 0,
+     "explain": "On the open market, a liquid staking token can trade below the value of the staked coin, especially during market stress."
+    },
+    {
+     "q": "Before depositing into a liquid staking service, what should you understand?",
+     "options": [
+      "Only the logo",
+      "The service's follower count",
+      "Nothing",
+      "How to unstake and how long it takes"
+     ],
+     "answer": 3,
+     "explain": "Understand how to unstake and how long it takes, and check the token's contract address from official sources, before depositing."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "liquid staking",
+      "liquid staking token",
+      "staking receipt"
+     ],
+     "a": "Liquid staking stakes your coins through a service and gives you a token that represents your staked share. You can usually move or trade that token while the coins stay staked."
+    },
+    {
+     "keys": [
+      "liquid staking risk",
+      "lst risk"
+     ],
+     "a": "Risks include smart contract bugs, the token trading below the staked coin's value, unstaking delays and validator penalties."
+    },
+    {
+     "keys": [
+      "unstake liquid staking",
+      "get staked coins back"
+     ],
+     "a": "You can swap the liquid staking token or unstake through the service. Unstaking through the service can take time, depending on the network and service."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 112,
+   "title": "🧾 Crypto options: calls, puts, expiry dates and the premium you pay",
+   "keywords": [
+    "crypto options",
+    "options",
+    "call option",
+    "put option",
+    "premium",
+    "strike price",
+    "expiry date",
+    "options seller",
+    "options contract",
+    "derivatives"
+   ],
+   "body": "An option is a contract that gives the buyer the right, but not the obligation, to buy or sell something at a set price, called the strike price, on or before a set date, called the expiry. Some platforms offer options on cryptocurrencies.\n\nThe basics:\n• A call option gives the right to buy at the strike price. A put option gives the right to sell at the strike price.\n• The buyer pays a price for the option, called the premium.\n• If the option isn't worth using by expiry, it can expire worthless, and the buyer loses the premium.\n• The seller of an option receives the premium but takes on an obligation, and can face large losses depending on how the contract is set up.\n\nWhy options are risky for beginners:\n• Options are complex. The price of an option depends on several things, including the underlying price, time left and how much prices are swinging.\n• Time works against buyers: as expiry gets closer, an option can lose value if it isn't worth using.\n• Options can involve leverage-like exposure, so losses can be large compared with the amount paid. (Lesson 28 covers leverage and liquidation.)\n• Rules on offering options differ by country, and some platforms aren't available where you live.\n\nWarning signs:\n• \"Guaranteed\" options strategies or paid signal groups promising steady profits.\n• Platforms that ask you to deposit crypto to a wallet to start options trading.\n• Pressure to trade bigger or faster.\n\nThis is general education, not a recommendation to trade options. If you're curious, learn the terms first, consider practising without real money, and only ever risk what you can afford to lose.",
+   "try": "Write down the definitions of these five options terms in your own words: call, put, premium, strike price and expiry. Then check them against a reputable educational source.",
+   "quiz": [
+    {
+     "q": "What does a call option give the buyer?",
+     "options": [
+      "The right to sell at the strike price",
+      "A guaranteed profit",
+      "The right to buy at the strike price",
+      "Free crypto"
+     ],
+     "answer": 2,
+     "explain": "A call option gives the right to buy at the strike price. A put option gives the right to sell."
+    },
+    {
+     "q": "An option buyer holds an option that expires worthless. What happens to the premium they paid?",
+     "options": [
+      "It is refunded",
+      "It doubles",
+      "It becomes a new option",
+      "It is lost"
+     ],
+     "answer": 3,
+     "explain": "If an option expires worthless, the buyer loses the premium."
+    },
+    {
+     "q": "What does the seller of an option take on?",
+     "options": [
+      "No risk at all",
+      "An obligation, which can lead to large losses depending on the contract",
+      "Only the right to buy",
+      "A guaranteed profit"
+     ],
+     "answer": 1,
+     "explain": "The seller receives the premium but takes on an obligation, and can face large losses depending on how the contract is set up."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto options",
+      "options",
+      "call option",
+      "put option"
+     ],
+     "a": "An option gives the buyer the right, but not the obligation, to buy (call) or sell (put) at a set strike price on or before the expiry date."
+    },
+    {
+     "keys": [
+      "premium",
+      "option premium"
+     ],
+     "a": "The premium is the price the buyer pays for an option. If the option expires worthless, the buyer loses the premium."
+    },
+    {
+     "keys": [
+      "options risk",
+      "options seller"
+     ],
+     "a": "Options are complex. Buyers can lose the premium, and sellers take on obligations that can lead to large losses. Learn the terms first and only risk what you can afford to lose."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 113,
+   "title": "🏦 Buying crypto with money from your bank: payment checks, holds and fake bank calls",
+   "keywords": [
+    "buying crypto",
+    "bank transfer",
+    "bank hold",
+    "payment hold",
+    "source of funds",
+    "bank declined",
+    "card declined",
+    "bank questions",
+    "fake bank call",
+    "bank warning"
+   ],
+   "body": "Many people buy crypto by moving money from their bank account to an exchange, using a bank transfer, card or other payment method. Banks watch payments for fraud, so a payment to a crypto platform can sometimes be checked, delayed or declined.\n\nWhat can happen:\n• A bank or card provider may hold or review a payment while it checks that you made it.\n• It may ask you to confirm a payment, or ask questions about where the money is going.\n• A card payment for crypto may be declined, or treated differently from a normal purchase, depending on the bank and card.\n• Some payment methods can be reversed, like certain card payments, while others usually can't. Exchanges may place holds on crypto bought with reversible methods until the payment settles.\n\nHow to handle it:\n• Use payment methods in your own name, and follow the exchange's official deposit instructions.\n• If your bank asks questions, answer honestly. Hiding the purpose of a payment can cause more problems.\n• If you're unsure whether a bank message is real, contact the bank yourself using the number on your card or its official website.\n• Keep records of deposits and purchases. (Lesson 29 covers tax basics.)\n\nScam warning signs:\n• A caller claiming to be your bank says your account is at risk and tells you to move money to crypto to \"protect\" it. (Lesson 51 covers crypto ATM scams.)\n• A \"bank\" message links to a page asking for your login, codes or seed phrase.\n• Someone offers to buy crypto for you if you send them money first.\n\nA bank check can be normal. A caller telling you to move money into crypto to keep it safe is not.",
+   "try": "Check your bank's or card provider's official website or app for its information on crypto purchases, such as whether card payments for crypto are allowed. Write down what you find.",
+   "quiz": [
+    {
+     "q": "Why might a bank hold or review a payment to a crypto platform?",
+     "options": [
+      "It may be checking for fraud that you made the payment",
+      "Banks always block crypto",
+      "The crypto price changed",
+      "The exchange asked for a bonus"
+     ],
+     "answer": 0,
+     "explain": "Banks watch payments for fraud, so a payment to a crypto platform can sometimes be checked, delayed or declined."
+    },
+    {
+     "q": "Your bank asks questions about a payment you're making to an exchange. What should you do?",
+     "options": [
+      "Hide that it's for crypto",
+      "Answer honestly",
+      "Give them your seed phrase",
+      "Ignore the bank forever"
+     ],
+     "answer": 1,
+     "explain": "Answer honestly. Hiding the purpose of a payment can cause more problems."
+    },
+    {
+     "q": "A caller says they're from your bank and tells you to move your money into crypto to protect it. What should you do?",
+     "options": [
+      "Follow their instructions",
+      "Move half to be safe",
+      "Treat it as a scam: hang up and contact your bank yourself using an official number",
+      "Give them your wallet address"
+     ],
+     "answer": 2,
+     "explain": "Real banks don't tell you to move money into crypto to protect it. Hang up and contact your bank through an official number."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "bank hold",
+      "payment hold",
+      "bank declined"
+     ],
+     "a": "Banks watch payments for fraud, so a payment to a crypto platform can sometimes be checked, delayed or declined. Contact your bank through official channels if you're unsure."
+    },
+    {
+     "keys": [
+      "source of funds",
+      "bank questions"
+     ],
+     "a": "If your bank asks questions about a crypto payment, answer honestly. Hiding the purpose of a payment can cause more problems."
+    },
+    {
+     "keys": [
+      "fake bank call",
+      "bank says move to crypto"
+     ],
+     "a": "A caller claiming to be your bank who tells you to move money into crypto to protect it is a scam sign. Hang up and contact your bank yourself using an official number."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 114,
+   "title": "⚖️ Rebalancing a crypto portfolio: bringing your mix of holdings back to your plan",
+   "keywords": [
+    "rebalancing",
+    "rebalance",
+    "portfolio mix",
+    "target allocation",
+    "allocation",
+    "portfolio plan",
+    "calendar rebalancing",
+    "threshold rebalancing",
+    "trading costs",
+    "rebalancing taxes"
+   ],
+   "body": "Rebalancing means adjusting your holdings back toward a mix you chose in advance. Over time, prices move, so one holding can grow to a bigger share of your portfolio than you planned.\n\nHow it works:\n• You choose a target mix, for example a certain share in each holding.\n• Later, you check how far the mix has drifted from the target.\n• You adjust by selling some of what grew and buying some of what shrank, or by adding new money to the holdings that are below target.\n\nTwo common ways people decide when to rebalance:\n• On a schedule, like every few months.\n• When a holding drifts past a set amount from its target.\n\nThings to keep in mind:\n• Rebalancing is about keeping to your plan. It doesn't guarantee a profit or prevent losses.\n• Every trade can cost fees or spreads, and selling can have tax effects. Frequent rebalancing can add costs. (Lesson 29 covers tax basics.)\n• A plan should fit money you can afford to lose. (Lesson 27 covers risk management and diversification.)\n• Doing nothing is also a choice, and it may be fine for small amounts.\n\nWarning signs:\n• Apps, bots or strangers promising that automatic rebalancing guarantees profits.\n• \"Portfolio managers\" who ask you to send crypto to their wallet. (Lesson 88 covers copy trading.)\n• Pressure to rebalance into a coin someone is promoting.\n\nA target mix is a plan you set yourself. Rebalancing is simply checking in and bringing your holdings back toward it.",
+   "try": "On paper only, write down a target mix for an imaginary portfolio, then imagine one holding doubles. Work out what you would sell or add to get back to your target. Don't include any real balances or wallet details.",
+   "quiz": [
+    {
+     "q": "What does rebalancing a portfolio mean?",
+     "options": [
+      "Selling everything at once",
+      "Borrowing to buy more",
+      "Moving crypto to a new wallet",
+      "Adjusting holdings back toward a mix you chose in advance"
+     ],
+     "answer": 3,
+     "explain": "Rebalancing means adjusting holdings back toward a target mix you chose in advance."
+    },
+    {
+     "q": "Does rebalancing guarantee a profit?",
+     "options": [
+      "Yes, always",
+      "Yes, if done weekly",
+      "No, it keeps to your plan but doesn't guarantee profit or prevent losses",
+      "Only for large portfolios"
+     ],
+     "answer": 2,
+     "explain": "Rebalancing is about keeping to your plan. It doesn't guarantee a profit or prevent losses."
+    },
+    {
+     "q": "Why can frequent rebalancing add costs?",
+     "options": [
+      "Every trade can cost fees or spreads, and selling can have tax effects",
+      "It never involves trades",
+      "It deletes your wallet",
+      "It raises network fees for everyone"
+     ],
+     "answer": 0,
+     "explain": "Every trade can cost fees or spreads, and selling can have tax effects, so frequent rebalancing can add costs."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "rebalancing",
+      "rebalance"
+     ],
+     "a": "Rebalancing means adjusting your holdings back toward a target mix you chose in advance, after price moves change the shares."
+    },
+    {
+     "keys": [
+      "when to rebalance",
+      "rebalance schedule"
+     ],
+     "a": "People often rebalance on a schedule, like every few months, or when a holding drifts past a set amount from its target."
+    },
+    {
+     "keys": [
+      "rebalancing costs",
+      "rebalancing fees"
+     ],
+     "a": "Every trade can cost fees or spreads, and selling can have tax effects. Frequent rebalancing can add costs."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L105-L114 (Mike t4168u: keep adding tasks). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "kind": "token",
+  "slug": "sakura-gmh3tg",
+  "ticker": "SAKURA",
+  "ca": "GMH3TG…sNgK",
+  "title": "$SAKURA token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $SAKURA (GMH3TG…sNgK): 50 logged posts from 28 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-21T15:24:51Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 50,
+  "callers_count": 28,
+  "post_crash_claims": 0,
+  "callers": [
+    {
+      "handle": "EarlyChad_",
+      "posted_at": "2026-12-20T18:02:29Z",
+      "claim_kind": "promo",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Moonkey_gem",
+      "posted_at": "2026-12-20T18:02:43Z",
+      "claim_kind": "promo",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "_Shonsol",
+      "posted_at": "2026-12-20T18:02:57Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "_hillscaller",
+      "posted_at": "2026-12-20T18:03:17Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Kim_chi056",
+      "posted_at": "2026-12-20T18:03:35Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Bee_xy9",
+      "posted_at": "2026-12-20T18:04:22Z",
+      "claim_kind": "promo",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Apex_Gms021",
+      "posted_at": "2026-12-20T18:04:28Z",
+      "claim_kind": "promo",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "0x_jackgems11",
+      "posted_at": "2026-12-20T18:04:49Z",
+      "claim_kind": "promo",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 20,
+      "window_start": "2026-12-20T18:02:29Z",
+      "notes": "20 accounts posted inside 58 min; 4 used the same copy-paste text"
+    },
+    {
+      "caller_count": 8,
+      "window_start": "2026-12-20T20:27:00Z",
+      "notes": "8 accounts posted inside 38 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $SAKURA?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (GMH3TG…sNgK). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $SAKURA."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $SAKURA",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

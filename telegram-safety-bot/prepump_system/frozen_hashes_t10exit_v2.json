@@ -1,0 +1,7 @@
+{
+ "registered_at": "2026-12-12T14:49:03-07:00",
+ "note": "sha256 of variant_t10exit_v2_config.json at registration (Mike approved Dec 12 2026, t3908u). A change = t10exit-v3 side by side.",
+ "files": {
+  "variant_t10exit_v2_config.json": "93ac1f78185513e50271d85921c9af906e5abbc30e9b92b89dd660f7fee5eabf"
+ }
+}

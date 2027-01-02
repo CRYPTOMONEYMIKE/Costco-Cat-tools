@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "ape_oracle1",
+  "handle": "APE_ORACLE1",
+  "title": "APE_ORACLE1 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for APE_ORACLE1: 18 logged token calls, 16 crashed (89%), risk score 79. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 18,
+    "total_posts": 19,
+    "rug_count": 16,
+    "crash_rate_pct": 88.9,
+    "post_crash_claims": 2,
+    "coordinated_cluster_count": 15,
+    "avg_1h_return": -35.24,
+    "avg_24h_return": -48.45,
+    "avg_7d_return": -83.57,
+    "risk_score": 79.2,
+    "first_seen": "2026-11-16T17:38:32Z"
+  },
+  "receipts": [
+    {
+      "ticker": "XMASTORT",
+      "ca": "6Dbfsv…pump",
+      "posted_at": "2026-12-22T17:31:53Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -4.93,
+      "r24": 2.91,
+      "r7": null
+    },
+    {
+      "ticker": "GRINCH",
+      "ca": "FRrCAC…pump",
+      "posted_at": "2026-12-01T08:18:39Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "PQC",
+      "ca": "2CofXz…pump",
+      "posted_at": "2026-12-09T21:09:19Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SATS",
+      "ca": "DZmXWw…ETCH",
+      "posted_at": "2026-12-08T20:49:31Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -35.01,
+      "r24": -45.73,
+      "r7": -93.84
+    },
+    {
+      "ticker": "SHITCOIN",
+      "ca": "26fF1M…pump",
+      "posted_at": "2026-12-08T15:20:23Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -6.43,
+      "r24": -85.22,
+      "r7": -97.59
+    },
+    {
+      "ticker": "GOONBERG",
+      "ca": "DitosW…pump",
+      "posted_at": "2026-12-05T12:27:47Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -12.25,
+      "r24": -42.5,
+      "r7": -92.23
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the APE_ORACLE1 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean APE_ORACLE1 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger APE_ORACLE1. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger APE_ORACLE1",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

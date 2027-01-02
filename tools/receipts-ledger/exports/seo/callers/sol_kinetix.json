@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "sol_kinetix",
+  "handle": "Sol_Kinetix",
+  "title": "Sol_Kinetix caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Sol_Kinetix: 41 logged token calls, 23 crashed (56%), risk score 80. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 41,
+    "total_posts": 44,
+    "rug_count": 23,
+    "crash_rate_pct": 56.1,
+    "post_crash_claims": 3,
+    "coordinated_cluster_count": 36,
+    "avg_1h_return": -29.86,
+    "avg_24h_return": -58.35,
+    "avg_7d_return": -63.79,
+    "risk_score": 80.2,
+    "first_seen": "2026-11-29T15:21:55Z"
+  },
+  "receipts": [
+    {
+      "ticker": "QWERTY",
+      "ca": "446z3C…pump",
+      "posted_at": "2026-12-11T22:48:34Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -84.51,
+      "r24": -86.63,
+      "r7": -88.55
+    },
+    {
+      "ticker": "NBC100",
+      "ca": "4mkyGb…pump",
+      "posted_at": "2026-12-10T18:35:47Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Rockstar",
+      "ca": "9n4wD6…pump",
+      "posted_at": "2026-12-03T14:53:01Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "GLYPH",
+      "ca": "3mrGGk…sdSD",
+      "posted_at": "2026-12-12T01:34:54Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -0.32,
+      "r24": -78.96,
+      "r7": -94.86
+    },
+    {
+      "ticker": "ASTRA",
+      "ca": "97QHs2…pump",
+      "posted_at": "2026-12-11T22:30:51Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "APE",
+      "ca": "5mhfRU…pump",
+      "posted_at": "2026-12-11T22:30:11Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -22.05,
+      "r24": -95.29,
+      "r7": -98.53
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Sol_Kinetix caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Sol_Kinetix is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Sol_Kinetix. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Sol_Kinetix",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

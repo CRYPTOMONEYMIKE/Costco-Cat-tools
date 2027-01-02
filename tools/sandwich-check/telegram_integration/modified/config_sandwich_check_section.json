@@ -1,0 +1,7 @@
+{
+  "sandwich_check": {
+    "mode": "public",
+    "user_cooldown_seconds": 30,
+    "_note": "Sandwich Check (/sandwichcheck, alias /mevcheck, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See sandwich_check_tg.py. /sandwich stays the older MEV / sandwich detector."
+  }
+}

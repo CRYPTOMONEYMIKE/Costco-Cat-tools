@@ -1,0 +1,106 @@
+{
+  "kind": "token",
+  "slug": "xmastree-2v76n4",
+  "ticker": "XMASTREE",
+  "ca": "2v76N4…pump",
+  "title": "$XMASTREE token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $XMASTREE (2v76N4…pump): 26 logged posts from 12 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-22T15:18:46Z",
+  "crash_at": "2026-12-22T02:46:00Z",
+  "crash_drop_pct": -99.15,
+  "total_posts": 26,
+  "callers_count": 12,
+  "post_crash_claims": 3,
+  "callers": [
+    {
+      "handle": "VolumeOnMEMES",
+      "posted_at": "2026-12-22T01:47:02Z",
+      "claim_kind": "promo",
+      "r24": -95.56,
+      "r7": null
+    },
+    {
+      "handle": "mlaeqe11",
+      "posted_at": "2026-12-22T02:01:36Z",
+      "claim_kind": "promo",
+      "r24": -97.27,
+      "r7": null
+    },
+    {
+      "handle": "ArcTokenScan",
+      "posted_at": "2026-12-22T02:02:45Z",
+      "claim_kind": "promo",
+      "r24": -97.4,
+      "r7": null
+    },
+    {
+      "handle": "TheGoblinRadar",
+      "posted_at": "2026-12-22T02:05:06Z",
+      "claim_kind": "promo",
+      "r24": -97.85,
+      "r7": null
+    },
+    {
+      "handle": "Cristaanggelia",
+      "posted_at": "2026-12-22T02:06:11Z",
+      "claim_kind": "promo",
+      "r24": -97.93,
+      "r7": null
+    },
+    {
+      "handle": "CryptoKittoll",
+      "posted_at": "2026-12-22T02:07:31Z",
+      "claim_kind": "promo",
+      "r24": -97.97,
+      "r7": null
+    },
+    {
+      "handle": "MEMECHAD005",
+      "posted_at": "2026-12-22T02:12:28Z",
+      "claim_kind": "promo",
+      "r24": -98.14,
+      "r7": null
+    },
+    {
+      "handle": "Alpha_Grinder_",
+      "posted_at": "2026-12-22T02:15:16Z",
+      "claim_kind": "promo",
+      "r24": -98.18,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 12,
+      "window_start": "2026-12-22T01:47:02Z",
+      "notes": "12 accounts posted inside 59 min; 2 used the same copy-paste text"
+    },
+    {
+      "caller_count": 3,
+      "window_start": "2026-12-22T02:54:36Z",
+      "notes": "3 accounts posted inside 3 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $XMASTREE?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (2v76N4…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $XMASTREE."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $XMASTREE",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

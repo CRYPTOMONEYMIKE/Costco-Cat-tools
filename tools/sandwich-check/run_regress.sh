@@ -1,0 +1,15 @@
+#!/bin/bash
+# Run existing Telegram + tool regression suites. Usage: run_regress.sh <telegram_dir> <outfile>
+TG="$1"; OUT="$2"; : > "$OUT"
+cd "$TG" || exit 2
+for t in test_agent_shield_tg.py test_ask_costco_cat_tg.py test_fake_bot_detector_tg.py test_honest_bags_tg.py test_lend_health_tg.py test_receipts_ledger_tg.py test_sol_name_check_tg.py test_stable_peg_tg.py test_stock_check_tg.py test_program_guard_tg.py test_lst_peg_tg.py test_stake_check_tg.py test_volume_xray_tg.py test_fee_trail_tg.py test_exit_ladder_tg.py test_nonce_guard_tg.py test_unlock_watch_tg.py test_sandwich_check_tg.py test_free_tools_menu.py test_offline.py; do
+  o=$(DRY_RUN=1 timeout 600 python3 "$t" 2>&1); rc=$?
+  fails=$(echo "$o" | grep -E '^FAIL' | tr '\n' ' ' | cut -c1-300)
+  summ=$(echo "$o" | grep -E '^(RESULT|OK|Ran )' | tr '\n' ' ')
+  echo "$t rc=$rc :: $summ $fails" >> "$OUT"
+done
+for d in stock-check lend-health stable-peg honest-bags sol-name-check fake-bot-detector ask-costco-cat receipts-ledger program-guard lst-peg stake-check volume-xray fee-trail exit-ladder nonce-guard unlock-watch sandwich-check agent-shield-api x-ca-vault; do
+  [ -d "/workspace/tools/$d/tests" ] || continue
+  o=$(cd "/workspace/tools/$d" && timeout 600 python3 -m unittest discover -s tests 2>&1); rc=$?
+  echo "$d unit rc=$rc :: $(echo "$o" | tail -1)" >> "$OUT"
+done

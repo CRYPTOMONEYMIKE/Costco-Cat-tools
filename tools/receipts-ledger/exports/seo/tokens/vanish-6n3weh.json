@@ -1,0 +1,73 @@
+{
+  "kind": "token",
+  "slug": "vanish-6n3weh",
+  "ticker": "Vanish",
+  "ca": "6n3weH…pump",
+  "title": "$Vanish token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $Vanish (6n3weH…pump): 4 logged posts from 4 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-10T00:30:15Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 4,
+  "callers_count": 4,
+  "post_crash_claims": 4,
+  "callers": [
+    {
+      "handle": "DegenWar01",
+      "posted_at": "2026-12-09T21:56:22Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "WAVE_CALLS12",
+      "posted_at": "2026-12-09T21:56:51Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "MEME_PUMP009",
+      "posted_at": "2026-12-09T21:57:14Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "SOLMAINA01",
+      "posted_at": "2026-12-09T22:04:03Z",
+      "claim_kind": "post_crash_claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 4,
+      "window_start": "2026-12-09T21:56:22Z",
+      "notes": "4 accounts posted inside 8 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $Vanish?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (6n3weH…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $Vanish."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $Vanish",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

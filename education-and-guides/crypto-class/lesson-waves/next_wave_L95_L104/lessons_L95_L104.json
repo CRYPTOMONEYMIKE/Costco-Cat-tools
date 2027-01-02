@@ -1,0 +1,811 @@
+{
+ "meta": {
+  "note": "Draft next wave L95-L104, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 95,
+   "title": "📋 Task scams: \"earn crypto for simple online tasks\" that later ask you to deposit",
+   "keywords": [
+    "task scam",
+    "prepaid task",
+    "online task job",
+    "like and rate tasks",
+    "optimization tasks",
+    "deposit to unlock tasks",
+    "remote task work",
+    "commission tasks",
+    "part-time crypto tasks",
+    "side hustle scam"
+   ],
+   "body": "A task scam usually starts with a friendly message, sometimes a \"wrong number\" text: \"Want easy remote work? Like products, rate apps or complete simple tasks and earn crypto.\"\n\nHow it usually goes:\n• You join a group chat and get small, easy tasks, like liking videos or rating products.\n• At first, small payments really arrive. This builds trust.\n• Then a \"combo\" or \"prepaid\" task appears. To finish it, or to unlock your earnings, you're told to deposit your own crypto first.\n• Each time you deposit, a new fee, tax or \"upgrade\" appears, and your balance on their dashboard keeps growing.\n\nWarning signs:\n• The job found you. You didn't apply.\n• You're paid to like, follow, rate or \"optimize\" things.\n• You must deposit your own money to get paid.\n• Your earnings show on their website, but you can't withdraw them.\n• A \"mentor\" or \"support\" in the group pushes you to deposit more.\n\nHow to stay safe:\n• Real jobs pay you. They don't ask you to pay to work.\n• Never deposit crypto to unlock earnings, finish a task or withdraw.\n• Small early payouts are part of the trick, not proof it's real.\n• Stop, don't send more, and talk to someone you trust. Anyone who offers to recover lost funds for a fee is likely another scam. (Lesson 50 covers recovery scams.)\n\nIf a job asks you to pay to get paid, walk away.",
+   "try": "Think of the last time a stranger messaged you about easy online work. Write down one question you could ask to check whether a job is real, such as: \"Does this job ever ask me to deposit my own money?\"",
+   "quiz": [
+    {
+     "q": "An online \"task job\" pays you small amounts at first, then says you must deposit crypto to unlock bigger tasks. What is this?",
+     "options": [
+      "A task scam",
+      "A normal promotion",
+      "A bank bonus",
+      "A tax refund"
+     ],
+     "answer": 0,
+     "explain": "Real jobs pay you for work. A job that asks you to deposit your own money to earn or withdraw is a scam."
+    },
+    {
+     "q": "What do small early payouts in a task scam usually do?",
+     "options": [
+      "Prove the job is real",
+      "Build trust so you deposit more later",
+      "Lower your taxes",
+      "Guarantee future pay"
+     ],
+     "answer": 1,
+     "explain": "Early small payouts are designed to build trust. They don't prove the job is real."
+    },
+    {
+     "q": "A task group says your earnings are ready, but you must pay a fee first to withdraw. What should you do?",
+     "options": [
+      "Pay the fee quickly",
+      "Deposit more to unlock a higher level",
+      "Stop and don't send any more money",
+      "Share your seed phrase with support"
+     ],
+     "answer": 2,
+     "explain": "Fees to unlock withdrawals are a major red flag. Stop there and don't send more money."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "task scam",
+      "prepaid task",
+      "online task job"
+     ],
+     "a": "A task scam offers easy paid tasks like liking or rating things. Small payouts come first, then you're asked to deposit your own crypto to unlock earnings. Never deposit money to get paid."
+    },
+    {
+     "keys": [
+      "deposit to unlock tasks",
+      "unlock earnings",
+      "combo task"
+     ],
+     "a": "If a job says you must deposit crypto to finish a task, unlock earnings or withdraw, stop. Each deposit is usually followed by another fee."
+    },
+    {
+     "keys": [
+      "commission tasks",
+      "side hustle scam",
+      "part-time crypto tasks"
+     ],
+     "a": "Be wary of strangers offering part-time crypto work that pays for likes, ratings or reviews. Check the offer through channels you find yourself, and never pay to work."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 96,
+   "title": "📅 Dollar-cost averaging: buying a set amount on a regular schedule",
+   "keywords": [
+    "dollar cost averaging",
+    "dca",
+    "recurring buy",
+    "regular buys",
+    "buying on a schedule",
+    "scheduled purchase",
+    "average purchase price",
+    "auto buy",
+    "budget for crypto",
+    "small regular buys"
+   ],
+   "body": "Dollar-cost averaging (DCA) means buying a set amount of crypto on a regular schedule, like a fixed amount every week or month, instead of trying to pick the perfect moment.\n\nHow it works:\n• You choose an amount and a schedule, for example a small amount every two weeks.\n• You buy the same amount each time, whether the price is up or down.\n• When the price is lower, the same amount buys more. When it's higher, it buys less. Over time, this averages out your purchase price.\n\nWhat it does, and doesn't do:\n• It can take some emotion out of buying, because the plan is set ahead of time. (Lesson 23 covers FOMO and trading psychology.)\n• It does not guarantee a profit or protect you from losses. If the price falls and stays down, regular buys lose value too.\n• It only makes sense with money you can afford to lose, and after your bills and savings are covered. (Lesson 27 covers risk management.)\n\nThings to check:\n• Fees on each small purchase. On tiny buys, fees can take a big share.\n• Recurring-buy settings on an exchange. Know how to pause or cancel them.\n• Scam \"DCA bots\" or \"auto-profit\" tools. Never give a bot or stranger your seed phrase or private key, and be careful with exchange API keys that allow withdrawals.\n\nA schedule can make buying calmer. It can't make a risky asset safe.",
+   "try": "On paper, imagine buying a fixed amount of a coin four times over a month at four different prices. Notice how the same amount buys more when the price is lower. Don't place any real trades for this exercise.",
+   "quiz": [
+    {
+     "q": "What is dollar-cost averaging?",
+     "options": [
+      "Buying all at once at the lowest price",
+      "Borrowing to buy more",
+      "Selling everything at once",
+      "Buying a set amount on a regular schedule"
+     ],
+     "answer": 3,
+     "explain": "Dollar-cost averaging means buying a set amount on a regular schedule, whatever the price."
+    },
+    {
+     "q": "Does dollar-cost averaging guarantee a profit?",
+     "options": [
+      "No, regular buys can still lose value",
+      "Yes, always",
+      "Yes, if done weekly",
+      "Only for Bitcoin"
+     ],
+     "answer": 0,
+     "explain": "A schedule can reduce emotional decisions, but it doesn't guarantee profit or prevent losses."
+    },
+    {
+     "q": "Why check fees on small recurring buys?",
+     "options": [
+      "Fees are always zero",
+      "Fees increase the price of the coin",
+      "Fees are paid by the exchange",
+      "Fees can take a big share of a tiny purchase"
+     ],
+     "answer": 3,
+     "explain": "Fixed fees can eat a large part of a small purchase, so check the fee for each buy."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "dollar cost averaging",
+      "dca",
+      "recurring buy"
+     ],
+     "a": "Dollar-cost averaging means buying a set amount of crypto on a regular schedule, whatever the price. It can reduce emotional decisions, but it doesn't guarantee profit."
+    },
+    {
+     "keys": [
+      "recurring buy",
+      "auto buy",
+      "scheduled purchase"
+     ],
+     "a": "Many exchanges offer recurring buys. Check the fee on each purchase and know how to pause or cancel the schedule."
+    },
+    {
+     "keys": [
+      "dca bot",
+      "auto profit bot",
+      "trading bot dca"
+     ],
+     "a": "Be careful with bots or strangers offering automatic profits. Never share your seed phrase or private key, and avoid API keys that allow withdrawals."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 97,
+   "title": "♻️ Selling, recycling or giving away an old phone or computer that held a wallet",
+   "keywords": [
+    "old device",
+    "sell old phone",
+    "give away old phone",
+    "recycle device",
+    "trade in phone",
+    "factory reset",
+    "erase device",
+    "wipe computer",
+    "old laptop",
+    "device disposal",
+    "secure erase"
+   ],
+   "body": "Phones and computers can hold wallet apps, saved passwords, seed phrase photos, screenshots and browser wallet extensions. If a device leaves your hands without being cleaned properly, someone else may be able to reach what's left behind.\n\nBefore a device leaves you:\n1. Move or back up anything you need, and make sure your seed phrase backup is safe offline. (Lesson 2 covers seed phrase basics.)\n2. Check that you can still open your wallet on your new device using your offline seed phrase, before wiping the old one.\n3. Remove wallet apps, browser extensions and saved passwords, and sign out of exchange and email accounts.\n4. Look through photos, files, notes and downloads for anything that looks like a seed phrase or private key, including deleted-items folders.\n5. Turn on the device's encryption if it isn't already on, then do a factory reset (or a secure erase on a computer). Encryption helps make leftover data unreadable.\n6. For a computer with a removable drive, follow the maker's guidance on secure erase. Some drives need special steps.\n\nIf you think a seed phrase was ever stored on that device:\n• Consider it exposed. Make a new wallet with a new seed phrase and move your funds there. (Lesson 58 covers seed phrase photos and cloud copies.)\n\nExtra care:\n• Don't hand over a device that is still signed in.\n• Remove memory cards, and check cloud accounts synced to the device.\n\nA clean reset is cheap. A leftover seed phrase isn't.",
+   "try": "Think about any old phone, tablet or computer you no longer use. Without turning it on if it holds a wallet, make a short list of the steps you'd take before selling, recycling or giving it away.",
+   "quiz": [
+    {
+     "q": "Before wiping an old phone that held your wallet, what should you check first?",
+     "options": [
+      "That the phone is fully charged",
+      "That the buyer is online",
+      "That you can open your wallet on your new device using your offline seed phrase",
+      "That the phone has the latest wallpaper"
+     ],
+     "answer": 2,
+     "explain": "Make sure you can restore your wallet on your new device from your offline seed phrase before wiping the old one."
+    },
+    {
+     "q": "You find out a seed phrase was once saved as a photo on a device you sold. What should you do?",
+     "options": [
+      "Nothing, it was deleted",
+      "Change the wallet password",
+      "Ask the buyer to delete it",
+      "Treat it as exposed: make a new wallet and move your funds"
+     ],
+     "answer": 3,
+     "explain": "A seed phrase that was stored on a device others can access should be treated as exposed. Make a new wallet and move your funds."
+    },
+    {
+     "q": "Why does encryption help before a factory reset?",
+     "options": [
+      "It helps make leftover data unreadable",
+      "It makes the phone faster",
+      "It backs up your seed phrase",
+      "It removes the need for a reset"
+     ],
+     "answer": 0,
+     "explain": "With encryption on, data left after a reset is much harder to read. Then do the factory reset or secure erase."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sell old phone",
+      "old device",
+      "factory reset"
+     ],
+     "a": "Before selling, recycling or giving away a device that held a wallet, confirm you can restore your wallet elsewhere, remove wallet apps, extensions and accounts, then factory reset or securely erase it."
+    },
+    {
+     "keys": [
+      "seed phrase on old device",
+      "photo of seed",
+      "exposed seed"
+     ],
+     "a": "If a seed phrase was ever stored on a device that left your hands, treat it as exposed. Make a new wallet with a new seed phrase and move your funds."
+    },
+    {
+     "keys": [
+      "recycle device",
+      "trade in phone",
+      "wipe computer"
+     ],
+     "a": "For trade-ins and recycling, sign out of accounts, remove memory cards, turn on encryption and factory reset. For computers, follow the maker's secure erase guidance."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 98,
+   "title": "🎲 Crypto casinos and gambling-style apps: odds, bonuses and withdrawal catches",
+   "keywords": [
+    "crypto casino",
+    "crypto gambling",
+    "gambling app",
+    "casino bonus",
+    "wagering requirement",
+    "provably fair",
+    "betting with crypto",
+    "gambling losses",
+    "casino withdrawal",
+    "online casino"
+   ],
+   "body": "Some websites and apps let people bet using crypto, on games like slots, dice or sports. They can look like trading apps, but they work like casinos.\n\nWhat to understand:\n• Casino games are designed so the house has an edge over time. Short winning streaks can happen, but the odds favour the operator in the long run.\n• \"Provably fair\" means a player can check that a game result wasn't changed after the bet. It does not mean the odds are even, or that you'll win.\n• Bonuses often come with wagering requirements: you may have to bet the bonus many times before you can withdraw.\n• Some sites hold your crypto. If the site has problems or refuses withdrawals, your funds can be stuck. (Lesson 82 covers custody risk.)\n• Rules on online gambling vary by place, and some sites aren't licensed where you live.\n\nWarning signs:\n• \"Guaranteed win\" systems, paid strategies or tipsters.\n• A site that asks for extra fees, taxes or verification payments before letting you withdraw.\n• Pressure to deposit more to win back losses.\n• Casino links from strangers in DMs or group chats.\n\nSafer habits:\n• Only ever risk money you can afford to lose, and set a limit before you start.\n• Check whether a site is licensed where you live, using official sources.\n• Never share your seed phrase with a casino site or \"support\".\n\nGambling with crypto is still gambling. The house edge doesn't change because the chips are coins.",
+   "try": "Look up the rules for online gambling where you live, using an official government or regulator website, and write down one thing you learned. No need to visit any casino site.",
+   "quiz": [
+    {
+     "q": "What does \"provably fair\" mean for a crypto casino game?",
+     "options": [
+      "The player is guaranteed to win",
+      "The result can be checked to show it wasn't changed after the bet",
+      "The game has no house edge",
+      "Withdrawals are always instant"
+     ],
+     "answer": 1,
+     "explain": "Provably fair means results can be checked for tampering. It doesn't mean even odds or that you'll win."
+    },
+    {
+     "q": "A casino bonus says you must bet it many times before you can withdraw. What is this called?",
+     "options": [
+      "A refund",
+      "A staking reward",
+      "A wagering requirement",
+      "A withdrawal fee"
+     ],
+     "answer": 2,
+     "explain": "Wagering requirements mean a bonus must be bet a set number of times before withdrawal. Read the terms first."
+    },
+    {
+     "q": "A crypto casino asks for a \"tax\" payment before releasing your winnings. What should you think?",
+     "options": [
+      "It's normal, pay it",
+      "Pay double to speed it up",
+      "Send your seed phrase instead",
+      "It's a warning sign; real winnings shouldn't need extra payments to unlock"
+     ],
+     "answer": 3,
+     "explain": "Requests for extra fees or taxes before withdrawal are a common warning sign."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto casino",
+      "crypto gambling",
+      "gambling app"
+     ],
+     "a": "Crypto casinos let people bet with crypto. Games are designed with a house edge over time, so only ever risk money you can afford to lose."
+    },
+    {
+     "keys": [
+      "provably fair"
+     ],
+     "a": "Provably fair means a player can check that a game result wasn't changed after the bet. It doesn't mean the odds are even or that you'll win."
+    },
+    {
+     "keys": [
+      "casino bonus",
+      "wagering requirement",
+      "casino withdrawal"
+     ],
+     "a": "Casino bonuses often have wagering requirements before withdrawal. Be wary of sites that ask for extra fees or taxes to release winnings."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 99,
+   "title": "🤖 AI chatbots and fake \"AI crypto helpers\": useful tools, wrong answers and scam bots",
+   "keywords": [
+    "ai chatbot",
+    "ai crypto helper",
+    "ai assistant",
+    "chatbot advice",
+    "fake ai bot",
+    "ai trading bot",
+    "ai support",
+    "chatbot link",
+    "ai generated",
+    "artificial intelligence"
+   ],
+   "body": "AI chatbots can explain crypto terms, summarize articles and help you learn. But they can also be wrong, and scammers use the \"AI\" label to sell fake tools.\n\nWhat to know about AI chatbots:\n• They can give confident answers that are wrong or out of date, including wrong wallet steps, wrong fees or made-up links.\n• They don't know your wallet, and they should never need your seed phrase, private key or verification codes.\n• Anything you type into a chatbot may be stored by the service. Never paste a seed phrase, private key or password into one.\n• Treat AI answers about money as a starting point to check, not as advice to follow.\n\nHow scammers use \"AI\":\n• Fake \"AI trading bots\" that promise automatic profits, then ask for deposits or wallet access.\n• Fake AI support chats on look-alike sites that ask you to \"verify\" your wallet with your seed phrase.\n• AI-written messages, websites and videos that look polished and professional. Good writing doesn't prove something is real.\n• Links from a chatbot or ad that lead to a fake wallet or exchange site. (Lesson 53 covers search ads and look-alike sites.)\n\nSafer habits:\n• Check important steps on the official website or help pages you open yourself.\n• Download wallet apps only from official sources. (Lesson 45 covers fake wallet apps.)\n• If a bot or \"AI helper\" asks for your seed phrase, it's not help.\n\nAI can help you learn. It can't replace checking the source.",
+   "try": "Ask an AI chatbot to explain a crypto term you've heard, then check its answer against the official help pages of a wallet or exchange you open yourself. Note anything that doesn't match.",
+   "quiz": [
+    {
+     "q": "Is it safe to paste your seed phrase into an AI chatbot to ask for help?",
+     "options": [
+      "No, never paste your seed phrase into a chatbot",
+      "Yes, chatbots are private",
+      "Yes, if the chatbot is popular",
+      "Only on a phone"
+     ],
+     "answer": 0,
+     "explain": "Anything typed into a chatbot may be stored. Never paste a seed phrase, private key or password into one."
+    },
+    {
+     "q": "An AI chatbot gives you steps to fix a wallet problem. What should you do?",
+     "options": [
+      "Follow them exactly",
+      "Check the steps on the official help pages you open yourself",
+      "Share your seed phrase with the chatbot",
+      "Send crypto to the chatbot's link"
+     ],
+     "answer": 1,
+     "explain": "AI chatbots can be wrong or out of date. Check important steps on official sources."
+    },
+    {
+     "q": "An \"AI trading bot\" promises automatic profits and asks you to deposit crypto. What is this likely to be?",
+     "options": [
+      "A safe investment",
+      "A bank product",
+      "A scam",
+      "A free trial"
+     ],
+     "answer": 2,
+     "explain": "Promises of automatic profits plus a request for deposits or wallet access are scam warning signs."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "ai chatbot",
+      "ai assistant",
+      "chatbot"
+     ],
+     "a": "AI chatbots can help explain crypto, but they can be wrong or out of date. Check important steps on official sources, and never paste your seed phrase into a chatbot."
+    },
+    {
+     "keys": [
+      "ai trading bot",
+      "fake ai bot",
+      "ai crypto helper"
+     ],
+     "a": "Fake AI trading bots often promise automatic profits and ask for deposits or wallet access. Treat those promises as scam warning signs."
+    },
+    {
+     "keys": [
+      "ai support",
+      "ai generated",
+      "chatbot link"
+     ],
+     "a": "Scammers use AI to write polished messages and build fake support chats. Good writing doesn't prove something is real; use official links you open yourself."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 100,
+   "title": "🏦 Tokenized stocks and real-world assets: what the token actually gives you",
+   "keywords": [
+    "tokenized stock",
+    "tokenized stocks",
+    "real world assets",
+    "rwa",
+    "tokenized assets",
+    "tokenized gold",
+    "stock token",
+    "synthetic stock",
+    "issuer",
+    "redemption rights",
+    "tokenized treasury"
+   ],
+   "body": "Some platforms offer tokens that are meant to track real-world assets, like shares of a company, gold or government bonds. These are often called tokenized stocks or real-world assets (RWAs).\n\nThe key question: what does the token actually give you?\n• Some tokens are backed by the real asset, held by a company or custodian. The holder may have rights to redeem, depending on the issuer's terms.\n• Some are \"synthetic\": they only track the price, with no claim on the real asset.\n• Holding a token that tracks a stock is not always the same as owning the share. Voting rights, dividends and legal ownership depend on the issuer and the product.\n\nRisks to understand:\n• Issuer and custody risk: you're relying on whoever issues the token and holds the backing. (Lesson 82 covers custody risk.)\n• Price tracking can break, especially when the real market is closed, or if liquidity is thin.\n• Rules differ by country, and some products aren't offered where you live.\n• Copycat tokens can use a famous company's name without any link to it. Always check the contract address from official sources. (Lesson 6 covers contract addresses.)\n• Fake \"tokenized stock\" sites and apps can be drainers. (Lesson 4 covers wallet drainers.)\n\nHow to check:\n• Read the issuer's official documents: what backs the token, who holds it, and whether you can redeem it.\n• Check whether the product is offered legally where you live.\n• Be wary of promises of guaranteed returns from real-world assets.\n\nA token can track a real thing. It doesn't automatically make you the owner of that thing.",
+   "try": "Pick one tokenized stock or real-world asset product you've heard of. On its official website, find what backs the token, who holds the backing, and whether holders can redeem it. Write down what you find.",
+   "quiz": [
+    {
+     "q": "What is the key question to ask about a tokenized stock?",
+     "options": [
+      "What colour is the logo?",
+      "How many followers does it have?",
+      "What is the ticker symbol?",
+      "What does the token actually give you?"
+     ],
+     "answer": 3,
+     "explain": "The key question is what the token gives you: a claim on the real asset, or only price tracking."
+    },
+    {
+     "q": "What is a \"synthetic\" stock token?",
+     "options": [
+      "A token backed by gold",
+      "A share certificate",
+      "A token that tracks a price without a claim on the real asset",
+      "A stablecoin"
+     ],
+     "answer": 2,
+     "explain": "Synthetic tokens track a price but give no claim on the real asset."
+    },
+    {
+     "q": "A token uses a famous company's name. Does that prove it's linked to the company?",
+     "options": [
+      "Yes, always",
+      "No, copycat tokens can use famous names; check official sources",
+      "Yes, if the price matches",
+      "Only on weekends"
+     ],
+     "answer": 1,
+     "explain": "Copycat tokens can use famous names. Check the contract address and issuer through official sources."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "tokenized stock",
+      "tokenized stocks",
+      "stock token"
+     ],
+     "a": "Tokenized stocks are tokens meant to track shares of a company. Some are backed by real shares, others only track the price. Check the issuer's terms to see what you actually get."
+    },
+    {
+     "keys": [
+      "real world assets",
+      "rwa",
+      "tokenized assets"
+     ],
+     "a": "Real-world assets (RWAs) are tokens meant to represent things like gold, bonds or shares. Risks include issuer and custody risk, price tracking that can break, and rules that differ by country."
+    },
+    {
+     "keys": [
+      "synthetic stock",
+      "redemption rights",
+      "issuer"
+     ],
+     "a": "A synthetic token tracks a price without a claim on the real asset. Read the issuer's documents to see what backs the token and whether you can redeem it."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 101,
+   "title": "💼 Getting paid in crypto: wages, freelance work and invoices",
+   "keywords": [
+    "getting paid in crypto",
+    "paid in crypto",
+    "crypto salary",
+    "crypto wages",
+    "freelance crypto payment",
+    "crypto invoice",
+    "invoice scam",
+    "payment address swap",
+    "client payment",
+    "accept crypto payment"
+   ],
+   "body": "Some people are paid in crypto for work, like freelancing, selling goods or a job that offers crypto wages. Getting paid this way takes a few extra checks.\n\nBefore you agree:\n• Agree in writing on the amount, which coin, which network, and when payment is due.\n• Decide whether the amount is fixed in crypto or fixed in regular money, like Canadian dollars. Crypto prices can change between the invoice and the payment.\n• Understand that crypto received as pay may count as income for tax records. Keep records of the date, amount and value. (Lesson 29 covers tax basics.)\n\nWhen sharing payment details:\n• Share only your public receiving address. Never your seed phrase or private key.\n• Watch for invoice scams: someone hacks an email thread and sends a \"new\" payment address. Confirm any change of address by a different channel, like a phone call to a number you already have. (Lesson 48 covers clipboard hijackers.)\n• Check the network. A payment sent on the wrong network may not arrive. (Lesson 67 covers wrong networks and memos.)\n\nWhen payment arrives:\n• Check it yourself in your wallet or on a block explorer. Don't trust a screenshot. (Lesson 77 covers reading transactions.)\n• Be careful with unknown tokens sent as \"payment\". Some are worthless or point to scam sites. (Lesson 43 covers spam tokens.)\n\nWarning signs:\n• A \"client\" who asks you to pay a fee first, or to receive and forward funds. (Money mule jobs are covered in the Safety Quiz bank.)\n• Overpayment followed by a request to refund the extra in crypto.\n\nGetting paid in crypto is fine when the details are clear and you check the payment yourself.",
+   "try": "Write a short sample invoice for imaginary freelance work that lists the amount, the coin, the network, the due date, and whether the amount is fixed in crypto or in regular money. Leave out any real wallet address.",
+   "quiz": [
+    {
+     "q": "A client emails that their payment address for your invoice has changed. What should you do?",
+     "options": [
+      "Use the new address right away",
+      "Send your seed phrase to confirm",
+      "Confirm the change by a different channel, like a phone call to a number you already have",
+      "Ignore all future emails"
+     ],
+     "answer": 2,
+     "explain": "Invoice scams swap payment addresses through hacked email. Confirm any change through a different channel."
+    },
+    {
+     "q": "What should you share when asking someone to pay you in crypto?",
+     "options": [
+      "Your seed phrase",
+      "Your private key",
+      "Your wallet password",
+      "Only your public receiving address"
+     ],
+     "answer": 3,
+     "explain": "Your public receiving address is all someone needs to pay you. Never share your seed phrase or private key."
+    },
+    {
+     "q": "Why keep records of crypto received as pay?",
+     "options": [
+      "Crypto received as pay may count as income for tax records",
+      "Records increase the payment",
+      "Records are needed to withdraw",
+      "Records change the price"
+     ],
+     "answer": 0,
+     "explain": "Crypto received as pay may count as income. Keep records of the date, amount and value."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "getting paid in crypto",
+      "paid in crypto",
+      "crypto salary"
+     ],
+     "a": "If you're paid in crypto, agree in writing on the amount, coin, network and due date, share only your public receiving address, and keep records, since it may count as income."
+    },
+    {
+     "keys": [
+      "crypto invoice",
+      "invoice scam",
+      "payment address swap"
+     ],
+     "a": "Invoice scams send a changed payment address through hacked email. Confirm any change of address by a different channel, like a phone call to a number you already have."
+    },
+    {
+     "keys": [
+      "client payment",
+      "accept crypto payment",
+      "freelance crypto payment"
+     ],
+     "a": "When a crypto payment arrives, check it yourself in your wallet or on a block explorer. Don't trust screenshots, and be careful with unknown tokens."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 102,
+   "title": "🗳️ DAOs and governance tokens: community voting, proposals and fake vote links",
+   "keywords": [
+    "dao",
+    "daos",
+    "governance",
+    "governance token",
+    "proposal",
+    "community vote",
+    "voting power",
+    "token voting",
+    "snapshot vote",
+    "delegate vote",
+    "treasury vote",
+    "dao proposal"
+   ],
+   "body": "A DAO (decentralized autonomous organization) is a group that makes decisions together, often by voting with tokens. Many crypto projects use DAOs to decide things like treasury spending, fees or upgrades.\n\nHow it usually works:\n• Holders of a governance token can vote on proposals.\n• Voting power often depends on how many tokens someone holds, so large holders can have more influence.\n• Some DAOs let you delegate your vote to someone else.\n• Proposals are usually discussed in forums or chats before a vote.\n\nWhat to understand:\n• A governance token is not a share in a company, and holding one doesn't guarantee any say if voting power is concentrated.\n• Votes can change rules that affect your tokens, like fees or how funds are used.\n• Some votes only signal opinion, while others can trigger changes automatically.\n\nScam risks:\n• Fake \"vote\" or \"proposal\" links that ask you to connect your wallet and sign. A signature can be a permission that lets funds leave. (Lesson 65 covers blind signing.)\n• Fake governance sites copying a real project's name.\n• Messages from \"DAO admins\" offering rewards for voting.\n\nSafer habits:\n• Reach voting pages from the project's official links or your own bookmark.\n• Read what your wallet asks you to sign. If it's unclear, reject.\n• Use a separate wallet for voting if you want to keep your main holdings away from new sites.\n\nCommunity voting can be useful. Just know what you're signing, and who really holds the votes.",
+   "try": "Find the official governance page of a well-known crypto project, starting from the project's official website. Look at one recent proposal and write down what it would change. Don't connect your wallet.",
+   "quiz": [
+    {
+     "q": "What is a DAO?",
+     "options": [
+      "A type of bank account",
+      "A group that makes decisions together, often by voting with tokens",
+      "A crypto exchange",
+      "A hardware wallet"
+     ],
+     "answer": 1,
+     "explain": "A DAO is a group that makes decisions together, often by voting with governance tokens."
+    },
+    {
+     "q": "In many DAOs, what decides how much voting power someone has?",
+     "options": [
+      "How long they've been a member",
+      "Their age",
+      "How many governance tokens they hold",
+      "Their country"
+     ],
+     "answer": 2,
+     "explain": "Voting power often depends on how many governance tokens someone holds, so large holders can have more influence."
+    },
+    {
+     "q": "A link says \"Vote on the new proposal\" and asks you to connect your wallet and sign. What should you do?",
+     "options": [
+      "Sign quickly before voting ends",
+      "Connect from the link in the message",
+      "Share your seed phrase to vote",
+      "Reach the voting page from the project's official links and read what you're signing"
+     ],
+     "answer": 3,
+     "explain": "Fake vote links can ask for signatures that give away funds. Use official links and read what you sign."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "dao",
+      "daos",
+      "governance"
+     ],
+     "a": "A DAO is a group that makes decisions together, often by voting with governance tokens, on things like treasury spending, fees or upgrades."
+    },
+    {
+     "keys": [
+      "governance token",
+      "voting power",
+      "token voting"
+     ],
+     "a": "Voting power often depends on how many governance tokens someone holds. A governance token is not a share in a company."
+    },
+    {
+     "keys": [
+      "dao proposal",
+      "snapshot vote",
+      "fake vote link"
+     ],
+     "a": "Fake vote or proposal links can ask you to sign something that gives away funds. Reach voting pages from official links and read what you sign."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 103,
+   "title": "🔥 Protecting a paper seed phrase backup from fire, water and fading",
+   "keywords": [
+    "paper backup",
+    "seed backup damage",
+    "fire damage",
+    "water damage",
+    "fading ink",
+    "fireproof",
+    "waterproof",
+    "metal backup",
+    "backup storage",
+    "backup location",
+    "damaged seed phrase",
+    "backup durability"
+   ],
+   "body": "Many people write their seed phrase on paper. Paper is offline, which is good, but it can burn, get wet, fade or tear. A backup only helps if you can still read it when you need it.\n\nRisks to a paper backup:\n• Fire, floods and burst pipes.\n• Ink that fades over time, or smudges when wet.\n• Paper that tears, or gets thrown out by accident.\n• Damp places like basements, where mould can damage paper.\n\nWays to make a backup more durable:\n• Use permanent ink, and write clearly. Check the words are spelled correctly and in the right order.\n• Some people stamp or engrave their seed phrase into metal, which resists fire and water better than paper.\n• Keep backups away from heat, damp and places where papers get thrown out.\n\nWhere to keep it:\n• Somewhere private and secure, where others can't easily find it. (Lesson 74 covers keeping holdings quiet.)\n• Consider a second offline copy in a different safe place, so one fire or flood doesn't destroy every copy. (Lesson 58 covers backups.)\n• Never as a photo, cloud note or email. (Lesson 58 covers cloud backups.)\n\nChecking your backup:\n• Every so often, check that it's still readable and still where you left it.\n• If you split words across places, make sure you remember the system, and that losing one part doesn't lock you out unless you planned it that way.\n\nExtra passphrase users: keep the passphrase separate from the seed phrase, and remember that losing it means losing access. (Lesson 75 covers the extra passphrase.)\n\nOffline is the first step. Readable for years is the goal.",
+   "try": "Without writing down your real seed phrase anywhere new, look at where your backup is kept and ask: could fire, water, damp or fading damage it? Write down one improvement, such as a more durable copy or a second safe location.",
+   "quiz": [
+    {
+     "q": "Why can a paper seed phrase backup be risky on its own?",
+     "options": [
+      "Paper can burn, get wet, fade or tear",
+      "Paper is online",
+      "Paper is too expensive",
+      "Paper can't hold words"
+     ],
+     "answer": 0,
+     "explain": "Paper is offline, but it can be damaged by fire, water, fading or tearing. A backup only helps if it's still readable."
+    },
+    {
+     "q": "Why do some people stamp their seed phrase into metal?",
+     "options": [
+      "Metal looks nicer",
+      "Metal resists fire and water better than paper",
+      "Metal connects to the internet",
+      "Metal hides the words"
+     ],
+     "answer": 1,
+     "explain": "Metal backups resist fire and water better than paper, which makes them more durable."
+    },
+    {
+     "q": "Why keep a second offline backup in a different safe place?",
+     "options": [
+      "To share it with friends",
+      "To make the wallet faster",
+      "So one fire or flood doesn't destroy every copy",
+      "To avoid writing it down"
+     ],
+     "answer": 2,
+     "explain": "A second offline copy in a different safe place protects against losing every copy in one fire or flood."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "paper backup",
+      "seed backup damage",
+      "fire damage"
+     ],
+     "a": "Paper backups are offline, but they can burn, get wet, fade or tear. Use permanent ink, keep them away from heat and damp, and consider a more durable copy."
+    },
+    {
+     "keys": [
+      "metal backup",
+      "fireproof",
+      "waterproof"
+     ],
+     "a": "Some people stamp or engrave their seed phrase into metal, which resists fire and water better than paper."
+    },
+    {
+     "keys": [
+      "backup location",
+      "backup storage",
+      "second copy"
+     ],
+     "a": "Keep backups somewhere private and secure, and consider a second offline copy in a different safe place so one fire or flood doesn't destroy every copy."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 104,
+   "title": "✈️ Crypto and travel: packing devices, backups and what not to carry",
+   "keywords": [
+    "crypto travel",
+    "traveling with crypto",
+    "travel with hardware wallet",
+    "seed phrase travel",
+    "border crossing crypto",
+    "airport crypto",
+    "hotel safe",
+    "travel laptop",
+    "lost luggage",
+    "trip crypto safety"
+   ],
+   "body": "Travelling with crypto takes a little planning. Devices can be lost, stolen or checked by others, and backups can be left behind.\n\nBefore you go:\n• Decide what you actually need on the trip. Many people leave long-term holdings and main backups at home.\n• Make sure your backups at home are safe and readable, so you can recover if a travel device is lost. (Lesson 103 covers durable backups.)\n• Update your devices and wallet apps before leaving. (Lesson 40 covers updates.)\n• Write down how you'd lock or wipe a lost phone, and keep your exchange login recovery details safe. (Lesson 91 covers lost or stolen phones.)\n\nWhat not to carry:\n• Don't carry your seed phrase in your luggage, wallet or phone unless you truly need it for the trip. If it travels with you, it can be lost or seen.\n• Don't store a seed phrase photo on a travel phone.\n• Don't keep large amounts in a hot wallet on a device you carry daily.\n\nWhile travelling:\n• Keep devices with you, not in checked luggage.\n• Use a strong screen lock, and turn on find, lock and wipe features.\n• Be careful on hotel and airport Wi-Fi. (Lesson 72 covers public Wi-Fi.)\n• Hotel safes aren't always secure. Think carefully before leaving devices or backups there.\n• Keep your holdings quiet. Don't tell strangers or post where you're going with crypto. (Lesson 74 covers privacy and physical safety.)\n\nBorder and customs rules differ by country. If you're asked about money or devices, answer honestly and follow the rules where you are.\n\nPlan before you pack, so a lost bag doesn't become a lost wallet.",
+   "try": "Before your next trip, make a short checklist: which devices you'll bring, where your backups stay, how you'd lock a lost phone, and which networks you'll avoid. Don't write your seed phrase on the checklist.",
+   "quiz": [
+    {
+     "q": "Where should long-term crypto holdings and main seed phrase backups usually stay when you travel?",
+     "options": [
+      "In your checked luggage",
+      "In your carry-on bag",
+      "In a hotel safe",
+      "Safely at home, unless you truly need them on the trip"
+     ],
+     "answer": 3,
+     "explain": "Many people leave long-term holdings and main backups safely at home, so a lost bag or device doesn't expose them."
+    },
+    {
+     "q": "Why avoid keeping devices with crypto in checked luggage?",
+     "options": [
+      "Checked bags can be lost, delayed or opened",
+      "Checked luggage is too cold",
+      "Devices stop working in luggage",
+      "Airlines charge extra"
+     ],
+     "answer": 0,
+     "explain": "Checked luggage can be lost, delayed or opened. Keep devices with you."
+    },
+    {
+     "q": "Is it a good idea to store a seed phrase photo on a travel phone?",
+     "options": [
+      "Yes, it's convenient",
+      "No, a lost or stolen travel phone could expose it",
+      "Yes, if the phone has a case",
+      "Only on short trips"
+     ],
+     "answer": 1,
+     "explain": "A seed phrase photo on a travel phone can be exposed if the phone is lost, stolen or checked."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto travel",
+      "traveling with crypto",
+      "trip crypto safety"
+     ],
+     "a": "Before travelling, decide what you need, make sure backups at home are safe and readable, update devices, and know how to lock or wipe a lost phone."
+    },
+    {
+     "keys": [
+      "seed phrase travel",
+      "travel with hardware wallet"
+     ],
+     "a": "Avoid carrying your seed phrase in luggage, your wallet or phone unless you truly need it. Never store a seed phrase photo on a travel phone."
+    },
+    {
+     "keys": [
+      "lost luggage",
+      "hotel safe",
+      "airport crypto"
+     ],
+     "a": "Keep devices with you rather than in checked luggage, use strong screen locks, be careful on hotel and airport Wi-Fi, and think carefully before using hotel safes."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L95-L104. DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

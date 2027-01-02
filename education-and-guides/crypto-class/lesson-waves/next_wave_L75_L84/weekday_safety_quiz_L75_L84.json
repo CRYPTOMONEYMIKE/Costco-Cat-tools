@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L75-weekday",
+  "lesson": 75,
+  "topic": "PASSPHRASE",
+  "q": "You add an optional passphrase to your seed phrase. What does it do?",
+  "options": [
+   "Deletes your old wallet",
+   "Lets support recover your wallet",
+   "Changes your public address into a password",
+   "Opens a different, hidden wallet"
+  ],
+  "answer": 3,
+  "explain": "A passphrase works together with the seed phrase to open a separate hidden wallet. Forget it, and nobody can recover that wallet."
+ },
+ {
+  "id": "L76-weekday",
+  "lesson": 76,
+  "topic": "LIMIT ORDERS",
+  "q": "You place a sell limit order above the current price. What happens if the price never reaches your limit?",
+  "options": [
+   "It sells at the current price anyway",
+   "The order can stay open and unfilled until you cancel it",
+   "It turns into a market order",
+   "The exchange refunds a fee"
+  ],
+  "answer": 1,
+  "explain": "A sell limit fills only at your price or higher. If the market never gets there, it stays open until it fills or you cancel it."
+ },
+ {
+  "id": "L77-weekday",
+  "lesson": 77,
+  "topic": "BLOCK EXPLORER",
+  "q": "Someone sends you a screenshot saying they paid you in crypto. What's a better way to check?",
+  "options": [
+   "Trust the screenshot",
+   "Ask them to send it again",
+   "Post the screenshot in a group",
+   "Look up the transaction on a block explorer and check the balance changes"
+  ],
+  "answer": 3,
+  "explain": "Screenshots can be faked. A block explorer shows the public record, including whether the funds actually arrived."
+ },
+ {
+  "id": "L78-weekday",
+  "lesson": 78,
+  "topic": "TOKEN UNLOCKS",
+  "q": "A project says a large share of its tokens unlock for early investors next month. Why is that worth knowing?",
+  "options": [
+   "Unlocks always make the price go up",
+   "More tokens become free to sell, which can add selling pressure",
+   "The tokens disappear at unlock",
+   "It means the token is audited"
+  ],
+  "answer": 1,
+  "explain": "An unlock releases tokens that can be sold. More supply for sale can add selling pressure, though it doesn't guarantee a price drop."
+ },
+ {
+  "id": "L79-weekday",
+  "lesson": 79,
+  "topic": "LENDING & BORROWING",
+  "q": "You borrow crypto and lock up other crypto as collateral. The collateral's price suddenly drops a lot. What can happen?",
+  "options": [
+   "Your collateral can be liquidated (sold) to repay the loan",
+   "Nothing, loans are risk-free",
+   "The lender pays you",
+   "Your loan gets bigger automatically as a reward"
+  ],
+  "answer": 0,
+  "explain": "If collateral falls too far, the platform can liquidate it to repay the loan, and the borrower can lose it."
+ },
+ {
+  "id": "L80-weekday",
+  "lesson": 80,
+  "topic": "LIQUIDITY PROVIDING",
+  "q": "You add two tokens to a liquidity pool. Their prices then move far apart. What can happen to your share?",
+  "options": [
+   "It can be worth less than if you had simply held the two tokens",
+   "It is always worth more than holding",
+   "It is protected from any loss",
+   "It turns into a stablecoin"
+  ],
+  "answer": 0,
+  "explain": "This is impermanent loss: when the tokens' prices move apart, a pool share can be worth less than simply holding both tokens. Fees may offset some of it."
+ },
+ {
+  "id": "L81-weekday",
+  "lesson": 81,
+  "topic": "NFT OFFERS",
+  "q": "An email says \"Your NFT sold, click to claim your payment\" and links to a site asking you to connect your wallet. What should you do?",
+  "options": [
+   "Don't click: go to the marketplace yourself from your own bookmark to check",
+   "Click and connect right away",
+   "Connect with your main wallet",
+   "Forward it to friends"
+  ],
+  "answer": 0,
+  "explain": "Messages about NFT sales can link to fake sites. Go to the marketplace yourself from your own bookmark and check there."
+ },
+ {
+  "id": "L82-weekday",
+  "lesson": 82,
+  "topic": "EXCHANGE CUSTODY",
+  "q": "Why is keeping all your crypto on an exchange different from holding it in your own wallet?",
+  "options": [
+   "There is no difference",
+   "Exchanges can never pause withdrawals",
+   "On an exchange, the company holds it, so you depend on it staying safe and allowing withdrawals",
+   "Your own wallet is held by the exchange"
+  ],
+  "answer": 2,
+  "explain": "On an exchange, the company holds your crypto. You depend on it to keep it safe and let you withdraw, and exchanges can pause withdrawals or fail."
+ },
+ {
+  "id": "L83-weekday",
+  "lesson": 83,
+  "topic": "PRESALES",
+  "q": "A reply under a project's post says \"Presale live! Send SOL to this wallet for a guaranteed allocation.\" What should you do?",
+  "options": [
+   "Send SOL quickly before it closes",
+   "Send a little to reserve a spot",
+   "Don't send: check the project's official channels yourself, since replies can be scams",
+   "Connect your wallet to the link in the reply"
+  ],
+  "answer": 2,
+  "explain": "Replies and DMs often impersonate projects. Asking you to send crypto to a wallet for a 'guaranteed allocation' is a common presale scam."
+ },
+ {
+  "id": "L84-weekday",
+  "lesson": 84,
+  "topic": "QR CODES",
+  "q": "A stranger sends you a QR code and says \"Scan this to connect your wallet and verify.\" What should you do?",
+  "options": [
+   "Scan it and approve the connection",
+   "Don't scan it: only approve wallet connections you started yourself on a trusted site",
+   "Scan it with your main wallet only",
+   "Send them your seed phrase instead"
+  ],
+  "answer": 1,
+  "explain": "A QR code can connect your wallet to a site someone else controls. Only approve connections you started yourself on a trusted site."
+ }
+]

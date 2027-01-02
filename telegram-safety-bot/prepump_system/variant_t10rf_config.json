@@ -1,0 +1,38 @@
+{
+  "version": "t10rf-v1",
+  "registered_at": "2026-11-11T22:30:00-07:00",
+  "approved_by_mike_at": "2026-11-11T22:25:00-07:00",
+  "approval_note": "Mike: 'Ok do all suggestions' (Nov 11 2026 ~10:25 PM PT) to: start a paper-only side-by-side test of low top-10 holder concentration PLUS the existing rug filter; leave frozen configs alone; do not go live; do not rewrite the fresh-vs-older rule; keep the 3 non-bot wallets watch-only; do not stack the weaker non-bot-buying filter.",
+  "paper_only": true,
+  "note": "PAPER-ONLY side-by-side variant track. NEW file, separate from every frozen config (config.json prepump-v1, rugwarn-v1, rugfilter-v1, callercluster-v1, exit_v1_config.json exit-v1, v13, exitsim-v1.2), none of which is modified. Nothing here posts, alerts, connects a wallet or trades. Do not tune on results: a change = t10rf-v2 side by side, never an edit.",
+  "universe": "Exactly the existing exit_v1 entries: every prepump_watch flag (frozen prepump-v1 rule) and every seeded matched random control. Same +60 min (S60) entry price and t0, same launch-age window, same check times (1h/6h/24h/7d), same costs (3% each way, 10% stress), same exit rules (exit-v1 tp30_s30 default, exit-v1b shadow). The variant does NOT re-simulate: it reads the exit_v1 outcome rows, so the measuring stick is byte-for-byte the same.",
+  "rule": {
+    "name": "t10rf_v1",
+    "A_low_top10": {
+      "field": "enrich.top10_ex_pool at stage S60 (RugCheck top-10 holders' % of supply, excluding the pool/bonding-curve account; the same field used by prepump_research/system_features.py)",
+      "max_top10_ex_pool_pct": 18.6,
+      "pass_if": "value is known AND value <= 18.6",
+      "unknown": "not passed (same convention as rugfilter-v1)"
+    },
+    "B_rug_filter": {
+      "reuse": "rugfilter-v1 variant rf1_strict, read from the existing hash-chained rugfilter ledger class row for the same pool (F1 LP locked/burned >= 90%, F2 creator < 5% of supply, F3 bot-like buyers < 20% of unique buyers). If a pool has no class row yet, rugfilter.classify_system() is called with the frozen rugfilter_config.json (no new thresholds).",
+      "variant": "rf1_strict"
+    },
+    "variant_pass": "A_low_top10 AND B_rug_filter"
+  },
+  "cutoff_rationale": "No numeric top-10 cutoff was proposed in the Nov 11 findings or scorecard. 18.6% is the midpoint of the two medians reported in the Nov 11 ~10:00 PM PT nightly review (forward tp30_first winners 13.9% vs non-winners 23.3%, n=79 vs 121). It was picked from those two reported medians only, before looking at any return or EV by threshold, and is frozen now. It is not optimised and must not be re-tuned on the discovery sample.",
+  "not_included_on_purpose": [
+    "No extra organic-share / bot-buyer-share filter beyond what is already inside frozen prepump-v1 (organic share >= 0.5) and rugfilter-v1 rf1_strict F3. The weaker non-bot-buying lead from Nov 11 is NOT stacked, so the top-10 effect can be read on its own.",
+    "fresh-only-h1 (80 min) is untouched; its pre-registered split is still reported in section 18 only.",
+    "The 3 non-bot-like wallets in prepump_research/wallet_watchlist.json stay watch-only and are not used here."
+  ],
+  "sample_labels": {
+    "forward": "t0_unix strictly after registered_at. ONLY these rows are evidence for t10rf-v1.",
+    "replay_discovery": "t0 at or before registered_at AND pool is in prepump_research/features_system_2026-11-11.csv (the table that produced the 13.9% vs 23.3% finding). In-sample. Never quoted as out-of-sample.",
+    "replay_pre_registration": "t0 at or before registered_at, pool not in the Nov 11 discovery table (too new for its >=3h tracking requirement). Pre-registration replay, exploratory only, not counted as forward."
+  },
+  "discovery_table": "../prepump_research/features_system_2026-11-11.csv",
+  "primary_metric": "exit-v1 net EV per trade after 3% each way at the 6h checkpoint, forward rows: variant flags vs all flags vs matched random controls (and controls passing the same filter, to separate the filter effect from the flag effect).",
+  "min_closed_for_result": 50,
+  "min_closed_directional": 30
+}

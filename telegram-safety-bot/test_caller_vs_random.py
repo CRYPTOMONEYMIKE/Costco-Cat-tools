@@ -43,8 +43,8 @@ class Draws(Base):
         d = rows[0]["data"]
         self.assertEqual(d["universe_n"], 412)                  # MintOLD excluded
         self.assertEqual(d["strata_n"], {"amm": 12, "bonding": 400})
-        self.assertEqual(d["panel_n"], 12 + 150)                 # all AMM (<=100), 150 of 400 bonding
-        self.assertAlmostEqual(d["panel_inclusion_prob"]["bonding"], 0.375)
+        self.assertEqual(d["panel_n"], 12 + 75)                  # all AMM (<=50), 75 of 400 bonding (Dec 28 2026 disk cap)
+        self.assertAlmostEqual(d["panel_inclusion_prob"]["bonding"], 0.1875)
         self.assertEqual(C.draw_closed_hours(H0 + 3600 + 400), [])  # locked once
         con = C.db()
         self.assertEqual(con.execute("SELECT COUNT(*) FROM track WHERE arm='census'").fetchone()[0], 412)

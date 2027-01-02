@@ -1,0 +1,3056 @@
+===== FILE: .gitignore =====
+node_modules
+dist
+.DS_Store
+*.local
+coverage
+===== FILE: README.md =====
+# Costco Cat Nonce Guard
+
+A beginner-friendly, **read-only** Solana web app that checks a public wallet address for:
+
+1. **Wallet owner takeover** — the wallet account is no longer owned by the System Program.
+2. **Durable nonce traps** — recent transactions that use `advanceNonce`, `initializeNonce`, or `authorizeNonce` ("sign now, drain later").
+
+This app never asks you to connect a wallet. Paste a **public** address only.
+
+## Secret Guard
+
+Before any network call, the app rejects:
+
+- 12-word or 24-word seed phrases
+- Base58 private keys (64-byte secrets, usually 87–88 characters)
+- JSON byte arrays such as `[12, 45, ...]`
+
+If you pasted a secret by mistake, treat that secret as exposed and move funds to a wallet created from a **brand-new** seed phrase.
+
+## Run locally
+
+```bash
+npm install
+npm test
+npx tsc --noEmit
+npm run build
+npm run preview
+```
+
+Then open the preview URL. Use the three offline demo buttons if you want to try the app without a wallet.
+
+## Live check
+
+The live check reads public Solana RPC data from:
+
+- `https://solana-rpc.publicnode.com`
+- fallback: `https://solana.api.pocket.network`
+
+It inspects the last 35 transactions. Each transaction is requested with `jsonParsed` and `maxSupportedTransactionVersion: 0`. If a public RPC reports that a newer transaction version is required, the app retries that read with version 1 so a readable wallet is not treated as a failed scan.
+
+Older durable-nonce signatures that have **not** been broadcast yet cannot be seen by any scanner until they appear on-chain.
+
+If the RPC cannot be read, the app shows **Couldn't read this wallet right now, try again**. It never shows a Safe verdict after a failed read.
+
+## Honest limits
+
+- A normal unused address can be unfunded. That is **not** a compromise.
+- This tool cannot see a signed durable-nonce transaction that is still sitting offline.
+- A Safe result only covers the checks above, for the recent history window.
+
+## Safety hub
+
+- Site: [https://costcocat.com](https://costcocat.com)
+- First-aid / safety hub: [Stay Safe guide](https://www.costcocat.com/post/stay-safe-costco-cat-scam-wallet-safety-guide)
+===== FILE: index.html =====
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src https://solana-rpc.publicnode.com https://solana.api.pocket.network; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Costco Cat Nonce Guard is a read-only Solana wallet check for durable nonce traps and System Program wallet takeovers. Paste a public address only. Never paste a seed phrase."
+    />
+    <meta property="og:title" content="Costco Cat Nonce Guard" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Costco Cat Nonce Guard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+===== FILE: package.json =====
+{
+  "name": "nonce-guard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Costco Cat Nonce Guard — a read-only Solana wallet check for durable nonce traps and owner takeovers.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.1",
+    "puppeteer-core": "^24.15.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vitest": "^3.2.4"
+  }
+}
+===== FILE: public/favicon.svg =====
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Costco Cat Nonce Guard">
+  <rect width="64" height="64" rx="14" fill="#1a1410"/>
+  <path d="M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z" fill="#e8a54b"/>
+  <path d="M32 14 L46 21 V34 C46 42.5 40 48.5 32 52 C24 48.5 18 42.5 18 34 V21 Z" fill="#2a211b"/>
+  <circle cx="26" cy="30" r="2.2" fill="#f4e8d4"/>
+  <circle cx="38" cy="30" r="2.2" fill="#f4e8d4"/>
+  <path d="M24 38 C28 42 36 42 40 38" fill="none" stroke="#f4e8d4" stroke-width="2" stroke-linecap="round"/>
+</svg>
+===== FILE: scripts/smoke.mjs =====
+import { createServer } from "node:http";
+import { mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const root = join(fileURLToPath(new URL(".", import.meta.url)), "..", "dist");
+const downloadDir = "/tmp/nonce-guard-downloads";
+const artifactDir = "/opt/cursor/artifacts";
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+  ".json": "application/json",
+};
+
+function startStatic() {
+  const server = createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url || "/", "http://127.0.0.1");
+      const path = url.pathname === "/" ? "/index.html" : url.pathname;
+      const file = join(root, path);
+      const body = await readFile(file);
+      res.writeHead(200, { "content-type": mime[extname(file)] || "application/octet-stream" });
+      res.end(body);
+    } catch {
+      res.writeHead(404);
+      res.end("not found");
+    }
+  });
+  return new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => {
+      const address = server.address();
+      resolve({ server, port: address.port });
+    });
+  });
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function noOverflow(page, label) {
+  const overflow = await page.evaluate(() => {
+    const doc = document.documentElement;
+    return {
+      scrollWidth: doc.scrollWidth,
+      clientWidth: doc.clientWidth,
+      bodyScroll: document.body.scrollWidth,
+    };
+  });
+  assert(
+    overflow.scrollWidth <= overflow.clientWidth + 1 &&
+      overflow.bodyScroll <= overflow.clientWidth + 1,
+    `${label} horizontal overflow at 390px: ${JSON.stringify(overflow)}`,
+  );
+  return overflow;
+}
+
+async function waitForDownload(timeoutMs = 8000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const files = (await readdir(downloadDir)).filter((name) => name.endsWith(".png"));
+    if (files.length > 0) {
+      const file = join(downloadDir, files[0]);
+      const info = await stat(file);
+      if (info.size > 1000) return { file, size: info.size };
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  throw new Error("Verdict Card PNG download did not appear");
+}
+
+await rm(downloadDir, { recursive: true, force: true });
+await mkdir(downloadDir, { recursive: true });
+await mkdir(artifactDir, { recursive: true });
+
+const { server, port } = await startStatic();
+const browser = await puppeteer.launch({
+  executablePath: "/usr/bin/google-chrome",
+  headless: true,
+  args: ["--no-sandbox", "--disable-gpu"],
+});
+
+try {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+  const client = await page.createCDPSession();
+  await client.send("Page.setDownloadBehavior", {
+    behavior: "allow",
+    downloadPath: downloadDir,
+  });
+
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  const overflowHome = await noOverflow(page, "home");
+  await page.screenshot({ path: join(artifactDir, "nonce_guard_home_390.png"), fullPage: true });
+
+  await page.click("button::-p-text(Clean Normal Wallet)");
+  await page.waitForSelector(".verdict-safe");
+  let text = await page.evaluate(() => document.body.innerText);
+  assert(text.includes("Safe: no takeover"), "clean demo missing Safe verdict");
+  assert(text.includes("Offline demo"), "clean demo missing offline label");
+  await noOverflow(page, "clean demo");
+  await page.screenshot({ path: join(artifactDir, "nonce_guard_demo_clean_390.png"), fullPage: true });
+
+  await page.click("button::-p-text(Wallet-Takeover Victim)");
+  await page.waitForSelector(".verdict-bad");
+  text = await page.evaluate(() => document.body.innerText);
+  assert(text.includes("WALLET COMPROMISED / OWNER REASSIGNED"), "takeover demo missing compromised verdict");
+  assert(text.includes("Never send SOL"), "takeover demo missing emergency language");
+  await noOverflow(page, "takeover demo");
+  await page.screenshot({ path: join(artifactDir, "nonce_guard_demo_takeover_390.png"), fullPage: true });
+
+  await page.click("button::-p-text(Suspicious Durable-Nonce Activity)");
+  await page.waitForSelector(".verdict-warn");
+  text = await page.evaluate(() => document.body.innerText);
+  assert(text.includes("Caution: durable nonce activity found"), "nonce demo missing Caution verdict");
+  assert(
+    text.includes("Nonce activity found in recent history (last 35 transactions)"),
+    "nonce demo missing honest scope label",
+  );
+  assert(text.includes("External third party"), "nonce demo missing external authority flag");
+  await noOverflow(page, "nonce demo");
+  await page.screenshot({ path: join(artifactDir, "nonce_guard_demo_nonce_390.png"), fullPage: true });
+
+  await page.click("#wallet-input", { clickCount: 3 });
+  await page.type(
+    "#wallet-input",
+    "abandon ability able about above absent absorb abstract absurd abuse access accident",
+  );
+  await page.click("button::-p-text(Check wallet)");
+  await page.waitForSelector("[data-testid='guard-warning']");
+  const warning = await page.$eval("[data-testid='guard-warning']", (el) => el.textContent || "");
+  assert(warning.toLowerCase().includes("seed phrase"), "Secret Guard warning missing");
+  const blocked = await page.evaluate(() => document.body.innerText.includes("Couldn't read this wallet"));
+  assert(!blocked, "seed phrase should be blocked before any RPC error");
+  await noOverflow(page, "secret guard");
+  await page.screenshot({ path: join(artifactDir, "nonce_guard_secret_guard_390.png"), fullPage: true });
+
+  await page.click("button::-p-text(Clean Normal Wallet)");
+  await page.waitForSelector(".verdict-safe");
+  await page.click("button::-p-text(Download Verdict Card PNG)");
+  const downloaded = await waitForDownload();
+  const pngHeader = await readFile(downloaded.file);
+  assert(pngHeader[0] === 0x89 && pngHeader[1] === 0x50, "downloaded file is not a PNG");
+  const canvasInfo = await page.evaluate(() => {
+    const canvas = document.querySelector("canvas");
+    if (!(canvas instanceof HTMLCanvasElement)) return null;
+    return { width: canvas.width, height: canvas.height };
+  });
+  assert(canvasInfo && canvasInfo.width === 1200 && canvasInfo.height === 630, "verdict card canvas is not 1200x630");
+
+  // Live read-only check against a public funded wallet.
+  await page.click("#wallet-input", { clickCount: 3 });
+  await page.keyboard.press("Backspace");
+  await page.type("#wallet-input", "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM");
+  await page.click("button::-p-text(Check wallet)");
+  await page.waitForFunction(
+    () => {
+      const body = document.body.innerText;
+      return (
+        body.includes("Verdict") ||
+        body.includes("Couldn't read this wallet right now, try again")
+      );
+    },
+    { timeout: 120000 },
+  );
+  const liveText = await page.evaluate(() => document.body.innerText);
+  const liveFailed = liveText.includes("Couldn't read this wallet right now, try again");
+  assert(!liveFailed, "live wallet scan failed");
+  assert(
+    liveText.includes("Check 1 — Wallet account owner"),
+    "live scan missing owner check",
+  );
+  assert(
+    liveText.includes("Nonce activity found in recent history (last 35 transactions)"),
+    "live scan missing honest nonce scope label",
+  );
+  assert(
+    !liveText.includes("Offline demo"),
+    "live scan should not be labeled as an offline demo",
+  );
+  await noOverflow(page, "live scan");
+  await page.screenshot({ path: join(artifactDir, "nonce_guard_live_scan_390.png"), fullPage: true });
+
+  console.log(
+    "SMOKE_OK",
+    JSON.stringify({
+      overflowHome,
+      download: downloaded,
+      liveFailed,
+    }),
+  );
+} finally {
+  await browser.close();
+  server.close();
+}
+===== FILE: src/App.tsx =====
+import { useMemo, useRef, useState } from "react";
+import {
+  COSTCO_CAT_URL,
+  NONCE_SCOPE_LABEL,
+  SAFETY_HUB_URL,
+  SOLSCAN_ACCOUNT,
+  SOLSCAN_TX,
+  SYSTEM_PROGRAM_ID,
+} from "./lib/constants";
+import { loadDemo, type DemoId } from "./lib/demos";
+import { ownerHeadline } from "./lib/ownerCheck";
+import { guardWalletInput } from "./lib/secretGuard";
+import { scanWallet } from "./lib/scan";
+import type { ScanResult, ScanSuccess } from "./lib/types";
+import { verdictSummary, verdictTitle } from "./lib/verdict";
+import { downloadVerdictCard, drawVerdictCard } from "./lib/verdictCard";
+
+function verdictClass(result: ScanResult | null): string {
+  if (!result) return "";
+  if (!result.ok) return "verdict verdict-error";
+  if (result.verdict === "compromised") return "verdict verdict-bad";
+  if (result.verdict === "caution") return "verdict verdict-warn";
+  if (result.verdict === "unfunded") return "verdict verdict-unfunded";
+  return "verdict verdict-safe";
+}
+
+function ResultPanel({ result }: { result: ScanResult }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  if (!result.ok) {
+    return (
+      <section className="panel" aria-live="polite">
+        <div className="banner banner-error" role="alert">
+          {result.message}
+        </div>
+        <p className="muted">
+          No Safe verdict is shown when the wallet could not be read.
+        </p>
+      </section>
+    );
+  }
+
+  const success: ScanSuccess = result;
+
+  function handleDownload() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    drawVerdictCard(canvas, success);
+    downloadVerdictCard(canvas, success.address);
+  }
+
+  return (
+    <section className="panel" aria-live="polite">
+      {success.demo ? (
+        <p className="demo-note">Offline demo — no network request was made.</p>
+      ) : null}
+
+      <div className={verdictClass(success)}>
+        <p className="verdict-kicker">Verdict</p>
+        <h2>{verdictTitle(success.verdict)}</h2>
+        <p>{verdictSummary(success)}</p>
+      </div>
+
+      <div className="card">
+        <h3>Check 1 — Wallet account owner</h3>
+        <p className="wrap">
+          <strong>Status:</strong>{" "}
+          {ownerHeadline(success.ownerStatus, success.ownerProgram)}
+        </p>
+        {success.ownerStatus === "unfunded" ? (
+          <p>
+            Unfunded / never used on-chain. This is not a compromise. Nobody has
+            created this account on Solana yet.
+          </p>
+        ) : null}
+        {success.ownerStatus === "system" ? (
+          <p>
+            A normal wallet is owned by the System Program (
+            <code>{SYSTEM_PROGRAM_ID}</code>). This wallet still has that owner.
+          </p>
+        ) : null}
+        {success.ownerStatus === "reassigned" ? (
+          <div className="banner banner-error">
+            WALLET COMPROMISED / OWNER REASSIGNED. A different program now owns
+            this account. That program can control the SOL in this wallet. Never
+            send SOL here again.
+          </div>
+        ) : null}
+      </div>
+
+      <div className="card">
+        <h3>{NONCE_SCOPE_LABEL}</h3>
+        <p>
+          This scanner can only see durable nonce activity that already landed
+          on-chain in the last 35 transactions. A signature a scammer is still
+          holding offline cannot be seen by any scanner until it is broadcast.
+        </p>
+        <p>
+          Recent nonce transactions found: <strong>{success.nonceTxCount}</strong>
+          {success.demo ? "" : ` · signatures checked: ${success.signaturesChecked}`}
+        </p>
+        {success.historyIncomplete ? (
+          <p className="flag-warn">
+            Recent history was incomplete. The owner takeover is already
+            confirmed, so this wallet is still treated as compromised.
+          </p>
+        ) : null}
+        {success.nonceTransactions.length === 0 ? (
+          <p>No durable nonce instructions were found in this recent window.</p>
+        ) : (
+          <ul className="stack-list">
+            {success.nonceTransactions.map((hit) => (
+              <li key={hit.signature}>
+                <div>
+                  Types: {hit.kinds.join(", ")}
+                  {hit.firstInstructionIsAdvanceNonce
+                    ? " · first instruction is advanceNonce"
+                    : ""}
+                </div>
+                {success.demo ? (
+                  <div className="mono">Demo signature: {hit.signature}</div>
+                ) : (
+                  <a
+                    href={`${SOLSCAN_TX}${hit.signature}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View transaction on Solscan
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {success.nonceAccounts.length > 0 ? (
+          <ul className="stack-list">
+            {success.nonceAccounts.map((account) => (
+              <li key={account.address}>
+                <div className="mono wrap">{account.address}</div>
+                <div>
+                  Authority:{" "}
+                  {account.authority ? (
+                    <span className="mono wrap">{account.authority}</span>
+                  ) : (
+                    "unknown or account closed"
+                  )}
+                </div>
+                <div>
+                  Blockhash:{" "}
+                  <span className="mono wrap">{account.blockhash ?? "—"}</span>
+                </div>
+                <div>
+                  Balance:{" "}
+                  {account.lamports === null
+                    ? "—"
+                    : `${account.lamports} lamports`}
+                </div>
+                {account.externalAuthority ? (
+                  <p className="flag-warn">
+                    External third party is the nonce authority. That is not this
+                    wallet.
+                  </p>
+                ) : account.authorityIsWallet ? (
+                  <p>The nonce authority is this wallet.</p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      {success.verdict === "compromised" || success.verdict === "caution" ? (
+        <EmergencyChecklist compromised={success.verdict === "compromised"} />
+      ) : null}
+
+      <details className="card">
+        <summary>Technical Details</summary>
+        <dl className="tech">
+          <div>
+            <dt>Wallet address</dt>
+            <dd className="mono wrap">{success.address}</dd>
+          </div>
+          <div>
+            <dt>Owner program ID</dt>
+            <dd className="mono wrap">
+              {success.ownerProgram ?? "none (unfunded / never used on-chain)"}
+            </dd>
+          </div>
+          <div>
+            <dt>Account data bytes</dt>
+            <dd className="mono wrap">
+              {success.account?.dataPreview || "none"}
+            </dd>
+          </div>
+          <div>
+            <dt>Lamports</dt>
+            <dd>{success.account?.lamports ?? "none"}</dd>
+          </div>
+          <div>
+            <dt>Nonce account pubkeys</dt>
+            <dd>
+              {success.nonceAccounts.length === 0
+                ? "none"
+                : success.nonceAccounts.map((account) => account.address).join(", ")}
+            </dd>
+          </div>
+          <div>
+            <dt>Nonce authorities</dt>
+            <dd>
+              {success.nonceAccounts.length === 0
+                ? "none"
+                : success.nonceAccounts
+                    .map((account) => account.authority ?? "unknown")
+                    .join(", ")}
+            </dd>
+          </div>
+          <div>
+            <dt>Transaction signatures</dt>
+            <dd>
+              {success.nonceTransactions.length === 0
+                ? "none"
+                : success.nonceTransactions.map((hit) => hit.signature).join(", ")}
+            </dd>
+          </div>
+        </dl>
+        {!success.demo ? (
+          <p>
+            <a
+              href={`${SOLSCAN_ACCOUNT}${success.address}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open this wallet on Solscan
+            </a>
+          </p>
+        ) : null}
+      </details>
+
+      <div className="card">
+        <h3>Shareable verdict card</h3>
+        <p>Download a 1200×630 PNG with the verdict, owner status, and recent nonce transaction count.</p>
+        <button type="button" className="btn btn-secondary" onClick={handleDownload}>
+          Download Verdict Card PNG
+        </button>
+        <canvas
+          ref={canvasRef}
+          className="hidden-canvas"
+          width={1200}
+          height={630}
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+  );
+}
+
+function EmergencyChecklist({ compromised }: { compromised: boolean }) {
+  return (
+    <div className="card">
+      <h3>What to do if flagged</h3>
+      <ol className="steps">
+        {compromised ? (
+          <li>Never send more SOL or tokens to this wallet. The owner is no longer the System Program.</li>
+        ) : (
+          <li>Stop signing prompts from this wallet until you know why nonce activity appeared.</li>
+        )}
+        <li>Move remaining assets to a wallet created from a brand-new seed phrase. Do not reuse the old phrase.</li>
+        <li>Do not type the old seed phrase into any “recovery” page, bot, or form.</li>
+        <li>
+          Read the Costco Cat Crypto First-Aid / Safety Hub:{" "}
+          <a href={SAFETY_HUB_URL} target="_blank" rel="noopener noreferrer">
+            Stay Safe guide
+          </a>
+          .
+        </li>
+      </ol>
+    </div>
+  );
+}
+
+export default function App() {
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [guardMessage, setGuardMessage] = useState<string | null>(null);
+  const [guardKind, setGuardKind] = useState<string | null>(null);
+  const [result, setResult] = useState<ScanResult | null>(null);
+  const scanSeqRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const liveSecret = useMemo(() => {
+    if (!input.trim()) return null;
+    const guarded = guardWalletInput(input);
+    if (!guarded.ok && guarded.kind !== "invalid") return guarded;
+    return null;
+  }, [input]);
+
+  function beginNewScan(): { seq: number; signal: AbortSignal } {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    scanSeqRef.current += 1;
+    return { seq: scanSeqRef.current, signal: controller.signal };
+  }
+
+  async function runCheck() {
+    const { seq, signal } = beginNewScan();
+    setResult(null);
+    const guarded = guardWalletInput(input);
+    if (!guarded.ok) {
+      if (scanSeqRef.current !== seq) return;
+      setGuardKind(guarded.kind);
+      setGuardMessage(guarded.message);
+      setBusy(false);
+      setProgress("");
+      return;
+    }
+    if (scanSeqRef.current !== seq) return;
+    setGuardKind(null);
+    setGuardMessage(null);
+    setBusy(true);
+    setProgress("Starting read-only check…");
+    try {
+      const scan = await scanWallet(
+        guarded.address,
+        undefined,
+        (message) => {
+          if (scanSeqRef.current === seq) setProgress(message);
+        },
+        signal,
+      );
+      if (scanSeqRef.current !== seq) return;
+      setResult(scan);
+      setBusy(false);
+      setProgress("");
+    } catch {
+      if (scanSeqRef.current !== seq) return;
+      setResult({
+        ok: false,
+        demo: false,
+        address: guarded.address,
+        verdict: "error",
+        message: "Couldn't read this wallet right now, try again",
+      });
+      setBusy(false);
+      setProgress("");
+    }
+  }
+
+  function runDemo(id: DemoId) {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    scanSeqRef.current += 1;
+    setGuardKind(null);
+    setGuardMessage(null);
+    setBusy(false);
+    setProgress("");
+    setResult(loadDemo(id));
+  }
+
+  const warning = liveSecret?.message ?? guardMessage;
+  const warningKind = liveSecret?.kind ?? guardKind;
+  const isSecretWarning =
+    warningKind === "seed" ||
+    warningKind === "private-key" ||
+    warningKind === "json-bytes";
+
+  return (
+    <div className="page">
+      <header className="hero">
+        <p className="eyebrow">Read-only · no wallet connect</p>
+        <h1>Costco Cat Nonce Guard</h1>
+        <p className="lede">
+          Check a public Solana wallet for durable nonce traps and System Program
+          takeovers. Paste a public address only. This page never asks for a seed
+          phrase.
+        </p>
+      </header>
+
+      <section className="panel">
+        <label className="label" htmlFor="wallet-input">
+          Public wallet address or Solscan wallet URL
+        </label>
+        <textarea
+          id="wallet-input"
+          className="input"
+          rows={3}
+          value={input}
+          onChange={(event) => {
+            setInput(event.target.value);
+            setGuardMessage(null);
+            setGuardKind(null);
+          }}
+          placeholder="Paste a public address or https://solscan.io/account/…"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        {warning ? (
+          <div
+            className={isSecretWarning ? "banner banner-error" : "banner banner-warn"}
+            role="alert"
+            data-testid="guard-warning"
+          >
+            {warning}
+          </div>
+        ) : null}
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            void runCheck();
+          }}
+          disabled={busy}
+        >
+          {busy ? "Checking…" : "Check wallet"}
+        </button>
+        {progress ? <p className="muted">{progress}</p> : null}
+      </section>
+
+      <section className="panel">
+        <h2>Try a demo without a wallet</h2>
+        <p className="muted">These three examples run offline. They do not touch the network.</p>
+        <div className="demo-row">
+          <button type="button" className="btn btn-secondary" onClick={() => runDemo("clean")}>
+            Clean Normal Wallet
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => runDemo("takeover")}>
+            Wallet-Takeover Victim
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => runDemo("nonce")}>
+            Suspicious Durable-Nonce Activity
+          </button>
+        </div>
+      </section>
+
+      {result ? <ResultPanel result={result} /> : null}
+
+      <section className="panel lesson">
+        <h2>Sign now, drain later</h2>
+        <p>
+          A normal Solana signature is like a check that expires in about 60–90
+          seconds. If nobody uses it quickly, it dies.
+        </p>
+        <p>
+          A <strong>durable nonce</strong> is a special saved stamp. It lets a
+          signature stay usable for days or weeks. A scammer can trick you into
+          signing now, wait, and drain the wallet later. In a worse takeover,
+          they can reassign who owns the wallet, so someone else’s program
+          controls the SOL.
+        </p>
+        <p>
+          That is why this page checks two things: who owns the wallet account,
+          and whether recent history shows nonce instructions such as
+          advanceNonce, initializeNonce, or authorizeNonce.
+        </p>
+      </section>
+
+      {result?.ok &&
+      (result.verdict === "compromised" || result.verdict === "caution") ? null : (
+        <EmergencyChecklist compromised={false} />
+      )}
+
+      <footer className="footer">
+        <p>
+          Costco Cat Nonce Guard is a free read-only helper. It is not a wallet
+          and it cannot move funds.
+        </p>
+        <p>
+          <a href={COSTCO_CAT_URL} target="_blank" rel="noopener noreferrer">
+            costcocat.com
+          </a>
+        </p>
+      </footer>
+    </div>
+  );
+}
+===== FILE: src/lib/address.ts =====
+export {
+  extractCandidateAddress,
+  guardWalletInput,
+  isValidPublicKey,
+} from "./secretGuard";
+===== FILE: src/lib/base58.ts =====
+const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const ALPHABET_MAP = new Map<string, number>(
+  [...ALPHABET].map((char, index) => [char, index]),
+);
+
+export function isBase58(value: string): boolean {
+  if (!value) return false;
+  for (const char of value) {
+    if (!ALPHABET_MAP.has(char)) return false;
+  }
+  return true;
+}
+
+export function decodeBase58(value: string): Uint8Array | null {
+  if (!isBase58(value)) return null;
+
+  let zeros = 0;
+  while (zeros < value.length && value[zeros] === "1") zeros += 1;
+
+  const bytes: number[] = [];
+  for (let i = zeros; i < value.length; i += 1) {
+    const digit = ALPHABET_MAP.get(value[i]!);
+    if (digit === undefined) return null;
+    let carry = digit;
+    for (let j = 0; j < bytes.length; j += 1) {
+      carry += bytes[j]! * 58;
+      bytes[j] = carry & 0xff;
+      carry >>= 8;
+    }
+    while (carry > 0) {
+      bytes.push(carry & 0xff);
+      carry >>= 8;
+    }
+  }
+
+  const decoded = new Uint8Array(zeros + bytes.length);
+  for (let i = 0; i < bytes.length; i += 1) {
+    decoded[decoded.length - 1 - i] = bytes[i]!;
+  }
+  return decoded;
+}
+
+export function encodeBase58(bytes: Uint8Array): string {
+  if (bytes.length === 0) return "";
+
+  let zeros = 0;
+  while (zeros < bytes.length && bytes[zeros] === 0) zeros += 1;
+
+  // An all-zero key is only the leading "1" digits. Do not append an extra "1"
+  // from the unused digit buffer.
+  if (zeros === bytes.length) {
+    return "1".repeat(zeros);
+  }
+
+  const digits = [0];
+  for (let i = zeros; i < bytes.length; i += 1) {
+    let carry = bytes[i]!;
+    for (let j = 0; j < digits.length; j += 1) {
+      carry += digits[j]! << 8;
+      digits[j] = carry % 58;
+      carry = (carry / 58) | 0;
+    }
+    while (carry > 0) {
+      digits.push(carry % 58);
+      carry = (carry / 58) | 0;
+    }
+  }
+
+  let encoded = "1".repeat(zeros);
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    encoded += ALPHABET[digits[i]!];
+  }
+  return encoded;
+}
+
+export function decodedByteLength(value: string): number | null {
+  const decoded = decodeBase58(value);
+  return decoded ? decoded.length : null;
+}
+===== FILE: src/lib/constants.ts =====
+export const SYSTEM_PROGRAM_ID = "11111111111111111111111111111111";
+
+export const PRIMARY_RPC = "https://solana-rpc.publicnode.com";
+export const FALLBACK_RPC = "https://solana.api.pocket.network";
+
+export const RPC_TIMEOUT_MS = 7000;
+export const SIGNATURE_LIMIT = 35;
+export const TX_THROTTLE_MS = 220;
+export const RPC_RETRIES = 2;
+
+export const SAFETY_HUB_URL =
+  "https://www.costcocat.com/post/stay-safe-costco-cat-scam-wallet-safety-guide";
+export const COSTCO_CAT_URL = "https://costcocat.com";
+
+export const SOLSCAN_ACCOUNT = "https://solscan.io/account/";
+export const SOLSCAN_TX = "https://solscan.io/tx/";
+
+export const NONCE_SCOPE_LABEL =
+  "Nonce activity found in recent history (last 35 transactions)";
+===== FILE: src/lib/demos.ts =====
+import { SYSTEM_PROGRAM_ID } from "./constants";
+import type { ScanSuccess } from "./types";
+
+export const DEMO_CLEAN_ADDRESS = "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9";
+export const DEMO_TAKEOVER_ADDRESS = "6mboRAMkbkE4LTheduDyxNLdDNPqf7kw15RXkLwGs5A6";
+export const DEMO_NONCE_ADDRESS = "7TenxrBq49rka8UX9tWZJLsaoKUGRJPuieHV3ztG9vEQ";
+export const DEMO_UNKNOWN_PROGRAM = "563aTZEbHpc6JNLfzyT69c9C2qGYGtc7jXAXa9uEReHB";
+export const DEMO_NONCE_ACCOUNT = "HgddiNb3Se6hVUWY2geEcNPfHRfS5mJg5MUKuovJh8TL";
+export const DEMO_EXTERNAL_AUTHORITY = "FBzupAuWEF8tEQn8skjLHvu5BSUmWFTf9QdFfpedRBNe";
+
+export type DemoId = "clean" | "takeover" | "nonce";
+
+export function loadDemo(id: DemoId): ScanSuccess {
+  if (id === "clean") {
+    return {
+      ok: true,
+      demo: true,
+      address: DEMO_CLEAN_ADDRESS,
+      verdict: "safe",
+      ownerStatus: "system",
+      ownerProgram: SYSTEM_PROGRAM_ID,
+      account: {
+        owner: SYSTEM_PROGRAM_ID,
+        lamports: 1_250_000_000,
+        executable: false,
+        space: 0,
+        dataPreview: "",
+        parsedProgram: null,
+      },
+      nonceTxCount: 0,
+      nonceTransactions: [],
+      nonceAccounts: [],
+      signaturesChecked: 8,
+      rpcEndpoint: null,
+      historyIncomplete: false,
+    };
+  }
+
+  if (id === "takeover") {
+    return {
+      ok: true,
+      demo: true,
+      address: DEMO_TAKEOVER_ADDRESS,
+      verdict: "compromised",
+      ownerStatus: "reassigned",
+      ownerProgram: DEMO_UNKNOWN_PROGRAM,
+      account: {
+        owner: DEMO_UNKNOWN_PROGRAM,
+        lamports: 420_000_000,
+        executable: false,
+        space: 0,
+        dataPreview: "",
+        parsedProgram: null,
+      },
+      nonceTxCount: 0,
+      nonceTransactions: [],
+      nonceAccounts: [],
+      signaturesChecked: 4,
+      rpcEndpoint: null,
+      historyIncomplete: false,
+    };
+  }
+
+  return {
+    ok: true,
+    demo: true,
+    address: DEMO_NONCE_ADDRESS,
+    verdict: "caution",
+    ownerStatus: "system",
+    ownerProgram: SYSTEM_PROGRAM_ID,
+    account: {
+      owner: SYSTEM_PROGRAM_ID,
+      lamports: 880_000_000,
+      executable: false,
+      space: 0,
+      dataPreview: "",
+      parsedProgram: null,
+    },
+    nonceTxCount: 1,
+    nonceTransactions: [
+      {
+        signature:
+          "DemoNonceAdvance1111111111111111111111111111111111111111111111111",
+        kinds: ["advanceNonce"],
+        firstInstructionIsAdvanceNonce: true,
+        nonceAccounts: [DEMO_NONCE_ACCOUNT],
+        authorities: [DEMO_EXTERNAL_AUTHORITY],
+      },
+    ],
+    nonceAccounts: [
+      {
+        address: DEMO_NONCE_ACCOUNT,
+        exists: true,
+        authority: DEMO_EXTERNAL_AUTHORITY,
+        blockhash: "DemoBlockhash1111111111111111111111111111111",
+        lamports: 1_500_000,
+        authorityIsWallet: false,
+        externalAuthority: true,
+      },
+    ],
+    signaturesChecked: 12,
+    rpcEndpoint: null,
+    historyIncomplete: false,
+  };
+}
+===== FILE: src/lib/nonceParse.ts =====
+import { SYSTEM_PROGRAM_ID } from "./constants";
+import type {
+  NonceInstructionKind,
+  NonceTransactionHit,
+  ParsedNonceInstruction,
+} from "./types";
+
+const KIND_ALIASES: Record<string, NonceInstructionKind> = {
+  advanceNonce: "advanceNonce",
+  advanceNonceAccount: "advanceNonce",
+  initializeNonce: "initializeNonce",
+  initializeNonceAccount: "initializeNonce",
+  authorizeNonce: "authorizeNonce",
+  authorizeNonceAccount: "authorizeNonce",
+};
+
+type UnknownRecord = Record<string, unknown>;
+
+function asRecord(value: unknown): UnknownRecord | null {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value as UnknownRecord;
+  }
+  return null;
+}
+
+function asString(value: unknown): string | null {
+  return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+export function isSystemProgramInstruction(ix: unknown): boolean {
+  const record = asRecord(ix);
+  if (!record) return false;
+  const program = asString(record.program);
+  const programId = asString(record.programId);
+  return program === "system" || programId === SYSTEM_PROGRAM_ID;
+}
+
+export function parseNonceInstruction(
+  ix: unknown,
+  isFirstInstruction: boolean,
+): ParsedNonceInstruction | null {
+  if (!isSystemProgramInstruction(ix)) return null;
+  const record = asRecord(ix);
+  const parsed = asRecord(record?.parsed);
+  if (!parsed) return null;
+  const typeName = asString(parsed.type);
+  if (!typeName) return null;
+  const kind = KIND_ALIASES[typeName];
+  if (!kind) return null;
+  const info = asRecord(parsed.info) ?? {};
+  return {
+    kind,
+    nonceAccount: asString(info.nonceAccount),
+    nonceAuthority: asString(info.nonceAuthority),
+    newAuthorized: asString(info.newAuthorized),
+    isFirstInstruction,
+  };
+}
+
+function collectInstructions(tx: unknown): unknown[] {
+  const root = asRecord(tx);
+  const transaction = asRecord(root?.transaction) ?? root;
+  const message = asRecord(transaction?.message);
+  const top = Array.isArray(message?.instructions) ? message!.instructions : [];
+  const meta = asRecord(root?.meta);
+  const innerGroups = Array.isArray(meta?.innerInstructions)
+    ? meta!.innerInstructions
+    : [];
+  const inner: unknown[] = [];
+  for (const group of innerGroups) {
+    const groupRecord = asRecord(group);
+    if (Array.isArray(groupRecord?.instructions)) {
+      inner.push(...groupRecord.instructions);
+    }
+  }
+  return [...top, ...inner];
+}
+
+export function parseNonceTransaction(
+  signature: string,
+  tx: unknown,
+): NonceTransactionHit | null {
+  if (!tx) return null;
+  const root = asRecord(tx);
+  const transaction = asRecord(root?.transaction) ?? root;
+  const message = asRecord(transaction?.message);
+  const top = Array.isArray(message?.instructions) ? message!.instructions : [];
+  const first = top[0];
+  const firstParsed = parseNonceInstruction(first, true);
+
+  const hits: ParsedNonceInstruction[] = [];
+  const all = collectInstructions(tx);
+  all.forEach((ix, index) => {
+    const parsed = parseNonceInstruction(ix, index === 0);
+    if (parsed) hits.push(parsed);
+  });
+
+  if (hits.length === 0) return null;
+
+  const nonceAccounts = [
+    ...new Set(hits.map((hit) => hit.nonceAccount).filter((value): value is string => Boolean(value))),
+  ];
+  const authorities = [
+    ...new Set(
+      hits
+        .flatMap((hit) => [hit.nonceAuthority, hit.newAuthorized])
+        .filter((value): value is string => Boolean(value)),
+    ),
+  ];
+
+  return {
+    signature,
+    kinds: [...new Set(hits.map((hit) => hit.kind))],
+    firstInstructionIsAdvanceNonce: firstParsed?.kind === "advanceNonce",
+    nonceAccounts,
+    authorities,
+  };
+}
+
+export function parseNonceAccountData(accountValue: unknown): {
+  authority: string | null;
+  blockhash: string | null;
+} {
+  const value = asRecord(accountValue);
+  const data = asRecord(value?.data);
+  const parsed = asRecord(data?.parsed);
+  const info = asRecord(parsed?.info);
+  return {
+    authority: asString(info?.authority),
+    blockhash: asString(info?.blockhash),
+  };
+}
+===== FILE: src/lib/ownerCheck.ts =====
+import { SYSTEM_PROGRAM_ID } from "./constants";
+import type { AccountSnapshot, OwnerStatus } from "./types";
+
+export function classifyOwner(account: AccountSnapshot | null): OwnerStatus {
+  if (account === null) return "unfunded";
+  if (account.owner === SYSTEM_PROGRAM_ID) return "system";
+  return "reassigned";
+}
+
+export function ownerHeadline(status: OwnerStatus, ownerProgram: string | null): string {
+  if (status === "unfunded") {
+    return "Unfunded / never used on-chain";
+  }
+  if (status === "system") {
+    return "Owner is the System Program (normal wallet)";
+  }
+  return `Owner reassigned to ${ownerProgram ?? "an unknown program"}`;
+}
+
+export function isTakeover(status: OwnerStatus): boolean {
+  return status === "reassigned";
+}
+===== FILE: src/lib/rpc.ts =====
+import {
+  FALLBACK_RPC,
+  PRIMARY_RPC,
+  RPC_RETRIES,
+  RPC_TIMEOUT_MS,
+} from "./constants";
+import type { AccountSnapshot } from "./types";
+
+export class RpcError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RpcError";
+  }
+}
+
+type JsonRpcResponse = {
+  result?: unknown;
+  error?: { message?: string };
+};
+
+export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new RpcError("RPC aborted"));
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    function onAbort() {
+      clearTimeout(timer);
+      reject(new RpcError("RPC aborted"));
+    }
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+function throwIfAborted(signal?: AbortSignal): void {
+  if (signal?.aborted) {
+    throw new RpcError("RPC aborted");
+  }
+}
+
+async function postRpc(
+  endpoint: string,
+  method: string,
+  params: unknown[],
+  signal?: AbortSignal,
+): Promise<unknown> {
+  throwIfAborted(signal);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), RPC_TIMEOUT_MS);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method,
+        params,
+      }),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new RpcError(`RPC HTTP ${response.status}`);
+    }
+    const payload = (await response.json()) as JsonRpcResponse;
+    if (payload.error) {
+      throw new RpcError(payload.error.message || "RPC error");
+    }
+    return payload.result;
+  } catch (error) {
+    if (signal?.aborted) throw new RpcError("RPC aborted");
+    if (error instanceof RpcError) throw error;
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new RpcError("RPC timeout");
+    }
+    throw new RpcError("RPC request failed");
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
+  }
+}
+
+async function withRetry(
+  endpoint: string,
+  method: string,
+  params: unknown[],
+  signal?: AbortSignal,
+): Promise<unknown> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= RPC_RETRIES; attempt += 1) {
+    try {
+      return await postRpc(endpoint, method, params, signal);
+    } catch (error) {
+      lastError = error;
+      const message = error instanceof Error ? error.message : "";
+      if (signal?.aborted || message === "RPC aborted") {
+        throw error;
+      }
+      if (/maxSupportedTransactionVersion/i.test(message)) {
+        throw error;
+      }
+      if (attempt < RPC_RETRIES) {
+        await sleep(350 * (attempt + 1), signal);
+      }
+    }
+  }
+  throw lastError instanceof Error ? lastError : new RpcError("RPC request failed");
+}
+
+export async function rpcCall(
+  method: string,
+  params: unknown[],
+  signal?: AbortSignal,
+): Promise<{ result: unknown; endpoint: string }> {
+  try {
+    const result = await withRetry(PRIMARY_RPC, method, params, signal);
+    return { result, endpoint: PRIMARY_RPC };
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    const result = await withRetry(FALLBACK_RPC, method, params, signal);
+    return { result, endpoint: FALLBACK_RPC };
+  }
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
+  return null;
+}
+
+function previewData(data: unknown): string | null {
+  if (typeof data === "string") return data.slice(0, 120);
+  if (Array.isArray(data) && typeof data[0] === "string") {
+    return String(data[0]).slice(0, 120);
+  }
+  const record = asRecord(data);
+  if (!record) return null;
+  try {
+    return JSON.stringify(record).slice(0, 180);
+  } catch {
+    return null;
+  }
+}
+
+export function snapshotFromAccountInfo(result: unknown): AccountSnapshot | null {
+  const root = asRecord(result);
+  const value = root?.value;
+  if (value === null || value === undefined) return null;
+  const account = asRecord(value);
+  if (!account) return null;
+  const data = account.data;
+  const parsedProgram = asRecord(data)?.program;
+  return {
+    owner: typeof account.owner === "string" ? account.owner : null,
+    lamports: typeof account.lamports === "number" ? account.lamports : null,
+    executable: typeof account.executable === "boolean" ? account.executable : null,
+    space: typeof account.space === "number" ? account.space : null,
+    dataPreview: previewData(data),
+    parsedProgram: typeof parsedProgram === "string" ? parsedProgram : null,
+  };
+}
+
+export async function getAccountInfo(
+  address: string,
+  signal?: AbortSignal,
+): Promise<{
+  snapshot: AccountSnapshot | null;
+  raw: unknown;
+  endpoint: string;
+}> {
+  const { result, endpoint } = await rpcCall(
+    "getAccountInfo",
+    [address, { encoding: "jsonParsed" }],
+    signal,
+  );
+  return {
+    snapshot: snapshotFromAccountInfo(result),
+    raw: result,
+    endpoint,
+  };
+}
+
+export async function getSignaturesForAddress(
+  address: string,
+  limit: number,
+  signal?: AbortSignal,
+): Promise<{ signatures: string[]; endpoint: string }> {
+  const { result, endpoint } = await rpcCall(
+    "getSignaturesForAddress",
+    [address, { limit }],
+    signal,
+  );
+  if (!Array.isArray(result)) {
+    throw new RpcError("Unexpected signatures response");
+  }
+  const signatures = result
+    .map((item) => {
+      const record = asRecord(item);
+      return typeof record?.signature === "string" ? record.signature : null;
+    })
+    .filter((value): value is string => Boolean(value));
+  return { signatures, endpoint };
+}
+
+export function needsHigherTransactionVersion(message: string): boolean {
+  return /maxSupportedTransactionVersion/i.test(message);
+}
+
+async function fetchTransaction(
+  endpoint: string,
+  signature: string,
+  version: 0 | 1,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  return withRetry(
+    endpoint,
+    "getTransaction",
+    [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: version }],
+    signal,
+  );
+}
+
+export async function getTransaction(
+  signature: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  const endpoints = [PRIMARY_RPC, FALLBACK_RPC];
+  let lastError: unknown;
+
+  for (const endpoint of endpoints) {
+    for (const version of [0, 1] as const) {
+      try {
+        const result = await fetchTransaction(endpoint, signature, version, signal);
+        if (result !== null && result !== undefined) {
+          return result;
+        }
+        lastError = new RpcError("Transaction not found");
+        // A null version-0 read means the transaction is missing, not that a
+        // newer maxSupportedTransactionVersion is required.
+        break;
+      } catch (error) {
+        lastError = error;
+        if (signal?.aborted) throw error;
+        const message = error instanceof Error ? error.message : "";
+        if (version === 0 && needsHigherTransactionVersion(message)) {
+          continue;
+        }
+        break;
+      }
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new RpcError("RPC request failed");
+}
+===== FILE: src/lib/scan.ts =====
+import { SIGNATURE_LIMIT, TX_THROTTLE_MS } from "./constants";
+import { classifyOwner } from "./ownerCheck";
+import { parseNonceAccountData, parseNonceTransaction } from "./nonceParse";
+import {
+  getAccountInfo,
+  getSignaturesForAddress,
+  getTransaction,
+  sleep,
+} from "./rpc";
+import type {
+  AccountSnapshot,
+  NonceAccountView,
+  NonceTransactionHit,
+  ScanResult,
+  ScanSuccess,
+} from "./types";
+import { decideVerdict } from "./verdict";
+
+export type ScanDeps = {
+  getAccountInfo: typeof getAccountInfo;
+  getSignaturesForAddress: typeof getSignaturesForAddress;
+  getTransaction: typeof getTransaction;
+  sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
+};
+
+const defaultDeps: ScanDeps = {
+  getAccountInfo,
+  getSignaturesForAddress,
+  getTransaction,
+};
+
+function readFailure(address: string): ScanResult {
+  return {
+    ok: false,
+    demo: false,
+    address,
+    verdict: "error",
+    message: "Couldn't read this wallet right now, try again",
+  };
+}
+
+function throwIfAborted(signal?: AbortSignal): void {
+  if (signal?.aborted) {
+    throw new Error("Scan aborted");
+  }
+}
+
+function compromisedWithIncompleteHistory(
+  address: string,
+  walletAccount: {
+    snapshot: AccountSnapshot | null;
+    endpoint: string;
+  },
+  nonceTransactions: NonceTransactionHit[] = [],
+  nonceAccounts: NonceAccountView[] = [],
+  signaturesChecked = 0,
+): ScanSuccess {
+  return {
+    ok: true,
+    demo: false,
+    address,
+    verdict: "compromised",
+    ownerStatus: "reassigned",
+    ownerProgram: walletAccount.snapshot?.owner ?? null,
+    account: walletAccount.snapshot,
+    nonceTxCount: nonceTransactions.length,
+    nonceTransactions,
+    nonceAccounts,
+    signaturesChecked,
+    rpcEndpoint: walletAccount.endpoint,
+    historyIncomplete: true,
+  };
+}
+
+function nonceViewFromAccount(
+  address: string,
+  wallet: string,
+  snapshot: AccountSnapshot | null,
+  raw: unknown,
+): NonceAccountView {
+  if (!snapshot) {
+    return {
+      address,
+      exists: false,
+      authority: null,
+      blockhash: null,
+      lamports: null,
+      authorityIsWallet: null,
+      externalAuthority: false,
+    };
+  }
+  const root = raw && typeof raw === "object" ? (raw as { value?: unknown }) : null;
+  const parsed = parseNonceAccountData(root?.value ?? null);
+  const authorityIsWallet =
+    parsed.authority === null ? null : parsed.authority === wallet;
+  return {
+    address,
+    exists: true,
+    authority: parsed.authority,
+    blockhash: parsed.blockhash,
+    lamports: snapshot.lamports,
+    authorityIsWallet,
+    externalAuthority: Boolean(parsed.authority && parsed.authority !== wallet),
+  };
+}
+
+export async function scanWallet(
+  address: string,
+  deps: ScanDeps = defaultDeps,
+  onProgress?: (message: string) => void,
+  signal?: AbortSignal,
+): Promise<ScanResult> {
+  const wait = deps.sleep ?? sleep;
+  let confirmedTakeover: {
+    snapshot: AccountSnapshot | null;
+    endpoint: string;
+  } | null = null;
+
+  try {
+    throwIfAborted(signal);
+    onProgress?.("Checking who owns this wallet account…");
+    const walletAccount = await deps.getAccountInfo(address, signal);
+    const ownerStatus = classifyOwner(walletAccount.snapshot);
+    if (ownerStatus === "reassigned") {
+      confirmedTakeover = {
+        snapshot: walletAccount.snapshot,
+        endpoint: walletAccount.endpoint,
+      };
+    }
+
+    onProgress?.("Reading recent transaction history…");
+    const history = await deps.getSignaturesForAddress(
+      address,
+      SIGNATURE_LIMIT,
+      signal,
+    );
+
+    // A funded wallet with a blank history from a weak fallback is not a Safe result.
+    if (
+      history.signatures.length === 0 &&
+      walletAccount.snapshot &&
+      (walletAccount.snapshot.lamports ?? 0) > 0 &&
+      history.endpoint.includes("pocket.network")
+    ) {
+      if (confirmedTakeover) {
+        return compromisedWithIncompleteHistory(address, confirmedTakeover);
+      }
+      return readFailure(address);
+    }
+
+    const nonceTransactions: NonceTransactionHit[] = [];
+    for (let i = 0; i < history.signatures.length; i += 1) {
+      throwIfAborted(signal);
+      const signature = history.signatures[i]!;
+      onProgress?.(
+        `Reading transaction ${i + 1} of ${history.signatures.length}…`,
+      );
+      const tx = await deps.getTransaction(signature, signal);
+      if (tx === null || tx === undefined) {
+        if (confirmedTakeover) {
+          return compromisedWithIncompleteHistory(
+            address,
+            confirmedTakeover,
+            nonceTransactions,
+            [],
+            i,
+          );
+        }
+        return readFailure(address);
+      }
+      const hit = parseNonceTransaction(signature, tx);
+      if (hit) nonceTransactions.push(hit);
+      if (i < history.signatures.length - 1) {
+        await wait(TX_THROTTLE_MS, signal);
+      }
+    }
+
+    const nonceAddresses = [
+      ...new Set(nonceTransactions.flatMap((hit) => hit.nonceAccounts)),
+    ];
+    const nonceAccounts: NonceAccountView[] = [];
+    for (const nonceAddress of nonceAddresses) {
+      throwIfAborted(signal);
+      onProgress?.("Reading referenced nonce accounts…");
+      const nonceAccount = await deps.getAccountInfo(nonceAddress, signal);
+      nonceAccounts.push(
+        nonceViewFromAccount(
+          nonceAddress,
+          address,
+          nonceAccount.snapshot,
+          nonceAccount.raw,
+        ),
+      );
+    }
+
+    const verdict = decideVerdict({
+      ownerStatus,
+      nonceTransactions,
+      nonceAccounts,
+    });
+
+    return {
+      ok: true,
+      demo: false,
+      address,
+      verdict,
+      ownerStatus,
+      ownerProgram: walletAccount.snapshot?.owner ?? null,
+      account: walletAccount.snapshot,
+      nonceTxCount: nonceTransactions.length,
+      nonceTransactions,
+      nonceAccounts,
+      signaturesChecked: history.signatures.length,
+      rpcEndpoint: walletAccount.endpoint,
+      historyIncomplete: false,
+    };
+  } catch (error) {
+    if (signal?.aborted) {
+      throw error;
+    }
+    if (confirmedTakeover) {
+      return compromisedWithIncompleteHistory(address, confirmedTakeover);
+    }
+    return readFailure(address);
+  }
+}
+===== FILE: src/lib/secretGuard.ts =====
+import { decodeBase58, isBase58 } from "./base58";
+import type { GuardResult, SecretKind } from "./types";
+
+const SEED_WARNING =
+  "STOP. That looks like a seed phrase. Never paste a seed phrase into any website, including this one. This check was blocked before any network request. If you already pasted it somewhere else, move funds to a wallet made from a brand-new seed phrase.";
+
+const PRIVATE_KEY_WARNING =
+  "STOP. That looks like a private key. Never paste a private key into any website, including this one. This check was blocked before any network request. If you already pasted it somewhere else, move funds to a wallet made from a brand-new seed phrase.";
+
+const JSON_BYTES_WARNING =
+  "STOP. That looks like a JSON byte-array secret key. Never paste wallet secret bytes into any website, including this one. This check was blocked before any network request. If you already pasted it somewhere else, move funds to a wallet made from a brand-new seed phrase.";
+
+const INVALID_WARNING =
+  "That is not a valid Solana public wallet address. Paste a public address (usually 32–44 base58 characters) or a Solscan account URL. Never paste a seed phrase or private key.";
+
+const SEED_LENGTHS = new Set([12, 15, 18, 21, 24]);
+
+function looksLikeJsonByteArray(input: string): boolean {
+  const trimmed = input.trim();
+  if (!trimmed.startsWith("[") || !trimmed.endsWith("]")) return false;
+  const inner = trimmed.slice(1, -1).trim();
+  if (!inner) return false;
+  const parts = inner.split(",").map((part) => part.trim()).filter(Boolean);
+  if (parts.length < 8) return false;
+  return parts.every((part) => /^\d{1,3}$/.test(part) && Number(part) <= 255);
+}
+
+function seedWords(input: string): string[] {
+  return input
+    .trim()
+    .toLowerCase()
+    .split(/[\s,]+/)
+    .map((word) => word.replace(/^\d+[.)-]?/, ""))
+    .filter(Boolean);
+}
+
+function looksLikeSeedPhrase(input: string): boolean {
+  const words = seedWords(input);
+  if (!SEED_LENGTHS.has(words.length)) return false;
+  return words.every((word) => /^[a-z]+$/.test(word));
+}
+
+function looksLikeHexPrivateKey(input: string): boolean {
+  const compact = input.trim();
+  if (/\s/.test(compact)) return false;
+  const hex = compact.startsWith("0x") || compact.startsWith("0X")
+    ? compact.slice(2)
+    : compact;
+  if (!/^[0-9a-fA-F]+$/.test(hex)) return false;
+  return hex.length === 64 || hex.length === 128;
+}
+
+function looksLikePrefixedPrivateKey(input: string): boolean {
+  const trimmed = input.trim();
+  if (/-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----/i.test(trimmed)) return true;
+  if (/^xprv/i.test(trimmed)) return true;
+  if (/^nsec1/i.test(trimmed)) return true;
+  return false;
+}
+
+function looksLikePrivateKey(input: string): boolean {
+  if (looksLikePrefixedPrivateKey(input) || looksLikeHexPrivateKey(input)) {
+    return true;
+  }
+  const compact = input.trim();
+  if (/\s/.test(compact)) return false;
+  if (!isBase58(compact)) return false;
+  if (compact.length >= 87 && compact.length <= 88) return true;
+  const decoded = decodeBase58(compact);
+  return decoded !== null && decoded.length === 64;
+}
+
+export function detectSecret(input: string): SecretKind | null {
+  if (looksLikeJsonByteArray(input)) return "json-bytes";
+  if (looksLikeSeedPhrase(input)) return "seed";
+  if (looksLikePrivateKey(input)) return "private-key";
+  return null;
+}
+
+export function secretWarning(kind: SecretKind): string {
+  if (kind === "seed") return SEED_WARNING;
+  if (kind === "private-key") return PRIVATE_KEY_WARNING;
+  return JSON_BYTES_WARNING;
+}
+
+export function extractCandidateAddress(raw: string): string {
+  const trimmed = raw.trim();
+  try {
+    const url = new URL(trimmed);
+    const host = url.hostname.replace(/^www\./, "");
+    if (host === "solscan.io") {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const accountIndex = parts.findIndex((part) => part === "account");
+      if (accountIndex >= 0 && parts[accountIndex + 1]) {
+        return parts[accountIndex + 1]!;
+      }
+    }
+  } catch {
+    // Not a URL. Treat the whole string as a possible address.
+  }
+
+  const solscanMatch = trimmed.match(
+    /(?:https?:\/\/)?(?:www\.)?solscan\.io\/account\/([1-9A-HJ-NP-Za-km-z]+)/i,
+  );
+  if (solscanMatch?.[1]) return solscanMatch[1];
+
+  return trimmed;
+}
+
+export function isValidPublicKey(address: string): boolean {
+  if (!isBase58(address)) return false;
+  if (address.length < 32 || address.length > 44) return false;
+  const decoded = decodeBase58(address);
+  return decoded !== null && decoded.length === 32;
+}
+
+export function guardWalletInput(raw: string): GuardResult {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return {
+      ok: false,
+      kind: "invalid",
+      message: "Paste a public Solana wallet address or a Solscan wallet URL.",
+    };
+  }
+
+  const secret = detectSecret(trimmed);
+  if (secret) {
+    return { ok: false, kind: secret, message: secretWarning(secret) };
+  }
+
+  const address = extractCandidateAddress(trimmed);
+  const nestedSecret = detectSecret(address);
+  if (nestedSecret) {
+    return { ok: false, kind: nestedSecret, message: secretWarning(nestedSecret) };
+  }
+
+  if (!isValidPublicKey(address)) {
+    return { ok: false, kind: "invalid", message: INVALID_WARNING };
+  }
+
+  return { ok: true, address };
+}
+===== FILE: src/lib/types.ts =====
+export type VerdictKind = "safe" | "caution" | "compromised" | "unfunded" | "error";
+
+export type SecretKind = "seed" | "private-key" | "json-bytes";
+
+export type GuardResult =
+  | { ok: true; address: string }
+  | { ok: false; kind: SecretKind | "invalid"; message: string };
+
+export type OwnerStatus = "system" | "unfunded" | "reassigned";
+
+export type NonceInstructionKind =
+  | "advanceNonce"
+  | "initializeNonce"
+  | "authorizeNonce";
+
+export type ParsedNonceInstruction = {
+  kind: NonceInstructionKind;
+  nonceAccount: string | null;
+  nonceAuthority: string | null;
+  newAuthorized: string | null;
+  isFirstInstruction: boolean;
+};
+
+export type NonceTransactionHit = {
+  signature: string;
+  kinds: NonceInstructionKind[];
+  firstInstructionIsAdvanceNonce: boolean;
+  nonceAccounts: string[];
+  authorities: string[];
+};
+
+export type NonceAccountView = {
+  address: string;
+  exists: boolean;
+  authority: string | null;
+  blockhash: string | null;
+  lamports: number | null;
+  authorityIsWallet: boolean | null;
+  externalAuthority: boolean;
+};
+
+export type AccountSnapshot = {
+  owner: string | null;
+  lamports: number | null;
+  executable: boolean | null;
+  space: number | null;
+  dataPreview: string | null;
+  parsedProgram: string | null;
+};
+
+export type ScanSuccess = {
+  ok: true;
+  demo: boolean;
+  address: string;
+  verdict: Exclude<VerdictKind, "error">;
+  ownerStatus: OwnerStatus;
+  ownerProgram: string | null;
+  account: AccountSnapshot | null;
+  nonceTxCount: number;
+  nonceTransactions: NonceTransactionHit[];
+  nonceAccounts: NonceAccountView[];
+  signaturesChecked: number;
+  rpcEndpoint: string | null;
+  historyIncomplete: boolean;
+};
+
+export type ScanFailure = {
+  ok: false;
+  demo: boolean;
+  address: string | null;
+  verdict: "error";
+  message: string;
+};
+
+export type ScanResult = ScanSuccess | ScanFailure;
+
+export type VerdictCardModel = {
+  title: string;
+  badge: "Safe" | "Caution" | "Compromised" | "Unfunded";
+  ownerStatus: string;
+  nonceTxCountLabel: string;
+  addressShort: string;
+  footer: string;
+  demoLabel: string | null;
+};
+===== FILE: src/lib/verdict.ts =====
+import type {
+  NonceAccountView,
+  NonceTransactionHit,
+  OwnerStatus,
+  ScanSuccess,
+  VerdictKind,
+} from "./types";
+
+export function decideVerdict(input: {
+  ownerStatus: OwnerStatus;
+  nonceTransactions: NonceTransactionHit[];
+  nonceAccounts: NonceAccountView[];
+}): Exclude<VerdictKind, "error"> {
+  if (input.ownerStatus === "reassigned") return "compromised";
+
+  const externalAuthority = input.nonceAccounts.some((account) => account.externalAuthority);
+  const nonceActivity = input.nonceTransactions.length > 0;
+  if (externalAuthority || nonceActivity) return "caution";
+
+  if (input.ownerStatus === "unfunded") return "unfunded";
+  return "safe";
+}
+
+export function verdictBadge(
+  verdict: ScanSuccess["verdict"],
+): "Safe" | "Caution" | "Compromised" | "Unfunded" {
+  if (verdict === "safe") return "Safe";
+  if (verdict === "caution") return "Caution";
+  if (verdict === "compromised") return "Compromised";
+  return "Unfunded";
+}
+
+export function verdictTitle(verdict: ScanSuccess["verdict"]): string {
+  if (verdict === "compromised") return "WALLET COMPROMISED / OWNER REASSIGNED";
+  if (verdict === "caution") return "Caution: durable nonce activity found";
+  if (verdict === "unfunded") return "Unfunded / never used on-chain";
+  return "Safe: no takeover and no recent nonce traps found";
+}
+
+export function verdictSummary(result: ScanSuccess): string {
+  if (result.verdict === "compromised") {
+    const warning =
+      "Someone else's program now controls this wallet's SOL. This is a wallet takeover. Never send SOL to this address again. Move any remaining assets to a wallet made from a brand-new seed phrase.";
+    if (result.historyIncomplete) {
+      return `${warning} Recent transaction history was incomplete, but the owner takeover is already confirmed.`;
+    }
+    return warning;
+  }
+  if (result.verdict === "caution") {
+    const external = result.nonceAccounts.some((account) => account.externalAuthority);
+    if (external) {
+      return "This wallet is still owned by the System Program, but recent history shows durable nonce activity with an outside authority. A scammer may be holding a signature that does not expire. Do not sign anything else from this wallet until you understand the risk.";
+    }
+    return "This wallet is still owned by the System Program, but recent history includes durable nonce transactions. Those signatures do not expire in 60–90 seconds like normal Solana signatures. Review the nonce accounts below before you trust this wallet.";
+  }
+  if (result.verdict === "unfunded") {
+    return "This address has no on-chain account yet. That means it is unfunded or never used. It is not a compromise. No recent durable nonce transactions were found in the last 35 signatures.";
+  }
+  return "The wallet owner is the System Program, and the last 35 transactions show no durable nonce trap. This is not a promise that the wallet is safe forever. Older offline signatures cannot be seen until they are broadcast.";
+}
+
+export function canShowSafe(result: { ok: boolean; verdict: string }): boolean {
+  return result.ok === true && (result.verdict === "safe" || result.verdict === "unfunded");
+}
+===== FILE: src/lib/verdictCard.ts =====
+import type { ScanSuccess, VerdictCardModel } from "./types";
+import { ownerHeadline } from "./ownerCheck";
+import { verdictBadge } from "./verdict";
+
+export const VERDICT_CARD_WIDTH = 1200;
+export const VERDICT_CARD_HEIGHT = 630;
+
+export function shortAddress(address: string): string {
+  if (address.length <= 12) return address;
+  return `${address.slice(0, 6)}…${address.slice(-6)}`;
+}
+
+export function formatVerdictCard(result: ScanSuccess): VerdictCardModel {
+  return {
+    title: "Costco Cat Nonce Guard",
+    badge: verdictBadge(result.verdict),
+    ownerStatus: ownerHeadline(result.ownerStatus, result.ownerProgram),
+    nonceTxCountLabel: `Recent nonce transactions: ${result.nonceTxCount}`,
+    addressShort: shortAddress(result.address),
+    footer: "Read-only check · last 35 transactions · costcocat.com",
+    demoLabel: result.demo ? "DEMO" : null,
+  };
+}
+
+export function badgePillWidth(textWidth: number, padX = 28): number {
+  return Math.ceil(textWidth + padX * 2);
+}
+
+function badgeColor(badge: VerdictCardModel["badge"]): string {
+  if (badge === "Safe" || badge === "Unfunded") return "#3dbe7a";
+  if (badge === "Caution") return "#e0a100";
+  return "#e24b4b";
+}
+
+export function drawVerdictCard(
+  canvas: HTMLCanvasElement,
+  result: ScanSuccess,
+): VerdictCardModel {
+  const model = formatVerdictCard(result);
+  canvas.width = VERDICT_CARD_WIDTH;
+  canvas.height = VERDICT_CARD_HEIGHT;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return model;
+
+  ctx.fillStyle = "#1a1410";
+  ctx.fillRect(0, 0, VERDICT_CARD_WIDTH, VERDICT_CARD_HEIGHT);
+
+  ctx.fillStyle = "#261e18";
+  ctx.fillRect(36, 36, VERDICT_CARD_WIDTH - 72, VERDICT_CARD_HEIGHT - 72);
+
+  ctx.fillStyle = "#e8a54b";
+  ctx.fillRect(36, 36, 16, VERDICT_CARD_HEIGHT - 72);
+
+  ctx.fillStyle = "#f4e8d4";
+  ctx.font = "700 42px Georgia, serif";
+  ctx.fillText(model.title, 84, 120);
+
+  ctx.fillStyle = "#cbbba6";
+  ctx.font = "500 24px sans-serif";
+  ctx.fillText(`Wallet ${model.addressShort}`, 84, 168);
+
+  const badgeText = model.badge.toUpperCase();
+  ctx.font = "800 36px sans-serif";
+  const badgeWidth = badgePillWidth(ctx.measureText(badgeText).width);
+  const color = badgeColor(model.badge);
+  ctx.fillStyle = color;
+  roundRect(ctx, 84, 210, badgeWidth, 78, 16);
+  ctx.fill();
+  ctx.fillStyle = "#1a1410";
+  ctx.fillText(badgeText, 112, 262);
+
+  if (model.demoLabel) {
+    ctx.font = "800 22px sans-serif";
+    const demoWidth = badgePillWidth(ctx.measureText(model.demoLabel).width, 18);
+    const demoX = 84 + badgeWidth + 16;
+    ctx.fillStyle = "#e8a54b";
+    roundRect(ctx, demoX, 222, demoWidth, 54, 14);
+    ctx.fill();
+    ctx.fillStyle = "#1a1410";
+    ctx.fillText(model.demoLabel, demoX + 18, 258);
+  }
+
+  ctx.fillStyle = "#f4e8d4";
+  ctx.font = "600 28px sans-serif";
+  wrapText(ctx, `Owner status: ${model.ownerStatus}`, 84, 350, 1000, 36);
+
+  ctx.font = "600 28px sans-serif";
+  ctx.fillText(model.nonceTxCountLabel, 84, 450);
+
+  ctx.fillStyle = "#cbbba6";
+  ctx.font = "500 22px sans-serif";
+  ctx.fillText(model.footer, 84, 540);
+
+  return model;
+}
+
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+): void {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  lineHeight: number,
+): void {
+  const words = text.split(" ");
+  let line = "";
+  let cursorY = y;
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, cursorY);
+      line = word;
+      cursorY += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+  if (line) ctx.fillText(line, x, cursorY);
+}
+
+export function downloadVerdictCard(
+  canvas: HTMLCanvasElement,
+  address: string,
+): void {
+  const link = document.createElement("a");
+  link.download = `costco-cat-nonce-guard-${shortAddress(address).replace("…", "-")}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+===== FILE: src/main.tsx =====
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./styles.css";
+
+const root = document.getElementById("root");
+if (!root) {
+  throw new Error("Missing root element");
+}
+
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+===== FILE: src/styles.css =====
+:root {
+  color-scheme: dark;
+  --bg: #1a1410;
+  --bg-card: #261e18;
+  --bg-soft: #31261e;
+  --cream: #f4e8d4;
+  --muted: #cbbba6;
+  --amber: #e8a54b;
+  --amber-deep: #c4842e;
+  --safe: #3dbe7a;
+  --warn: #e0a100;
+  --bad: #e24b4b;
+  --line: #3d3128;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+}
+
+.page {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+.hero,
+.panel,
+.card,
+.lesson,
+.footer {
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+}
+
+.lede,
+.muted,
+.footer,
+.lesson p,
+.card p,
+.panel p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+p,
+li,
+dd,
+dt,
+h1,
+h2,
+h3,
+summary,
+label,
+.banner,
+.verdict,
+.mono,
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.panel,
+.card,
+.lesson,
+.footer {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 14px;
+  box-shadow: var(--shadow);
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+  min-height: 88px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #140f0c;
+  color: var(--cream);
+  padding: 12px;
+  font: inherit;
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--amber);
+  color: #1a1410;
+  font: inherit;
+  font-weight: 800;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btn-secondary {
+  background: var(--bg-soft);
+  color: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.demo-row {
+  display: grid;
+  gap: 10px;
+}
+
+.banner {
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 0 12px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+
+.banner-error {
+  background: #4a1717;
+  color: #ffd6d6;
+  border: 1px solid var(--bad);
+}
+
+.banner-warn {
+  background: #3d2e10;
+  color: #ffe7a8;
+  border: 1px solid var(--warn);
+}
+
+.verdict {
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.verdict h2,
+.verdict p {
+  color: inherit;
+}
+
+.verdict-kicker {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.verdict-safe,
+.verdict-unfunded {
+  background: #143324;
+  color: #d9ffe9;
+  border: 1px solid var(--safe);
+}
+
+.verdict-warn {
+  background: #3d2e10;
+  color: #ffe7a8;
+  border: 1px solid var(--warn);
+}
+
+.verdict-bad,
+.verdict-error {
+  background: #4a1717;
+  color: #ffd6d6;
+  border: 1px solid var(--bad);
+}
+
+.demo-note {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.stack-list,
+.steps {
+  padding-left: 18px;
+  margin: 10px 0 0;
+}
+
+.stack-list li,
+.steps li {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.flag-warn {
+  color: #ffe7a8;
+  font-weight: 700;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+a {
+  color: var(--amber);
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.tech {
+  margin: 12px 0 0;
+}
+
+.tech div {
+  margin-bottom: 10px;
+}
+
+.tech dt {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.tech dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.hidden-canvas {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1200px;
+  height: 630px;
+  pointer-events: none;
+}
+
+img,
+canvas,
+svg,
+video {
+  max-width: 100%;
+}
+
+@media (min-width: 720px) {
+  .page {
+    padding: 32px 20px 64px;
+  }
+
+  .demo-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: auto;
+    min-width: 180px;
+  }
+}
+===== FILE: src/vite-env.d.ts =====
+/// <reference types="vite/client" />
+===== FILE: tests/address.test.ts =====
+import { describe, expect, it } from "vitest";
+import { decodeBase58, encodeBase58 } from "../src/lib/base58";
+import {
+  extractCandidateAddress,
+  guardWalletInput,
+  isValidPublicKey,
+} from "../src/lib/secretGuard";
+
+const VALID = "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9";
+
+describe("base58 and Solscan URL parsing", () => {
+  it("round-trips a 32-byte public key", () => {
+    const decoded = decodeBase58(VALID);
+    expect(decoded).not.toBeNull();
+    expect(decoded?.length).toBe(32);
+    expect(encodeBase58(decoded!)).toBe(VALID);
+    expect(isValidPublicKey(VALID)).toBe(true);
+  });
+
+  it("rejects non-base58 and wrong decoded length", () => {
+    expect(isValidPublicKey("not a key")).toBe(false);
+    expect(isValidPublicKey("0OIl")).toBe(false);
+    expect(isValidPublicKey("11111111111111111111111111111111")).toBe(true);
+    expect(isValidPublicKey("abc")).toBe(false);
+  });
+
+  it("encodes an all-zero key without an extra leading 1", () => {
+    const zeros = new Uint8Array(32);
+    expect(encodeBase58(zeros)).toBe("1".repeat(32));
+    expect(encodeBase58(zeros)).toHaveLength(32);
+    expect(decodeBase58(encodeBase58(zeros))).toEqual(zeros);
+  });
+
+  it("extracts a wallet address from a Solscan account URL", () => {
+    const url = `https://solscan.io/account/${VALID}`;
+    expect(extractCandidateAddress(url)).toBe(VALID);
+    const result = guardWalletInput(url);
+    expect(result).toEqual({ ok: true, address: VALID });
+  });
+
+  it("extracts a wallet address from a Solscan URL with query and www", () => {
+    const url = `https://www.solscan.io/account/${VALID}?cluster=mainnet`;
+    expect(extractCandidateAddress(url)).toBe(VALID);
+    expect(guardWalletInput(url).ok).toBe(true);
+  });
+
+  it("does not treat a Solscan transaction URL as a wallet address", () => {
+    const result = guardWalletInput(
+      "https://solscan.io/tx/67CGCYKTsfz7RHwixLAPS8uTuEKoGpnuR8eCYih6a6bmwA42uDAdVKeXHAfbqt6X4bHKHB8v9VbQtLKFPBHxZYpV",
+    );
+    expect(result.ok).toBe(false);
+  });
+});
+===== FILE: tests/base58PrivateKey.test.ts =====
+import { describe, expect, it } from "vitest";
+import { encodeBase58 } from "../src/lib/base58";
+import { guardWalletInput } from "../src/lib/secretGuard";
+
+describe("64-byte private key rejection", () => {
+  it("rejects a base58 string that decodes to 64 bytes", () => {
+    const secret = new Uint8Array(64);
+    for (let i = 0; i < 64; i += 1) secret[i] = (i * 7 + 3) & 0xff;
+    const encoded = encodeBase58(secret);
+    expect(encoded.length).toBeGreaterThanOrEqual(87);
+    expect(encoded.length).toBeLessThanOrEqual(88);
+    const result = guardWalletInput(encoded);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.kind).toBe("private-key");
+      expect(result.message.toLowerCase()).toContain("private key");
+    }
+  });
+});
+===== FILE: tests/nonceParse.test.ts =====
+import { describe, expect, it } from "vitest";
+import { SYSTEM_PROGRAM_ID } from "../src/lib/constants";
+import {
+  parseNonceInstruction,
+  parseNonceTransaction,
+} from "../src/lib/nonceParse";
+
+function systemIx(type: string, info: Record<string, string>) {
+  return {
+    program: "system",
+    programId: SYSTEM_PROGRAM_ID,
+    parsed: { type, info },
+  };
+}
+
+describe("durable-nonce transaction parsing", () => {
+  it("detects advanceNonce as the first instruction", () => {
+    const tx = {
+      transaction: {
+        message: {
+          instructions: [
+            systemIx("advanceNonce", {
+              nonceAccount: "HgddiNb3Se6hVUWY2geEcNPfHRfS5mJg5MUKuovJh8TL",
+              nonceAuthority: "FBzupAuWEF8tEQn8skjLHvu5BSUmWFTf9QdFfpedRBNe",
+            }),
+            { program: "system", parsed: { type: "transfer", info: {} } },
+          ],
+        },
+      },
+      meta: { innerInstructions: [] },
+    };
+    const hit = parseNonceTransaction("sig-advance", tx);
+    expect(hit).not.toBeNull();
+    expect(hit?.kinds).toContain("advanceNonce");
+    expect(hit?.firstInstructionIsAdvanceNonce).toBe(true);
+    expect(hit?.nonceAccounts).toEqual([
+      "HgddiNb3Se6hVUWY2geEcNPfHRfS5mJg5MUKuovJh8TL",
+    ]);
+  });
+
+  it("detects initializeNonceAccount aliases, including when it is not first", () => {
+    const tx = {
+      transaction: {
+        message: {
+          instructions: [
+            systemIx("createAccount", { newAccount: "abc" }),
+            {
+              programId: SYSTEM_PROGRAM_ID,
+              parsed: {
+                type: "initializeNonceAccount",
+                info: {
+                  nonceAccount: "HgddiNb3Se6hVUWY2geEcNPfHRfS5mJg5MUKuovJh8TL",
+                  nonceAuthority: "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9",
+                },
+              },
+            },
+          ],
+        },
+      },
+    };
+    const hit = parseNonceTransaction("sig-init", tx);
+    expect(hit?.kinds).toContain("initializeNonce");
+    expect(hit?.firstInstructionIsAdvanceNonce).toBe(false);
+  });
+
+  it("detects authorizeNonceAccount and the new authority", () => {
+    const parsed = parseNonceInstruction(
+      systemIx("authorizeNonceAccount", {
+        nonceAccount: "HgddiNb3Se6hVUWY2geEcNPfHRfS5mJg5MUKuovJh8TL",
+        nonceAuthority: "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9",
+        newAuthorized: "FBzupAuWEF8tEQn8skjLHvu5BSUmWFTf9QdFfpedRBNe",
+      }),
+      false,
+    );
+    expect(parsed?.kind).toBe("authorizeNonce");
+    expect(parsed?.newAuthorized).toBe(
+      "FBzupAuWEF8tEQn8skjLHvu5BSUmWFTf9QdFfpedRBNe",
+    );
+
+    const tx = {
+      transaction: {
+        message: {
+          instructions: [
+            systemIx("authorizeNonce", {
+              nonceAccount: "HgddiNb3Se6hVUWY2geEcNPfHRfS5mJg5MUKuovJh8TL",
+              nonceAuthority: "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9",
+              newAuthorized: "FBzupAuWEF8tEQn8skjLHvu5BSUmWFTf9QdFfpedRBNe",
+            }),
+          ],
+        },
+      },
+    };
+    const hit = parseNonceTransaction("sig-auth", tx);
+    expect(hit?.kinds).toContain("authorizeNonce");
+    expect(hit?.authorities).toContain(
+      "FBzupAuWEF8tEQn8skjLHvu5BSUmWFTf9QdFfpedRBNe",
+    );
+  });
+
+  it("ignores ordinary transfers", () => {
+    const tx = {
+      transaction: {
+        message: {
+          instructions: [
+            systemIx("transfer", {
+              source: "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9",
+            }),
+          ],
+        },
+      },
+    };
+    expect(parseNonceTransaction("sig-transfer", tx)).toBeNull();
+  });
+});
+===== FILE: tests/ownerCheck.test.ts =====
+import { describe, expect, it } from "vitest";
+import { SYSTEM_PROGRAM_ID } from "../src/lib/constants";
+import { classifyOwner, isTakeover, ownerHeadline } from "../src/lib/ownerCheck";
+import { decideVerdict } from "../src/lib/verdict";
+
+describe("owner takeover detection", () => {
+  it("treats System Program ownership as a normal wallet", () => {
+    const status = classifyOwner({
+      owner: SYSTEM_PROGRAM_ID,
+      lamports: 10,
+      executable: false,
+      space: 0,
+      dataPreview: "",
+      parsedProgram: null,
+    });
+    expect(status).toBe("system");
+    expect(isTakeover(status)).toBe(false);
+    expect(
+      decideVerdict({ ownerStatus: status, nonceTransactions: [], nonceAccounts: [] }),
+    ).toBe("safe");
+  });
+
+  it("flags a reassigned owner as a takeover / compromised verdict", () => {
+    const status = classifyOwner({
+      owner: "563aTZEbHpc6JNLfzyT69c9C2qGYGtc7jXAXa9uEReHB",
+      lamports: 10,
+      executable: false,
+      space: 0,
+      dataPreview: "",
+      parsedProgram: null,
+    });
+    expect(status).toBe("reassigned");
+    expect(isTakeover(status)).toBe(true);
+    expect(ownerHeadline(status, "563aTZEbHpc6JNLfzyT69c9C2qGYGtc7jXAXa9uEReHB")).toContain(
+      "reassigned",
+    );
+    expect(
+      decideVerdict({ ownerStatus: status, nonceTransactions: [], nonceAccounts: [] }),
+    ).toBe("compromised");
+  });
+});
+
+describe("unfunded wallet handling", () => {
+  it("treats a missing account as unfunded, not compromised", () => {
+    const status = classifyOwner(null);
+    expect(status).toBe("unfunded");
+    expect(isTakeover(status)).toBe(false);
+    expect(ownerHeadline(status, null)).toBe("Unfunded / never used on-chain");
+    expect(
+      decideVerdict({ ownerStatus: status, nonceTransactions: [], nonceAccounts: [] }),
+    ).toBe("unfunded");
+  });
+});
+===== FILE: tests/scanRpc.test.ts =====
+import { describe, expect, it } from "vitest";
+import { SYSTEM_PROGRAM_ID } from "../src/lib/constants";
+import { needsHigherTransactionVersion } from "../src/lib/rpc";
+import { scanWallet, type ScanDeps } from "../src/lib/scan";
+import { canShowSafe } from "../src/lib/verdict";
+import type { AccountSnapshot } from "../src/lib/types";
+
+const WALLET = "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9";
+
+function snapshot(owner: string | null): AccountSnapshot | null {
+  if (owner === null) return null;
+  return {
+    owner,
+    lamports: 1000,
+    executable: false,
+    space: 0,
+    dataPreview: "",
+    parsedProgram: null,
+  };
+}
+
+function deps(partial: Partial<ScanDeps> & Pick<ScanDeps, "getAccountInfo">): ScanDeps {
+  return {
+    getSignaturesForAddress: async () => ({
+      signatures: [],
+      endpoint: "https://solana-rpc.publicnode.com",
+    }),
+    getTransaction: async () => ({
+      transaction: { message: { instructions: [] } },
+    }),
+    sleep: async () => undefined,
+    ...partial,
+  };
+}
+
+describe("RPC error handling", () => {
+  it("retries getTransaction when the RPC rejects version 0 for a newer transaction", () => {
+    expect(
+      needsHigherTransactionVersion(
+        'Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: "maxSupportedTransactionVersion": 1',
+      ),
+    ).toBe(true);
+    expect(needsHigherTransactionVersion("RPC timeout")).toBe(false);
+  });
+
+  it("never returns Safe when getAccountInfo fails", async () => {
+    const result = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => {
+          throw new Error("rpc down");
+        },
+      }),
+    );
+    expect(result.ok).toBe(false);
+    expect(result.verdict).toBe("error");
+    if (!result.ok) {
+      expect(result.message).toBe("Couldn't read this wallet right now, try again");
+    }
+    expect(canShowSafe(result)).toBe(false);
+  });
+
+  it("never returns Safe when signature history fails", async () => {
+    const result = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => ({
+          snapshot: snapshot(SYSTEM_PROGRAM_ID),
+          raw: { value: { owner: SYSTEM_PROGRAM_ID } },
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+        getSignaturesForAddress: async () => {
+          throw new Error("history down");
+        },
+      }),
+    );
+    expect(result.ok).toBe(false);
+    expect(result.verdict).not.toBe("safe");
+    expect(canShowSafe(result)).toBe(false);
+  });
+
+  it("never returns Safe when a transaction read returns null", async () => {
+    const result = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => ({
+          snapshot: snapshot(SYSTEM_PROGRAM_ID),
+          raw: { value: { owner: SYSTEM_PROGRAM_ID } },
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+        getSignaturesForAddress: async () => ({
+          signatures: ["abc"],
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+        getTransaction: async () => null,
+      }),
+    );
+    expect(result.ok).toBe(false);
+    expect(canShowSafe(result)).toBe(false);
+  });
+
+  it("returns Safe only after a complete successful read", async () => {
+    const result = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => ({
+          snapshot: snapshot(SYSTEM_PROGRAM_ID),
+          raw: { value: { owner: SYSTEM_PROGRAM_ID } },
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+      }),
+    );
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.verdict).toBe("safe");
+      expect(result.nonceTxCount).toBe(0);
+    }
+  });
+
+  it("keeps a confirmed takeover verdict when later history reads fail", async () => {
+    const takeoverOwner = "563aTZEbHpc6JNLfzyT69c9C2qGYGtc7jXAXa9uEReHB";
+    const historyFail = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => ({
+          snapshot: snapshot(takeoverOwner),
+          raw: { value: { owner: takeoverOwner } },
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+        getSignaturesForAddress: async () => {
+          throw new Error("history down");
+        },
+      }),
+    );
+    expect(historyFail.ok).toBe(true);
+    if (historyFail.ok) {
+      expect(historyFail.verdict).toBe("compromised");
+      expect(historyFail.ownerStatus).toBe("reassigned");
+      expect(historyFail.historyIncomplete).toBe(true);
+    }
+
+    const txFail = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => ({
+          snapshot: snapshot(takeoverOwner),
+          raw: { value: { owner: takeoverOwner } },
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+        getSignaturesForAddress: async () => ({
+          signatures: ["abc"],
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+        getTransaction: async () => {
+          throw new Error("tx down");
+        },
+      }),
+    );
+    expect(txFail.ok).toBe(true);
+    if (txFail.ok) {
+      expect(txFail.verdict).toBe("compromised");
+      expect(txFail.historyIncomplete).toBe(true);
+    }
+    expect(canShowSafe(txFail)).toBe(false);
+  });
+
+  it("returns unfunded, not compromised, when the account is missing", async () => {
+    const result = await scanWallet(
+      WALLET,
+      deps({
+        getAccountInfo: async () => ({
+          snapshot: null,
+          raw: { value: null },
+          endpoint: "https://solana-rpc.publicnode.com",
+        }),
+      }),
+    );
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.ownerStatus).toBe("unfunded");
+      expect(result.verdict).toBe("unfunded");
+    }
+  });
+});
+===== FILE: tests/secretGuard.test.ts =====
+import { describe, expect, it } from "vitest";
+import { detectSecret, guardWalletInput } from "../src/lib/secretGuard";
+
+const VALID = "GDSgESGNYEJFmYpRecA1yuG8t1rcyJnuwUpMqMztGsk9";
+
+describe("Secret Guard", () => {
+  it("rejects a 12-word seed phrase before any address parse", () => {
+    const seed =
+      "abandon ability able about above absent absorb abstract absurd abuse access accident";
+    const result = guardWalletInput(seed);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.kind).toBe("seed");
+      expect(result.message.toLowerCase()).toContain("seed phrase");
+    }
+    expect(detectSecret(seed)).toBe("seed");
+  });
+
+  it("rejects a 24-word seed phrase", () => {
+    const words =
+      "abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual";
+    expect(words.split(" ")).toHaveLength(24);
+    const result = guardWalletInput(words);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.kind).toBe("seed");
+  });
+
+  it("rejects 15, 18, and 21-word seed phrases", () => {
+    const base = [
+      "abandon",
+      "ability",
+      "able",
+      "about",
+      "above",
+      "absent",
+      "absorb",
+      "abstract",
+      "absurd",
+      "abuse",
+      "access",
+      "accident",
+      "account",
+      "accuse",
+      "achieve",
+      "acid",
+      "acoustic",
+      "acquire",
+      "across",
+      "act",
+      "action",
+    ];
+    for (const length of [15, 18, 21]) {
+      const phrase = base.slice(0, length).join(" ");
+      const result = guardWalletInput(phrase);
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.kind).toBe("seed");
+    }
+  });
+
+  it("rejects hex, PEM, xprv, and nsec1 private keys", () => {
+    const hex64 = "a".repeat(64);
+    const hex128 = `0x${"b".repeat(128)}`;
+    const pem = "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY-----";
+    const samples = [hex64, hex128, pem, "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi", "nsec1vl029mgpspedva04g90vltkh6fvh240zqtv9k0t9af8935ke9laqsnlfe5"];
+    for (const sample of samples) {
+      const result = guardWalletInput(sample);
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.kind).toBe("private-key");
+        expect(result.message.toLowerCase()).toContain("private key");
+      }
+    }
+  });
+
+  it("rejects a JSON byte array secret", () => {
+    const bytes = `[${Array.from({ length: 64 }, (_, i) => i).join(", ")}]`;
+    const result = guardWalletInput(bytes);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.kind).toBe("json-bytes");
+      expect(result.message.toLowerCase()).toContain("json");
+    }
+  });
+
+  it("accepts a valid 32-byte public key", () => {
+    const result = guardWalletInput(VALID);
+    expect(result).toEqual({ ok: true, address: VALID });
+  });
+});
+===== FILE: tests/verdictCard.test.ts =====
+import { describe, expect, it } from "vitest";
+import { loadDemo } from "../src/lib/demos";
+import {
+  formatVerdictCard,
+  shortAddress,
+  VERDICT_CARD_HEIGHT,
+  VERDICT_CARD_WIDTH,
+} from "../src/lib/verdictCard";
+
+describe("verdict card formatting", () => {
+  it("uses a 1200×630 card size", () => {
+    expect(VERDICT_CARD_WIDTH).toBe(1200);
+    expect(VERDICT_CARD_HEIGHT).toBe(630);
+  });
+
+  it("formats a Safe card for the clean demo", () => {
+    const card = formatVerdictCard(loadDemo("clean"));
+    expect(card.title).toBe("Costco Cat Nonce Guard");
+    expect(card.badge).toBe("Safe");
+    expect(card.ownerStatus).toContain("System Program");
+    expect(card.nonceTxCountLabel).toBe("Recent nonce transactions: 0");
+    expect(card.addressShort).toBe(shortAddress(loadDemo("clean").address));
+    expect(card.demoLabel).toBe("DEMO");
+  });
+
+  it("formats a Compromised card for the takeover demo", () => {
+    const card = formatVerdictCard(loadDemo("takeover"));
+    expect(card.badge).toBe("Compromised");
+    expect(card.ownerStatus.toLowerCase()).toContain("reassigned");
+    expect(card.nonceTxCountLabel).toBe("Recent nonce transactions: 0");
+  });
+
+  it("formats a Caution card for the durable-nonce demo", () => {
+    const card = formatVerdictCard(loadDemo("nonce"));
+    expect(card.badge).toBe("Caution");
+    expect(card.ownerStatus).toContain("System Program");
+    expect(card.nonceTxCountLabel).toBe("Recent nonce transactions: 1");
+    expect(card.demoLabel).toBe("DEMO");
+  });
+
+  it("sizes the badge pill from measured text width", async () => {
+    const { badgePillWidth } = await import("../src/lib/verdictCard");
+    expect(badgePillWidth(100)).toBe(156);
+    expect(badgePillWidth(180)).toBeGreaterThan(badgePillWidth(80));
+  });
+});
+===== FILE: tsconfig.json =====
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src", "tests"]
+}
+===== FILE: vite.config.ts =====
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: "node",
+    include: ["tests/**/*.test.ts"],
+  },
+});

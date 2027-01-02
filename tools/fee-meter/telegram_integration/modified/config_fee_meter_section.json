@@ -1,0 +1,7 @@
+{
+  "fee_meter": {
+    "mode": "public",
+    "user_cooldown_seconds": 10,
+    "_note": "Fee Meter in chat (/feemeter + /tools button 'Fee Meter in chat'). off = /feemeter falls back to the old web-link shortcut; admins = in chat for group admins only; public = everyone. Edit live, no restart. See fee_meter_tg.py. /fees stays the gas / creator fee command."
+  }
+}

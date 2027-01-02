@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "cryptokittoll",
+  "handle": "CryptoKittoll",
+  "title": "CryptoKittoll caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for CryptoKittoll: 63 logged token calls, 45 crashed (71%), risk score 87. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 63,
+    "total_posts": 70,
+    "rug_count": 45,
+    "crash_rate_pct": 71.4,
+    "post_crash_claims": 8,
+    "coordinated_cluster_count": 59,
+    "avg_1h_return": -52.2,
+    "avg_24h_return": -55.3,
+    "avg_7d_return": -68.19,
+    "risk_score": 87.1,
+    "first_seen": "2026-11-16T22:37:00Z"
+  },
+  "receipts": [
+    {
+      "ticker": "XMASTREE",
+      "ca": "2v76N4…pump",
+      "posted_at": "2026-12-22T02:55:17Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -2.71,
+      "r24": 3.63,
+      "r7": null
+    },
+    {
+      "ticker": "SOL2",
+      "ca": "2e6Vtn…pump",
+      "posted_at": "2026-12-06T02:50:23Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "CHAD",
+      "ca": "Ho83h5…pump",
+      "posted_at": "2026-12-04T22:40:14Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "BTC",
+      "ca": "Boe5Pr…pump",
+      "posted_at": "2026-12-03T17:35:02Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Rockstar",
+      "ca": "9n4wD6…pump",
+      "posted_at": "2026-12-03T13:58:42Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JIMMY",
+      "ca": "CteV3x…pump",
+      "posted_at": "2026-12-03T00:35:01Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the CryptoKittoll caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean CryptoKittoll is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger CryptoKittoll. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger CryptoKittoll",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

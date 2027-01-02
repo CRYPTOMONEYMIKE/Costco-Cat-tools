@@ -1,0 +1,61 @@
+{
+ "version": "callercluster-v1",
+ "registered_at": "2026-11-10T17:32:00-07:00",
+ "added_at": "2026-11-10T17:32:00-07:00",
+ "note": "PRIVATE, PAPER-ONLY caller-cluster observation. PRE-REGISTERED 2026-11-10 ~5:32 PM PT, before any result was computed for this rule. Mike approved suggestion 4: a new coin pushed by 8 or more known repeat callers within 15 minutes of launch is logged as a NEUTRAL observation. This is NOT a scam verdict and NOT an automatic Red Flag. Thresholds are frozen: a change means callercluster-v2 evaluated side by side, never an edit. Outcomes are compared with random-control coins; nothing is posted until Mike approves the numbers.",
+ "rule": {
+  "min_callers": 8,
+  "window_min": 15,
+  "launch_post_min": 15,
+  "launch_pre_slack_min": 15,
+  "note": "A hit fires at the earliest time T when 8 distinct known repeat-caller handles each have their first post on that mint inside a 15-minute window ending at T, AND T falls within 15 minutes after the mint's earliest recorded pool created_ts (with 15 minutes of pre-launch slack for clock/discovery skew). Same handle posting twice counts once. Handles not on the known-repeat roster are ignored. One observation per mint."
+ },
+ "known_repeat_callers": {
+  "sources": [
+   "research_work/repeat_callers.json (memecoin promo repeat-caller roster)",
+   "data/caller_scores.json handles with n >= min_posts (from config.json caller.min_posts_listed, currently 2)"
+  ],
+  "note": "The top_callers.json celebrity roster is NOT included unless the handle is also in repeat_callers or already scored with n>=2. 'Known' is the roster at detection time. Historical detections on posts ingested since system start are labelled backfill_system, not forward."
+ },
+ "outcome": {
+  "horizons_h": [
+   1,
+   6,
+   24,
+   168
+  ],
+  "horizon_labels": {
+   "1": "1h",
+   "6": "6h",
+   "24": "24h",
+   "168": "7d"
+  },
+  "hit_x": 2.0,
+  "dead_liq_usd": 1000,
+  "wait_after_h": {
+   "1": 0.5,
+   "6": 1,
+   "24": 2,
+   "168": 4
+  },
+  "min_coverage": 0.6,
+  "pumped": "peak_x >= hit_x (2x or more vs the baseline price) inside the horizon",
+  "drained": "any observation in the window with liquidity < dead_liq_usd or a DexScreener GONE/vanished poll, provided the baseline liquidity was >= dead_liq_usd (thin-at-baseline coins only count as drained if they vanish or go to ~0). Matches rugwarn-v1 dead_liq_usd.",
+  "rugged": "drained OR a later RugCheck snapshot with rugged=true",
+  "median_return": "median ret_end (price at end of horizon / baseline - 1) on rows with price points"
+ },
+ "controls": {
+  "ctrl_per_hit": 3,
+  "ctrl_window_h": 3,
+  "liq_buckets": [
+   10000,
+   30000
+  ],
+  "note": "Seeded, outcome-blind matched controls drawn from evaluated eligible coins that are NOT cluster observations, same launch window (+-3h) and liquidity bucket as prepump_watch. Scored from a t0 at the same coin age as the hit when a price exists, else the +60 min snapshot price. Also compared with the universe of non-cluster eligible coins (entry at +60 min) and with prepump_watch random/matched-control rates already in the scorecard."
+ },
+ "track_hours": 192,
+ "pending_launch_max_h": 24,
+ "min_hits_to_read": 20,
+ "sample_note": "n < 20 hits with a scored 24h window = insufficient data; no conclusion. Do not tune thresholds on these results.",
+ "publication": "Nothing is posted to the group or anywhere public until Mike approves the data. Draft wording (with the required asterisk) lives in drafts/11_caller_cluster.md and is never sent by this system."
+}

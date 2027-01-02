@@ -1,0 +1,106 @@
+{
+  "kind": "token",
+  "slug": "jack-gv1fx5",
+  "ticker": "Jack",
+  "ca": "GV1fx5…pump",
+  "title": "$Jack token receipts | Costco Cat",
+  "meta_description": "Red Flags receipts for $Jack (GV1fx5…pump): 22 logged posts from 21 callers. Crash timeline and coordinated-push notes. Not financial advice.",
+  "redflag_posted_at": "2026-12-11T15:30:14Z",
+  "crash_at": null,
+  "crash_drop_pct": null,
+  "total_posts": 22,
+  "callers_count": 21,
+  "post_crash_claims": 7,
+  "callers": [
+    {
+      "handle": "SolixSniper",
+      "posted_at": "2026-12-11T10:54:04Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Gemfather00",
+      "posted_at": "2026-12-11T10:59:20Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Solalmighty01",
+      "posted_at": "2026-12-11T11:14:11Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "_callerhex1",
+      "posted_at": "2026-12-11T11:34:22Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Dex_trader0",
+      "posted_at": "2026-12-11T11:35:54Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "earlydex1",
+      "posted_at": "2026-12-11T11:37:31Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "Knight_Caller11",
+      "posted_at": "2026-12-11T11:38:41Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    },
+    {
+      "handle": "_Shonsol",
+      "posted_at": "2026-12-11T11:40:00Z",
+      "claim_kind": "claim",
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "clusters": [
+    {
+      "caller_count": 16,
+      "window_start": "2026-12-11T10:54:04Z",
+      "notes": "16 accounts posted inside 56 min; 2 used the same copy-paste text"
+    },
+    {
+      "caller_count": 3,
+      "window_start": "2026-12-11T13:33:04Z",
+      "notes": "3 accounts posted inside 57 min"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What are the receipts for $Jack?",
+      "a": "They list saved public posts that pushed this token and what the pool did afterward, including a verified crash when one was recorded."
+    },
+    {
+      "q": "Where is the contract address?",
+      "a": "Only a shortened contract address is shown (GV1fx5…pump). Full addresses and buy links are left off on purpose."
+    },
+    {
+      "q": "How do I check this token in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /receipts $Jack."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "receipts_command": "/receipts $Jack",
+    "ledger_command": "/ledger",
+    "index": "../index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

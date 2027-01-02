@@ -1,0 +1,778 @@
+{
+ "meta": {
+  "note": "Draft next wave L145-L154, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 145,
+   "title": "📶 Grid trading bots: automatic buy and sell orders placed across a price range",
+   "keywords": [
+    "grid trading",
+    "grid bot",
+    "grid trading bot",
+    "price range",
+    "grid levels",
+    "automated trading",
+    "trading bot settings",
+    "sideways market",
+    "bot fees",
+    "trading bot api key"
+   ],
+   "body": "A grid trading bot is a tool that places a set of buy and sell orders at evenly spaced prices inside a range you choose. The idea is to buy a little when the price dips to a lower level and sell a little when it rises to a higher level, over and over, without you watching the chart.\n\nHow a grid is usually set up:\n• You choose a lower price and an upper price. Together they make the range.\n• You choose how many grid levels to place inside the range.\n• The bot places buy orders below the current price and sell orders above it.\n• When a buy order fills, the bot usually places a sell order one level higher, and the other way round.\n\nWhat to understand before using one:\n• Grids are built for prices that move up and down inside the range. If the price leaves the range and keeps going, the bot may stop trading, or you may be left holding coins that fell in price.\n• Every filled order can carry a trading fee, and many small trades mean many fees.\n• Past results shown by a bot or a bot seller don't promise future results.\n• A bot follows its settings. It doesn't know news, and it can't protect you from a sudden crash.\n\nAccess and safety:\n• Some bots run inside an exchange and connect with an API key. Give a bot key only the permissions it needs, and never withdrawal permission. (The weekday quiz \"API Keys\" covers key permissions.)\n• A bot should never need your seed phrase or private key. (Lesson 109 covers Telegram trading bots and who holds the wallet.)\n\nWarning signs:\n• \"Guaranteed profit\" or \"no risk\" bot offers.\n• A bot that asks for your seed phrase, or an API key that can withdraw.\n• Pressure to deposit more to \"keep the bot running.\"\n\nA grid bot automates a plan. It doesn't remove risk, and the plan is still yours.",
+   "try": "On paper, draw a price range with five evenly spaced levels. Mark which levels would hold buy orders and which would hold sell orders if the price started in the middle. Then write down what could happen if the price fell below your lowest level.",
+   "quiz": [
+    {
+     "q": "What does a grid trading bot do?",
+     "options": [
+      "Guarantees a profit every day",
+      "Places buy and sell orders at spaced prices inside a range you choose",
+      "Stores your seed phrase safely",
+      "Pays your network fees"
+     ],
+     "answer": 1,
+     "explain": "A grid bot places buy and sell orders at evenly spaced prices inside a range you choose."
+    },
+    {
+     "q": "A grid bot is running and the price falls below the bottom of its range and keeps falling. What can happen?",
+     "options": [
+      "The bot always makes a profit",
+      "The exchange refunds all losses",
+      "The bot may stop trading, or you may be left holding coins that fell in price",
+      "The range automatically moves down with no risk"
+     ],
+     "answer": 2,
+     "explain": "Grids are built for prices that stay inside the range. If the price leaves the range and keeps falling, the bot may stop trading or leave you holding coins worth less."
+    },
+    {
+     "q": "Why can trading fees matter for a grid bot?",
+     "options": [
+      "Fees are refunded after every trade",
+      "Grid bots never pay fees",
+      "Fees only apply when the bot is switched off",
+      "Every filled order can carry a trading fee, and many small trades mean many fees"
+     ],
+     "answer": 3,
+     "explain": "Every filled order can carry a trading fee. A grid bot can make many small trades, so fees can add up."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "grid trading",
+      "grid bot"
+     ],
+     "a": "A grid trading bot places buy and sell orders at evenly spaced prices inside a range you choose, aiming to buy lower and sell higher as the price moves."
+    },
+    {
+     "keys": [
+      "grid range",
+      "price leaves range"
+     ],
+     "a": "Grids are built for prices that move inside the range. If the price leaves the range and keeps going, the bot may stop trading or leave you holding coins that fell in price."
+    },
+    {
+     "keys": [
+      "bot api key",
+      "bot permissions"
+     ],
+     "a": "If a bot connects with an API key, give it only the permissions it needs and never withdrawal permission. A bot should never need your seed phrase."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 146,
+   "title": "✒️ Digital signatures: how your wallet proves you approved something without revealing your private key",
+   "keywords": [
+    "digital signature",
+    "signature",
+    "sign a transaction",
+    "private key signature",
+    "public key",
+    "verify a signature",
+    "prove ownership",
+    "wallet signature",
+    "signature request",
+    "signed message"
+   ],
+   "body": "When you approve a transaction in your wallet, the wallet creates a digital signature. A digital signature is a piece of data made with your private key that proves the approval came from the key holder, without showing the private key itself.\n\nHow it fits together:\n• Your private key is the secret. It stays inside your wallet and is never sent with a transaction. (Lesson 1 covers what a wallet stores.)\n• Your public key and public address can be shared, so people can send you crypto.\n• When you approve, your wallet uses the private key to sign that specific transaction or message.\n• The network can check the signature against your public key. If it matches, the network accepts that the key holder approved it.\n\nWhy it matters:\n• Anyone can check a signature, but nobody can work out your private key from it.\n• A signature is tied to the exact data that was signed. Changing that data would break the match.\n• Because a signature is proof of approval, a signature you didn't mean to give can still count. That's why reading what you sign matters. (Lesson 65 covers blind signing.)\n\nSigning a message:\n• Wallets can also sign a plain message, for example to prove you control an address when logging in to a site.\n• Read any message before you sign it. Some messages can give permissions, so treat them with the same care as transactions.\n\nGood habits:\n• Check what your wallet shows before you approve: what moves, where it goes, and which site asked.\n• Never share your private key or seed phrase. A signature is not the same as sharing your key.\n• If a site asks you to sign something you can't read or didn't expect, stop and check.\n\nA digital signature lets you prove approval without giving away the secret that controls your funds.",
+   "try": "Next time your wallet asks you to approve something, pause and look for three things: which site asked, what the request will do, and whether it is a transaction or a message. Write down what you found, without approving anything you don't understand.",
+   "quiz": [
+    {
+     "q": "What does a digital signature on a crypto transaction prove?",
+     "options": [
+      "That the key holder approved that specific transaction, without revealing the private key",
+      "That the transaction can be reversed",
+      "That the sender's identity was checked by a bank",
+      "That the private key was shared with the network"
+     ],
+     "answer": 0,
+     "explain": "A digital signature is made with the private key and proves the key holder approved that specific transaction or message. The private key itself is never revealed."
+    },
+    {
+     "q": "Can someone work out your private key from a digital signature?",
+     "options": [
+      "Yes, every signature shows the key",
+      "Yes, if they know your public address",
+      "No, a signature proves approval without revealing the private key",
+      "Only on weekends"
+     ],
+     "answer": 2,
+     "explain": "Anyone can check a signature against your public key, but nobody can work out your private key from it."
+    },
+    {
+     "q": "A website asks your wallet to sign a message to prove you control your address. What should you do?",
+     "options": [
+      "Sign right away, because messages can't do anything",
+      "Share your seed phrase instead",
+      "Sign it and post the signature publicly",
+      "Read the message first, because some messages can give permissions"
+     ],
+     "answer": 3,
+     "explain": "Signed messages can sometimes give permissions. Read any message before signing, and treat it with the same care as a transaction."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "digital signature",
+      "wallet signature"
+     ],
+     "a": "A digital signature is data made with your private key that proves the key holder approved a specific transaction or message, without revealing the private key."
+    },
+    {
+     "keys": [
+      "verify signature",
+      "public key check"
+     ],
+     "a": "The network checks a signature against your public key. If it matches, the network accepts that the key holder approved it."
+    },
+    {
+     "keys": [
+      "sign a message",
+      "signed message"
+     ],
+     "a": "Wallets can sign plain messages, for example to prove you control an address. Read any message before signing, because some messages can give permissions."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 147,
+   "title": "🌍 Sending crypto to someone in another country: networks, fees, timing and local rules",
+   "keywords": [
+    "send crypto abroad",
+    "another country",
+    "international transfer",
+    "cross-border",
+    "family overseas",
+    "receiving country",
+    "local exchange",
+    "cash out abroad",
+    "transfer fees",
+    "local rules"
+   ],
+   "body": "Some people use crypto to send money to family or friends in another country. It can work, but both sides need to agree on the details, and the person receiving it may face their own fees, rules and exchange options.\n\nBefore you send:\n• Agree on which coin or token, and which network. The same token can exist on more than one network, and a transfer on the wrong network may not arrive. (Lesson 67 covers wrong networks and missing memos.)\n• Check the receiving address with the person directly, through a channel you trust. Read the full address.\n• If the coin or token needs a memo or tag on that exchange or network, include it.\n• Send a small test amount first, especially the first time you send to that address.\n\nCosts and value:\n• You pay a network fee, and an exchange may charge its own withdrawal fee.\n• If you send a coin whose price can change, its value may be different by the time the other person sells or spends it. Stablecoins are designed to track a currency, but they carry their own risks. (Lesson 34 covers stablecoins.)\n• The person receiving may pay fees to sell the crypto and withdraw local money, and may get a different exchange rate.\n\nThe other side:\n• Ask whether the person can receive that coin on that network, and whether they can sell it where they live.\n• Rules about crypto differ by country and can change. The person receiving should check what applies where they live.\n\nWarning signs:\n• A stranger offers to \"help\" send money abroad and asks you to send crypto to their wallet first.\n• Someone asks for your seed phrase to \"set up\" the transfer.\n• Pressure to send quickly, without checking the address.\n\nSending crypto abroad works best when both sides agree on the coin, the network and the address, and check the costs on each end.",
+   "try": "Imagine you want to send crypto to a friend in another country. Write a short checklist of what you would agree with them first: the coin or token, the network, the address, any memo, a test amount, and how they would turn it into local money.",
+   "quiz": [
+    {
+     "q": "Before sending crypto to someone in another country, what should you agree on with them?",
+     "options": [
+      "Their seed phrase",
+      "Which coin or token, which network, and the receiving address",
+      "Their bank password",
+      "Nothing, any address works"
+     ],
+     "answer": 1,
+     "explain": "Agree on the coin or token, the network and the receiving address. The same token can exist on more than one network."
+    },
+    {
+     "q": "Why send a small test amount first when sending crypto to a new address abroad?",
+     "options": [
+      "It lowers the coin's price",
+      "It is required by every blockchain",
+      "It makes the transfer anonymous",
+      "It lets you confirm the address, network and any memo work before sending more"
+     ],
+     "answer": 3,
+     "explain": "A small test amount helps confirm that the address, network and any memo are right before you send the full amount."
+    },
+    {
+     "q": "The person receiving crypto abroad wants to turn it into local money. What should they check?",
+     "options": [
+      "Whether they can sell that coin where they live, what fees apply, and the local rules",
+      "Only the colour of their wallet app",
+      "Whether the sender's seed phrase is valid",
+      "Nothing, crypto always turns into cash for free"
+     ],
+     "answer": 0,
+     "explain": "The receiver may pay fees to sell and withdraw, may get a different exchange rate, and should check the rules where they live."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "send crypto abroad",
+      "another country"
+     ],
+     "a": "Before sending crypto to someone in another country, agree on the coin or token, the network and the receiving address, and send a small test amount first."
+    },
+    {
+     "keys": [
+      "cash out abroad",
+      "receiving country"
+     ],
+     "a": "The person receiving may pay fees to sell crypto and withdraw local money, and rules about crypto differ by country. They should check what applies where they live."
+    },
+    {
+     "keys": [
+      "cross-border fees",
+      "transfer costs"
+     ],
+     "a": "Sending crypto abroad can involve a network fee, an exchange withdrawal fee, and fees or exchange rates on the receiving side."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 148,
+   "title": "☂️ Hedging: taking a position meant to reduce the risk of a price move, and what it costs",
+   "keywords": [
+    "hedging",
+    "hedge",
+    "crypto hedge",
+    "reduce risk",
+    "offset losses",
+    "protective position",
+    "hedge cost",
+    "short hedge",
+    "options hedge",
+    "partial hedge"
+   ],
+   "body": "Hedging means taking a position that is meant to reduce the effect of a price move on something you already hold. If the price moves against your holdings, the hedge is meant to gain value or pay out, which can offset part of the loss.\n\nSimple picture:\n• You hold a coin and worry its price may fall.\n• You add a hedge that is designed to gain if the price falls.\n• If the price falls, the hedge may offset part of the loss. If the price rises, the hedge may lose value, which reduces the gain on your holdings.\n\nWays people hedge in crypto:\n• Selling or reducing part of a holding, which lowers exposure without any extra product.\n• Some traders use futures or perpetual contracts that gain when the price falls. These can involve leverage and liquidation risk. (Lesson 28 covers leverage and liquidation.)\n• Some traders use options, such as a put option, which gives the right to sell at a set price before expiry. Buying an option costs a premium. (Lesson 112 covers crypto options.)\n\nWhat hedging costs:\n• Fees, premiums, funding payments or spreads can make a hedge cost money even when it works.\n• A hedge is rarely perfect. It may cover only part of the risk, and prices on different markets can move differently.\n• A hedge can lose money on its own if the price moves the other way.\n\nThings to keep in mind:\n• Hedging is a risk tool, not a way to make guaranteed profit.\n• Products used for hedging can be complex. Understand how one works, including its costs and risks, before using it.\n• Watch for offers that sell \"hedging bots\" or \"risk-free hedging\" and ask for deposits or wallet access.\n\nA hedge can soften a price move. It has its own costs, and it doesn't make risk disappear.",
+   "try": "On paper, imagine you hold a coin and add a hedge meant to gain if the price falls. Write two short lines: what could happen to your holdings and the hedge if the price falls, and what could happen if the price rises. Add one cost a hedge might have.",
+   "quiz": [
+    {
+     "q": "What is hedging in crypto?",
+     "options": [
+      "Buying as much of a coin as possible",
+      "A way to reverse transactions",
+      "Taking a position meant to reduce the effect of a price move on something you hold",
+      "A type of seed phrase backup"
+     ],
+     "answer": 2,
+     "explain": "Hedging means taking a position meant to reduce the effect of a price move on something you already hold."
+    },
+    {
+     "q": "You hold a coin and add a hedge designed to gain if the price falls. The price then rises. What may happen?",
+     "options": [
+      "The hedge may lose value, which reduces the gain on your holdings",
+      "The hedge always doubles your profit",
+      "Nothing can change",
+      "The exchange refunds the hedge"
+     ],
+     "answer": 0,
+     "explain": "If the price rises, a hedge designed to gain when the price falls may lose value, which reduces the gain on your holdings."
+    },
+    {
+     "q": "Which statement about hedging is true?",
+     "options": [
+      "Hedging removes all risk",
+      "A hedge has costs, may cover only part of the risk, and can lose money on its own",
+      "Hedging guarantees a profit",
+      "Hedging is free on every platform"
+     ],
+     "answer": 1,
+     "explain": "Hedges have costs such as fees, premiums or funding payments, may cover only part of the risk, and can lose money if the price moves the other way."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "hedging",
+      "hedge"
+     ],
+     "a": "Hedging means taking a position that is meant to reduce the effect of a price move on something you already hold."
+    },
+    {
+     "keys": [
+      "hedge cost",
+      "cost of hedging"
+     ],
+     "a": "Hedges can cost fees, premiums, funding payments or spreads, and a hedge may lose value if the price moves the other way."
+    },
+    {
+     "keys": [
+      "ways to hedge",
+      "protective position"
+     ],
+     "a": "Some people hedge by selling part of a holding. Traders may also use futures or put options, which have their own risks such as leverage, liquidation or premiums."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 149,
+   "title": "📖 Learn-and-earn programs: small crypto rewards for finishing lessons, and how to spot fake ones",
+   "keywords": [
+    "learn and earn",
+    "learn-and-earn",
+    "learn to earn",
+    "learning rewards",
+    "crypto lessons reward",
+    "reward for learning",
+    "educational rewards",
+    "fake learn and earn",
+    "reward token",
+    "claim reward"
+   ],
+   "body": "Some crypto companies run learn-and-earn programs. You watch short lessons or videos, answer a quiz, and may receive a small amount of crypto as a reward.\n\nHow these programs usually work:\n• You sign up with the company that runs the program, often an exchange or a learning platform.\n• You complete a lesson and pass its quiz.\n• If you qualify, the reward is credited to your account on that platform.\n• Programs often have limits, such as a set number of rewards, rewards for new users only, or rewards that depend on where you live.\n\nWhat to check:\n• Who runs the program, and whether it is listed on the company's official website or app.\n• The terms: who can take part, what the reward is, and whether there are limits or end dates.\n• Whether the reward is locked, or must be traded or held for a time before it can be withdrawn.\n• Whether the lessons are balanced, or mostly promote one token.\n\nSafety:\n• A real learn-and-earn program doesn't ask for your seed phrase or private key.\n• You shouldn't need to deposit money or pay a fee to receive a learning reward.\n• A reward is a small thank-you for learning. It is not income you can count on, and the reward token's price can change.\n\nWarning signs:\n• A link in a DM, ad or comment offering \"learn and earn\" rewards on a site you've never heard of.\n• A page that asks you to connect your wallet and sign to \"claim\" a learning reward. (Lesson 43 covers fake airdrops.)\n• A request to pay a fee or deposit to unlock your reward.\n\nLearn-and-earn can be a simple way to study crypto basics. Start from the official site, read the terms, and never share your seed phrase.",
+   "try": "Find a learn-and-earn page by typing the company's official website address yourself. Read its terms and write down three things: who can take part, what the reward is, and whether the reward has any limits or lock-up. Don't connect a wallet.",
+   "quiz": [
+    {
+     "q": "What is a learn-and-earn program?",
+     "options": [
+      "A program where you pay to join a trading group",
+      "A loan that must be repaid in crypto",
+      "A wallet backup service",
+      "A program where you finish lessons and quizzes and may receive a small crypto reward"
+     ],
+     "answer": 3,
+     "explain": "In a learn-and-earn program you watch lessons, answer quizzes and may receive a small amount of crypto as a reward."
+    },
+    {
+     "q": "A learn-and-earn page asks you to connect your wallet and sign to claim your reward. What should you do?",
+     "options": [
+      "Connect and sign quickly before the reward expires",
+      "Stop and check the program only through the company's official website or app",
+      "Share your seed phrase to verify",
+      "Pay the fee it asks for"
+     ],
+     "answer": 1,
+     "explain": "A claim page reached from a link can be fake. Check learn-and-earn programs only through the official website or app, and don't sign unexpected requests."
+    },
+    {
+     "q": "Which request should make you suspicious of a learn-and-earn offer?",
+     "options": [
+      "A lesson followed by a short quiz",
+      "A list of countries where the program is available",
+      "Being asked to deposit money or pay a fee to unlock the reward",
+      "Terms that explain reward limits"
+     ],
+     "answer": 2,
+     "explain": "You shouldn't need to deposit money or pay a fee to receive a learning reward. Such requests are a warning sign."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "learn and earn",
+      "learn-and-earn"
+     ],
+     "a": "A learn-and-earn program gives small crypto rewards for finishing lessons and quizzes, often with limits on who can take part."
+    },
+    {
+     "keys": [
+      "learn and earn safety",
+      "claim reward"
+     ],
+     "a": "A real learn-and-earn program doesn't ask for your seed phrase, a deposit or a fee. Check programs only through the company's official website or app."
+    },
+    {
+     "keys": [
+      "learning rewards",
+      "reward limits"
+     ],
+     "a": "Learn-and-earn rewards can have limits, end dates or lock-ups, and the reward token's price can change. Read the terms first."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 150,
+   "title": "📣 Crypto crowdfunding: raising money for a project or cause with crypto, and checking a campaign is real",
+   "keywords": [
+    "crypto crowdfunding",
+    "crowdfunding",
+    "crowdfunding campaign",
+    "fundraiser",
+    "raise money with crypto",
+    "donation campaign",
+    "project funding",
+    "campaign wallet",
+    "fake fundraiser",
+    "funding goal"
+   ],
+   "body": "Crowdfunding means raising money from many people, often in small amounts, for a project, product or cause. Some campaigns accept crypto, and some run on blockchain apps.\n\nHow crypto crowdfunding can work:\n• A creator or group describes the project or cause and sets a funding goal.\n• Supporters send crypto to a campaign address, or contribute through a crowdfunding platform.\n• Some campaigns promise rewards, such as early access to a product. Others are donations.\n• Some platforms use smart contracts that hold funds and release them when conditions are met. Others send funds straight to the campaign wallet.\n\nWhat to check before contributing:\n• Who is behind the campaign, and whether you can find it from the creator's official website or official channels.\n• What the money is for, and what happens if the goal isn't reached.\n• Whether contributions can be refunded. A confirmed crypto transfer usually can't be reversed by the sender. (Lesson 87 covers crypto charity and disaster-relief scams.)\n• Whether any promised reward is realistic, and whether it depends on the project being finished.\n\nRisks:\n• Funds sent to a campaign may be spent differently than planned, or the project may not be finished.\n• Promised rewards or tokens may never arrive or may lose value.\n• Anyone can copy a real campaign's name, images and story.\n\nWarning signs:\n• A campaign link sent by DM, with pressure to contribute quickly.\n• A \"new donation address\" announced in a reply or comment.\n• A campaign that asks you to connect your wallet and sign, instead of simply sending a contribution you chose.\n\nIf you choose to support a campaign, find it yourself through official channels, check the details, and give only what you can afford to lose.",
+   "try": "Pick a crowdfunding campaign you have heard of, or imagine one. Write down four questions you would answer before contributing crypto: who is behind it, what the money is for, what happens if the goal isn't reached, and whether contributions can be refunded.",
+   "quiz": [
+    {
+     "q": "What is crowdfunding?",
+     "options": [
+      "Raising money from many people, often in small amounts, for a project, product or cause",
+      "Mining coins with many computers",
+      "A type of hardware wallet",
+      "An exchange withdrawal fee"
+     ],
+     "answer": 0,
+     "explain": "Crowdfunding means raising money from many people, often in small amounts, for a project, product or cause."
+    },
+    {
+     "q": "You send crypto to a crowdfunding campaign, and later the project is never finished. What is usually true?",
+     "options": [
+      "The blockchain automatically refunds you",
+      "The campaign must return the funds within a day",
+      "Your wallet cancels the transfer",
+      "A confirmed crypto transfer usually can't be reversed by the sender"
+     ],
+     "answer": 3,
+     "explain": "A confirmed crypto transfer usually can't be reversed by the sender. Check whether contributions can be refunded before you give."
+    },
+    {
+     "q": "A crowdfunding link arrives in a DM and pressures you to contribute quickly. What should you do?",
+     "options": [
+      "Contribute right away before it ends",
+      "Send your seed phrase to confirm",
+      "Find the campaign yourself through the creator's official channels before deciding",
+      "Share the link with friends"
+     ],
+     "answer": 2,
+     "explain": "Campaign links in DMs can lead to copies of real campaigns. Find the campaign yourself through official channels and check the details."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto crowdfunding",
+      "crowdfunding"
+     ],
+     "a": "Crowdfunding means raising money from many people, often in small amounts, for a project, product or cause. Some campaigns accept crypto."
+    },
+    {
+     "keys": [
+      "crowdfunding refund",
+      "campaign refund"
+     ],
+     "a": "A confirmed crypto transfer usually can't be reversed by the sender. Check what happens if a campaign's goal isn't reached and whether contributions can be refunded."
+    },
+    {
+     "keys": [
+      "fake fundraiser",
+      "fake campaign"
+     ],
+     "a": "Anyone can copy a real campaign's name, images and story. Find campaigns yourself through the creator's official channels."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 151,
+   "title": "🪙 Tipping creators with crypto: small payments to artists, writers and streamers, and how to send them safely",
+   "keywords": [
+    "crypto tipping",
+    "tip a creator",
+    "tipping creators",
+    "creator tips",
+    "tip button",
+    "tip jar",
+    "support a creator",
+    "small crypto payment",
+    "tip address",
+    "fake tip page"
+   ],
+   "body": "Some artists, writers, streamers and other creators accept crypto tips: small payments sent directly to the creator to say thanks or support their work.\n\nHow crypto tipping usually works:\n• A creator shares a public receiving address, a QR code, or a tip button on their page.\n• Some platforms and browser tools add a tip button that sends a small amount from your wallet.\n• The tip goes to the creator's address on the network being used.\n\nBefore you send a tip:\n• Find the creator's tip address on their own official page or profile, not in a reply, comment or DM.\n• Check the network. A tip sent on the wrong network may not arrive. (Lesson 67 covers wrong networks and missing memos.)\n• Look at the network fee. For a very small tip, the fee can be a large part of the total.\n• Remember that a confirmed tip usually can't be reversed.\n\nKeeping your wallet safe:\n• A tip is something you send. A real tip doesn't need your seed phrase.\n• If a \"tip\" page asks you to connect your wallet and approve unexpected permissions, stop and check. (Lesson 65 covers blind signing.)\n• Use only an amount you are happy to give away.\n\nWarning signs:\n• An address posted by someone pretending to be the creator in replies or comments.\n• A tip page that asks for your seed phrase or private key.\n• Messages saying you must tip to unlock a prize, reward or giveaway.\n\nTipping a creator with crypto is simple when you use the creator's own address, check the network and fee, and give only what you choose.",
+   "try": "Think of a creator you enjoy. Without sending anything, write down how you would find their real tip address, what you would check about the network and fee, and one warning sign that would make you stop.",
+   "quiz": [
+    {
+     "q": "What is a crypto tip to a creator?",
+     "options": [
+      "A loan the creator must repay",
+      "A small payment sent directly to a creator to say thanks or support their work",
+      "A fee paid to the blockchain validators only",
+      "A share of the creator's future sales"
+     ],
+     "answer": 1,
+     "explain": "A crypto tip is a small payment sent directly to a creator to say thanks or support their work."
+    },
+    {
+     "q": "Where is the safest place to find a creator's crypto tip address?",
+     "options": [
+      "On the creator's own official page or profile",
+      "In a reply under their post",
+      "In a DM from a fan account",
+      "On a random search result"
+     ],
+     "answer": 0,
+     "explain": "Addresses posted in replies, comments or DMs can come from impersonators. Use the address on the creator's own official page or profile."
+    },
+    {
+     "q": "Why check the network fee before sending a very small crypto tip?",
+     "options": [
+      "The fee changes the creator's address",
+      "Fees are refunded for tips",
+      "Tips never have fees",
+      "The fee can be a large part of the total for a very small tip"
+     ],
+     "answer": 3,
+     "explain": "For a very small tip, the network fee can be a large part of the total, so check it before sending."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "crypto tipping",
+      "tip a creator"
+     ],
+     "a": "A crypto tip is a small payment sent directly to a creator, such as an artist, writer or streamer, to say thanks or support their work."
+    },
+    {
+     "keys": [
+      "tip address",
+      "creator tip address"
+     ],
+     "a": "Find a creator's tip address on their own official page or profile, not in replies, comments or DMs, and check the network before sending."
+    },
+    {
+     "keys": [
+      "tip fee",
+      "small tip fee"
+     ],
+     "a": "For a very small crypto tip, the network fee can be a large part of the total. A confirmed tip usually can't be reversed."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 152,
+   "title": "🔧 Exchange and network maintenance: when deposits, withdrawals or trading pause, and fake maintenance notices",
+   "keywords": [
+    "exchange maintenance",
+    "network maintenance",
+    "scheduled maintenance",
+    "deposits paused",
+    "withdrawals paused",
+    "maintenance notice",
+    "service status",
+    "status page",
+    "fake maintenance email",
+    "upgrade pause"
+   ],
+   "body": "Exchanges and blockchain networks sometimes pause some services for maintenance, such as an upgrade or a fix. During maintenance, deposits, withdrawals or trading for certain coins or networks may be paused for a while.\n\nWhat can happen during maintenance:\n• A deposit you send may be delayed until the service is back, or an exchange may ask you not to deposit during that time.\n• A withdrawal may wait until maintenance ends.\n• Trading in some markets may pause.\n• The app or website may be slow or unavailable.\n\nHow to handle it:\n• Before depositing or withdrawing, check the exchange's official status page or announcements, reached from the official app or a bookmark.\n• Read which coins, networks and services are affected, and the expected time.\n• If a deposit is delayed, check its status on a block explorer and in your exchange account. Don't send it again. (Lesson 77 covers reading a transaction on a block explorer.)\n• Plan ahead if you might need to move funds at a certain time.\n\nFake maintenance notices:\n• Scammers send emails, texts or DMs that claim an exchange is \"under maintenance\" and link to a look-alike login page.\n• Some claim you must move funds to a \"temporary safe wallet.\" No real exchange asks you to send crypto to a wallet to protect it.\n• Don't use links in unexpected messages. Open the official app or site yourself.\n\nWarning signs:\n• A maintenance message with a link to log in, or asking for your password, codes or seed phrase.\n• A request to move funds to a new address during \"maintenance.\"\n• Urgent countdowns or threats that your funds will be lost.\n\nMaintenance pauses are usually temporary. Check the official status yourself, and treat unexpected maintenance messages with care.",
+   "try": "Find the official status or announcements page of an exchange by opening its official website yourself. Write down where it is and what information it shows about maintenance. Don't log in through any link from an email or message.",
+   "quiz": [
+    {
+     "q": "What can happen during exchange maintenance?",
+     "options": [
+      "Your seed phrase changes",
+      "All balances are deleted",
+      "Deposits, withdrawals or trading for certain coins or networks may be paused for a while",
+      "Prices are frozen forever"
+     ],
+     "answer": 2,
+     "explain": "During maintenance, deposits, withdrawals or trading for certain coins or networks may be paused for a while."
+    },
+    {
+     "q": "Where should you check whether an exchange is doing maintenance?",
+     "options": [
+      "A link in an unexpected email",
+      "A DM from someone claiming to be support",
+      "A comment under a social media post",
+      "The exchange's official status page or announcements, reached from the official app or a bookmark"
+     ],
+     "answer": 3,
+     "explain": "Check the exchange's official status page or announcements, reached from the official app or a bookmark, not links in messages."
+    },
+    {
+     "q": "An email says your exchange is under maintenance and you must move funds to a \"temporary safe wallet.\" What should you think?",
+     "options": [
+      "It is normal, so send the funds",
+      "It is a warning sign of a scam; no real exchange asks you to send crypto to a wallet to protect it",
+      "It is safe if the email has a logo",
+      "You should reply with your seed phrase"
+     ],
+     "answer": 1,
+     "explain": "No real exchange asks you to send crypto to a wallet to protect it. Treat such messages as scam warning signs and check the official app or site yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "exchange maintenance",
+      "scheduled maintenance"
+     ],
+     "a": "During maintenance, an exchange or network may pause deposits, withdrawals or trading for certain coins or networks for a while."
+    },
+    {
+     "keys": [
+      "maintenance status",
+      "status page"
+     ],
+     "a": "Check an exchange's official status page or announcements, reached from the official app or a bookmark, before depositing or withdrawing."
+    },
+    {
+     "keys": [
+      "fake maintenance notice",
+      "maintenance scam"
+     ],
+     "a": "Fake maintenance messages can link to look-alike login pages or ask you to move funds to a \"temporary\" wallet. Open the official app or site yourself."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 153,
+   "title": "🎉 Exchange sign-up bonuses: welcome offers, the conditions attached, and fake bonus offers",
+   "keywords": [
+    "sign-up bonus",
+    "welcome bonus",
+    "exchange bonus",
+    "deposit bonus",
+    "bonus conditions",
+    "bonus terms",
+    "trading volume requirement",
+    "referral bonus",
+    "bonus expiry",
+    "fake bonus"
+   ],
+   "body": "Some crypto exchanges offer a sign-up bonus or welcome bonus to new users. It might be a small amount of crypto, a fee discount, or a reward after certain steps.\n\nCommon conditions:\n• You may need to create an account and verify your identity.\n• You may need to deposit a minimum amount, or trade a minimum amount, within a set time.\n• The bonus may be paid in a specific token, or as a voucher that can only be used in certain ways.\n• The bonus may expire, or may only be withdrawable after conditions are met.\n• Offers may be limited to certain countries or new users only.\n\nWhat to check before counting on a bonus:\n• Read the full terms on the exchange's official website or app.\n• Work out what you would have to deposit or trade to qualify, and what that could cost in fees or price changes.\n• Don't deposit or trade more than you planned just to unlock a bonus.\n• Remember that a bonus paid in a token can change in value.\n\nReferral links:\n• Some bonuses are tied to referral links. A referral link doesn't make an offer better or safer by itself.\n• Check that any link leads to the exchange's real website.\n\nWarning signs:\n• A \"bonus\" that asks you to pay a fee or deposit first to unlock it.\n• A bonus offer in a DM, or on a look-alike site that asks you to log in.\n• Promises of large guaranteed rewards just for signing up.\n\nA sign-up bonus is a promotion with conditions. Read the terms, count the costs, and never pay a fee to unlock a bonus.",
+   "try": "Find a sign-up bonus page by opening an exchange's official website yourself. Read the terms and write down three conditions, such as verification, a minimum deposit or trade, a time limit, or withdrawal limits. Don't sign up just for the bonus.",
+   "quiz": [
+    {
+     "q": "What is an exchange sign-up bonus?",
+     "options": [
+      "A promotion for new users, often with conditions such as verification, deposits or trading",
+      "A guaranteed income for new users",
+      "A refund of all trading losses",
+      "A free hardware wallet"
+     ],
+     "answer": 0,
+     "explain": "A sign-up bonus is a promotion for new users, often with conditions such as identity verification, minimum deposits or trading, and time limits."
+    },
+    {
+     "q": "A welcome bonus requires you to trade a minimum amount within a set time. What should you keep in mind?",
+     "options": [
+      "Trade as much as possible to get every bonus",
+      "Work out what qualifying could cost in fees or price changes, and don't trade more than you planned just to unlock it",
+      "The bonus is guaranteed profit",
+      "Bonuses never have conditions"
+     ],
+     "answer": 1,
+     "explain": "Qualifying for a bonus can cost fees, and prices can change. Don't deposit or trade more than you planned just to unlock a bonus."
+    },
+    {
+     "q": "A \"sign-up bonus\" offer asks you to pay a fee first to unlock it. What should you think?",
+     "options": [
+      "It is normal for all bonuses",
+      "It is safe if the offer has a countdown",
+      "It is a warning sign; don't pay a fee to unlock a bonus",
+      "Pay the fee with crypto for a bigger bonus"
+     ],
+     "answer": 2,
+     "explain": "A bonus that asks you to pay a fee or deposit first to unlock it is a warning sign. Check offers only on the exchange's official website or app."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "sign-up bonus",
+      "welcome bonus"
+     ],
+     "a": "An exchange sign-up bonus is a promotion for new users, often with conditions such as identity verification, minimum deposits or trading, and time limits."
+    },
+    {
+     "keys": [
+      "bonus conditions",
+      "bonus terms"
+     ],
+     "a": "Read the full bonus terms on the exchange's official website or app, and work out what qualifying could cost before counting on a bonus."
+    },
+    {
+     "keys": [
+      "fake bonus",
+      "bonus fee"
+     ],
+     "a": "A bonus that asks you to pay a fee or deposit first to unlock it is a warning sign. Never pay a fee to unlock a bonus."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 154,
+   "title": "🍕 Splitting a bill or shared cost with crypto: paying friends back, checking payments and keeping it simple",
+   "keywords": [
+    "split a bill",
+    "splitting costs",
+    "shared cost",
+    "pay a friend back",
+    "crypto payment between friends",
+    "group payment",
+    "settle up",
+    "request payment",
+    "payment received",
+    "check payment"
+   ],
+   "body": "Friends sometimes split a bill, a gift or a shared cost, and one person may want to pay their share back in crypto. It can work, but it helps to agree on the details first and check that the payment really arrived.\n\nBefore paying someone back:\n• Agree on the amount, and whether it is fixed in crypto or in regular money, like Canadian dollars. Crypto prices can change.\n• Agree on which coin or token and which network.\n• Get the receiving address from your friend directly, and read the full address. (Lesson 48 covers clipboard hijackers, and Lesson 47 covers address poisoning.)\n• Check whether a memo or tag is needed.\n\nWhen you receive a payment:\n• Check it yourself in your wallet or on a block explorer. Don't rely only on a screenshot, which can be edited.\n• Check the amount, the token and that it arrived at your address.\n• If someone sends an unknown token as \"payment,\" check its contract address before treating it as valuable. (Lesson 43 covers spam tokens.)\n\nOn exchanges:\n• If both people use the same exchange, a transfer between accounts may not appear on a blockchain. Check the exchange's own history. (Lesson 140 covers internal exchange transfers.)\n\nRecords and privacy:\n• A note of who paid what and when can prevent confusion later.\n• Remember that payments on a public blockchain can be viewed by anyone who knows the address.\n\nWarning signs:\n• A friend suddenly sends a \"new address\" by message. Confirm with them through another channel, in case their account was hacked.\n• Someone asks for your seed phrase to \"help\" settle up.\n\nSplitting costs with crypto is easier when everyone agrees on the amount, coin, network and address, and checks the payment for themselves.",
+   "try": "Imagine three friends split a shared cost and one pays the others back in crypto. Write a short checklist for paying back: the amount, whether it is fixed in crypto or regular money, the coin and network, how to get the address, and how the receiver will check the payment arrived.",
+   "quiz": [
+    {
+     "q": "Before paying a friend back in crypto for a shared cost, what helps avoid confusion?",
+     "options": [
+      "Sending any token to any address",
+      "Asking for your friend's seed phrase",
+      "Posting the payment publicly",
+      "Agreeing on the amount, the coin or token, the network and the receiving address"
+     ],
+     "answer": 3,
+     "explain": "Agree on the amount, the coin or token, the network and the receiving address before paying someone back."
+    },
+    {
+     "q": "A friend says they paid you back in crypto and sends a screenshot. What should you do?",
+     "options": [
+      "Trust the screenshot",
+      "Ask them to send it again",
+      "Check it yourself in your wallet or on a block explorer",
+      "Share your seed phrase to confirm"
+     ],
+     "answer": 2,
+     "explain": "Screenshots can be edited. Check payments yourself in your wallet or on a block explorer."
+    },
+    {
+     "q": "A friend suddenly messages you a \"new address\" for paying them back. What should you do?",
+     "options": [
+      "Confirm with your friend through another channel, in case their account was hacked",
+      "Send to the new address right away",
+      "Send to both the old and new addresses",
+      "Ignore your friend forever"
+     ],
+     "answer": 0,
+     "explain": "A sudden new address could come from a hacked account. Confirm with your friend through another channel before sending."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "split a bill",
+      "splitting costs"
+     ],
+     "a": "When splitting a cost with crypto, agree on the amount, whether it is fixed in crypto or regular money, the coin or token, the network and the receiving address."
+    },
+    {
+     "keys": [
+      "check payment",
+      "payment received"
+     ],
+     "a": "Check a payment yourself in your wallet or on a block explorer. Don't rely only on a screenshot, which can be edited."
+    },
+    {
+     "keys": [
+      "new address message",
+      "friend new address"
+     ],
+     "a": "If a friend suddenly sends a new address, confirm with them through another channel, in case their account was hacked."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L145-L154 (delegated L145-L154 task). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

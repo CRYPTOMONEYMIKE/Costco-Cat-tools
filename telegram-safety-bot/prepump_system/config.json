@@ -1,0 +1,131 @@
+{
+ "config_version": "prepump-v1",
+ "frozen_at": "2026-11-09T16:30:00-07:00",
+ "note": "Thresholds frozen BEFORE data. Do not tune on results; bump config_version and start a new evaluation instead.",
+ "discovery": {
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "interval_s": 60
+ },
+ "stages_min": {
+  "E3": 3,
+  "S15": 15,
+  "S30": 30,
+  "S60": 60,
+  "S6h": 360,
+  "S24h": 1440
+ },
+ "stage_tolerance_min": {
+  "E3": 10,
+  "S15": 12,
+  "S30": 15,
+  "S60": 20,
+  "S6h": 90,
+  "S24h": 240
+ },
+ "hot_buys_for_early_trades": 8,
+ "max_early_trade_pulls_per_tick": 6,
+ "alive": {
+  "vol_h1_min": 1000,
+  "buys_h1_min": 20
+ },
+ "eligible": {
+  "liq_min": 5000,
+  "tx_h1_min": 50,
+  "vol_h1_min": 3000
+ },
+ "prepump_watch": {
+  "ret60_min": 0.5,
+  "up_frac_min": 0.75,
+  "min_candles": 3,
+  "organic_share_min": 0.5,
+  "organic_vol_h1_min": 2000,
+  "ctrl_per_flag": 3,
+  "ctrl_window_h": 3,
+  "ctrl_draw_after_h": 4,
+  "liq_buckets": [
+   10000,
+   30000
+  ]
+ },
+ "outcome": {
+  "hit_x": 2.0,
+  "horizons_h": [
+   6,
+   24
+  ],
+  "min_coverage": 0.6
+ },
+ "poller": {
+  "interval_min_fast": 5,
+  "interval_min_slow": 15,
+  "fast_hours": 6,
+  "track_hours": 50,
+  "max_active_tierB": 600,
+  "manual_track_days": 7
+ },
+ "enrich_refresh_min": {
+  "A": 30,
+  "B": 120
+ },
+ "dump": {
+  "liq_drop_pct": 40,
+  "liq_pulled_pct": 80,
+  "liq_ref_min": 60,
+  "min_ref_liq": 3000,
+  "holders_drop_pct": 10,
+  "holders_drop_abs": 50,
+  "top10_drop_rel_pct": 20,
+  "dev_drop_rel_pct": 25,
+  "wallet_drop_rel_pct": 50,
+  "vol_spike_x": 3.0,
+  "vol_spike_min_usd": 1500,
+  "vol_fade_ratio": 0.25,
+  "vol_fade_min_age_min": 30,
+  "cooldown_h": 6,
+  "dump_pct": 50,
+  "dump_pct_soft": 30,
+  "cex_max_rpc_calls_per_tick": 25
+ },
+ "takeprofit": {
+  "multiples": [
+   2,
+   3,
+   5
+  ],
+  "min_liq_usd": 1000,
+  "confirm_polls": 2
+ },
+ "late": {
+  "min_gain_pct": 100,
+  "late_caller_min_posts": 2,
+  "late_caller_late_share": 0.6
+ },
+ "bots": {
+  "first_seconds": 15,
+  "min_pools_fast": 3,
+  "min_pools_60s": 8,
+  "max_rpc_checks_per_tick": 3
+ },
+ "caller": {
+  "early_min_pct": 25,
+  "late_max_pct": -50,
+  "near_high_pct": 15,
+  "min_posts_listed": 2
+ },
+ "helius": {
+  "enabled": true,
+  "free_monthly_credits": 1000000,
+  "monthly_stop": 900000,
+  "daily_soft": 22000,
+  "daily_hard": 30000,
+  "note": "1 credit per standard RPC call; DAS=10, Enhanced Tx=100 (never used). Low-priority calls stop at daily_soft, all at daily_hard/monthly_stop."
+ },
+ "retention_days": 14,
+ "api_budget_per_min": {
+  "gt": 27
+ }
+}

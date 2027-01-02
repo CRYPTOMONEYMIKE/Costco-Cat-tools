@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "_shonsol",
+  "handle": "_Shonsol",
+  "title": "_Shonsol caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for _Shonsol: 220 logged token calls, 133 crashed (60%), risk score 82. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 220,
+    "total_posts": 251,
+    "rug_count": 133,
+    "crash_rate_pct": 60.5,
+    "post_crash_claims": 23,
+    "coordinated_cluster_count": 209,
+    "avg_1h_return": -15.62,
+    "avg_24h_return": -51.51,
+    "avg_7d_return": -80.75,
+    "risk_score": 82.2,
+    "first_seen": "2026-11-10T08:33:19Z"
+  },
+  "receipts": [
+    {
+      "ticker": "QWERTY",
+      "ca": "446z3C…pump",
+      "posted_at": "2026-12-11T22:48:43Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -84.51,
+      "r24": -86.63,
+      "r7": -88.55
+    },
+    {
+      "ticker": "cryptoshekel",
+      "ca": "9KUjsx…pump",
+      "posted_at": "2026-12-10T22:28:14Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "PQC",
+      "ca": "ERwKjz…pump",
+      "posted_at": "2026-12-10T20:17:40Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "STC",
+      "ca": "FKTx9u…pump",
+      "posted_at": "2026-12-10T19:20:10Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -1.9,
+      "r24": -23.99,
+      "r7": -25.34
+    },
+    {
+      "ticker": "מלחמה",
+      "ca": "Fdhc8y…pump",
+      "posted_at": "2026-12-10T12:56:16Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SAH",
+      "ca": "4Sbf8k…pump",
+      "posted_at": "2026-12-09T19:11:23Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the _Shonsol caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean _Shonsol is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger _Shonsol. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger _Shonsol",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

@@ -1,0 +1,785 @@
+{
+ "meta": {
+  "note": "Draft next wave L55-L64, same lesson schema as lessons.json. Not merged.",
+  "footer": "Costco Cat ($CCAT) Crypto Class · Education only. NFA, DYOR. Not affiliated with Costco Wholesale."
+ },
+ "lessons": [
+  {
+   "n": 55,
+   "title": "📦 Hardware wallet checks: tampered boxes and pre-filled seed cards",
+   "keywords": [
+    "hardware wallet",
+    "cold wallet",
+    "ledger",
+    "trezor",
+    "tampered",
+    "seed card",
+    "resold",
+    "second hand",
+    "unboxing",
+    "new device"
+   ],
+   "body": "A hardware wallet keeps your keys offline. But it only protects you if the device and its setup are genuine.\n\nHow scammers tamper with them:\n• Second-hand or resold devices that were set up (or changed) before they reach you.\n• A \"recovery sheet\" in the box with a seed phrase already printed on it. Whoever printed it can empty that wallet.\n• Fake \"replacement device\" or \"security upgrade\" parcels that show up unasked.\n\nThe big rule: a genuine new hardware wallet creates its OWN seed phrase on the device's screen during setup. You write it down yourself on the blank card. It never comes pre-printed.\n\nHow to stay safe:\n• Buy from the maker's official store or a reseller listed on the maker's official site.\n• Check the box and seals the way the maker's own instructions describe.\n• Set it up with the maker's official app, reached from the official site, and update the firmware there.\n• Never type the seed phrase into a computer, phone or website. It belongs on paper or metal, and on the device only.\n• Ignore any parcel, email or call saying you need to \"move\" your funds to a new device.\n\nIf anything feels off, don't use it. Contact the maker's official support, which you find yourself.",
+   "try": "Look up your hardware wallet maker's official list of authorized resellers. Was your device bought from one of them?",
+   "quiz": [
+    {
+     "q": "Your new hardware wallet arrives with a seed phrase already printed on a card. What do you do?",
+     "options": [
+      "Use it, it saves time",
+      "Don't use it: a real device generates its own seed on its screen",
+      "Type it into the app to check it",
+      "Post it in support chat"
+     ],
+     "answer": 1,
+     "explain": "A pre-printed seed means someone else already knows it. Don't put any funds on that wallet."
+    },
+    {
+     "q": "Safest place to buy a hardware wallet?",
+     "options": [
+      "The cheapest marketplace listing",
+      "A stranger in a DM",
+      "The maker's official store or its listed resellers",
+      "Any auction site"
+     ],
+     "answer": 2,
+     "explain": "Buying from the maker or an authorized reseller lowers the chance of a tampered device."
+    },
+    {
+     "q": "A parcel arrives with a \"replacement device\" you never asked for. What's the safe move?",
+     "options": [
+      "Set it up right away",
+      "Move your funds to it",
+      "Don't use it, and check with the maker's official support yourself",
+      "Enter your seed to test it"
+     ],
+     "answer": 2,
+     "explain": "Unrequested \"replacement\" devices are a known trick. Verify with official support you find yourself."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "hardware wallet",
+      "cold wallet"
+     ],
+     "a": "A hardware wallet keeps your keys offline. Buy it from the maker or an authorized reseller, and set it up so it generates a fresh seed phrase on its own screen."
+    },
+    {
+     "keys": [
+      "seed card",
+      "pre printed",
+      "recovery sheet"
+     ],
+     "a": "A real hardware wallet never comes with a seed phrase already printed. If yours did, don't use it and contact the maker's official support."
+    },
+    {
+     "keys": [
+      "second hand",
+      "used hardware wallet",
+      "resold"
+     ],
+     "a": "Second-hand hardware wallets are risky because you can't know what was done to them. A new device from an official source is safer."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 56,
+   "title": "🤖 Fake \"verify you're human\" bots in Telegram and Discord",
+   "keywords": [
+    "verify bot",
+    "verification",
+    "captcha",
+    "safeguard",
+    "telegram bot",
+    "discord bot",
+    "verify human",
+    "powershell",
+    "paste command",
+    "log in code"
+   ],
+   "body": "You join a group and a bot says: \"Verify you're human to get in.\" Some of these \"verify\" bots are traps.\n\nTwo common tricks:\n• The phone-and-code trick: a \"verification\" page asks for your phone number and then the login code Telegram sends you. That code logs THEM into your account. Now they can message your contacts and groups as you.\n• The paste-a-command trick: the \"captcha\" tells you to press some keys and paste something into your computer (like the Run box or a terminal) to \"finish verifying.\" That pastes a hidden command that installs malware, which can steal wallets and passwords.\n\nThe rules:\n• A real verification is a simple click or a small puzzle inside the app. It never needs your login code, your seed phrase or a wallet connection.\n• Never share a login code with anyone or any page. Not support, not a bot, not a friend.\n• Never paste anything into Run, PowerShell or a terminal because a website or bot told you to.\n• Turn on Telegram's two-step verification (a password on top of the code).\n\nIf you already did one of these: log out of other sessions in your Telegram settings, change your password, and scan your computer. If you pasted a command, treat your wallets on that computer as exposed and move your funds to a new wallet made on a clean device.",
+   "try": "Open Telegram Settings > Privacy and Security. Check that two-step verification is on, and look at your active sessions.",
+   "quiz": [
+    {
+     "q": "A \"verify\" bot page asks for your phone number and the code Telegram just sent you. What is happening?",
+     "options": [
+      "Normal verification",
+      "Someone is trying to log into your account",
+      "A free airdrop",
+      "A speed test"
+     ],
+     "answer": 1,
+     "explain": "That login code lets whoever has it sign into your account. Never share it."
+    },
+    {
+     "q": "A \"captcha\" tells you to paste a command into your computer's Run box. What should you do?",
+     "options": [
+      "Do it, it's a captcha",
+      "Close it: real captchas never ask that",
+      "Paste it into a terminal instead",
+      "Ask the bot for a shorter command"
+     ],
+     "answer": 1,
+     "explain": "Pasting commands a site gives you can install malware that steals wallets."
+    },
+    {
+     "q": "What does a real group verification need?",
+     "options": [
+      "Your seed phrase",
+      "Your login code",
+      "A wallet connection",
+      "Just a simple click or small puzzle in the app"
+     ],
+     "answer": 3,
+     "explain": "Real verification never needs codes, seeds or wallet connections."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "verify bot",
+      "verification bot",
+      "safeguard"
+     ],
+     "a": "Real verification is a simple tap or puzzle inside Telegram. If a bot sends you to a page that asks for your phone number, login code, seed phrase or a wallet connection, stop."
+    },
+    {
+     "keys": [
+      "login code",
+      "telegram code"
+     ],
+     "a": "Never share a Telegram login code with anyone or any page. It lets them sign in as you. Turn on two-step verification."
+    },
+    {
+     "keys": [
+      "paste command",
+      "powershell",
+      "run box"
+     ],
+     "a": "Never paste a command into Run, PowerShell or a terminal because a site or bot told you to. That's how a lot of wallet-stealing malware gets installed."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 57,
+   "title": "💼 Fake job offers and coding tests that hide malware",
+   "keywords": [
+    "job offer",
+    "recruiter",
+    "coding test",
+    "interview",
+    "job scam",
+    "take home",
+    "repo",
+    "github",
+    "web3 job",
+    "hiring"
+   ],
+   "body": "\"We love your profile. Great pay, remote, crypto project. Just finish this quick coding test.\" Fake job offers are a popular way to get malware onto your computer.\n\nHow it usually goes:\n• A friendly recruiter contacts you on LinkedIn, X, Telegram or Discord.\n• They send a \"take-home test\" or project to download and run, or ask you to install a special meeting or \"assessment\" app.\n• Running it installs malware that looks for wallet extensions, saved passwords and seed phrases.\n\nWarning signs:\n• The offer is great, fast, and comes to you out of nowhere.\n• They need you to run their code or install their app on YOUR main computer.\n• The company's site, staff and history are hard to confirm, or the recruiter's account is new.\n• Pressure: \"finish it in the next hour.\"\n\nHow to stay safe:\n• Check the company and the recruiter through official channels you find yourself.\n• Never run an unknown project on the computer where your wallets live. If you're a developer and must review code, use a separate, clean machine or a throwaway virtual machine with no wallets or logins.\n• Never install a \"meeting\" app from a link in a chat. Use the real app from its official site.\n• Real employers never need your seed phrase or wallet access.",
+   "try": "Write down where your wallets live (which computer, which browser). Make a rule: no unknown downloads or test projects on that device, ever.",
+   "quiz": [
+    {
+     "q": "A recruiter asks you to download and run a coding test on your main computer. Biggest risk?",
+     "options": [
+      "You might fail the test",
+      "Hidden malware stealing wallets and passwords",
+      "Slow internet",
+      "Nothing"
+     ],
+     "answer": 1,
+     "explain": "Fake coding tests are a known way to deliver wallet-stealing malware."
+    },
+    {
+     "q": "You're a developer and must review a stranger's project. Where?",
+     "options": [
+      "On your main laptop with your wallet",
+      "On a separate clean machine or throwaway virtual machine with no wallets",
+      "On your phone",
+      "Anywhere, code is safe"
+     ],
+     "answer": 1,
+     "explain": "Keep unknown code far from the device that holds your wallets and logins."
+    },
+    {
+     "q": "Does a real employer need your seed phrase?",
+     "options": [
+      "Yes, for payroll",
+      "Only for crypto jobs",
+      "Never",
+      "Only after the interview"
+     ],
+     "answer": 2,
+     "explain": "No real job ever needs your seed phrase or wallet access."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "job offer",
+      "recruiter",
+      "job scam"
+     ],
+     "a": "Verify the company and recruiter yourself through official channels. Be very careful with surprise offers that need you to download or run something."
+    },
+    {
+     "keys": [
+      "coding test",
+      "take home",
+      "repo"
+     ],
+     "a": "Never run a stranger's project on the computer where your wallets live. Use a separate clean machine or a throwaway virtual machine."
+    },
+    {
+     "keys": [
+      "meeting app",
+      "interview app"
+     ],
+     "a": "Only install meeting apps from their official website, never from a link a recruiter sends in chat."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 58,
+   "title": "☁️ Cloud backups: why a seed phrase photo isn't safe",
+   "keywords": [
+    "cloud",
+    "icloud",
+    "google drive",
+    "google photos",
+    "screenshot",
+    "photo",
+    "backup",
+    "seed photo",
+    "notes app",
+    "cloud backup"
+   ],
+   "body": "\"I'll just take a quick photo of my seed phrase, so I don't lose it.\" That photo may not stay on your phone.\n\nWhy digital copies are risky:\n• Phones often back up photos, screenshots and notes to the cloud automatically.\n• Once it's in the cloud, anyone who gets into that account can find it. That includes phishing, a reused password, or a SIM swap.\n• Some malware scans photos and files on a device, looking for text that looks like a seed phrase.\n• Old phones, synced laptops and shared family albums can hold copies you forgot about.\n\nSafer backup habits:\n• Write your seed phrase on paper, or stamp it in metal. Keep it somewhere safe and private.\n• No screenshots, photos, notes apps, emails, chats or cloud documents.\n• Consider a second offline copy in a different safe place, in case of fire or flood.\n\nCleaning up an old digital copy:\n• Deleting it is not enough. It may still be in a \"recently deleted\" folder, in backups, or already copied.\n• If your seed phrase was ever saved digitally, the safest fix is to make a brand-new wallet, back it up on paper, and move your funds there.",
+   "try": "Search your photos and notes for words like \"seed\", \"recovery\" or \"phrase\". If you find a copy, plan to move to a new wallet.",
+   "quiz": [
+    {
+     "q": "Why is a screenshot of your seed phrase risky?",
+     "options": [
+      "It's blurry",
+      "Phones often back photos up to the cloud, where it can be found",
+      "It uses storage",
+      "It isn't risky"
+     ],
+     "answer": 1,
+     "explain": "Automatic cloud backup can put your seed where an account takeover reveals it."
+    },
+    {
+     "q": "You find an old photo of your seed phrase. What's the safest fix?",
+     "options": [
+      "Delete it and move on",
+      "Make a new wallet, back it up on paper, and move your funds",
+      "Rename the file",
+      "Move it to another album"
+     ],
+     "answer": 1,
+     "explain": "Copies may already exist in backups. A fresh wallet is the safe fix."
+    },
+    {
+     "q": "Best way to back up a seed phrase?",
+     "options": [
+      "Email it to yourself",
+      "Cloud notes",
+      "Written on paper or stamped in metal, stored offline",
+      "A private chat with yourself"
+     ],
+     "answer": 2,
+     "explain": "Offline backups are much harder to steal remotely."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "icloud",
+      "google drive",
+      "cloud backup"
+     ],
+     "a": "Don't store your seed phrase in any cloud service. Photos, notes and files can sync automatically and be found if the account is broken into."
+    },
+    {
+     "keys": [
+      "seed photo",
+      "screenshot seed"
+     ],
+     "a": "A photo or screenshot of your seed phrase is a digital copy. If it ever existed, the safest fix is a new wallet with a paper backup."
+    },
+    {
+     "keys": [
+      "deleted seed photo",
+      "delete screenshot"
+     ],
+     "a": "Deleting may not remove every copy, since backups and \"recently deleted\" folders can keep it. Move your funds to a new wallet to be safe."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 59,
+   "title": "🧩 Browser extensions: hijacked add-ons and fake wallet updates",
+   "keywords": [
+    "extension",
+    "browser extension",
+    "add on",
+    "chrome extension",
+    "fake update",
+    "wallet update",
+    "hijacked extension",
+    "plugin",
+    "browser"
+   ],
+   "body": "Your wallet extension lives in your browser, right next to every other extension you've installed. Any of them can become a problem.\n\nHow extensions go bad:\n• Copycat wallet extensions in the store with the real name and icon.\n• A normal extension (a coupon tool, PDF tool, theme) gets sold or hacked, and an update adds code that spies on pages or swaps addresses.\n• Fake \"wallet update\" pop-ups or emails telling you to re-install or \"re-sync\" your wallet by entering your seed phrase.\n\nThe big rule: a real wallet update never asks for your seed phrase. Updates happen through the browser's extension store, not through a pop-up or an email link.\n\nHow to stay safe:\n• Install your wallet extension only through the link on the wallet maker's official website.\n• Keep extensions to the minimum. Remove the ones you don't use.\n• Think about using a separate browser profile just for crypto, with only your wallet installed.\n• If an extension suddenly asks for new permissions, like \"read and change all your data on all websites\", stop and check why.\n\nIf you entered your seed phrase into a fake update, treat it as stolen: make a new wallet on a clean device and move your funds.",
+   "try": "Open your browser's extension page. Remove any extension you don't recognize or don't use, and check that your wallet came from the official site.",
+   "quiz": [
+    {
+     "q": "A pop-up says your wallet needs an update and asks for your seed phrase. What is it?",
+     "options": [
+      "A normal update",
+      "A scam: real updates never ask for your seed",
+      "A security check",
+      "A bonus"
+     ],
+     "answer": 1,
+     "explain": "Wallet updates come through the extension store and never need your seed phrase."
+    },
+    {
+     "q": "Why can an extension you've had for years become risky?",
+     "options": [
+      "It can't",
+      "It can be sold or hacked and get a harmful update",
+      "Extensions expire",
+      "Only new ones are risky"
+     ],
+     "answer": 1,
+     "explain": "An old, trusted extension can change owners or be compromised."
+    },
+    {
+     "q": "A simple way to cut extension risk?",
+     "options": [
+      "Install more security extensions",
+      "Use a separate browser profile for crypto with only your wallet",
+      "Disable updates",
+      "Use any wallet from search results"
+     ],
+     "answer": 1,
+     "explain": "Fewer extensions near your wallet means fewer chances for one to go bad."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "extension",
+      "browser extension",
+      "add on"
+     ],
+     "a": "Keep extensions to a minimum, install your wallet only from the maker's official site link, and consider a separate browser profile just for crypto."
+    },
+    {
+     "keys": [
+      "wallet update",
+      "fake update",
+      "re sync"
+     ],
+     "a": "Real wallet updates come through the browser's extension store. Any update pop-up, email or page that asks for your seed phrase is a scam."
+    },
+    {
+     "keys": [
+      "new permissions",
+      "read and change"
+     ],
+     "a": "If an extension suddenly asks for broad new permissions, stop and check why. Remove it if you're not sure."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 60,
+   "title": "🧾 Tax-season phishing: fake CRA and IRS crypto letters",
+   "keywords": [
+    "cra",
+    "irs",
+    "tax",
+    "tax scam",
+    "tax letter",
+    "tax refund",
+    "tax phishing",
+    "audit",
+    "tax season",
+    "fake tax"
+   ],
+   "body": "Tax season brings a wave of fake messages about crypto taxes. They use fear (\"you owe\") or greed (\"claim your refund\").\n\nWhat fakes look like:\n• A text or email saying you owe tax on crypto and must pay right now or face arrest.\n• A \"refund\" link that asks for your banking details, or a site that asks you to connect your wallet.\n• A letter or email asking you to \"verify your crypto holdings\" by sending your seed phrase or wallet details.\n• A caller who wants payment in crypto, gift cards or prepaid cards.\n\nWhat the real agencies say:\n• The CRA and the IRS say they don't ask for payment in gift cards, prepaid cards or cryptocurrency.\n• No tax agency needs your seed phrase or private keys, ever.\n• Threats of instant arrest are a classic scam sign.\n\nHow to stay safe:\n• Don't click links in tax messages. Go to the official agency website or your online account yourself, by typing the address.\n• If a call worries you, hang up and call the agency back on a number from its official site.\n• Keep your own records of your crypto trades, so you know what's real.\n\nThis is general safety info, not tax advice. For your own taxes, talk to a qualified tax professional.",
+   "try": "Bookmark your country's official tax agency website from a search you typed yourself, and log in there instead of through any link.",
+   "quiz": [
+    {
+     "q": "A text says you owe crypto tax and must pay in crypto today or be arrested. What is it?",
+     "options": [
+      "Probably real",
+      "A classic scam: threats and crypto payment demands",
+      "A reminder",
+      "A refund"
+     ],
+     "answer": 1,
+     "explain": "Real tax agencies don't demand instant payment in crypto under threat of arrest."
+    },
+    {
+     "q": "A \"tax office\" email asks you to verify holdings by sending your seed phrase. What do you do?",
+     "options": [
+      "Send it",
+      "Ignore it: no tax agency needs your seed phrase",
+      "Send half",
+      "Reply asking why"
+     ],
+     "answer": 1,
+     "explain": "Nobody legitimate ever needs your seed phrase."
+    },
+    {
+     "q": "Safest way to check a tax notice?",
+     "options": [
+      "Click the link in the message",
+      "Call the number in the message",
+      "Go to the official site or your account yourself",
+      "Ask in a random group"
+     ],
+     "answer": 2,
+     "explain": "Reach the agency on your own, not through the message's link or number."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "cra",
+      "irs",
+      "tax scam"
+     ],
+     "a": "The CRA and IRS say they don't ask for payment in gift cards, prepaid cards or crypto, and no tax agency needs your seed phrase. Check any notice by going to the official site yourself."
+    },
+    {
+     "keys": [
+      "tax refund",
+      "refund link"
+     ],
+     "a": "Don't click refund links in texts or emails. Log in to your official tax account directly to see real refunds."
+    },
+    {
+     "keys": [
+      "crypto tax advice"
+     ],
+     "a": "This class shares general safety info only. For your own crypto taxes, talk to a qualified tax professional."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 61,
+   "title": "🪙 Token extensions: permanent delegates, transfer hooks and hidden fees",
+   "keywords": [
+    "token 2022",
+    "token extensions",
+    "permanent delegate",
+    "transfer hook",
+    "transfer fee",
+    "extensions",
+    "honeypot",
+    "default frozen",
+    "token program"
+   ],
+   "body": "On Solana, newer tokens can use the Token-2022 program, which adds \"extensions\". Many are useful. A few can be used against holders, so it helps to know what they do.\n\nExtensions to know:\n• Permanent delegate: one address can move or burn tokens from ANY holder's wallet, at any time. Your tokens can be taken without your signature.\n• Transfer hook: a separate program runs every time the token moves. It can be harmless, or it can be set up to block selling.\n• Transfer fee: a cut is taken on every transfer. It can be small, or high enough to eat most of a trade.\n• Default frozen accounts: new holders' accounts start frozen and need the issuer to unfreeze them.\n\nWhy it matters: a clean chart doesn't show these. Some honeypots let you buy but not sell because of a hook, a fee or freezing.\n\nHow to check:\n• Use a scanner such as RugCheck, and look for extensions listed on the token.\n• On Solscan, open the token page and check whether it uses Token-2022 and which extensions are on it.\n• If you see a permanent delegate, a transfer hook you can't explain, or a big transfer fee, be very careful.\n• Test with a tiny buy and sell first if you're unsure.\n\nAn extension isn't automatically a scam. It's a power someone holds. Ask who holds it and why.",
+   "try": "Open any token's page on a scanner and find out whether it uses Token-2022 extensions. Write down which ones you see.",
+   "quiz": [
+    {
+     "q": "What can a permanent delegate do?",
+     "options": [
+      "Nothing",
+      "Move or burn tokens from any holder's wallet without their signature",
+      "Only add liquidity",
+      "Change the logo"
+     ],
+     "answer": 1,
+     "explain": "It's a strong power, so check who holds it."
+    },
+    {
+     "q": "A token lets you buy but blocks selling. Which extension could be involved?",
+     "options": [
+      "Metadata",
+      "A transfer hook",
+      "Bigger logo",
+      "Mint revoked"
+     ],
+     "answer": 1,
+     "explain": "A transfer hook runs on every transfer and can be set up to block sells."
+    },
+    {
+     "q": "Is every token with extensions a scam?",
+     "options": [
+      "Yes",
+      "No, but each power should be understood: who holds it and why",
+      "Only on weekends",
+      "Only if the chart is red"
+     ],
+     "answer": 1,
+     "explain": "Extensions are tools. Know what they allow before you buy."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "token 2022",
+      "token extensions"
+     ],
+     "a": "Token-2022 is a newer Solana token program with optional extensions. Check a token's extensions on a scanner like RugCheck or on its Solscan page before buying."
+    },
+    {
+     "keys": [
+      "permanent delegate"
+     ],
+     "a": "A permanent delegate can move or burn tokens from any holder's wallet without their signature. Treat it as a big risk unless there's a clear, trusted reason."
+    },
+    {
+     "keys": [
+      "transfer hook",
+      "transfer fee",
+      "honeypot"
+     ],
+     "a": "A transfer hook runs code on every transfer and can block sells; a transfer fee takes a cut each time. A tiny test buy and sell can reveal problems."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 62,
+   "title": "👥 Multisig: wallets that need more than one key",
+   "keywords": [
+    "multisig",
+    "multi sig",
+    "2 of 3",
+    "shared wallet",
+    "treasury",
+    "signers",
+    "team wallet",
+    "multisignature"
+   ],
+   "body": "A normal wallet has one key. Whoever has that key controls everything. A multisig (multi-signature) wallet needs more than one key to approve a transaction.\n\nHow it works:\n• You set the number of signers and how many must approve. Example: 2-of-3 means any 2 of 3 keys can send funds.\n• One stolen key alone can't empty it.\n• Losing one key doesn't lock you out, if the others can still approve.\n\nWho it's for:\n• Projects and communities holding a shared treasury.\n• Families or partners who want shared control.\n• Anyone holding larger amounts who wants extra protection.\n\nGood habits:\n• Keep each key on a different device, ideally hardware wallets, in different places.\n• Don't let one person hold enough keys to approve alone.\n• Each signer reads what they're approving. Don't sign just because the others did.\n• Write down the setup (signers, threshold, where the backups are) and keep it offline.\n• Practice with a small amount first.\n\nFor projects: a public multisig treasury, with known signers, is a good trust sign. But check how many keys are needed, and who holds them. A 1-of-1 \"multisig\" is still one key.",
+   "try": "If a project you follow says its treasury is a multisig, look for how many signers there are and how many must approve.",
+   "quiz": [
+    {
+     "q": "What does 2-of-3 multisig mean?",
+     "options": [
+      "2 wallets, 3 coins",
+      "Any 2 of 3 keys must approve a transaction",
+      "3 people, 2 passwords",
+      "It costs 2 to 3 times more"
+     ],
+     "answer": 1,
+     "explain": "Any two of the three keys can approve."
+    },
+    {
+     "q": "Why is multisig safer than one key?",
+     "options": [
+      "It's faster",
+      "One stolen key alone can't move the funds",
+      "It hides the balance",
+      "It has no fees"
+     ],
+     "answer": 1,
+     "explain": "An attacker needs more than one key."
+    },
+    {
+     "q": "A project says it has a multisig, but it's 1-of-1. What does that mean?",
+     "options": [
+      "Very safe",
+      "It's still effectively one key in control",
+      "Twice as safe",
+      "It can't send funds"
+     ],
+     "answer": 1,
+     "explain": "Check the threshold, not just the word \"multisig\"."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "multisig",
+      "multi sig"
+     ],
+     "a": "A multisig wallet needs more than one key to approve a transaction, for example 2-of-3. One stolen key alone can't empty it."
+    },
+    {
+     "keys": [
+      "treasury",
+      "team wallet"
+     ],
+     "a": "For a project treasury, a multisig with known, separate signers is a good sign. Check how many approvals are needed and who holds the keys."
+    },
+    {
+     "keys": [
+      "multisig keys",
+      "signers"
+     ],
+     "a": "Keep each multisig key on a different device and in a different place, and make sure no single person holds enough keys to approve alone."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 63,
+   "title": "💘 Romance and \"investment mentor\" scams",
+   "keywords": [
+    "romance scam",
+    "pig butchering",
+    "dating",
+    "mentor",
+    "investment platform",
+    "wrong number",
+    "new friend",
+    "trading platform",
+    "withdrawal fee"
+   ],
+   "body": "It often starts with a \"wrong number\" text, a dating match, or a friendly stranger online. Weeks of nice chats. Then: \"I've been making great money on this crypto platform. Let me show you.\"\n\nHow it works:\n• They build trust slowly, sometimes over weeks or months.\n• They send you to a trading site or app that looks real, and shows big gains.\n• You may even withdraw a little at first, so it feels safe.\n• When you put in more and try to withdraw, there's suddenly a \"tax\", \"fee\" or \"unlock deposit\" to pay first. The money never comes out.\n\nWarning signs:\n• Someone you've never met in person brings up crypto investing.\n• They always have a reason not to video call or meet.\n• Guaranteed or very steady high returns.\n• A platform you can't find in trusted reviews, or that came from their link.\n• You have to pay a fee before you can withdraw your own money.\n\nHow to stay safe:\n• Never invest through a platform or app someone you met online sends you.\n• Never send more money to \"unlock\" a withdrawal.\n• Talk to someone you trust before sending money. Scammers ask you to keep it secret.\n• If it's happened, stop paying, save the chats, report it to your local police and fraud reporting centre, and beware of \"recovery\" services (see the recovery scams lesson).",
+   "try": "Talk with a friend or family member about this lesson. Agree that you'll check with each other before sending money to anyone met online.",
+   "quiz": [
+    {
+     "q": "An online friend you've never met shows you big gains on a crypto platform. What's the safe move?",
+     "options": [
+      "Join with a small amount",
+      "Don't invest through a platform they send you",
+      "Ask for their login",
+      "Send them funds to trade for you"
+     ],
+     "answer": 1,
+     "explain": "This is the classic setup for an investment scam."
+    },
+    {
+     "q": "A platform says you must pay a fee before you can withdraw. What does that usually mean?",
+     "options": [
+      "Normal banking",
+      "A scam: the money likely won't come out",
+      "A bonus",
+      "A tax refund"
+     ],
+     "answer": 1,
+     "explain": "Paying to \"unlock\" a withdrawal is a major red flag. Stop paying."
+    },
+    {
+     "q": "The person asks you to keep your investing secret from family. Why?",
+     "options": [
+      "Privacy law",
+      "So nobody warns you it's a scam",
+      "It boosts returns",
+      "It's normal"
+     ],
+     "answer": 1,
+     "explain": "Secrecy keeps you away from people who'd spot the scam."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "romance scam",
+      "pig butchering",
+      "dating scam"
+     ],
+     "a": "Be very careful when someone you met online brings up crypto investing. Never use a platform or app they send you, and talk to someone you trust first."
+    },
+    {
+     "keys": [
+      "withdrawal fee",
+      "unlock fee",
+      "cant withdraw"
+     ],
+     "a": "If a platform demands a fee, tax or deposit before you can withdraw, stop paying. That's a common scam sign. Save the evidence and report it."
+    },
+    {
+     "keys": [
+      "wrong number",
+      "new friend"
+     ],
+     "a": "Friendly \"wrong number\" texts that turn into investment talk are a known scam pattern. Don't move money for anyone you haven't verified."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  },
+  {
+   "n": 64,
+   "title": "🗝️ Crypto inheritance: a plan your family can follow",
+   "keywords": [
+    "inheritance",
+    "estate",
+    "will",
+    "family",
+    "if something happens",
+    "executor",
+    "dead man",
+    "legacy",
+    "heirs",
+    "estate plan"
+   ],
+   "body": "If something happened to you, could your family find and recover your crypto? Without a plan, it can be lost forever. With a careless plan, it can be stolen.\n\nWhat a simple plan covers:\n• A list of what you have: which wallets, which exchanges, roughly what's in them. No seed phrases on this list.\n• Where the backups are: \"seed phrase backup is in the home safe\", for example.\n• How to recover: short, plain steps someone non-technical could follow, and the official websites to use.\n• Who to trust: a person you name who knows the plan exists.\n\nThings to avoid:\n• Don't put your seed phrase in a will. Wills can be read by others, and some become public records.\n• Don't email the plan or keep it in the cloud.\n• Don't hand anyone a full seed phrase \"just in case\" while you're still using the wallet.\n\nHelpful extras:\n• Exchange accounts: many exchanges have a process for family members after a death. Note which exchanges you use.\n• Larger amounts: a multisig with a trusted person, or professional estate advice, can help.\n• Review the plan once a year, and after big changes.\n\nThis is general safety info, not legal advice. For a will or estate plan, talk to a qualified professional.",
+   "try": "Write a one-page list of your wallets and exchanges (no seed phrases), plus where your backups are. Store it somewhere safe and offline.",
+   "quiz": [
+    {
+     "q": "Should your seed phrase go in your will?",
+     "options": [
+      "Yes, that's the safest",
+      "No: wills can be read by others and some become public",
+      "Only the first 12 words",
+      "Only if typed"
+     ],
+     "answer": 1,
+     "explain": "Keep the seed phrase separate and secure. Let the plan say where it is, not what it is."
+    },
+    {
+     "q": "What belongs on your inheritance list?",
+     "options": [
+      "Your full seed phrases",
+      "Which wallets and exchanges you use, and where backups are kept",
+      "Your passwords in plain text",
+      "Nothing, it's not needed"
+     ],
+     "answer": 1,
+     "explain": "A good list helps family find things without exposing secrets."
+    },
+    {
+     "q": "How often should you review your plan?",
+     "options": [
+      "Never",
+      "About once a year and after big changes",
+      "Every hour",
+      "Only after a bull run"
+     ],
+     "answer": 1,
+     "explain": "Wallets and holdings change, so update the plan."
+    }
+   ],
+   "faq": [
+    {
+     "keys": [
+      "inheritance",
+      "estate",
+      "will"
+     ],
+     "a": "Make a simple offline plan: what you hold, where the backups are, how to recover, and who knows the plan exists. Never put your seed phrase in a will."
+    },
+    {
+     "keys": [
+      "family recover",
+      "if something happens"
+     ],
+     "a": "Without a plan, crypto can be lost forever. Name a trusted person, keep clear recovery steps offline, and review them yearly."
+    },
+    {
+     "keys": [
+      "estate advice",
+      "lawyer"
+     ],
+     "a": "This class shares general safety info only. For a will or estate plan, talk to a qualified professional."
+    }
+   ],
+   "added": "Dec 16 2026 next wave L55-L64 (Mike: more lessons, t4159u). DRAFT, not yet merged into lessons.json"
+  }
+ ]
+}

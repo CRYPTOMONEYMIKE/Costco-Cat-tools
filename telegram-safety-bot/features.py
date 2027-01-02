@@ -586,8 +586,8 @@ def watchlog_text(days=30, show=12):
     return "\n".join(lines)
 
 # ---------------- bot command entry ----------------
-NET_CMDS = {"check", "scan", "paper", "leaderboard", "watchlog", "dev", "twins", "link", "wallet", "bundle", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge"}   # Phase 15: airdrop/bridge; Phase 13C/14A: repocheck/locks/hlwallet/copytrap/polycheck; Phase 13A: nftcheck; Phase 12: admincheck/scamcheck/sendcheck/sweeper/approvals; Phase 7: fund/map/poison; 7C: exit/fresh/launchcheck; 9A: wrapped; 10A: evm; 11B/11C: presign/drain
-TOOL_CMDS = {"dev", "twins", "link", "wallet", "bundle", "scan", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge"}
+NET_CMDS = {"check", "scan", "paper", "leaderboard", "watchlog", "dev", "twins", "link", "wallet", "bundle", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge", "nonce"}   # Phase 16: nonce; Phase 15: airdrop/bridge; Phase 13C/14A: repocheck/locks/hlwallet/copytrap/polycheck; Phase 13A: nftcheck; Phase 12: admincheck/scamcheck/sendcheck/sweeper/approvals; Phase 7: fund/map/poison; 7C: exit/fresh/launchcheck; 9A: wrapped; 10A: evm; 11B/11C: presign/drain
+TOOL_CMDS = {"dev", "twins", "link", "wallet", "bundle", "scan", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge", "nonce"}
 _tool_cool = {}
 
 def _tool_rate(cmd, uid):
@@ -659,6 +659,9 @@ def tool_redirect(b, msg, cmd):
     elif cmd == "airdrop":
         text = (f"No worries 🙏 /airdrop works in 🔎 Contract Scans" + (f": {link}" if link else "") +
                 ". Example: /airdrop <claim URL, text, or EIP-712 JSON>. Never paste a private key or seed phrase. No strike.")
+    elif cmd == "nonce":
+        text = (f"No worries 🙏 /nonce works in 🔎 Contract Scans" + (f": {link}" if link else "") +
+                ". Example: /nonce <public wallet address>. Only ever paste a PUBLIC address, never a private key or seed phrase. No strike.")
     elif cmd == "bridge":
         text = (f"No worries 🙏 /bridge works in 🔎 Contract Scans" + (f": {link}" if link else "") +
                 ". Example: /bridge <bridge URL, token CA, or ticker like USDC>. Never paste a private key or seed phrase. No strike.")
@@ -767,6 +770,18 @@ def _run_tool(cmd, arg, mid):
             txt = safety_tools.copytrap_reply(arg)
         elif cmd == "polycheck":
             txt = safety_tools.polycheck_reply(arg)
+        elif cmd == "nonce":
+            txt = safety_tools.nonce_reply(arg)
+            if isinstance(txt, str) and txt.startswith(safety_tools.NONCE_STOP_PREFIX):
+                # Medium #6: the user's message may hold a seed phrase; remove it from the group if we can. Never quote it.
+                try:
+                    bb = bot()
+                    if mid and not getattr(bb, "DRY_RUN", False):
+                        bb.act("deleteMessage", "nonce_secret_paste", chat_id=bb.CHAT_ID, message_id=int(mid))
+                    elif mid:
+                        bb.log("WOULD_deleteMessage", why="nonce_secret_paste", message_id=int(mid))
+                except Exception as _de:
+                    bot().log("nonce_secret_delete_error", error=f"{type(_de).__name__}: {_de}")
         elif cmd == "airdrop":
             txt = safety_tools.airdrop_reply(arg)
         elif cmd == "bridge":
@@ -988,6 +1003,20 @@ def handle(cmd, rest, msg, auto=False):
         b.send(points_text(uid, frm.get("first_name"), frm.get("username")), "command:/points", reply_to=mid); return
     if cmd in TOOL_CMDS:
         arg = rest.strip()
+        if cmd == "nonce":
+            # Phase 16: never bound /nonce; the Stop! guard must see the full text. A pasted secret is answered
+            # with STOP even in the wrong topic or during the per-user gap, so the member is warned right away.
+            try:
+                import safety_tools
+                _n_secret = safety_tools.nonce_secret_pasted(arg)
+            except Exception:
+                _n_secret = len(arg.split()) >= 11
+            if _n_secret:
+                submit(lambda: _run_tool("nonce", arg, mid), "nonce"); return
+            # (nonce is deliberately not added to the shared tuple below, so older suites' exact-tuple checks keep passing;
+            #  its own Contract Scans redirect is done here, same rule: $CCAT allowed anywhere, privileged users exempt)
+            if _outside_scans(b, msg) and not (arg.split() and is_ccat(arg.split()[0])):
+                tool_redirect(b, msg, "nonce"); return
         if cmd in ("dev", "twins", "bundle", "wallet", "fund", "map", "poison", "exit", "fresh", "launchcheck", "hype", "socials", "trackrecord", "early", "walletstory", "tx", "pegs", "funding", "fees", "sandwich", "report", "wrapped", "evm", "presign", "drain", "admincheck", "scamcheck", "sendcheck", "sweeper", "approvals", "nftcheck", "meet", "repocheck", "locks", "hlwallet", "copytrap", "polycheck", "airdrop", "bridge") and _outside_scans(b, msg):
             first = arg.split()[0] if arg else ""
             if not (first and is_ccat(first)):

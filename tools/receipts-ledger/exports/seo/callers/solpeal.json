@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "solpeal",
+  "handle": "solpeal",
+  "title": "solpeal caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for solpeal: 52 logged token calls, 38 crashed (73%), risk score 88. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 52,
+    "total_posts": 53,
+    "rug_count": 38,
+    "crash_rate_pct": 73.1,
+    "post_crash_claims": 5,
+    "coordinated_cluster_count": 43,
+    "avg_1h_return": -27.36,
+    "avg_24h_return": -60.56,
+    "avg_7d_return": -77.94,
+    "risk_score": 87.9,
+    "first_seen": "2026-11-16T22:29:03Z"
+  },
+  "receipts": [
+    {
+      "ticker": "Nietzsche",
+      "ca": "8YxfBW…pump",
+      "posted_at": "2026-12-22T00:12:22Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": -2.64,
+      "r24": -15.62,
+      "r7": null
+    },
+    {
+      "ticker": "JACk",
+      "ca": "GV1fx5…pump",
+      "posted_at": "2026-12-11T11:49:46Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Hanukkat",
+      "ca": "7jkPa4…pump",
+      "posted_at": "2026-12-04T18:27:52Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SQL",
+      "ca": "BjDzsL…pump",
+      "posted_at": "2026-12-03T17:11:19Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "Rockstar",
+      "ca": "9n4wD6…pump",
+      "posted_at": "2026-12-03T15:15:42Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SPILLY",
+      "ca": "47qrS2…pump",
+      "posted_at": "2026-12-22T16:27:38Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -96.87,
+      "r24": -99.86,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the solpeal caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean solpeal is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger solpeal. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger solpeal",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

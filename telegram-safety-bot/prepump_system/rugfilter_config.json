@@ -1,0 +1,15 @@
+{
+ "version": "rugfilter-v1",
+ "note": "PRIVATE, PAPER-ONLY rug filter on the first-hour signal. PRE-REGISTERED 2026-11-09 ~22:55 PT. Thresholds come from Mike's brief ('LP locked or burned', 'dev under about 5%', 'no bundled or sniper-heavy launch') and from the FEATURE distributions only (never from returns). Frozen: a change = rugfilter-v2 side by side. Classification uses only data available at entry (RugCheck at +60 min, first trade sample). Every coin is classified ONCE, outcome-blind, into ledgers/rugfilter.jsonl.",
+ "F1_lp_locked_or_burned": {"min_lp_locked_pct": 90, "source": "RugCheck markets[].lp.lpLockedPct (max over markets); unknown/None = not passed"},
+ "F2_dev_small": {"max_creator_pct": 5.0, "source": "creator's % of supply from the RugCheck top-20 holders; creator balance 0 -> 0%; creator not in the top-20 -> upper bound = the smallest top-20 holder % (pass if that bound < max); otherwise unknown = not passed"},
+ "F3_not_sniper_bundled": {"max_bot_buyer_share": 0.20, "source": "bot-like buyers / unique buyers in the earliest available GeckoTerminal trade sample (E3, else S15, else S60) using our 1,700+ bot-like wallet list (wallets that buy within seconds of many launches). Proxy for sniper-heavy/bundled launches. No sample = unknown."},
+ "variants": {
+  "rf1_strict": "F1 and F2 and F3 all known and passed",
+  "rf1_lenient": "F1 and F2 passed; F3 passed OR unknown (no trade sample)",
+  "rf1_insider": "FORWARD ONLY (needs RugCheck insider fields captured from Nov 9 22:56 PT): rf1_strict AND RugCheck insider-network holding < 10% of supply"
+ },
+ "insider": {"max_insider_pct": 10.0},
+ "study_proxy": "research-study coins carry RugCheck values from the scan (hours after launch), not from entry: F1 uses the scan lp_locked_pct, F2 uses creator_bal / 1e9 (pump.fun fixed supply) when the coin is pump.fun, F3 is unavailable (so only rf1_lenient exists for them). Labelled study_scan_time_proxy everywhere.",
+ "cohort_note": "filter compared on cohorts signal_up60 (first-hour up-candle share >= 0.6, >= 3 candles), flag (frozen prepump-v1 flag) and random (seeded, outcome-blind 25% draw)."
+}

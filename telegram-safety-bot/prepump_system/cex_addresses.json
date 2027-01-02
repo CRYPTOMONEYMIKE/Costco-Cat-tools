@@ -1,0 +1,61 @@
+{
+ "status": "SEED LIST - labels come from public community scripts/pages (checked via web search Nov 9 2026), NOT independently verified on-chain. Add more with verified labels. Only exchange hot/main wallets listed; per-user deposit addresses are not covered, so a transfer to a user deposit address will NOT be detected (known limitation).",
+ "addresses": {
+  "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9": {
+   "label": "Binance (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM": {
+   "label": "Binance (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S": {
+   "label": "Binance (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS": {
+   "label": "Coinbase (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm": {
+   "label": "Coinbase (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE": {
+   "label": "Coinbase (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE": {
+   "label": "Coinbase (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5": {
+   "label": "Kraken (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD": {
+   "label": "OKX (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2": {
+   "label": "Bybit (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6": {
+   "label": "KuCoin (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR": {
+   "label": "Bitget (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ": {
+   "label": "MEXC (hot/main wallet)",
+   "confidence": "medium"
+  },
+  "5PAhQiYdLBd6SVdjzBQDxUAEFyDdF5ExNPQfcscnPRj5": {
+   "label": "MEXC (hot/main wallet)",
+   "confidence": "medium"
+  }
+ }
+}

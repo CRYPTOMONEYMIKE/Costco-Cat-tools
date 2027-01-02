@@ -91,20 +91,21 @@ def _headline(text):
     return "\n".join(out)
 
 
-def classify(text, ok=True):
+def classify(text, ok=True, mint=None):
     """Map one tool's report to a Deep Report label using its verdict lines. Conservative: unknown -> noted."""
     t = str(text or "")
     if not ok or not t.strip():
         return UNREAD
     head = _headline(t)
-    if "OFFICIAL $CCAT" in head.upper() or "official costco cat" in head.lower():
-        return CHECKED
     if LOOK_PATTERNS.search(head):
         return LOOK
     if UNREAD_PATTERNS.search(head):
         return UNREAD
     if NOTED_PATTERNS.search(head):
         return NOTED
+    # full code audit (Jan 1 2027): the official shortcut only for the real scanned $CCAT mint, after warnings
+    if mint == ST.CA and ("OFFICIAL $CCAT" in head.upper() or "official costco cat" in head.lower()):
+        return CHECKED
     if OK_PATTERNS.search(head):
         return CHECKED
     return NOTED
@@ -255,7 +256,7 @@ def _build_uncached(mint, runners=None, note=None):
     for key, title, _ in runners:
         r = results.get(key) or {"text": "", "ok": False}
         txt = clean_text(r.get("text") or "")
-        label = classify(txt, ok=bool(r.get("ok")))
+        label = classify(txt, ok=bool(r.get("ok")), mint=mint)
         if key == "check" and label == CHECKED and "not every check could run" in txt.lower():
             label = NOTED
         if key == "scan":

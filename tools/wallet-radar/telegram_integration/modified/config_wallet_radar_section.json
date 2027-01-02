@@ -1,0 +1,7 @@
+{
+  "wallet_radar": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Wallet Radar (/walletradar, alias /delegates, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See wallet_radar_tg.py. /approvals stays the older EVM approval viewer."
+  }
+}

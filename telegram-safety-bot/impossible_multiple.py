@@ -142,6 +142,13 @@ def mask_non_claim_tokens(text) -> str:
     return t
 
 
+# round 4: same sentence only, up to 3 filler words (be/do/hit/go/a/an/the/easily/or/Nx), no bare "to"/"easy"/"may"
+_PREDICT_BEFORE_RE = re.compile(
+    r"(?i)\b(next|will|would|could|can|gonna|going\s+to|about\s+to|potential(ly)?|aim(ing)?\s+for|target(ing)?|"
+    r"until|till|expect(ing)?|should|might)(?:[ \t,]+(?:be|do|hit|go|reach|easily|a|an|the|or|\d+(?:\.\d+)?\s*[xX\u00d7])){0,3}[ \t,]*$")
+_NOT_GAIN_AFTER_RE = re.compile(r"(?i)^[ \t]*(lev(erage)?|long|short|margin|potential|soon|incoming|loading)\b")
+
+
 def parse_claimed_multiples(text) -> list:
     """Extract claimed Nx figures (values > 1) from post text.
 
@@ -150,10 +157,16 @@ def parse_claimed_multiples(text) -> list:
     'did 20x', '7x from entry').
     """
     vals = []
-    for m in _MULT_RE.finditer(mask_non_claim_tokens(text)):
+    t = mask_non_claim_tokens(text)
+    for m in _MULT_RE.finditer(t):
         try:
             v = float(m.group(1))
         except (TypeError, ValueError):
+            continue
+        # full code audit (Jan 1 2027): skip predictions and leverage - only past gains are claims
+        before = re.split(r"[.!?\n]", t[max(0, m.start() - 40):m.start()])[-1]
+        after = t[m.end():m.end() + 18]
+        if _PREDICT_BEFORE_RE.search(before) or _NOT_GAIN_AFTER_RE.match(after):
             continue
         if v > 1:
             vals.append(v)
@@ -582,15 +595,26 @@ def check(claimed_multiple, pool_high=None, pool_open=None, pool_at_claim=None,
 
     actual_from_entry = None
     later = None
+    entry_unresolved = False
     if entry is not None and entry > 0:
         # Prefer the high reached since the stated entry when we have a
         # path; otherwise the value at claim time (the $13K / $22K case).
         later = None
-        if path and (stated_entry_time is not None or claim_time is not None):
-            start = stated_entry_time if stated_entry_time is not None else claim_time
-            later = _high_between(path, start, claim_time)
-        if later is None:
-            later = at if at is not None else high_used
+        se_u = _unix(stated_entry_time) if stated_entry_time is not None else None
+        cl_u = _unix(claim_time) if claim_time is not None else None
+        # Full audit Jan 1 2027: an entry stated in the claim post itself (or with no time) has an UNKNOWN entry
+        # time. Judge it from the first time the path was at or near that entry, never from the claim instant.
+        entry_time_unknown = se_u is None or (cl_u is not None and abs(se_u - cl_u) < 60)
+        if entry_time_unknown:
+            if path:
+                later = _high_after_near_entry(path, entry, claim_time)
+            if later is None:
+                entry_unresolved = True
+        else:
+            if path:
+                later = _high_between(path, stated_entry_time, claim_time)
+            if later is None:
+                later = at if at is not None else high_used
         if later is not None:
             actual_from_entry = later / entry
 
@@ -611,6 +635,8 @@ def check(claimed_multiple, pool_high=None, pool_open=None, pool_at_claim=None,
         verdict = "impossible"
     elif claimed is not None and claimed > 1 and exceeds_entry:
         verdict = "stated_entry_mismatch"
+    elif claimed is not None and claimed > 1 and entry_unresolved:
+        verdict = "unproven"   # stated entry with unknown time that the path cannot place: never a public mismatch
     elif claimed is not None and claimed > 1 and entry_short and not over:
         # Possible from the low (or the low path is unknown) but not
         # from the stated entry, within the 1.5x slack.
@@ -756,6 +782,34 @@ def _high_between(candles, start, end):
         val = _num(c.get("fdv_high_usd") or c.get("fdv_close_usd") or c.get("fdv_usd"))
         if val is not None and (best is None or val > best):
             best = val
+    return best
+
+
+def _high_after_near_entry(candles, entry, end, near=1.25):
+    """Highest high from the first candle (at or before end) whose low/close was at or near the stated entry
+    (<= entry * near), through end. None when the path never came near the entry before the claim."""
+    if not candles or not entry or entry <= 0:
+        return None
+    end_u = _unix(end) if end is not None else None
+    rows = []
+    for c in candles:
+        if not isinstance(c, dict):
+            continue
+        ts = _unix(c.get("ts"))
+        if ts is None or (end_u is not None and ts > end_u):
+            continue
+        rows.append((ts, c))
+    rows.sort(key=lambda r: r[0])
+    started = False
+    best = None
+    for ts, c in rows:
+        low = _num(c.get("fdv_low_usd") or c.get("fdv_close_usd") or c.get("fdv_usd"))
+        if not started and low is not None and low <= entry * near:
+            started = True
+        if started:
+            val = _num(c.get("fdv_high_usd") or c.get("fdv_close_usd") or c.get("fdv_usd"))
+            if val is not None and (best is None or val > best):
+                best = val
     return best
 
 

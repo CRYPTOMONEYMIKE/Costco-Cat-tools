@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-23T08:31:28.932Z",
+  "xprvPubkey": "5yjctDioBKCxH3dJt8HKKQrh5vwxprvNGakL12WY9sSh",
+  "yprvPubkey": "9uAreuy7K94w1ycjJDhMyprvMwwQ9SZ2eEZ2fQgvXbm8",
+  "paste": {
+    "solanaReal": "5JqcXRFTvUUa5LKiQMRGaKJ7Rm6MT63UrV3d2J8Cv6BM",
+    "solanaSpoof": "5JqcXZ3oQVwBHHkoUzXta7Vf2RsJsUKKpCxPeaVCv6BM",
+    "solanaOther": "VSBo4bF9umaztusQRvdzsGMGRW9wCQe9QYS4B1YMA9T",
+    "evmReal": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0",
+    "evmSpoof": "0x742d35aaaaaaaaaaaaaaaaaaaaaaaaaaaaf0bEb0",
+    "evmOther": "0x1111111111111111111111111111111111111111"
+  },
+  "wallets": {
+    "poisoned": {
+      "wallet": "H2WdrcbEjxXrk63ABQB3Sm1aMKR3kmD3zZmAusSkBSnz",
+      "friendDeposit": "5JqcXRFTvUUa5LKiQMRGaKJ7Rm6MT63UrV3d2J8Cv6BM",
+      "binanceDeposit": "8JWJEvTqLgccD5PD8ZFAyEyrZomAnvhyRWwZgMSkFizS",
+      "spoofs": [
+        "5JqcXZ3oQVwBHHkoUzXta7Vf2RsJsUKKpCxPeaVCv6BM",
+        "5JqcLUvt4soUoEgR68k8jg7isWv2MwYYgnwGHNQuv6BM",
+        "8JWJEvcqPtcu2A7B1uShpBqDPN1tnF286zsPd4SkFizS"
+      ]
+    },
+    "dust": {
+      "wallet": "5TZ2shVTL7vGuKK364THi6MH9bbkdUDsZq4thXpikp7r",
+      "friend": "CLWS3ykrwmBzoXpgjGMbo5Dy4pF4A7NmUtowGLoX4dDu",
+      "senders": [
+        "8JS1sUMpkvk3UvbfdtNTJLi5Znw5x9GqCJi1enEuCNEk",
+        "37EyKeF2J9SA3rozVA1YqY67ShmW1Zub7YujQKW9s5Vz",
+        "BMb8WZhBQUE8xaqQoqTENCHrD2pfsqJYjkxrnrrp1P2H",
+        "3FLgEb9jx97khVSDFujyaJ9fqyT4KVfy84rg9afTmJQj",
+        "EtfH6UN7E6rUkS1AHrsLXXTxmo5UcrkJmAEcsuEEELvd",
+        "9UNf213AoSwwqoBFuXS74uGxs7skQfV75bmhxPckzqUp",
+        "GLJLoniUFaF6ozThmXkw9iw6nir2SV6fkox5dnnzRWPt",
+        "ErChTXY9ZduPSjuHfbJbDvXQoFVJuk1HJN1Cu6UqpQ8c"
+      ]
+    },
+    "clean": {
+      "wallet": "JAX9Kie448vdPtCXDMxptee5JcRFmAud9Y2t3BVdTKdS",
+      "friend": "5aZ4AKeiLXDV1J6qpu6AToJn6dg7h6cWbtghCkM6T2eB",
+      "exchange": "DS7DbgRMbWA1DTvDyQgpqCX1uJjWNpv1ymRoeTKhL51m",
+      "merchant": "CXyYnPzzJHna2hUjynNwGCv6XD2bPTy9scPExhsjUSMd"
+    }
+  },
+  "signatures": {
+    "poisoned": [
+      "5epYohf3asFm1nTE9Bxqufnz87jwPgHbtFDX7j2btDtUjdgWBTJgzLXxv7mZDkBXPd9ZJgDNbFB1KqFvMQsyGcs",
+      "6pLm5F6GeXHdzuM9VYxpCbGejv3iMavXWwQ8tSW3gKcDgJEGr1rZJmVZiX7wunbb96r5jArG2mRXgXufvUJaKzr",
+      "7yryLnXViBKWz2F4quxnVWkKMiMVKVZT9dakf9yVURKxcxn3WaQRdCTAWvULbq1etaYc9fV9UHg43EZRVXjBPNq",
+      "99PBcKximqMPy98zCGxknSDyyWfGHQCNnKmNRsSwGX3hZdKpB8xHwdQmKKpjHsRie4F8aA82uovaPwDB4b9nSkp",
+      "AJuPssPwqVPGxG2uYdxj5MhebJy3FJqJR1wzCavP4cmSWHsaqhWAG4NN7jB7yuqnPXwezekvMLB6kdrvdeaPW8o",
+      "BURc9QqAu9R9wNvptzxhNHBKD7GpDDUE3i8byJPpriVBSxRMWG42aVKxv8XWfxFr91eBR9PonrRd7LWgChzzZWn",
+      "CdwpQxGPxoT2vVpkFMxffCeypuabB879gQKDk1sGepCvPcy8ApbttvHZiXsuMzfutVLhqe2hENg9U3ARmmRbctm",
+      "DoU2gVhd2TUuucifbixdx88eShtN92k5K6VqWjLiSuvfLHWtqP9mDMFAWwEJ435ydy3EG8faftvfpjpBLprCgGk",
+      "ExzEx38r67Wntjcax5xcF3cK4WC96wNzwngTHSpAF1eQGx4fVwhdXnCmKLagk5W3PSjkgdJU7RBCBSTvutGojej",
+      "G8WTDaa59mYfsrWWJSxaXy5ygJVv4r1vaUs54AHc37N9DccSAWFVrDAN7jw5S7v78vSH77wMYwRiY97gUwhQo2i"
+    ],
+    "dust": [
+      "RSg9Mv3sf1ohkofs7LxLsLuJcgx7n77Ke2L1Dt5APu84kvzbUzeSPeqAWxkCxTEd8k2UV52T57RuPkKh3R6FG4a",
+      "ScCMdTV6ifqajvZnThxKAGNyEVFtk1kFGiWczbYcBzqohbYN9ZCJi5nmKN6beVegtDizuZfLWdgRkSyScUWrKSZ",
+      "TmiZtzvKnKsTj3Thp4xHTBrdrHZfhvPAuQhEmK23z6ZYeG68p7kB2WkN7mSzLY4kdhRXL4JDx9vx79dCBXwTNpY",
+      "UwEnAYMYqyuLiAMdARxFk7LJU5sSfq26Y6srY2VVnCHHavduUgJ3LwhxvAoP2aUpPB83kYw7PgBUTrGwkbN4SCX",
+      "W6kzS5nmudwDhHFYWnxE32oy5tBDdjf2Ao4UJjxwaJ12XbBg9EqufNfZia9mictt8epaB3ZzqCRzpYvhKenfVaW",
+      "XGHChdDzyHy6gQ9Ts9xCKxHdhgUzbeHwoVF65TSPNPimUFjSooPmyodAWyWAQfJwt8X6bYCtGigXBFaStiDGYxV",
+      "YRoQyAfE2wzyfX3PDWxAcsmJKUnmZYvsSBRhrAuqAVSWQvHDUMweJEamKNrZ6hj1dcDd22qmiEw3XxECTmdscLU",
+      "ZbKdEi6T6c2redwJZsx8uoExwH6YXTZo4scKctPGxbAFMapz8vVWcfYN7nCwnk95P5v9SXUf9mBZtesx2q4UfiT",
+      "akqqWFXgAG4jdkqDvEx7CiidZ5QKVNCihZnwPbrikgszJFNkoV3Nw6VxvBZLUnZ98Zcfs27YbHS6FMXhbtV5j6S",
+      "bvN3mnxuDv6ccsj9Gbx5VeCJAsi6TGqeLFyZAKLAYnbjEuvXU3bFFXTZiaujApyCt3KCHWkS2ogcc4BTAwugnUR",
+      "d5tG3LQ8Ha8Vbzd4cxx3nZfxng1sRBUZxxAAw2ocLtKUBaUJ8c97ZxRAWzG7rsPGdX1ii1PKUKw8xkqCk1LHqrQ",
+      "eFQUJsqMMEANb7WyyKx25V9dQUKeP67VbeLnhkH48z3D8F24oAgytPNmKPcWYuoLNziF8W2CurBfKTUxK4ktuEP"
+    ],
+    "clean": [
+      "pj6NikkNv8THTBaG8awkhnScxf5d4FqpHszLeBY4HsWscDwznDdnkG1AX1n2mHXv8HzxvwkBsYSNXmLiSbaLReE",
+      "qtcazJBbynVASJUBUwwizhvHaTPQ2AUjvaAxQu1W5yEcYtVmSnBf4gxmKR8RTKwysmhVMSP5K4gttTzU1ezwV2D",
+      "s48oFqcq3SX3RRN6qJwhHdPxCFhAz57fZGMaBcUwt4xMVZ3Y7LjXP7vN7pUp9NN3dFQ1mw1xkawRFAeDaiRYYQC",
+      "tDf1XP4476YvQYG2BfwfaYscp3zwwykbBxYBxKxPgAg6SDbJmuHPhYsxvDqCqQn7Nj6YCRerC7BwbsHy9mr9bnB",
+      "uPBDnvVHAkaoPf9wY2wdsUMHRrJiutPWpeioj3RqUGPqNt95STqG1yqZidBbXTCB8Co4cvHjddSTxZwiiqGkfAA",
+      "vYhS4TvWEQcgNn3rtPwcAPpx3ecVso2STLuRVkuHGN7aKYgr72P8LQoAX2XzDVcEsgVb3Qvd59gzKGbUHthMiY9",
+      "wiDeL1MjJ4eZMtwnEkwaTKJcfSvGqhfN6363GUNj4TqKGDEcmavzeqkmKRtNuY2JdAC7TuZWWfwWfyFDrx7xmv8",
+      "xsjrbYnxMigSM1qhb7wYkEnHHFE3ocJHijGf3BrArZZ4CsnPS9UryGiN7qEmbaSNNdtdtQCPxCC32ftyS1YZqJ7"
+    ]
+  }
+}

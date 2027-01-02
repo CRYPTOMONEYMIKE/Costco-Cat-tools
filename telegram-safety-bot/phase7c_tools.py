@@ -383,8 +383,8 @@ def exit_info(mint):
             q, err = _jup_quote(mint, SOL, raw)
             row = {"usd": usd_size, "ok": bool(q), "err": err}
             if q:
-                imp = ST.fnum(q.get("priceImpactPct"), 0.0) or 0.0
-                row["impact_pct"] = round(imp * 100.0, 2)
+                imp = ST.fnum(q.get("priceImpactPct"))   # round 3: missing impact is unknown, not 0%
+                row["impact_pct"] = round(imp * 100.0, 2) if imp is not None else None
                 row["out_usd"] = ST.fnum(q.get("swapUsdValue"))
                 row["route"] = ", ".join(sorted({(rp.get("swapInfo") or {}).get("label") or "?" for rp in (q.get("routePlan") or [])}))[:60]
             out["sizes"].append(row)
@@ -435,7 +435,7 @@ def format_exit_report(info):
         if s.get("ok"):
             imp = s.get("impact_pct")
             got = s.get("out_usd")
-            lines_sizes.append(f"{_impact_icon(imp)} Sell ~${s['usd']:,}: price impact {imp:.2f}%" + (f" · you would get about ${got:,.2f}" if got else "") + (f" · via {s['route']}" if s.get("route") else ""))
+            lines_sizes.append(f"{_impact_icon(imp)} Sell ~${s['usd']:,}: price impact {(f'{imp:.2f}%' if imp is not None else 'unknown')}" + (f" · you would get about ${got:,.2f}" if got else "") + (f" · via {s['route']}" if s.get("route") else ""))
         elif mint == OFFICIAL:
             why = "Jupiter has no quote right now (normal for a coin still on its launchpad curve)"
             lines_sizes.append(f"⚪ Sell ~${s['usd']:,}: {why}")
@@ -451,6 +451,10 @@ def format_exit_report(info):
             verdict = "🚫 No sell route was found for this token on Jupiter at any tested size. That can mean it can't be sold right now. Treat it as a possible sell trap. ⚠️"
     elif trap:
         verdict = "🚫 A buy quote worked but selling the same tokens back found no route. That's a classic can't-sell trap. ⚠️"
+    elif mint != OFFICIAL and ((ST.fnum(info.get("transfer_fee_pct")) or 0) >= 10
+                               or (info.get("round_trip_back_usd") is not None and info["round_trip_back_usd"] < 50)):
+        verdict = ("🔴 Selling is possible but very costly: a big transfer fee or a $100 buy-and-sell-back that loses half "
+                   "or more. Treat this as a trap. ⚠️")
     else:
         big = max(sellable, key=lambda s: s["usd"])
         worst = max((s.get("impact_pct") or 0.0) for s in sellable)
@@ -460,6 +464,13 @@ def format_exit_report(info):
             verdict = f"🔴 You can sell, but bigger sells move the price a lot (up to {worst:.1f}% impact at ~${big['usd']:,}). Getting out could cost real money."
         elif worst >= 3:
             verdict = f"🟡 You can sell, with moderate price impact (up to {worst:.1f}% at ~${big['usd']:,}). Sell in smaller pieces to lose less."
+        elif ((ST.fnum(info.get("transfer_fee_pct")) or 0) >= 1
+              or (info.get("round_trip_back_usd") is not None and info["round_trip_back_usd"] < 90)
+              or any(s.get("impact_pct") is None for s in sellable)
+              or (info.get("round_trip_back_usd") is None and mint != OFFICIAL)):
+            # full code audit (Jan 1 2027): a transfer fee, a bad round trip or unknown impact is never green
+            verdict = ("🟡 Sells found a route, but there's a catch: a transfer fee, a poor $100 buy-and-sell-back result, "
+                       "or price impact we couldn't measure. Read the details below before buying. ⚠️")
         else:
             verdict = f"🟢 Selling looks smooth at every tested size (worst impact {worst:.2f}%). Liquidity is deep enough for these trade sizes."
     if mint == OFFICIAL:

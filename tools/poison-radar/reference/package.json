@@ -1,0 +1,30 @@
+{
+  "name": "poison-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Costco Cat Address Poisoning History Checker and Before-You-Paste Address Diff Tool",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "playwright": "^1.53.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

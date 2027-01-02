@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "sol_insiders02",
+  "handle": "Sol_insiders02",
+  "title": "Sol_insiders02 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for Sol_insiders02: 6 logged token calls, 6 crashed (100%), risk score 92. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 6,
+    "total_posts": 6,
+    "rug_count": 6,
+    "crash_rate_pct": 100.0,
+    "post_crash_claims": 2,
+    "coordinated_cluster_count": 5,
+    "avg_1h_return": -70.83,
+    "avg_24h_return": -89.69,
+    "avg_7d_return": -97.98,
+    "risk_score": 91.7,
+    "first_seen": "2026-12-04T21:33:46Z"
+  },
+  "receipts": [
+    {
+      "ticker": "QTC",
+      "ca": "EeGve3…pump",
+      "posted_at": "2026-12-05T10:22:49Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "GI",
+      "ca": "GgCiqa…pump",
+      "posted_at": "2026-12-04T21:33:46Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JACK",
+      "ca": "GV1fx5…pump",
+      "posted_at": "2026-12-11T13:33:04Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "RUMORS",
+      "ca": "CV8u67…pump",
+      "posted_at": "2026-12-08T23:28:07Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -56.56,
+      "r24": -93.46,
+      "r7": -98.34
+    },
+    {
+      "ticker": "ECSTASY",
+      "ca": "HUWZbu…pump",
+      "posted_at": "2026-12-07T00:06:25Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -85.1,
+      "r24": -85.92,
+      "r7": -97.62
+    },
+    {
+      "ticker": "P",
+      "ca": "Hw5XMw…pump",
+      "posted_at": "2026-12-06T20:17:09Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the Sol_insiders02 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean Sol_insiders02 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger Sol_insiders02. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger Sol_insiders02",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

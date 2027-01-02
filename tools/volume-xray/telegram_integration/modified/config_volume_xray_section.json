@@ -1,0 +1,7 @@
+{
+  "volume_xray": {
+    "mode": "public",
+    "user_cooldown_seconds": 20,
+    "_note": "Volume X-Ray (/vol, aliases /volxray /wash, + /tools button). off = ignored for everyone; admins = group admins only; public = everyone. Edit live, no restart. See volume_xray_tg.py."
+  }
+}

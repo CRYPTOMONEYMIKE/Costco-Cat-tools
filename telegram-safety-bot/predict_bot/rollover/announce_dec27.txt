@@ -1,0 +1,16 @@
+🐱 Cat Predictions: fresh week
+
+Last week's BTC, ETH and SOL questions closed with no predictions, so here are 3 new ones.
+
+#7 Will BTC close above $46,000?
+#8 Will ETH close above $1,500?
+#9 Will SOL close above $58?
+Predictions close Sun Dec 27, 4:59 PM PT.
+
+To enter, type one command:
+/predict 7 1 100
+(market 7, option 1, 100 points. Use option 2 if you think it closes at or below.)
+
+/markets shows all 3. You start with 1,000 free points.
+
+Points only, no money. NFA.

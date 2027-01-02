@@ -1,0 +1,105 @@
+{
+  "kind": "caller",
+  "slug": "crypto_war05",
+  "handle": "crypto_war05",
+  "title": "crypto_war05 caller receipts | Costco Cat",
+  "meta_description": "Saved receipts for crypto_war05: 186 logged token calls, 127 crashed (68%), risk score 86. Paper research from public posts, not financial advice.",
+  "risk_label": "very high",
+  "stats": {
+    "total_calls": 186,
+    "total_posts": 205,
+    "rug_count": 127,
+    "crash_rate_pct": 68.3,
+    "post_crash_claims": 5,
+    "coordinated_cluster_count": 132,
+    "avg_1h_return": -31.28,
+    "avg_24h_return": -59.67,
+    "avg_7d_return": -79.39,
+    "risk_score": 85.7,
+    "first_seen": "2026-11-17T07:07:29Z"
+  },
+  "receipts": [
+    {
+      "ticker": "ASTRA",
+      "ca": "97QHs2…pump",
+      "posted_at": "2026-12-11T22:45:24Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "CLAViCULAR",
+      "ca": "5cyqix…pump",
+      "posted_at": "2026-12-06T19:25:30Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "PHIL",
+      "ca": "CjxZog…pump",
+      "posted_at": "2026-12-04T17:58:48Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "JEW",
+      "ca": "7zQJq9…pump",
+      "posted_at": "2026-12-02T22:39:29Z",
+      "claim_kind": "post_crash_claim",
+      "crashed": true,
+      "r1": null,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "SANTACHAT",
+      "ca": "GhYqp8…pump",
+      "posted_at": "2026-12-16T18:42:56Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -98.93,
+      "r24": null,
+      "r7": null
+    },
+    {
+      "ticker": "GLYPH",
+      "ca": "3mrGGk…sdSD",
+      "posted_at": "2026-12-12T02:18:25Z",
+      "claim_kind": "claim",
+      "crashed": true,
+      "r1": -25.6,
+      "r24": -83.21,
+      "r7": -95.89
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the crypto_war05 caller ledger show?",
+      "a": "It counts saved public posts that named a token, then shows how those tokens moved over 1 hour, 24 hours and 7 days."
+    },
+    {
+      "q": "Does a high crash count mean crypto_war05 is a scammer?",
+      "a": "No. The ledger is a factual record of calls and later prices. It does not say anyone was paid or acted with intent."
+    },
+    {
+      "q": "How can I look up this caller in Telegram?",
+      "a": "In the Costco Cat Telegram group, type /ledger crypto_war05. For a token, type /receipts and the ticker."
+    }
+  ],
+  "links": {
+    "site": "https://costcocat.com",
+    "telegram_bot": "https://t.me/CostcopussycatCCAT_bot",
+    "ledger_command": "/ledger crypto_war05",
+    "leaderboard_command": "/leaderboard",
+    "index": "index.html"
+  },
+  "nfa": "Paper receipts from saved public posts and pool data, not financial advice. NFA. DYOR."
+}

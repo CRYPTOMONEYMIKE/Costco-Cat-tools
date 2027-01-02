@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L145-weekday",
+  "lesson": 145,
+  "topic": "GRID TRADING BOTS",
+  "q": "A grid trading bot places buy and sell orders at evenly spaced prices. What do you usually choose first?",
+  "options": [
+   "A lower price and an upper price that make the range",
+   "Your seed phrase",
+   "The coin's future price",
+   "A withdrawal address for the bot"
+  ],
+  "answer": 0,
+  "explain": "You choose a lower price and an upper price to make the range, then how many grid levels to place inside it."
+ },
+ {
+  "id": "L146-weekday",
+  "lesson": 146,
+  "topic": "DIGITAL SIGNATURES",
+  "q": "When you approve a transaction, your wallet makes a digital signature. What is it made with?",
+  "options": [
+   "Your public address",
+   "Your private key",
+   "Your email password",
+   "The exchange's key"
+  ],
+  "answer": 1,
+  "explain": "A digital signature is made with your private key. It proves you approved the transaction without revealing the key."
+ },
+ {
+  "id": "L147-weekday",
+  "lesson": 147,
+  "topic": "SENDING CRYPTO ABROAD",
+  "q": "You're sending crypto to family in another country for the first time. What is a careful step?",
+  "options": [
+   "Send the full amount right away",
+   "Ask them for their seed phrase",
+   "Agree on the coin and network, check the address with them, and send a small test first",
+   "Post their address publicly"
+  ],
+  "answer": 2,
+  "explain": "Agree on the coin and network, confirm the address with the person directly, and send a small test amount before the full amount."
+ },
+ {
+  "id": "L148-weekday",
+  "lesson": 148,
+  "topic": "HEDGING",
+  "q": "What does hedging mean in crypto?",
+  "options": [
+   "Sending crypto to a new wallet",
+   "Guessing the next price exactly",
+   "Sharing your seed phrase with a broker",
+   "Taking a position meant to reduce the effect of a price move on something you hold"
+  ],
+  "answer": 3,
+  "explain": "A hedge is a position meant to reduce the effect of a price move on something you already hold. It has costs and doesn't remove all risk."
+ },
+ {
+  "id": "L149-weekday",
+  "lesson": 149,
+  "topic": "LEARN AND EARN",
+  "q": "A link offers crypto rewards for finishing lessons. What should a real learn-and-earn program never ask for?",
+  "options": [
+   "Your seed phrase or a deposit to unlock the reward",
+   "Your email address for sign-up",
+   "Answers to its quiz",
+   "Your country, to check eligibility"
+  ],
+  "answer": 0,
+  "explain": "A real learn-and-earn program never asks for your seed phrase, and you shouldn't need to deposit money or pay a fee to receive a learning reward."
+ },
+ {
+  "id": "L150-weekday",
+  "lesson": 150,
+  "topic": "CRYPTO CROWDFUNDING",
+  "q": "A crypto crowdfunding link arrives in a DM and says to contribute in the next ten minutes. What is the safest move?",
+  "options": [
+   "Contribute right away",
+   "Don't use the link; find the campaign yourself through official channels",
+   "Send your seed phrase to reserve a spot",
+   "Forward the link to everyone"
+  ],
+  "answer": 1,
+  "explain": "Links in DMs and pressure to hurry are warning signs. Find the campaign yourself through official channels before deciding."
+ },
+ {
+  "id": "L151-weekday",
+  "lesson": 151,
+  "topic": "TIPPING CREATORS",
+  "q": "Someone in the replies under a creator's post shares a \"tip address\" for that creator. What should you do?",
+  "options": [
+   "Send a tip to that address",
+   "Ask the replier for the creator's seed phrase",
+   "Use the tip address on the creator's own official page or profile",
+   "Send a large tip to test it"
+  ],
+  "answer": 2,
+  "explain": "Replies can come from impersonators. Use the tip address on the creator's own official page or profile."
+ },
+ {
+  "id": "L152-weekday",
+  "lesson": 152,
+  "topic": "MAINTENANCE NOTICES",
+  "q": "A text says your exchange is under maintenance and links to a page to \"secure\" your account. What should you do?",
+  "options": [
+   "Tap the link and log in",
+   "Reply with your password",
+   "Forward the text to friends",
+   "Don't use the link; open the official app or site yourself to check"
+  ],
+  "answer": 3,
+  "explain": "Unexpected maintenance messages can lead to look-alike login pages. Open the official app or site yourself to check."
+ },
+ {
+  "id": "L153-weekday",
+  "lesson": 153,
+  "topic": "SIGN-UP BONUSES",
+  "q": "An exchange advertises a welcome bonus for new users. What should you do before counting on it?",
+  "options": [
+   "Read the full terms on the official website or app and check the conditions",
+   "Deposit as much as possible right away",
+   "Share the offer with your seed phrase",
+   "Pay the unlock fee if asked"
+  ],
+  "answer": 0,
+  "explain": "Sign-up bonuses often have conditions. Read the full terms on the official website or app, and don't pay a fee to unlock a bonus."
+ },
+ {
+  "id": "L154-weekday",
+  "lesson": 154,
+  "topic": "SPLITTING COSTS",
+  "q": "A friend says they paid you back in crypto and sends only a screenshot. What is the careful step?",
+  "options": [
+   "Accept the screenshot as proof",
+   "Check the payment yourself in your wallet or on a block explorer",
+   "Ask for their seed phrase",
+   "Post the screenshot publicly"
+  ],
+  "answer": 1,
+  "explain": "Screenshots can be edited. Check payments yourself in your wallet or on a block explorer."
+ }
+]

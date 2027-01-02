@@ -1,0 +1,142 @@
+[
+ {
+  "id": "L95-weekday",
+  "lesson": 95,
+  "topic": "TASK SCAMS",
+  "q": "A stranger messages you about easy online tasks that pay crypto. After a few small payouts, you're told to deposit crypto to unlock your earnings. What should you do?",
+  "options": [
+   "Deposit a little to test it",
+   "Deposit the full amount to unlock everything",
+   "Share your seed phrase to verify the account",
+   "Don't deposit anything; real jobs don't ask you to pay to get paid"
+  ],
+  "answer": 3,
+  "explain": "Task scams pay small amounts first, then ask for deposits to unlock earnings. Real jobs pay you; they don't ask you to pay to work."
+ },
+ {
+  "id": "L96-weekday",
+  "lesson": 96,
+  "topic": "DOLLAR-COST AVERAGING",
+  "q": "What does dollar-cost averaging (DCA) mean?",
+  "options": [
+   "Buying a set amount of crypto on a regular schedule",
+   "Buying only when the price hits its lowest point",
+   "Borrowing money to buy more crypto",
+   "Selling all your crypto at once"
+  ],
+  "answer": 0,
+  "explain": "DCA means buying a set amount on a regular schedule. It can make buying calmer, but it doesn't guarantee a profit."
+ },
+ {
+  "id": "L97-weekday",
+  "lesson": 97,
+  "topic": "OLD DEVICES",
+  "q": "You're about to sell an old phone that had your crypto wallet on it. What's a safe step before it leaves your hands?",
+  "options": [
+   "Leave it as is, the buyer won't look",
+   "Delete only the wallet app icon",
+   "Make sure you can restore your wallet on your new device, then sign out, remove wallet apps and factory reset",
+   "Send the buyer your seed phrase so they can check it"
+  ],
+  "answer": 2,
+  "explain": "Before selling or giving away a device, confirm you can restore your wallet elsewhere, remove wallet apps and accounts, and factory reset it."
+ },
+ {
+  "id": "L98-weekday",
+  "lesson": 98,
+  "topic": "CRYPTO CASINOS",
+  "q": "A crypto casino game is advertised as \"provably fair.\" What does that mean?",
+  "options": [
+   "You are guaranteed to win over time",
+   "The result can be checked to show it wasn't changed after the bet",
+   "The odds are always 50/50",
+   "The site is licensed everywhere"
+  ],
+  "answer": 1,
+  "explain": "Provably fair means a result can be checked for tampering. It doesn't remove the house edge or guarantee wins."
+ },
+ {
+  "id": "L99-weekday",
+  "lesson": 99,
+  "topic": "AI CHATBOTS",
+  "q": "An AI chatbot offers to help with your wallet and asks you to paste your seed phrase. What should you do?",
+  "options": [
+   "Never paste your seed phrase into a chatbot, and check help on official pages",
+   "Paste it, chatbots keep things private",
+   "Paste only half of it",
+   "Paste it if the chatbot sounds professional"
+  ],
+  "answer": 0,
+  "explain": "No real helper needs your seed phrase. Never paste it into a chatbot, and check wallet steps on official help pages."
+ },
+ {
+  "id": "L100-weekday",
+  "lesson": 100,
+  "topic": "TOKENIZED STOCKS",
+  "q": "You buy a token that tracks the price of a company's stock. What should you check first?",
+  "options": [
+   "Whether the logo looks official",
+   "What the token actually gives you: a claim on the real asset, or only price tracking",
+   "Whether it's trending on social media",
+   "Whether the price went up today"
+  ],
+  "answer": 1,
+  "explain": "Some tokenized stocks are backed by real shares, while synthetic ones only track the price. Check the issuer's terms to see what the token gives you."
+ },
+ {
+  "id": "L101-weekday",
+  "lesson": 101,
+  "topic": "GETTING PAID IN CRYPTO",
+  "q": "You're waiting to be paid for freelance work in crypto. The client emails: \"My wallet changed, send the invoice payment details to this new address.\" What should you do?",
+  "options": [
+   "Switch to the new address right away",
+   "Reply with your seed phrase to confirm",
+   "Confirm the change by a different channel, like calling a number you already have",
+   "Send a small payment to the new address first"
+  ],
+  "answer": 2,
+  "explain": "A sudden change of payment address can be an invoice scam. Confirm it through a different channel before changing anything."
+ },
+ {
+  "id": "L102-weekday",
+  "lesson": 102,
+  "topic": "DAOS AND GOVERNANCE",
+  "q": "Someone posts a \"Vote on our DAO proposal\" link that asks you to connect your wallet and sign. What's the safest move?",
+  "options": [
+   "Connect and sign, voting is always safe",
+   "Send your seed phrase to the DAO admin",
+   "Vote from any link as long as it has the project logo",
+   "Reach the real voting page from the project's official links and read what you're asked to sign"
+  ],
+  "answer": 3,
+  "explain": "Fake vote links can request signatures that let funds leave. Use official links and read what your wallet asks you to sign."
+ },
+ {
+  "id": "L103-weekday",
+  "lesson": 103,
+  "topic": "SEED BACKUP DURABILITY",
+  "q": "Your seed phrase is written on paper. Which risk should you plan for?",
+  "options": [
+   "Fire, water, damp or fading ink making it unreadable",
+   "The paper getting hacked over Wi-Fi",
+   "The paper running out of battery",
+   "The words changing on their own"
+  ],
+  "answer": 0,
+  "explain": "Paper backups are offline, but fire, water, damp or fading can make them unreadable. Consider a durable copy and a second safe location."
+ },
+ {
+  "id": "L104-weekday",
+  "lesson": 104,
+  "topic": "CRYPTO AND TRAVEL",
+  "q": "You're packing for a trip. What's a safer choice for your main seed phrase backup?",
+  "options": [
+   "Put it in your checked luggage",
+   "Keep it safely at home, unless you truly need it on the trip",
+   "Take a photo of it on your travel phone",
+   "Carry it in your wallet with your ID"
+  ],
+  "answer": 1,
+  "explain": "Main backups are usually safest left at home. If a seed phrase travels with you, it can be lost, stolen or seen."
+ }
+]

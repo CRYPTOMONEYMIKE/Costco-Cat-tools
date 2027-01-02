@@ -1,0 +1,30 @@
+{
+  "name": "rent-reclaim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Costco Cat read-only Solana rent reclaim estimator and fake-incinerator safety check.",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 43123",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 43123",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "playwright": "^1.55.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
